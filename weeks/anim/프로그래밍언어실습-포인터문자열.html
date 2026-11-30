@@ -90,7 +90,7 @@
 <body>
 <div class="wrap" id="box">
     <h1>🧭 포인터 · 문자열 실험실</h1>
-    <p class="sub"><b>▶ 다음 줄</b>을 누르면 C 코드가 한 줄씩 실행되면서 <b>메모리 칸</b>(값 · 주소)과 <b>실행 결과</b>가 어떻게 바뀌는지 보여 줘요 — 11 · 12 · 13주차 수업 코드 그대로 · 코드 줄을 누르면 그 줄까지 바로 실행</p>
+    <p class="sub"><b>▶ 다음 줄</b>을 누르면 C 코드가 한 줄씩 실행되면서 <b>메모리 칸</b>(값 · 주소)과 <b>실행 결과</b>가 어떻게 바뀌는지 보여 줘요 — 11 · 12 · 13 · 14주차 수업 코드 그대로 · 코드 줄을 누르면 그 줄까지 바로 실행</p>
 
     <div class="progs" id="progs"></div>
 
@@ -159,6 +159,7 @@
     };
     Mem.prototype.deref2 = function (ppn, newVal) { var pp = this.v[ppn]; this.hl[ppn] = "via"; var mid = this.find(pp.val); return this.deref(mid.n, newVal); };
     Mem.prototype.cell = function (n, i, cls) { this.mark(n, i, cls || "read"); return this.v[n].cells[i]; };
+    Mem.prototype.drop = function (names) { var m = this; names.forEach(function (n) { delete m.v[n]; m.order = m.order.filter(function (x) { return x !== n; }); }); };
     Mem.prototype.print = function (s) { this.out += s; this.newOut = s; };
 
     // ── 수업 코드 (줄마다 실행 함수) ─────────────────────────
@@ -231,6 +232,39 @@
                 { c: "data_length = strlen(result);", r: function (m) { var r = m.v.result.cells, n = 0; while (r[n] !== 0) { m.mark("result", n, "read"); n++; } m.set("data_length", n); }, w: "<b>'\\0' 앞까지</b> 센 글자 수 = 6 ('\\0' 은 안 셈 · 배열 크기 16 과 다름)" },
                 { c: 'printf("%s + \\"def\\" = %s\\n", data, result);', r: function (m) { var s = function (n) { var c = m.v[n].cells, o = ""; for (var i = 0; c[i] !== 0; i++) { o += c[i]; m.mark(n, i, "read"); } return o; }; m.print(s("data") + " + \"def\" = " + s("result") + "\n"); }, w: "%s = '\\0' 앞까지 글자 · <code>\\\"</code> = 큰따옴표 글자 → abc + \"def\" = abcdef" },
                 { c: 'printf("data_length = % d\\n", data_length);', r: function (m) { var v = m.get("data_length"); m.print("data_length = " + (v >= 0 ? " " : "") + v + "\n"); }, w: "<b>% d</b> = 양수 앞에 공백 1칸 → <b>= 뒤 공백 2칸</b> (␣ 로 보기)" }
+            ] },
+            { id: "val", t: "⑧ call by value 🔁", src: "14주차 2 · 📄 5쪽 [실습 1-01] ex01_01-callByValue.c", lines: [
+                { c: "int x = 10, y = 20;", r: function (m) { m.decl("x", "int", 1000, 10); m.decl("y", "int", 1004, 20); }, w: "main 의 x = 10 · y = 20 (실인수)" },
+                { c: 'printf("main(): x: %d, y: %d\\n\\n", x, y);', r: function (m) { m.print("main(): x: " + m.get("x") + ", y: " + m.get("y") + "\n\n"); }, w: "바꾸기 전 → x: 10, y: 20" },
+                { c: "swap(x, y);", r: function (m) { m.decl("swap의 x", "int", 2000, m.get("x")); m.decl("swap의 y", "int", 2004, m.get("y")); }, w: "<b>값</b> 10 · 20 이 swap 의 x · y 로 <b>복사</b> — main 의 x · y 와 <b>다른 칸</b>(가인수)" },
+                { c: "    int temp;", r: function (m) { m.decl("temp", "int", 2008, undefined); }, w: "swap 안 — 잠깐 담아 둘 변수 (아직 ?)" },
+                { c: "    temp = x;", r: function (m) { m.set("temp", m.get("swap의 x")); }, w: "swap 의 x(복사본 10) → temp = 10" },
+                { c: "    x = y;", r: function (m) { m.set("swap의 x", m.get("swap의 y")); }, w: "복사본 x = 20 (main 의 x 는 그대로)" },
+                { c: "    y = temp;", r: function (m) { m.set("swap의 y", m.get("temp")); }, w: "복사본 y = 10 → <b>복사본끼리만</b> 바뀜" },
+                { c: "}   // swap 끝", r: function (m) { m.drop(["swap의 x", "swap의 y", "temp"]); }, w: "swap 이 끝나면 복사본 x · y · temp 는 <b>사라짐</b> → main 의 x · y 는 10 · 20 그대로" },
+                { c: 'printf("swap() 호출 후 main(): x: %d, y: %d\\n\\n", x, y);', r: function (m) { m.print("swap() 호출 후 main(): x: " + m.get("x") + ", y: " + m.get("y") + "\n\n"); }, w: "📄 call by value — 자식함수의 변화는 부모함수에 영향 X → <b>x: 10, y: 20</b>" }
+            ] },
+            { id: "ref", t: "⑨ call by reference 🔁", src: "14주차 3 · 📄 7쪽 [실습 1-02] ex01_02-callByRef.c", lines: [
+                { c: "int x = 10, y = 20;", r: function (m) { m.decl("x", "int", 1000, 10); m.decl("y", "int", 1004, 20); }, w: "main 의 x = 10 · y = 20" },
+                { c: 'printf("main(): x: %d, y: %d\\n\\n", x, y);', r: function (m) { m.print("main(): x: " + m.get("x") + ", y: " + m.get("y") + "\n\n"); }, w: "바꾸기 전 → x: 10, y: 20" },
+                { c: "swap(&x, &y);", r: function (m) { m.decl("swap의 x", "int*", 2000, 1000); m.decl("swap의 y", "int*", 2008, 1004); }, w: "main 의 x · y 의 <b>주소</b>(1000 · 1004)가 복사 → swap 의 x · y 가 <b>main 칸을 가리킴</b>" },
+                { c: "    int temp;", r: function (m) { m.decl("temp", "int", 2016, undefined); }, w: "swap 안 — 잠깐 담아 둘 변수" },
+                { c: "    temp = *x;", r: function (m) { m.set("temp", m.deref("swap의 x")); }, w: "*x = main 의 x → temp = 10" },
+                { c: "    *x = *y;", r: function (m) { m.deref("swap의 x", m.deref("swap의 y")); }, w: "<b>main 의 x 칸</b>에 main 의 y 값 20" },
+                { c: "    *y = temp;", r: function (m) { m.deref("swap의 y", m.get("temp")); }, w: "<b>main 의 y 칸</b>에 10 → main 의 두 값이 진짜로 바뀜" },
+                { c: "}   // swap 끝", r: function (m) { m.drop(["swap의 x", "swap의 y", "temp"]); }, w: "swap 의 포인터 · temp 는 사라지지만 <b>main 칸은 이미 바뀜</b>" },
+                { c: 'printf("swap() 호출 후 main(): x: %d, y: %d\\n\\n", x, y);', r: function (m) { m.print("swap() 호출 후 main(): x: " + m.get("x") + ", y: " + m.get("y") + "\n\n"); }, w: "📄 call by reference — 주소가 복사돼 같은 기억장소 → <b>x: 20, y: 10</b>" }
+            ] },
+            { id: "farr", t: "⑩ 배열을 함수로 🔥", src: "🔥 14주차 ① · 📄 9쪽 [실습 1-03] ex01_03-funcArray.c — ✍️ “실행결과 쓰시오 시험문제코드”", lines: [
+                { c: "int count[5] = {100,200,300,400,500};", r: function (m) { m.arr("count", "int[5]", 1000, [100, 200, 300, 400, 500], 4); }, w: "main 의 5칸 배열 · 한 칸 4바이트 → <b>sizeof(count) = 20</b>" },
+                { c: 'printf("count 배열 시작주소: %p, 배열 크기: %zu\\n\\n", (void*)count, sizeof(count));', r: function (m) { m.print("count 배열 시작주소: (1000번지), 배열 크기: 20\n\n"); m.cell("count", 0); }, w: "%p 주소는 실행마다 다름(여기서는 1000번지) · 배열 크기 <b>20</b>" },
+                { c: "func1(count);", r: function (m) { m.decl("ptr", "int*", 2000, 1000); }, w: "배열 이름 = 시작 주소 → func1 의 <b>ptr</b> 에 복사 (배열을 넘기면 항상 call by reference)" },
+                { c: '    printf("func1() 포인터변수주소: %p, 포인터변수 크기: %zu\\n\\n", (void*)ptr, sizeof(ptr));', r: function (m) { m.get("ptr"); m.print("func1() 포인터변수주소: (1000번지), 포인터변수 크기: 8\n\n"); }, w: "ptr 의 주소 = count 와 <b>같은 값</b> · sizeof(ptr) = 포인터 크기 <b>8</b>" },
+                { c: "    for (i = 0; i < 5; i++) *(ptr + i) = *(ptr + i) + 50;", it: 5, r: function (m, k) { m.hl["ptr"] = "via"; m.v.count.cells[k] += 50; m.mark("count", k, "write"); }, w: function (k) { return "i = " + k + " → ptr + " + k + " = " + (1000 + k * 4) + "번지 → " + (100 * (k + 1)) + " + 50 = <b>" + (100 * (k + 1) + 50) + "</b> (main 의 count 칸이 바뀜)" + (k < 4 ? " · ▶ 를 더 누르면 다음 칸" : ""); } },
+                { c: "}   // func1 끝", r: function (m) { m.drop(["ptr"]); }, w: "ptr 은 사라지지만 count 는 <b>150 ~ 550</b> 으로 바뀐 채" },
+                { c: 'printf("count 배열의 값: ");', r: function (m) { m.print("count 배열의 값: "); }, w: "앞말" },
+                { c: 'for (i = 0; i < 5; i++) printf("%d, ", count[i]);', it: 5, r: function (m, k) { m.print(m.cell("count", k) + ", "); }, w: function (k) { return "count[" + k + "] = " + (100 * (k + 1) + 50) + (k < 4 ? " · 끝에 <b>\", \"</b>" : " · 🔥 마지막에도 <b>\", \"</b> 가 붙음"); } },
+                { c: 'printf("\\n\\n");', r: function (m) { m.print("\n\n"); }, w: "🔥 시험에 쓸 줄 = <code>count 배열의 값: 150, 250, 350, 450, 550, </code>" }
             ] }
         ];
     }
@@ -278,7 +312,7 @@
         $("out").innerHTML = out ? fmt(head) + (nw ? '<span class="new">' + fmt(nw) + "</span>" : "") : '<span style="opacity:.6">(아직 출력 없음)</span>';
         if (last == null) $("why").innerHTML = '<span class="n">' + esc(prog.t) + " — ▶ 다음 줄을 눌러 시작하세요 · 코드 줄을 누르면 그 줄까지 실행</span>";
         else { var LL = L[last]; $("why").innerHTML = '<div class="c">' + esc(LL.c) + "</div>" + wtext(LL, LL.it ? lastIt : 0); }
-        var cols = m.order.slice();
+        var cols = []; trace.forEach(function (r) { Object.keys(r.vals).forEach(function (k) { if (cols.indexOf(k) < 0) cols.push(k); }); });
         $("trace").innerHTML = trace.length ? "<tr><th>줄</th><th>실행한 코드</th>" + cols.map(function (n) { return "<th>" + esc(n) + "</th>"; }).join("") + "</tr>" +
             trace.map(function (r, ri) { var pr = trace[ri - 1]; return "<tr><td>" + r.no + "</td><td>" + esc(r.c) + "</td>" + cols.map(function (n) { var x = r.vals[n]; var ch = x !== undefined && (!pr || pr.vals[n] !== x); return "<td" + (ch ? ' class="chg"' : "") + ">" + (x === undefined ? "" : esc(x)) + "</td>"; }).join("") + "</tr>"; }).join("")
             : "<tr><td style=\"font-family:inherit;color:var(--ink2)\">줄을 실행하면 여기에 줄마다 값이 쌓여요</td></tr>";
