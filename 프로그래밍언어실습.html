@@ -37,7 +37,7 @@
 
     <header class="page-head">
         <h1>프로그래밍언어실습 · 완전 정리</h1>
-        <p>1주차 ~ 13주차 C 언어 · 실행과정 · 출력 · 함수 · 변수 · 자료형 · 서식 · 상수 · scanf · 연산자 · 조건 · 반복 · 함수 · 헤더파일 · 시험 예고 · 빌드 · 메모리 공간 · 지역 · 전역변수 · 배열 · 포인터 · 이중 · 배열 포인터 · 문자열 · argc · argv — <b>예제 코드 + 실제 출력 결과</b> 중심</p>
+        <p>1주차 ~ 14주차 C 언어 · 실행과정 · 출력 · 함수 · 변수 · 자료형 · 서식 · 상수 · scanf · 연산자 · 조건 · 반복 · 함수 · 헤더파일 · 시험 예고 · 빌드 · 메모리 공간 · 지역 · 전역변수 · 배열 · 포인터 · 이중 · 배열 포인터 · 문자열 · argc · argv · 함수의 인수 전달(call by value · reference · 배열을 함수로) — <b>예제 코드 + 실제 출력 결과</b> 중심</p>
     </header>
 
     <div id="week-nav" data-subject="프로그래밍언어실습"></div>
@@ -88,6 +88,7 @@
         <a href="#s39">39.★포인터1(11주차)</a>
         <a href="#s40">40.★포인터2(12주차)</a>
         <a href="#s41">41.★문자열(13주차)</a>
+        <a href="#s42">42.★인수전달(14주차)</a>
         <a href="#quiz">🔒실제시험</a>
     </nav>
 
@@ -4076,6 +4077,358 @@ data_length =  6</code></pre>
         <div class="wk-anim" style="margin:12px 0 4px;"><iframe src="weeks/anim/프로그래밍언어실습-그림정리.html#alias" title="그림 — 🔥 포인터로 같이 바뀜 · scanf 의 &amp;" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p style="text-align:right;margin:4px 0 10px;"><a href="weeks/anim/프로그래밍언어실습-그림정리.html#alias" target="_blank" rel="noopener" style="display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);text-decoration:none;">🎨 그림 — 🔥 포인터로 같이 바뀜 · scanf 의 &amp; — 새 창으로 크게 보기</a></p></div>
         <div class="wk-anim" style="margin:12px 0 4px;"><iframe src="weeks/anim/프로그래밍언어실습-포인터문자열.html#str" title="🧭 포인터 · 문자열 실험실 — 버튼으로 한 줄씩 실행 (13주차)" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p style="text-align:right;margin:4px 0 10px;"><a href="weeks/anim/프로그래밍언어실습-포인터문자열.html#str" target="_blank" rel="noopener" style="display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);text-decoration:none;">🧭 포인터 · 문자열 실험실 — 버튼으로 한 줄씩 실행 (13주차) — 새 창으로 크게 보기</a></p></div>
     </section>
+    <section class="card" id="s42">
+        <h2>42. ★ 함수의 인수 전달 — call by value · call by reference · 배열을 함수로 · 🔥 14주차 퀴즈 · Quiz 2 복습<span class="week">14주차</span></h2>
+        <div class="tip">📄 14주차 원고를 그대로 옮겼어요 · 실습 · 그림 · 퀴즈 접기까지 — 한 페이지로 보려면 <a href="weeks/프로그래밍언어실습-14주차.html" target="_blank" rel="noopener">14주차 페이지</a></div>
+<div class="tip">자료: 노션 필기(11/30) · <b>C-Lect14-w14-함수인수전달-stu-pdf.pdf</b> (24쪽 — 4 · 6 · 8쪽 요약 · [실습 1-01] ~ [실습 1-03] · 11 · 12쪽 [Quiz 1-01] · [Quiz 1-02] · 14 ~ 24쪽 (복습) [Quiz 2-01] ~ [Quiz 2-11]) · 수업 파일 <code>w14.sln</code> (Project1 의 main.c 에 ex01_01 ~ ex01_03 · Quiz 1-01 · 1-02 · 2-04 · 2-07 을 차례로 실행) · 코드 결과는 맥 clang 으로 직접 실행한 값이에요. 🤖 = 강의자료에 없는 설명 · ⚠️ = 정정 · 팩트체크.</div>
+<div class="tip">🔥 <b>기말고사 (✍️ 노션)</b> — 범위 = <b>교재 1 ~ 12장(문자열)</b> · <b>강의노트 7주차 · 9 ~ 14주차</b> · “<b>특히 13, 14주차는 반드시 꼭 볼 것 (13주차 퀴즈 + 14주차 퀴즈)</b>” · “<b>실행결과 쓰는게 비중이 높음</b>” · 변수의 유효범위(기억 클래스 → <a href="weeks/프로그래밍언어실습-9주차.html">9주차</a>) · 함수의 인자전달(오늘)</div>
+<h3>① 🔥 기말고사 — 9쪽 [실습 1-03] 배열을 함수로 (✍️ “실행결과 쓰시오 시험문제코드”)</h3>
+<p>✍️ 수업 main.c 주석 “ex01_03-funcArray.c (<b>실행결과 쓰시오 시험문제코드</b>)”</p>
+<pre><code class="language-c">// ex01_03-funcArray.c — 📄 9쪽 [실습 1-03] 포인터와 배열 (✍️ 실행결과 쓰시오 시험문제코드)
+#include &lt;stdio.h&gt;                              // printf 를 쓰기 위한 표준 입출력 헤더
+void func1(int* ptr);                           // 함수 원형 — int 포인터(배열 시작 주소)를 받는 함수
+int main() {   // 원본 그대로 int main() — 괄호를 비워 둔 옛 방식 · int main(void) = '매개변수 없음'을 확실히 적음 — 실행 결과는 같음
+    int i;                                      // 반복용 첨자
+    int count[5] = {100,200,300,400,500};       // int 5칸 배열 (100 ~ 500)
+    printf("count 배열 시작주소: %p, 배열 크기: %zu\n\n",   // %p = 주소 (실행마다 다름) · %zu = sizeof 결과
+           (void*)count, sizeof(count));        // count = 배열 시작 주소 · sizeof(count) = 4바이트 × 5칸 = 20
+    func1(count);                               // 배열 이름 = 시작 주소 → 주소가 복사돼 넘어감 (call by reference)
+    printf("count 배열의 값: ");                 // 바뀐 값을 찍기 전 앞말
+    for (i = 0; i &lt; 5; i++) {                   // i = 0 → 4
+        printf("%d, ", count[i]);               // func1 이 50씩 더해 둔 값 → 150, 250, 350, 450, 550, (끝에도 ", ")
+    }                                           // for 끝
+    printf("\n\n");                             // 줄바꿈 2번
+    return 0;                                   // 정상 종료
+}                                               // main 끝
+void func1(int* ptr) {                          // ptr = count 의 시작 주소를 받은 포인터 변수
+    int i;                                      // 반복용 첨자 (main 의 i 와 다른 변수)
+    printf("func1() 포인터변수주소: %p, 포인터변수 크기: %zu\n\n",   // ptr 이 가진 주소 · ptr 자체의 크기
+           (void*)ptr, sizeof(ptr));            // 주소는 count 와 같음 · sizeof(ptr) = 포인터 크기 8 (64비트)
+    for (i = 0; i &lt; 5; i++) {                   // i = 0 → 4
+        *(ptr + i) = *(ptr + i) + 50;           // ptr + i = i번째 칸 주소 → 그 칸 값 + 50 → main 의 count 가 바뀜
+    }                                           // for 끝
+}                                               // func1 끝</code></pre>
+<pre class="io"><code class="language-text">count 배열 시작주소: 0x16b2ddb50, 배열 크기: 20
+
+func1() 포인터변수주소: 0x16b2ddb50, 포인터변수 크기: 8
+
+count 배열의 값: 150, 250, 350, 450, 550, </code></pre>
+<ul><li>시험에 쓸 마지막 줄 = <b><code>count 배열의 값: 150, 250, 350, 450, 550, </code></b> (마지막 값 뒤에도 <code>, </code> 가 찍혀요)</li><li>두 주소는 실행마다 다르지만 <b>서로 같은 값</b>이에요 (배열 시작 주소를 ptr 이 받음)</li><li><code>sizeof(count)</code> = int 4바이트 × 5칸 = <b>20</b> · <code>sizeof(ptr)</code> = 포인터 변수 자체 크기 = <b>8</b> (64비트 · 🤖 32비트(x86)로 빌드하면 4) → 함수 안에서는 배열 크기를 <code>sizeof</code> 로 알 수 없어요</li><li>배열을 넘기면 <b>주소가 복사</b> → func1 이 <code>*(ptr + i)</code> 로 바꾼 값이 main 의 count 에 그대로 남아요 = <b>call by reference</b> (8쪽)</li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="weeks/anim/프로그래밍언어실습-포인터문자열.html#farr" title="🧭 포인터 실험실 — 🔥 배열을 함수로 한 줄씩 실행" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="weeks/anim/프로그래밍언어실습-포인터문자열.html#farr" target="_blank" rel="noopener">🎬 🧭 포인터 실험실 — 🔥 배열을 함수로 한 줄씩 실행 — 새 창으로 크게 보기</a></p></div>
+
+
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="weeks/anim/프로그래밍언어실습-그림정리.html#funcarr" title="그림 — ㉔ 🔥 배열을 함수로" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p style="text-align:right;margin:4px 0 10px;"><a href="weeks/anim/프로그래밍언어실습-그림정리.html#funcarr" target="_blank" rel="noopener" style="display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);text-decoration:none;">🎨 그림 — ㉔ 🔥 배열을 함수로 — 새 창으로 크게 보기</a></p></div>
+<h3>② 🔥 기말고사 — 14주차 퀴즈 (11 · 12쪽 · “다음 실행결과를 작성하시오”)</h3>
+<p>✍️ 노션 “특히 13, 14주차는 반드시 꼭 볼 것 (13주차 퀴즈 + <b>14주차 퀴즈</b>)” — 먼저 실행결과를 써 보고 펼쳐서 확인</p>
+<h4>[Quiz 1-01] (11쪽)</h4>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+int main() {
+	int array1[10] = { 10,20,30,40,50,60,70,80,90,100};
+	int* ptr = &amp;array1[3];
+	for (int i = 0; i &lt; 5; i++) {
+		printf("array1[%d] = %d\n", i, *(ptr + i));
+	}
+	return 0;
+}</code></pre>
+<details class="wk-details">
+<summary>실행결과 보기</summary>
+<pre class="io"><code class="language-text">array1[0] = 40
+array1[1] = 50
+array1[2] = 60
+array1[3] = 70
+array1[4] = 80</code></pre>
+<ul><li><code>ptr = &amp;array1[3]</code> → ptr 은 <b>40 칸</b>부터 · <code>*(ptr + i)</code> = array1[3 + i] → 40 · 50 · 60 · 70 · 80</li><li>앞의 <code>array1[%d]</code> 는 i(0 ~ 4)를 찍을 뿐이라 <b>진짜 칸 번호(3 ~ 7)와 달라요</b> — 함정</li></ul>
+</details>
+<h4>[Quiz 1-02] (12쪽)</h4>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+void calc_score(int score[], int i);
+int main() {
+	int score[5] = { 10,20,30,40,50};
+	calc_score(score, 5);
+	return 0;
+}
+void calc_score(int score[], int size) {
+	int count, sum = 0, max = 0;
+	float avg;
+	for (count = 0; count &lt; size; count++) {
+		sum = sum + score[count];
+		if (score[count] &gt; max) {
+			max = score[count];
+		}
+	}
+	avg = (float)sum / size;
+	printf("평균점수 = %.2f\n", avg);
+	printf("최고점수 = %d\n", max);
+}</code></pre>
+<details class="wk-details">
+<summary>실행결과 보기</summary>
+<pre class="io"><code class="language-text">평균점수 = 30.00
+최고점수 = 50</code></pre>
+<ul><li>sum = 10 + 20 + 30 + 40 + 50 = 150 → <code>(float)150 / 5</code> = 30.0 → <code>%.2f</code> → <b>30.00</b> · max = 50</li><li>✍️ 수업 main.c 주석 “<b>중요: score[n] 을 쓰면 오류나서 score 만 씀</b>” → 배열은 <b>이름만</b> 넘겨요 (<code>calc_score(score, 5)</code>) · <code>score[5]</code> 는 int 값 하나라 맥 clang 은 컴파일 오류 <code>incompatible integer to pointer conversion</code> (🤖 VS 에서 어떻게 되는지는 확인 못 함)</li><li>원형은 <code>int i</code> · 정의는 <code>int size</code> — 매개변수 <b>이름은 달라도 돼요</b> (자료형 · 순서만 같으면 됨)</li></ul>
+</details>
+
+<h3>③ 🔥 기말고사 — (복습) Quiz 2-01 ~ 2-11 (14 ~ 24쪽 · 실행결과)</h3>
+<p>수업에서는 2-04 · 2-07 을 main.c 로 실행해 봤어요. 11문제 모두 “다음 실행결과를 작성하시오”</p>
+<h4>[Quiz 2-01] (14쪽)</h4>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+int main() {
+	int a = 1;
+	int b = (a++ &gt; 1) ? a+2 : a+3;
+	printf("%d\n", b);
+}</code></pre>
+<details class="wk-details">
+<summary>실행결과 보기</summary>
+<pre class="io"><code class="language-text">5</code></pre>
+<ul><li><code>a++ &gt; 1</code> → <b>후위</b>라 비교는 지금 값 1 로 → <code>1 &gt; 1</code> 거짓 → 그다음 a = 2 → 거짓 쪽 <code>a+3</code> = 2 + 3 = <b>5</b></li></ul>
+</details>
+<h4>[Quiz 2-02] (15쪽)</h4>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+int main() {
+	int i = 0;
+	double j = 0.01;
+	double ans = 0;
+	while (i &lt; 100) {
+		ans += j;
+		i++;
+	}
+	printf("%s", ans == 1 ? "true" : "false");
+}</code></pre>
+<details class="wk-details">
+<summary>실행결과 보기</summary>
+<pre class="io"><code class="language-text">false</code></pre>
+<ul><li>0.01 을 100번 더하면 수학으로는 1 이지만 <b>실수(double)는 0.01 을 정확히 못 담아서</b> 아주 조금 어긋남 → <code>ans == 1</code> 거짓 → <b>false</b></li></ul>
+</details>
+<h4>[Quiz 2-03] (16쪽)</h4>
+<pre><code class="language-c">#include&lt;stdio.h&gt;
+int main() {
+	int n1 = 344;
+	int n2 = 215;
+	while (n1 != n2) {
+		if (n1 &gt; n2) {
+			n1 -= n2;
+		}
+		else {
+			n2 -= n1;
+		}
+	}
+	printf("%d", n1);
+}</code></pre>
+<details class="wk-details">
+<summary>실행결과 보기</summary>
+<pre class="io"><code class="language-text">43</code></pre>
+<ul><li>큰 수에서 작은 수를 계속 빼서 같아질 때까지 = <b>최대공약수</b> (344, 215) → 344 − 215 = 129 · 215 − 129 = 86 · 129 − 86 = 43 · 86 − 43 = 43 → <b>43</b></li></ul>
+</details>
+<h4>[Quiz 2-04] (17쪽 · 수업에서 실행)</h4>
+<pre><code class="language-c">#include&lt;stdio.h&gt;
+int main() {
+	int nData = 15;
+	printf("%o", nData);
+	return 0;
+}</code></pre>
+<details class="wk-details">
+<summary>실행결과 보기</summary>
+<pre class="io"><code class="language-text">17</code></pre>
+<ul><li><code>%o</code> = <b>8진수</b> → 15 = 8 × 1 + 7 → <b>17</b> (비트로: 15 = 001 111 → 1 · 7 → 17)</li></ul>
+</details>
+<h4>[Quiz 2-05] (18쪽)</h4>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+int main() {
+	int x = 40, y = 60, z = 80;
+	int res;
+	res = x &lt; y ? y++ : --z;
+	printf("%d/%d/%d", res, y, z);
+	return 0;
+}</code></pre>
+<details class="wk-details">
+<summary>실행결과 보기</summary>
+<pre class="io"><code class="language-text">60/61/80</code></pre>
+<ul><li><code>x &lt; y</code> 참 → <code>y++</code> 만 실행 (<b>후위</b>: res 에 60 을 먼저 넣고 y = 61) · 거짓 쪽 <code>--z</code> 는 <b>실행 안 됨</b> → z = 80 → <b>60/61/80</b></li></ul>
+</details>
+<h4>[Quiz 2-06] (19쪽)</h4>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+int main(void) {
+	int num = 7, count = 0;
+	for (int i = 2; i &lt;= num / 2; i++) {
+		if (i % 1 == 0)
+			count++;
+	}
+	printf("%d", count);
+}</code></pre>
+<details class="wk-details">
+<summary>실행결과 보기</summary>
+<pre class="io"><code class="language-text">2</code></pre>
+<ul><li><code>num / 2</code> = 7 / 2 = <b>3</b> (정수 나눗셈) → i = 2 · 3 두 번 · <code>i % 1</code> 은 언제나 0 → 두 번 다 count++ → <b>2</b></li></ul>
+</details>
+<h4>[Quiz 2-07] (20쪽 · 수업에서 실행)</h4>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+int main(void) {
+	int num = 35, evencnt = 0, oddcnt = 0;
+	for (int i = 1; i &lt;= num; i++) {
+		if (i % 2 == 0)
+			evencnt++;
+		else
+			oddcnt++;
+	}
+	printf("%d %d", evencnt, oddcnt);
+}</code></pre>
+<details class="wk-details">
+<summary>실행결과 보기</summary>
+<pre class="io"><code class="language-text">17 18</code></pre>
+<ul><li>1 ~ 35 중 짝수 = 2 · 4 · … · 34 = <b>17개</b> · 홀수 = 1 · 3 · … · 35 = <b>18개</b> → <code>evencnt oddcnt</code> 순서로 <b>17 18</b></li></ul>
+</details>
+<h4>[Quiz 2-08] (21쪽)</h4>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+int main() {
+	int one = 27;
+	int two = 12;
+	int i, gong;
+	for(i = two; i &gt; 0; i--) {
+		if(one % i == 0 &amp;&amp; two % i == 0) {
+			gong = i;
+			break;
+		}
+	}
+	i = one * two / gong;
+	printf("%d", gong + i);
+	return 0;
+}</code></pre>
+<details class="wk-details">
+<summary>실행결과 보기</summary>
+<pre class="io"><code class="language-text">111</code></pre>
+<ul><li>i 를 12 부터 줄이며 27 · 12 를 둘 다 나누는 첫 수 = <b>3</b> (최대공약수 gong) → <code>i = 27 × 12 / 3</code> = <b>108</b> (최소공배수) → 3 + 108 = <b>111</b></li></ul>
+</details>
+<h4>[Quiz 2-09] (22쪽)</h4>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+int main() {
+	int sum = 0;
+	int i;
+	for (i = 0; i &lt;= 10; i++) {
+		if (i % 2 != 0) continue;
+		sum += i;
+	}
+	printf("%d", i + sum);
+}</code></pre>
+<details class="wk-details">
+<summary>실행결과 보기</summary>
+<pre class="io"><code class="language-text">41</code></pre>
+<ul><li>홀수는 <code>continue</code> 로 건너뜀 → 짝수만 더함 0 + 2 + 4 + 6 + 8 + 10 = <b>30</b> · 반복이 끝나면 i = <b>11</b> (11 &lt;= 10 거짓에서 멈춤) → 11 + 30 = <b>41</b></li></ul>
+</details>
+<h4>[Quiz 2-10] (23쪽)</h4>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+#define MAX 4
+int comp(int n);
+int main() {
+	comp(MAX);
+	return 0;
+}
+int comp(int n) {
+	if(n &gt; 1) comp(n-1);
+	printf("%d",n);
+}</code></pre>
+<details class="wk-details">
+<summary>실행결과 보기</summary>
+<pre class="io"><code class="language-text">1234</code></pre>
+<ul><li><b>재귀</b> — comp(4) → comp(3) → comp(2) → comp(1) 까지 먼저 들어간 뒤, 돌아오면서 printf → 1 · 2 · 3 · 4 순서 → <b>1234</b></li><li>🤖 <code>int comp</code> 인데 return 이 없어 경고가 나지만 돌려받은 값을 쓰지 않아 결과는 같아요</li></ul>
+</details>
+<h4>[Quiz 2-11] (24쪽)</h4>
+<pre><code class="language-c">#include &lt;stdio.h&gt;
+int main() {
+	int data = 55;
+	int down = 4;
+	int rotate = 0, count = 0;
+	rotate = data;
+	while(rotate &gt;= 4) {
+		rotate = rotate - down;
+		count++;
+	}
+	printf("%d 그리고 ", count);
+	printf("%d", rotate);
+}</code></pre>
+<details class="wk-details">
+<summary>실행결과 보기</summary>
+<pre class="io"><code class="language-text">13 그리고 3</code></pre>
+<ul><li>55 에서 4 를 4 보다 작아질 때까지 뺌 = <b>나눗셈</b> → 55 = 4 × 13 + 3 → 뺀 횟수 <b>13</b> · 남은 값 <b>3</b> → <code>13 그리고 3</code></li></ul>
+</details>
+
+<h3>1. [요약] 함수의 인수 전달 방법 (4 · 6쪽)</h3>
+<table class="ref">
+<tbody>
+<tr><th></th><th>1) 값에 의한 호출 call by value</th><th>2) 참조에 의한 호출 call by reference</th></tr>
+<tr><td>인수</td><td><b>일반 변수</b></td><td><b>포인터 변수</b></td></tr>
+<tr><td>복사되는 것</td><td>실인수의 <b>값</b> → 가인수</td><td>실인수의 <b>주소</b> → 가인수</td></tr>
+<tr><td>기억장소</td><td>가인수 기억장소에 값이 복사 (따로 씀)</td><td>실인수와 가인수가 <b>같은 주소 · 같은 기억장소</b></td></tr>
+<tr><td>자식 함수에서 바꾸면</td><td>실인수는 <b>그대로</b></td><td>실인수도 <b>바뀜</b></td></tr>
+</tbody></table>
+<ul><li>📄 실인수 = 부모 함수(main)가 넘기는 값 · 가인수 = 자식 함수의 매개변수 · ✍️ 노션 “A. 함수의 인자전달 1. call by value: 값에 의한 전달 2. call by reference: 참조의 의한 전달”</li></ul>
+
+<h3>2. [실습 1-01] call by value — swap (5쪽)</h3>
+<pre><code class="language-c">// ex01_01-callByValue.c — 📄 5쪽 [실습 1-01] 값에 의한 호출
+#include &lt;stdio.h&gt;                              // printf 를 쓰기 위한 표준 입출력 헤더
+void swap(int x, int y);                        // 함수 원형 — int 값 2개를 받는 함수
+int main() {   // 원본 그대로 int main() — 괄호를 비워 둔 옛 방식 · int main(void) = '매개변수 없음'을 확실히 적음 — 실행 결과는 같음
+    int x = 10, y = 20;                         // main 의 x = 10 · y = 20 (실인수)
+    printf("main(): x: %d, y: %d\n\n", x, y);   // 바꾸기 전 → x: 10, y: 20
+    swap(x, y);                                 // x · y 의 '값' 10 · 20 이 swap 의 x · y 로 복사됨
+    printf("swap() 호출 후 main(): x: %d, y: %d\n\n", x, y);   // main 의 x · y 는 그대로 → x: 10, y: 20
+    return 0;                                   // 정상 종료
+}                                               // main 끝
+void swap(int x, int y) {                       // swap 의 x · y = 복사본 (가인수 · main 의 x · y 와 다른 칸)
+    int temp;                                   // 잠깐 담아 둘 변수
+    temp = x;                                   // temp = 10
+    x = y;                                      // 복사본 x = 20
+    y = temp;                                   // 복사본 y = 10 → 복사본끼리만 바뀌고 swap 이 끝나면 사라짐
+}                                               // swap 끝</code></pre>
+<pre class="io"><code class="language-text">main(): x: 10, y: 20
+
+swap() 호출 후 main(): x: 10, y: 20
+</code></pre>
+<ul><li>📄 # call by value : 실인수 값이 가인수에 복사된다 · 자식함수의 가인수에서 일어나는 변화는 부모함수의 실인수에 <b>영향을 미치지 않는다</b></li></ul>
+
+<h3>3. [실습 1-02] call by reference — swap (7쪽)</h3>
+<pre><code class="language-c">// ex01_02-callByRef.c — 📄 7쪽 [실습 1-02] 참조에 의한 호출
+#include &lt;stdio.h&gt;                              // printf 를 쓰기 위한 표준 입출력 헤더
+void swap(int *x, int *y);                      // 함수 원형 — int 의 '주소' 2개를 받는 함수
+int main() {   // 원본 그대로 int main() — 괄호를 비워 둔 옛 방식 · int main(void) = '매개변수 없음'을 확실히 적음 — 실행 결과는 같음
+    int x = 10, y = 20;                         // main 의 x = 10 · y = 20
+    printf("main(): x: %d, y: %d\n\n", x, y);   // 바꾸기 전 → x: 10, y: 20
+    swap(&amp;x, &amp;y);                               // &amp;x · &amp;y = main 의 x · y 의 '주소'가 복사돼 넘어감
+    printf("swap() 호출 후 main(): x: %d, y: %d\n\n", x, y);   // swap 이 주소로 바꿔 놓음 → x: 20, y: 10
+    return 0;                                   // 정상 종료
+}                                               // main 끝
+void swap(int* x, int* y) {                     // x · y = main 의 x · y 를 가리키는 포인터
+    int temp;                                   // 잠깐 담아 둘 변수
+    temp = *x;                                  // *x = main 의 x → temp = 10
+    *x = *y;                                    // main 의 x 칸에 main 의 y 값 20
+    *y = temp;                                  // main 의 y 칸에 10 → main 의 두 값이 진짜로 바뀜
+}                                               // swap 끝</code></pre>
+<pre class="io"><code class="language-text">main(): x: 10, y: 20
+
+swap() 호출 후 main(): x: 20, y: 10
+</code></pre>
+<ul><li>📄 # call by reference : 실인수 값이 저장된 기억장소의 <b>시작주소</b>가 가인수에 복사된다 → 자식함수에서 바꾸면 부모함수의 실인수도 바뀐다</li><li>🤖 <a href="weeks/프로그래밍언어실습-9주차.html">9주차</a> 지역 변수 — swap 의 x · y 는 main 의 x · y 와 <b>이름만 같은 다른 변수</b>예요 (함수마다 따로)</li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="weeks/anim/프로그래밍언어실습-포인터문자열.html#val" title="🧭 포인터 실험실 — call by value · call by reference swap 한 줄씩" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="weeks/anim/프로그래밍언어실습-포인터문자열.html#val" target="_blank" rel="noopener">🎬 🧭 포인터 실험실 — call by value · call by reference swap 한 줄씩 — 새 창으로 크게 보기</a></p></div>
+
+
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="weeks/anim/프로그래밍언어실습-그림정리.html#callref" title="그림 — ㉓ call by value · reference" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p style="text-align:right;margin:4px 0 10px;"><a href="weeks/anim/프로그래밍언어실습-그림정리.html#callref" target="_blank" rel="noopener" style="display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);text-decoration:none;">🎨 그림 — ㉓ call by value · reference — 새 창으로 크게 보기</a></p></div>
+<h3>4. [요약] 포인터와 배열 — 배열을 넘기면 항상 call by reference (8쪽)</h3>
+<ul><li>📄 # 배열이 함수의 인자로 전달된다면 <b>항상 call by reference</b> · 부모함수의 배열을 자식함수의 인자로 전달하면 <b>항상 주소가 전달</b>된다 → 그 주소로 원본 배열에 접근</li><li>📄 매개변수 쓰는 법 2가지 — 1) <code>void func1(int *ptr);</code> 2) <code>void func1(int ptr[]);</code> → 둘 다 <b>주소를 받는 포인터</b> (🤖 <code>int ptr[]</code> 도 함수 매개변수에서는 <code>int *ptr</code> 과 같아요)</li><li>✍️ 노션 “B. 배열과 포인터 · 부모함수 → 자식함수 · 자식함수의 매개변수로 전달할 때 배열을 함수의 인수로 전달할 경우 항상 call by reference”</li><li>✍️ 노션 “<code>*ptr+1</code> 과 <code>*(ptr)+1</code> 차이” → ⚠️ 팩트체크 — <code>*ptr+1</code> 과 <code>*(ptr)+1</code> 은 <b>같아요</b> (<code>*</code> 가 <code>+</code> 보다 먼저 → 값 + 1) · 다른 건 <b><code>*(ptr+1)</code></b> (주소 + 1 = 다음 칸의 값)</li></ul>
+<pre><code class="language-c">// *ptr+1 · *(ptr)+1 · (*ptr)+1 · *(ptr+1) 비교 (🤖 노션 필기 확인용)
+#include &lt;stdio.h&gt;                              // printf 를 쓰기 위한 표준 입출력 헤더
+int main(void) {                                // (void) = '매개변수 없음'을 확실히 적음 · int main() 은 괄호를 비워 둔 옛 방식 — 실행 결과는 같음
+    int a[3] = {10, 20, 30};                    // 3칸 배열
+    int* ptr = a;                               // ptr = a[0] 의 주소
+    printf("%d %d %d %d\n", *ptr+1, *(ptr)+1, (*ptr)+1, *(ptr+1));   // 10+1 · 10+1 · 10+1 · a[1] → 11 11 11 20
+    return 0;                                   // 정상 종료
+}                                               // main 끝</code></pre>
+<pre class="io"><code class="language-text">11 11 11 20</code></pre>
+
+<h3>5. ✍️ 2학년 예습 (노션)</h3>
+<ul><li>2학년 1학기 <b>자료구조</b> · 2학기 <b>알고리즘</b> — 정렬: <b>버블 · 퀵 · 삽입 · 힙</b> · 탐색: <b>binary search(이진 탐색)</b></li><li>🤖 버블(거품) 정렬은 <a href="weeks/프로그래밍언어실습-13주차.html">13주차</a> Quiz 1-09 에 나왔어요</li></ul>
+
+<h3>6. 한 줄 정리</h3>
+<ul><li>🔥 기말 = 교재 <b>1 ~ 12장(문자열)</b> · 강의노트 <b>7 · 9 ~ 14주차</b> · <b>13 · 14주차 퀴즈 꼭</b> · <b>실행결과 쓰기 비중 높음</b></li><li>🔥 [실습 1-03] 배열을 함수로 → 함수 안에서 <code>*(ptr + i) += 50</code> → main 의 배열이 바뀜 → <b>150, 250, 350, 450, 550,</b> · <code>sizeof(count)</code> 20 · <code>sizeof(ptr)</code> 8</li><li>call by value = <b>값 복사</b> → 원본 그대로 (swap 실패) · call by reference = <b>주소 복사</b> → 원본이 바뀜 (swap 성공)</li><li>배열을 넘기면 <b>항상 call by reference</b> · 매개변수 <code>int *ptr</code> = <code>int ptr[]</code> · 넘길 때는 배열 <b>이름만</b> (<code>score[5]</code> X)</li><li><code>*ptr+1</code> = <code>(*ptr)+1</code> (값 + 1) · <code>*(ptr+1)</code> = 다음 칸</li></ul>
+    </section>
+
     <section class="card" id="quiz">
         <h2>🔒 퀴즈 → 실제시험으로 옮겼어요</h2><span id="output"></span><span id="code"></span>
         <div class="tip">이 과목의 퀴즈(객관식 46 · 주관식 45 · 출력결과 76 · 코드 작성 67 · 총 234문제)는 스터디 <b>실제시험</b>으로 옮겼어요 (2026-10-07). 시험 모드로 풀어요 — 관리자가 접속해 있지 않으면 <b>혼자 풀기</b>로 바로 풀 수 있고, 제출하면 정답과 풀이를 볼 수 있어요.</div>
