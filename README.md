@@ -48,6 +48,7 @@ ux.js               전 페이지 공용 — 쓰기 편하게(디자인 · 색�
 tools/pc-capture/   학교 PC(Windows) Claude Code 캡처 설정 (2026-10-29) — vmcapture.ps1 = DPI 인식(SetProcessDpiAwarenessContext(-4)) → VMware 창 영역만 → 원래 픽셀 PNG (줄이기 · JPG 없음) · CLAUDE-capture.md = 사용자 CLAUDE.md 에 붙이는 규칙 · setup.md = 학교 PC Claude Code 에 “이 주소 읽고 그대로 설치해” 한 줄로 설치 (사이트 페이지와 상관없는 도구라 빌드 · 버전 올리기 대상 아님)
 favicon.svg · favicon-32.png · icon-180.png · icon-512.png  사이트 아이콘(초록 바탕 펼친 책 + 주황 책갈피) — 탭 · 홈 화면 · 카톡 링크 미리보기(og:image)
 404.html            없는 주소로 들어오면 GitHub Pages 가 보여 주는 페이지 — 어느 폴더에서 열려도 맞게 <base> 를 먼저 씀 · 전공 · 교양 첫 화면 · 이전 페이지 버튼
+tableband.js        전 페이지 공용 — ▤ 표 줄무늬 (2026-12-02 사용자: “홍길동끼리는 연한 어두운색 · 임꺽정은 진한 어두운색 · 박찬호는 다시 연한…” · “라이트모드도 흰색 · 회색 반복”) — 첫 칸 글자가 같은 이웃 행끼리 한 묶음 → 묶음마다 연한 · 진한 색 번갈아 (다크 #232931 / #111418 · 라이트 #fff / #edf0ed) · 묶음이 하나뿐이면 한 줄씩 번갈아 · `<table data-band-mode="group">` = 늘 첫 칸으로만 묶음(행이 하나씩 쌓이는 실험실 결과 표 — 중간에 색이 안 바뀜) · 행(tr) 배경 + 우선순위 0(:where) → 칸에 직접 칠한 색(실험실 강조 · 빈칸)이 늘 이김 · 머리 행(th 만 · thead · 결과 입력 표 td.h) · 엑셀 모양 시트(.xl-sheet) · `data-noband` 는 안 칠함 · 나중에 그려지는 표(채점 결과 · 실험실)도 MutationObserver 로 · theme.js 가 자동으로 불러옴 · theme.js 를 안 쓰는 실험실(weeks/anim)은 `<script src="../../tableband.js">` 직접
 termclick.js        전 페이지 공용 — 🖥️ 명령을 한 줄씩 누르면 출력이 펼쳐지는 터미널(.tclick · 닫기 · 긴 출력은 앞 6줄 + … N줄 더 · 💡 설명 · 🪟 윈도우 예시) · 원고는 ```term · theme.js 가 자동으로 불러옴
 scripts/bump_assets.py  ★ 공용 파일(theme.js·style.css·quiz.js…)을 고친 뒤 실행 — 모든 페이지 주소의 ?v= 버전을 올려 브라우저 캐시를 끊음
 review.js           과목 페이지 공용 — 틀린 문제 모아 복사 + 코드블록 복사 버튼
@@ -116,10 +117,11 @@ window.isExamFinished("X.html")                      // → true/false
 | 역할 | 색 |
 |------|------|
 | 페이지 배경 / 카드 | `#0c1014` / `#13171b` |
-| 한 단계 뜬 면(헤더·팁·표 머리) | `#1c1f23` |
+| 한 단계 뜬 면(헤더·팁) | `#1c1f23` |
+| 표 머리 / 표 줄무늬(연한 · 진한) | `#30363e` + `#e3e3e3` / `#232931` · `#111418` (tableband.js) |
 | **회색 버튼 + 흰 글씨** (목차·주차 버튼·보기·정답 보기) | `#25292e` + `#f5f5f5` |
-| **강조 = 파란 버튼 + 흰 글씨** (번호·확인·배지·정답·시험 버튼) | `#0095f6` + `#fff` |
-| 보조 글씨 / 흐린 글씨 | `#a8a8a8` / `#737373` |
+| **강조 = 파란 버튼 + 흰 글씨** (번호·확인·배지·정답·시험 버튼) | `#0a66c8` + `#fff` (2026-12-02 가독성: `#0095f6` 위 흰 글씨는 대비 3.2 → 5.6 · 파란 **글씨 · 테두리**는 그대로 `#0095f6` / `#4cb5f9`) |
+| 보조 글씨 / 흐린 글씨 | `#a8a8a8` / `#8e8e8e` (잠긴 버튼 글씨도 `#8e8e8e` · 흐리게 하지 않음) |
 | 테두리 | `#262a2f` |
 | 오답·경고·빨간 글씨 | `#ed4956` (글씨는 `#ff9aa2`) |
 
@@ -127,7 +129,7 @@ window.isExamFinished("X.html")                      // → true/false
 - **새 페이지**: `<head>` 의 `<meta charset>` 바로 다음 줄에 `<script src="theme.js"></script>` (weeks/ 안은 `../theme.js`). 다크 전용 CSS 는 페이지에 따로 쓰지 말고 화이트 기준으로만 작성하세요. 새 공용 부품의 다크 색을 정확히 맞추고 싶으면 `DARK_CSS` 에 `html[data-theme=dark] .클래스{…}` 한 줄을 추가합니다.
 - 오른쪽 위(`top:14px; right:14px`, 44px)는 전환 버튼 자리라 고정 UI 를 두지 않습니다. 변환에서 빼고 싶은 요소는 `data-theme-skip` 속성.
 - 전환 버튼을 누르면 버튼 자리에서 **원이 퍼지며** 모드가 바뀝니다(View Transitions 지원 브라우저, 나머지는 바로 전환).
-- ⚠️ **캐시 주의**: GitHub Pages 는 JS·CSS 를 10분 캐시하고 크롬은 새로고침해도 HTML 만 새로 받습니다. `theme.js`·`codecolor.js`·`motion.js`·`outview.js`·`style.css`·`quiz.js`·`review.js`·`weeks.js`·`schedule.js`·`codetest.js`·`outquiz.js`·`ink.js`·`termclick.js` 를 고쳤으면 커밋 전에 **`python3 scripts/bump_assets.py`** 를 실행하세요(모든 페이지의 `?v=` 를 갱신, codecolor.js·motion.js·outview.js 는 theme.js 의 버전을 이어받음).
+- ⚠️ **캐시 주의**: GitHub Pages 는 JS·CSS 를 10분 캐시하고 크롬은 새로고침해도 HTML 만 새로 받습니다. `theme.js`·`codecolor.js`·`motion.js`·`outview.js`·`style.css`·`quiz.js`·`review.js`·`weeks.js`·`schedule.js`·`codetest.js`·`outquiz.js`·`ink.js`·`termclick.js`·`tableband.js` 를 고쳤으면 커밋 전에 **`python3 scripts/bump_assets.py`** 를 실행하세요(모든 페이지의 `?v=` 를 갱신, codecolor.js·motion.js·outview.js 는 theme.js 의 버전을 이어받음).
 
 ### ✏️ 페이지 위 필기 — `ink.js` (2026-10-13 · 아이패드 미리보기 PDF 마크업처럼)
 - 쓰는 곳: **주차 페이지**(전공 `weeks/*.html` · 교양 `liberal-arts-courses/weeks/*.html` — `build_weeks.py` 의 `PAGE` 틀) + **과목 「완전 정리」 페이지 9개**(각 html 끝 `<script src="(../)ink.js?v=…">`). 새 과목 페이지를 만들면 이 줄도 넣는다.
@@ -226,7 +228,7 @@ theme.js 가 자동으로 불러오니 페이지에 따로 넣지 않습니다. 
 |------|------|------|
 | `--main` | `#2d6a4f` | 메인 초록(제목·강조) |
 | `--main-d` | `#1b4d39` | 진한 초록(그라데이션) |
-| `--point` | `#d9772b` | 포인트 주황(시험 임박) |
+| `--point` | `#ad5410` | 포인트 주황(시험 임박) — 흰 글씨 · 흰 바탕 대비 5:1 (2026-12-02 · 전 `#d9772b` 는 3.2) |
 | `--bg` | `#f4f7f4` | 배경 |
 | `--card` | `#ffffff` | 카드 |
 | `--line` / `--line-2` | `#e6ebe6` / `#dfe5df` | 테두리 |

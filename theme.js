@@ -6,7 +6,8 @@
    - 화이트모드 = 원래 디자인 그대로 (색을 하나도 바꾸지 않음)
    - 다크모드 = 인스타그램 다크모드 느낌
        · 배경 #0c1014 · 카드 #13171b · 회색 버튼 #25292e + 흰 글씨 · 보조 글씨 #a8a8a8
-       · 강조(번호·확인 버튼·배지·정답) = 파란 버튼 #0095f6 + 흰 글씨 · 녹색/주황 계열은 쓰지 않음
+       · 강조(번호·확인 버튼·배지·정답) = 파란 버튼 #0a66c8 + 흰 글씨 (2026-12-02 가독성: #0095f6 위 흰 글씨는 대비 3.2 → 5.6 · 다크에서 #f5f5f5 로 바뀐 글씨도 5.1) · 녹색/주황 계열은 쓰지 않음
+         파란 글자 · 테두리 · 진행 막대는 그대로 #0095f6 / #4cb5f9
        ① 공용 부품(헤더·카드·목차·표·팁·퀴즈·주차 버튼·첫 화면)은 아래 DARK_CSS 로 색을 직접 지정
        ② 그 밖에 페이지마다 직접 쓴 색(인라인 style·SVG 등)은 무채색·파랑으로 자동 변환
    - 오른쪽 위 ☀️/🌙 버튼으로 전환 · 주소 뒤 ?theme=light / ?theme=dark 로도 지정 가능
@@ -38,6 +39,7 @@
     loadSibling("codecopy-js", "codecopy.js");    // ⧉ 복사 — 모든 코드블록 (주차 페이지 · 나중에 생기는 코드 포함)
     loadSibling("termclick-js", "termclick.js");  // 🖥️ 명령을 누르면 출력이 펼쳐지는 터미널 (.tclick · 원고 ```term)
     loadSibling("ux-js", "ux.js");
+    loadSibling("tableband-js", "tableband.js");  // ▤ 표 줄무늬: 첫 칸이 같은 행끼리 연한 · 진한 색 번갈아 (2026-12-02)
     loadSibling("wrongnote-js", "wrongnote.js");  // 📕 오답노트: 틀린 문제를 이 기기에 계속 모음 · 다시 맞히면 뺌 (2026-11-26 · 오답노트.html)                // 👆 쓰기 편하게: 아이폰 입력칸 확대 막기 · 작은 버튼 누르는 영역 · 아이콘 · 위쪽 색
 
     // ---- 전공 과목 로고 — 과목 이름 왼쪽에 (2026-10-09 사용자 요청) ----
@@ -126,6 +128,9 @@
         text2: [168, 168, 168], // #a8a8a8 보조 글자
         blue: [0, 149, 246],    // #0095f6 강조 버튼
         blueD: [24, 119, 242],  // #1877f2
+        btn: [10, 102, 200],    // #0a66c8 흰 글씨를 올리는 파란 면 (흰 글씨 대비 5.6)
+        btnD: [9, 89, 184],     // #0959b8 더 진한 파란 면
+        btnRed: [201, 36, 52],  // #c92434 흰 글씨를 올리는 빨간 면 (흰 글씨 대비 5.5)
         link: [76, 181, 249],   // #4cb5f9 강조 글자
         red: [237, 73, 86],     // #ed4956
         redSoft: [255, 154, 162]
@@ -134,13 +139,13 @@
     var DARK_CSS = [
         // ---- 색 변수 (style.css · index.html 공통) ----
         "html[data-theme=dark]{--main:#0095f6;--main-d:#1877f2;--point:#0095f6;--green:#4cb5f9;--green-soft:#1c1f23;",
-        "--bg:#0c1014;--card:#13171b;--line:#262a2f;--line-2:#262a2f;--ink:#f5f5f5;--ink-2:#a8a8a8;--muted:#737373;",
+        "--bg:#0c1014;--card:#13171b;--line:#262a2f;--line-2:#262a2f;--ink:#f5f5f5;--ink-2:#a8a8a8;--muted:#8e8e8e;",
         "--code-bg:#16191d;--brand-bg:#25292e;--accent-bg:#25292e;--sh-1:none;--sh-2:none;--sh-3:0 10px 28px rgba(0,0,0,.5)}",
         "html[data-theme=dark] body{background:#0c1014;color:#f5f5f5}",
         "html[data-theme=dark] h1,html[data-theme=dark] h2,html[data-theme=dark] h3{color:#f5f5f5}",
-        "html[data-theme=dark] ::selection{background:#0095f6;color:#fff}",
+        "html[data-theme=dark] ::selection{background:#0a66c8;color:#fff}",
         "html[data-theme=dark] .card a:not([class]),html[data-theme=dark] .tip a:not([class]){color:#4cb5f9}",
-        "html[data-theme=dark] input::placeholder,html[data-theme=dark] textarea::placeholder{color:#737373}",
+        "html[data-theme=dark] input::placeholder,html[data-theme=dark] textarea::placeholder{color:#8a8a8a}",
 
         // ---- 과목 페이지 공용 (style.css) ----
         "html[data-theme=dark] .page-head{background:#1c1f23;color:#f5f5f5;border:1px solid #262a2f;box-shadow:none}",
@@ -150,16 +155,16 @@
         "html[data-theme=dark] .back-link:hover{background:#33373c}",
         "html[data-theme=dark] .toc{background:#13171b;border-color:#262a2f}",
         "html[data-theme=dark] .toc a{background:#25292e;color:#f5f5f5}",
-        "html[data-theme=dark] .toc a:hover{background:#0095f6;color:#fff}",
+        "html[data-theme=dark] .toc a:hover{background:#0a66c8;color:#fff}",
         "html[data-theme=dark] .card{background:#13171b;border-color:#262a2f;box-shadow:none}",
         "html[data-theme=dark] .card h2{border-bottom-color:#262a2f}",
-        "html[data-theme=dark] .week{background:#0095f6;color:#fff}",
+        "html[data-theme=dark] .week{background:#0a66c8;color:#fff}",
         "html[data-theme=dark] .demo{background:#16191d;border-color:#3a3e43}",
         "html[data-theme=dark] .demo::before{color:#4cb5f9}",
         "html[data-theme=dark] pre{background:#16191d;color:#e6edf3;border:1px solid #262a2f}",
         "html[data-theme=dark] pre::before{color:#a8a8a8}",
         "html[data-theme=dark] th,html[data-theme=dark] td{border-color:#262a2f}",
-        "html[data-theme=dark] th{background:#1c1f23;color:#a8a8a8}",
+        "html[data-theme=dark] th{background:#30363e;color:#e3e3e3}",
         "html[data-theme=dark] .ref td:first-child{color:#f5f5f5}",
         "html[data-theme=dark] .pos-parent,html[data-theme=dark] .flex-demo{background:#1c1f23;border-color:#262a2f}",
         "html[data-theme=dark] .tip{background:#1c1f23;border-left-color:#0095f6;color:#f5f5f5}",
@@ -171,15 +176,15 @@
         "html[data-theme=dark] .quiz-q b{color:#4cb5f9}",
         "html[data-theme=dark] .quiz-cat{background:#25292e;color:#f5f5f5}",
         "html[data-theme=dark] .quiz-filter button,html[data-theme=dark] .quiz-mode button{background:#25292e;color:#f5f5f5;border-color:#25292e}",
-        "html[data-theme=dark] .quiz-filter button.active,html[data-theme=dark] .quiz-mode button.active{background:#0095f6;color:#fff;border-color:#0095f6}",
+        "html[data-theme=dark] .quiz-filter button.active,html[data-theme=dark] .quiz-mode button.active{background:#0a66c8;color:#fff;border-color:#0a66c8}",
         "html[data-theme=dark] .quiz-gate{background:#1c1f23;border-color:#0095f6;color:#f5f5f5}",
         "html[data-theme=dark] .quiz-gate b{color:#4cb5f9}",
         "html[data-theme=dark] .kind-html{background:#25292e}",
-        "html[data-theme=dark] .kind-css{background:#0095f6}",
+        "html[data-theme=dark] .kind-css{background:#0a66c8}",
         "html[data-theme=dark] .single-progress{background:#1c1f23}",
         "html[data-theme=dark] .single-progress b{color:#4cb5f9}",
-        "html[data-theme=dark] .quiz-btn,html[data-theme=dark] .quiz-btn.next{background:#0095f6;color:#fff}",
-        "html[data-theme=dark] .quiz-btn:hover{background:#1877f2;opacity:1}",
+        "html[data-theme=dark] .quiz-btn,html[data-theme=dark] .quiz-btn.next{background:#0a66c8;color:#fff}",
+        "html[data-theme=dark] .quiz-btn:hover{background:#0959b8;opacity:1}",
         "html[data-theme=dark] .quiz-btn.ghost{background:#25292e;color:#f5f5f5}",
         "html[data-theme=dark] .quiz-btn.ghost:hover{background:#33373c}",
         "html[data-theme=dark] .quiz-done{background:#1c1f23;border-color:#0095f6;color:#f5f5f5}",
@@ -189,19 +194,23 @@
         "html[data-theme=dark] .quiz-feedback .ans{color:#f5f5f5}",
         "html[data-theme=dark] .ans-code{background:#0c1014;border-color:#262a2f;color:#4cb5f9}",
         "html[data-theme=dark] .mcq{background:#1c1f23;border-color:#262a2f}",
-        "html[data-theme=dark] .mcq-no{background:#0095f6;color:#fff}",
+        "html[data-theme=dark] .mcq-no{background:#0a66c8;color:#fff}",
         "html[data-theme=dark] .opt{background:#25292e;border-color:#25292e;color:#f5f5f5}",
         "html[data-theme=dark] .opt:hover{background:#33373c;border-color:#33373c}",
         "html[data-theme=dark] .opt b{color:#a8a8a8}",
-        "html[data-theme=dark] .opt.correct{background:#0095f6;border-color:#0095f6;color:#fff}",
+        "html[data-theme=dark] .opt.correct{background:#0a66c8;border-color:#0a66c8;color:#fff}",
         "html[data-theme=dark] .opt.correct b,html[data-theme=dark] .opt.correct::after{color:#fff}",
         "html[data-theme=dark] .opt.wrong{background:#3a1a1e;border-color:#ed4956;color:#ffb3b8}",
         "html[data-theme=dark] .opt.wrong::after{color:#ed4956}",
         "html[data-theme=dark] .mcq-exp{background:#16191d;border-left-color:#0095f6;color:#f5f5f5}",
         "html[data-theme=dark] .mcq-exp b{color:#4cb5f9}",
+        "html[data-theme=dark] .oq-null,html[data-theme=dark] .ct-null,html[data-theme=dark] span.oq-nl{color:#a8a8a8}",   // NULL · ⏎ 표시는 다크에서도 흐린 회색 (라이트 #646c69 는 자동 변환하면 흰색이 됨)
+        // var(--main) 면 + 흰 글씨 부품 (채점기 · 첫 화면 · 오답노트 · 실제시험) — 그 부품 안에서만 --main 을 진한 파랑으로 (2026-12-02 가독성)
+        "html[data-theme=dark] :is(.oq-no,.oq-check,.ct-no,.ct-run,.hcal-btns button.pri,.vq-b.main,.wn-chip.on,.wn-btn.main,",
+        ".ex-btn,.ex-lock button,.ex-lock .ex-eye.on,.ex-essay-check,.ex-call,.ex-srcview-close,.ex-rq-no,.exmcq .quiz-cat,.exessay .quiz-cat,.ex-q .quiz-cat){--main:#0a66c8}",
 
         // ---- 틀린 문제 복사 · 코드 복사 (review.js) ----
-        "html[data-theme=dark] #rv-fab{background:#0095f6;color:#fff}",
+        "html[data-theme=dark] #rv-fab{background:#0a66c8;color:#fff}",
         "html[data-theme=dark] #rv-overlay{background:rgba(0,0,0,.65)}",
         "html[data-theme=dark] #rv-modal{background:#1c1f23;color:#f5f5f5}",
         "html[data-theme=dark] #rv-grab i{background:#3a3e43}",
@@ -209,12 +218,12 @@
         "html[data-theme=dark] #rv-head p{color:#a8a8a8}",
         "html[data-theme=dark] #rv-text{background:#0c1014;border-color:#262a2f;color:#f5f5f5}",
         "html[data-theme=dark] #rv-foot{border-top-color:#262a2f}",
-        "html[data-theme=dark] .rv-btn.copy{background:#0095f6;color:#fff}",
+        "html[data-theme=dark] .rv-btn.copy{background:#0a66c8;color:#fff}",
         "html[data-theme=dark] .rv-btn.close{background:#25292e;color:#f5f5f5}",
         "html[data-theme=dark] #rv-empty{color:#a8a8a8}",
         "html[data-theme=dark] .codecopy>.cc-btn{background:#25292e;color:#f5f5f5;border-color:#3a3e43}",
         "html[data-theme=dark] .codecopy>.cc-btn:hover{background:#33373c}",
-        "html[data-theme=dark] .codecopy>.cc-btn.done{background:#0095f6;border-color:#0095f6;color:#fff}",
+        "html[data-theme=dark] .codecopy>.cc-btn.done{background:#0a66c8;border-color:#0a66c8;color:#fff}",
 
         // ---- 1~15주차 버튼 (weeks.js) · 주차 페이지 (weeks/*.html) ----
         "html[data-theme=dark] .wk-lead{color:#a8a8a8}",
@@ -222,15 +231,15 @@
         "html[data-theme=dark] a.wk-btn:hover{background:#33373c;border-color:#33373c;box-shadow:none}",
         "html[data-theme=dark] .wk-btn b{color:#f5f5f5}",
         "html[data-theme=dark] .wk-btn small{color:#a8a8a8}",
-        "html[data-theme=dark] .wk-btn.exam{background:#0095f6;border-color:#0095f6}",
-        "html[data-theme=dark] a.wk-btn.exam:hover{background:#1877f2;border-color:#1877f2}",
+        "html[data-theme=dark] .wk-btn.exam{background:#0a66c8;border-color:#0a66c8}",
+        "html[data-theme=dark] a.wk-btn.exam:hover{background:#0959b8;border-color:#0959b8}",
         "html[data-theme=dark] .wk-btn.exam b{color:#fff}",
-        "html[data-theme=dark] .wk-btn.exam small{color:#e0f1ff}",
+        "html[data-theme=dark] .wk-btn.exam small{color:#f0f7ff}",
         "html[data-theme=dark] .wk-btn.locked{background:#13171b;border-color:#262a2f}",
-        "html[data-theme=dark] .wk-btn.locked b,html[data-theme=dark] .wk-btn.locked small{color:#737373}",
+        "html[data-theme=dark] .wk-btn.locked b,html[data-theme=dark] .wk-btn.locked small{color:#8e8e8e}",
         "html[data-theme=dark] .wk-bar a{color:#f5f5f5}",
-        "html[data-theme=dark] .wk-hint,html[data-theme=dark] .wk-src{color:#737373}",
-        "html[data-theme=dark] .wk-tag.star{background:#0095f6;color:#fff}",
+        "html[data-theme=dark] .wk-hint,html[data-theme=dark] .wk-src{color:#8e8e8e}",
+        "html[data-theme=dark] .wk-tag.star{background:#0a66c8;color:#fff}",
         "html[data-theme=dark] .wk-tag.note{background:#25292e;color:#f5f5f5}",
         "html[data-theme=dark] .wk-tag.fix{background:#3a1a1e;color:#ff9aa2}",
         "html[data-theme=dark] .wk-tag.memo{background:#25292e;color:#a8a8a8}",
@@ -246,14 +255,14 @@
         "html[data-theme=dark] .wk-exam-where,html[data-theme=dark] .wk-exam-grid dd.wk-exam-note{color:#a8a8a8}",
         "html[data-theme=dark] .wk-chip{background:#25292e;color:#f5f5f5}",
         "html[data-theme=dark] .wk-chip.bad{background:#3a1a1e;color:#ff9aa2}",
-        "html[data-theme=dark] .wk-exam-wk{background:#0095f6;color:#fff}",
-        "html[data-theme=dark] .wk-exam-more .wm-open{background:#0095f6;color:#fff;box-shadow:none}",
+        "html[data-theme=dark] .wk-exam-wk{background:#0a66c8;color:#fff}",
+        "html[data-theme=dark] .wk-exam-more .wm-open{background:#0a66c8;color:#fff;box-shadow:none}",
         "html[data-theme=dark] .wk-exam-more .wm-close{background:#25292e;color:#f5f5f5}",
         "html[data-theme=dark] .wk-exam-more .wm-sub{color:#a8a8a8}",
         "html[data-theme=dark] .wk-exam-more .wm-body{background:#0c1014;border-color:#262a2f}",
         "html[data-theme=dark] .wk-exambtn{--eb-glow:0,149,246}",
-        "html[data-theme=dark] .wk-exambtn a{background:linear-gradient(135deg,#1aa3ff,#0074d9);color:#fff}",
-        "html[data-theme=dark] .wk-exambtn .eb-go{background:#fff;color:#0074d9}",
+        "html[data-theme=dark] .wk-exambtn a{background:linear-gradient(135deg,#0a66c8,#084f9e);color:#fff}",
+        "html[data-theme=dark] .wk-exambtn .eb-go{background:#fff;color:#084f9e}",
 
         // ---- 첫 화면 (index.html) ----
         "html[data-theme=dark] .hero{background:#1c1f23;color:#f5f5f5;border:1px solid #262a2f;box-shadow:none}",
@@ -272,7 +281,7 @@
         "html[data-theme=dark] .bigbtn.soon{background:#13171b;border-color:#1c1f23}",
         "html[data-theme=dark] .bigbtn.soon:hover{background:#13171b;border-color:#1c1f23}",
         "html[data-theme=dark] .bigbtn.soon .bb-ic{background:#1c1f23;color:#737373}",
-        "html[data-theme=dark] .bigbtn.soon .bb-t{color:#737373}",
+        "html[data-theme=dark] .bigbtn.soon .bb-t{color:#8e8e8e}",
         "html[data-theme=dark] .tag-done{background:#25292e;color:#a8a8a8}",
         "html[data-theme=dark] .backbtn{color:#f5f5f5}",
         "html[data-theme=dark] .backbtn:hover{color:#a8a8a8}",
@@ -287,9 +296,9 @@
         "html[data-theme=dark] .subject.fin .subj-name{color:#a8a8a8}",
         "html[data-theme=dark] .subj-name-card{background:#1c1f23;border-color:#262a2f}",
         "html[data-theme=dark] .subj-name-card .subj-name{color:#f5f5f5}",
-        "html[data-theme=dark] .pill.soon,html[data-theme=dark] .cd{background:#0095f6;color:#fff;border-color:#0095f6}",
+        "html[data-theme=dark] .pill.soon,html[data-theme=dark] .cd{background:#0a66c8;color:#fff;border-color:#0a66c8}",
         "html[data-theme=dark] .pill.wk,html[data-theme=dark] .cd.wk{background:#25292e;color:#f5f5f5;border-color:#25292e}",
-        "html[data-theme=dark] .pill.live,html[data-theme=dark] .cd.live{background:#ed4956;color:#fff;border-color:#ed4956}",
+        "html[data-theme=dark] .pill.live,html[data-theme=dark] .cd.live{background:#c92434;color:#fff;border-color:#c92434}",
         "html[data-theme=dark] .pill.fin{background:#25292e;color:#a8a8a8;border-color:#25292e}",
         "html[data-theme=dark] .cd.fin{background:#25292e;color:#a8a8a8;border-color:#25292e}",   // 시험 기간 끝 (복습 칩과 같은 색)
         // 1주일 이내 여유 칩(.wk.urgent · index.html) — 다크: 흰 글자가 순간 빨개지고 빨간 링 (동작 줄이기면 빨간 글자 · 테두리만)
@@ -302,9 +311,9 @@
         "html[data-theme=dark] .pill.wk.urgent,html[data-theme=dark] .cd.wk.urgent{border-color:#ed4956}",
         "html[data-theme=dark] .pill.wk.urgent .chip-in,html[data-theme=dark] .cd.wk.urgent .chip-in{color:#ff4d5e}}",
         "html[data-theme=dark] .ph{background:#13171b;border-color:#3a3e43;color:#a8a8a8}",
-        "html[data-theme=dark] .ph .em{color:#737373}",
+        "html[data-theme=dark] .ph .em{color:#8e8e8e}",
         "html[data-theme=dark] .ph b{color:#f5f5f5}",
-        "html[data-theme=dark] .foot{color:#737373}",
+        "html[data-theme=dark] .foot{color:#8e8e8e}",
         "html[data-theme=dark] .cheer-in{background:#1c1f23;border-color:#262a2f;color:#f5f5f5}",
         "html[data-theme=dark] .haksa{background:#13171b;border-color:#262a2f;box-shadow:none}",
         "html[data-theme=dark] .haksa-head{border-bottom-color:#262a2f}",
@@ -314,9 +323,9 @@
         "html[data-theme=dark] .haksa-list li+li{border-top-color:#262a2f}",
         "html[data-theme=dark] .haksa-d,html[data-theme=dark] .haksa-more{color:#a8a8a8}",
         "html[data-theme=dark] .haksa-more:hover{color:#f5f5f5}",
-        "html[data-theme=dark] .haksa-now{background:#0095f6;color:#fff}",
+        "html[data-theme=dark] .haksa-now{background:#0a66c8;color:#fff}",
         "html[data-theme=dark] .haksa-now.fin{background:#25292e;color:#a8a8a8}",   // 학사일정 · 내 시험 끝
-        "html[data-theme=dark] .haksa-list li.haksa-empty{color:#737373}",
+        "html[data-theme=dark] .haksa-list li.haksa-empty{color:#8e8e8e}",
         "html[data-theme=dark] .haksa-foot{background:#16191d;border-top-color:#262a2f}",
         "html[data-theme=dark] .haksa-open{background:#25292e;color:#f5f5f5}",
         "html[data-theme=dark] .haksa-open:hover{background:#33373c}",
@@ -394,7 +403,7 @@
         var red = colorful && (h < 0.035 || h > 0.955);
         if (role === "fill") role = l < 0.5 ? "text" : "bg";
         if (role === "bg") {
-            if (colorful && l <= 0.7) return red ? IG.red : (l < 0.3 ? IG.blueD : IG.blue);   // 진한 색 배경 = 강조 버튼
+            if (colorful && l <= 0.7) return red ? IG.btnRed : (l < 0.3 ? IG.btnD : IG.btn);   // 진한 색 배경 = 강조 버튼 (흰 글씨가 잘 읽히는 진한 파랑 · 빨강)
             if (l >= 0.97) return IG.card;
             if (l >= 0.88) return IG.elev;
             if (l >= 0.5) return IG.gray;
@@ -596,6 +605,7 @@
         root.classList.add("theme-switching");                // 전환하는 순간엔 애니메이션 없이 바로 바뀌게
         root.setAttribute("data-theme", t);
         if (t === "dark") applyDark(); else restoreLight();
+        retagExam();
         updateBtn();
         requestAnimationFrame(function () {
             requestAnimationFrame(function () { root.classList.remove("theme-switching"); });
@@ -606,13 +616,28 @@
     //  글 조각만 <span class="exam-word"> 로 감쌈 (textContent 는 그대로 → 필기 앵커 · 채점에 영향 없음) · 코드 · 입력칸 · 버튼 · 색 배경 머리글 · 실제시험 페이지는 건드리지 않음
     var EXAM_RE = /[가-힣]*(?:시험|중간고사|기말고사|출제)[가-힣]*(?:\s(?:꼭\s)?나(?:옴|온다|와요|옵니다|오는|올|왔)[가-힣]*)?/g;
     var EXAM_SKIP = "pre,code,kbd,textarea,input,select,option,button,script,style,svg,title,.page-head,.hero,.wk-exambtn,.wk-exam-wk,.exam-word,.theme-toggle,.ink-ui,[contenteditable],[data-no-examred]";
+    // 색 면(파란 버튼 · 배지 · 그라데이션) 위인지 — 빨간 글자가 묻히는 곳 (2026-12-02 가독성 점검: 파란 면 위 빨강 대비 1.5)
+    function onColorBg(el) {
+        for (var e = el; e && e !== document.documentElement; e = e.parentElement) {
+            var cs = getComputedStyle(e);
+            if (cs.backgroundImage && cs.backgroundImage.indexOf("gradient") >= 0) return true;
+            var m = (cs.backgroundColor || "").match(/[\d.]+/g);
+            if (!m || (m.length > 3 && +m[3] < 0.5)) continue;                 // 투명 · 반투명 → 바깥 칸으로
+            var r = m[0] / 255, g = m[1] / 255, b = m[2] / 255,
+                mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2,
+                sat = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * l - 1));
+            return sat >= 0.35 && l >= 0.2 && l <= 0.75;                       // 진한 색 면만 (연노랑 · 연초록 같은 옅은 면은 그대로 빨강)
+        }
+        return false;
+    }
     function markExamWords(box) {
         if (/-실제시험\.html$|\/_t_[^\/]*\.html$/.test(decodeURIComponent(location.pathname))) return;
         if (!document.getElementById("exam-word-css")) {
             var css = document.createElement("style");
             css.id = "exam-word-css";
             css.setAttribute("data-theme-skip", "");
-            css.textContent = ".exam-word{color:#e03131!important;font-weight:800}html[data-theme=dark] .exam-word{color:#ff6b6b!important}";
+            css.textContent = ".exam-word{color:#c62828!important;font-weight:800}html[data-theme=dark] .exam-word{color:#ff6b6b!important}" +
+                ".exam-word.on-color,html[data-theme=dark] .exam-word.on-color{color:inherit!important;text-decoration:underline 2px #ff8a8a;text-underline-offset:3px}";
             document.head.appendChild(css);
         }
         var w = document.createTreeWalker(box || document.body, NodeFilter.SHOW_TEXT, {
@@ -623,7 +648,7 @@
                 return p && !p.closest(EXAM_SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
             }
         });
-        var list = [], n;
+        var list = [], made = [], n;
         while ((n = w.nextNode())) list.push(n);
         list.forEach(function (t) {
             var s = t.nodeValue, last = 0, frag = document.createDocumentFragment(), m;
@@ -634,12 +659,21 @@
                 sp.className = "exam-word";
                 sp.textContent = m[0];
                 frag.appendChild(sp);
+                made.push(sp);
                 last = m.index + m[0].length;
             }
             if (!last) return;
             if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
             t.parentNode.replaceChild(frag, t);
         });
+        if (made.length) retagExam();
+    }
+    // 색 면 위 시험 글자 = 흰 글씨 + 빨간 밑줄 — 다크 · 라이트에서 바탕색이 달라질 수 있어 테마를 바꿀 때마다 다시 판단
+    function retagExam() {
+        try {
+            var list = document.querySelectorAll(".exam-word");
+            for (var i = 0; i < list.length; i++) list[i].classList.toggle("on-color", onColorBg(list[i].parentElement));
+        } catch (e) { }
     }
 
     function start() {
@@ -674,7 +708,7 @@
         document.body.appendChild(btn);
         updateBtn();
 
-        if (theme === "dark") applyDark(reveal); else reveal();
+        if (theme === "dark") applyDark(function () { reveal(); retagExam(); }); else reveal();
     }
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

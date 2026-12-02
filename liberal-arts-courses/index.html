@@ -16,7 +16,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <script src="../theme.js?v=202611260939"></script>
+    <script src="../theme.js?v=202612022025"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1b4d39">
     <meta name="description" content="동양미래대학교 교양 시험 정리 — 과목별 남은 시간 실시간 카운트다운">
@@ -35,10 +35,10 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-    <script src="../schedule.js?v=202611260939"></script>
+    <script src="../schedule.js?v=202612022025"></script>
     <style>
         :root {
-            --main:#2d6a4f; --main-d:#1b4d39; --point:#d9772b;
+            --main:#2d6a4f; --main-d:#1b4d39; --point:#ad5410;
             --bg:#f4f7f4; --card:#ffffff; --line:#e6ebe6; --line-2:#dfe5df;
             --ink:#1b241e; --ink-2:#5e6b62; --muted:#9aa69c;
             --brand-bg:#eaf3ed; --accent-bg:#fcefe1;
@@ -75,7 +75,7 @@
         .seg { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:14px;
                padding:11px 10px 8px; min-width:70px; backdrop-filter:blur(2px); }
         .seg-n { display:block; font-size:30px; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; letter-spacing:.5px; }
-        .seg-l { display:block; font-size:11px; margin-top:6px; color:#d3ecde; font-weight:600; }
+        .seg-l { display:block; font-size:12px; margin-top:6px; color:#d3ecde; font-weight:600; }
         /* 카운트다운 카드는 눌러도 아무 표시가 없게 — 손가락 커서·글자 선택·탭 하이라이트·두 번 탭 확대·길게 누르기 메뉴 없음 */
         .hero-clock, .hero-clock * { cursor:default; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
                                      -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
@@ -84,7 +84,7 @@
                     background:rgba(255,255,255,.16); overflow:hidden; }
         .hero-bar i { display:block; height:100%; width:0; border-radius:var(--r-pill);
                       background:linear-gradient(90deg,#bfe9d1,#8ad9b0); transition:width .8s var(--ease); }
-        .hero-pct { margin-top:7px; font-size:11.5px; font-weight:600; color:#bfe0cd;
+        .hero-pct { margin-top:7px; font-size:12px; font-weight:600; color:#bfe0cd;
                     font-variant-numeric:tabular-nums; letter-spacing:.2px; }
         .hero-pct b { font-weight:800; color:#eafff2; }
         .hero-done { font-size:24px; font-weight:800; padding:10px 0 4px; }
@@ -115,9 +115,9 @@
         .bigbtn.soon { cursor:default; background:#f6f8f6; box-shadow:none; }
         .bigbtn.soon:hover { transform:none; box-shadow:none; border-color:var(--line); }
         .bigbtn.soon .bb-ic { background:#eceeec; color:var(--muted); }
-        .bigbtn.soon .bb-t { color:var(--muted); }
-        .tag-done { font-size:11px; font-weight:800; padding:2px 9px; border-radius:var(--r-pill);
-                    background:#eceeec; color:var(--muted); margin-left:7px; vertical-align:middle; }
+        .bigbtn.soon .bb-t { color:var(--ink-2); }   /* 잠김도 글자는 읽히게 (2026-12-02) */
+        .tag-done { font-size:12px; font-weight:800; padding:2px 9px; border-radius:var(--r-pill);
+                    background:#eceeec; color:var(--ink-2); margin-left:7px; vertical-align:middle; }
 
         /* ───── 헤더(하위 화면) ───── */
         .head { margin:4px 0 18px; }
@@ -192,7 +192,7 @@
         .ph .em { display:block; margin-bottom:10px; color:var(--muted); }
         .ph .em svg { width:36px; height:36px; display:inline-block; }
         .ph b { color:var(--main); }
-        .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:26px; }
+        .foot { text-align:center; color:var(--ink-2); font-size:12px; margin-top:26px; }
 
         /* ───── 응원 한마디 (7.777777초마다 랜덤 교체) ───── */
         .cheer { margin-top:26px; display:flex; justify-content:center; }
@@ -240,9 +240,9 @@
         .haksa-n { flex:1 1 auto; color:var(--ink); font-weight:600; }
         .haksa-list li.is-past { opacity:.45; }
         .haksa-now { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:var(--r-pill);
-                     background:var(--accent-bg); color:var(--point); font-size:11px; font-weight:800; vertical-align:1px; }
+                     background:var(--accent-bg); color:var(--point); font-size:12px; font-weight:800; vertical-align:1px; }
         .haksa-now.fin { background:#e7f1ea; color:#2d6a4f; }   /* 내 시험 끝 (시간표 기준) */
-        .haksa-list li.haksa-empty { display:block; color:var(--muted); text-align:center; padding:18px 16px; }
+        .haksa-list li.haksa-empty { display:block; color:var(--ink-2); text-align:center; padding:18px 16px; }
         .haksa-foot { display:flex; align-items:center; justify-content:space-between; gap:10px;
                       padding:8px 14px; border-top:1px solid var(--line); background:#fbfcfb; }
         .haksa-more { border:0; background:none; padding:4px 0; font:inherit; font-size:12.5px; font-weight:700;
@@ -263,12 +263,12 @@
         /* ───── 학사일정 → 캘린더에 추가 (일정을 누르면 "캘린더에 추가할까요?") ───── */
         .haksa-list li.haksa-item { cursor:pointer; border-radius:10px; transition:background .15s var(--ease); }
         .haksa-list li.haksa-item:hover, .haksa-list li.haksa-item:focus-visible { background:var(--brand-bg); outline:none; }
-        .haksa-add { flex:0 0 auto; align-self:center; margin-left:auto; font-size:11.5px; font-weight:800; color:var(--main);
+        .haksa-add { flex:0 0 auto; align-self:center; margin-left:auto; font-size:12px; font-weight:800; color:var(--main);
                      opacity:.55; white-space:nowrap; }
         .haksa-item:hover .haksa-add, .haksa-item:focus-visible .haksa-add { opacity:1; }
         .haksa-add.rec { opacity:1; padding:1px 8px; border-radius:var(--r-pill); background:var(--accent-bg); color:var(--point); }
         .haksa-add.done { opacity:1; color:var(--ink-2); }
-        .haksa-hint { padding:6px 16px 0; font-size:11.5px; color:var(--muted); }
+        .haksa-hint { padding:6px 16px 0; font-size:12px; color:var(--ink-2); }
         .hcal { position:fixed; inset:0; z-index:10000; display:flex; align-items:center; justify-content:center; padding:16px; }
         .hcal[hidden] { display:none; }
         .hcal-dim { position:absolute; inset:0; background:rgba(10,20,15,.45); animation:hcalFade .18s ease both; }
@@ -280,7 +280,7 @@
         .hcal-ev b { display:block; font-size:15px; color:var(--ink); line-height:1.45; }
         .hcal-when { display:block; margin-top:3px; font-size:13px; font-weight:600; color:var(--ink-2); font-variant-numeric:tabular-nums; }
         .hcal-dday { display:inline-block; margin-left:6px; padding:0 7px; border-radius:var(--r-pill); background:var(--card);
-                     color:var(--main); font-size:11.5px; font-weight:800; }
+                     color:var(--main); font-size:12px; font-weight:800; }
         .hcal-msg { margin:10px 2px 0; font-size:13px; line-height:1.55; color:var(--ink-2); }
         .hcal-msg.warn { color:var(--point); font-weight:700; }
         .hcal-alarm { display:flex; align-items:center; gap:7px; margin:12px 2px 0; font-size:13px; color:var(--ink-2); cursor:pointer; }
@@ -289,8 +289,8 @@
         .hcal-btns button { position:relative; font:inherit; font-size:14.5px; font-weight:800; border:0; border-radius:var(--r-2);
                             padding:12px 14px; cursor:pointer; text-align:left; background:var(--brand-bg); color:var(--main); }
         .hcal-btns button.pri { background:var(--main); color:#fff; }
-        .hcal-btns button small { display:block; margin-top:1px; font-size:11.5px; font-weight:600; opacity:.8; }
-        .hcal-btns .hcal-rec { position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:11px; font-weight:800;
+        .hcal-btns button small { display:block; margin-top:1px; font-size:12px; font-weight:600; opacity:.8; }
+        .hcal-btns .hcal-rec { position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:12px; font-weight:800;
                                padding:1px 8px; border-radius:var(--r-pill); background:rgba(255,255,255,.25); }
         .hcal-btns button.hcal-no { text-align:center; background:none; color:var(--ink-2); padding:8px; }
         .hcal-toast { position:fixed; left:50%; bottom:calc(28px + env(safe-area-inset-bottom,0px)); z-index:10001; max-width:calc(100% - 32px);

@@ -35,9 +35,9 @@
         + ".wk-btn small{font-size:12px;line-height:1.45;color:#5e6b62;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}"
         + ".wk-btn.exam{border-color:var(--point);background:#fff8e6;}"
         + ".wk-btn.exam b{color:var(--point);}"
-        + ".wk-btn.locked{cursor:not-allowed;background:#f1f3f1;border-style:dashed;opacity:.72;}"
-        + ".wk-btn.locked b{color:#8a948c;}"
-        + ".wk-btn.locked small{color:#8a948c;}";
+        + ".wk-btn.locked{cursor:not-allowed;background:#f1f3f1;border-style:dashed;}"   // 잠김 = 점선 · 회색 바탕 · 🔒 (흐리게 하지 않고 글자는 읽히게 · 2026-12-02)
+        + ".wk-btn.locked b{color:#5f6b62;}"
+        + ".wk-btn.locked small{color:#5f6b62;}";
     var st = document.createElement("style");
     st.textContent = css;
     document.head.appendChild(st);

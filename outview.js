@@ -557,14 +557,14 @@
     var CSS =
         "pre.ov{position:relative}" +
         "pre.ov .ov-bar{position:absolute;top:6px;right:8px;display:flex;gap:6px;z-index:1}" +
-        "pre.ov .ov-bar button{font-size:11px;line-height:1.6;font-family:inherit;padding:1px 8px;border-radius:10px;border:1px solid rgba(127,212,154,.45);background:rgba(127,212,154,.1);color:#9fe0b5;cursor:pointer}" +
+        "pre.ov .ov-bar button{font-size:12px;line-height:1.6;font-family:inherit;padding:1px 8px;border-radius:10px;border:1px solid rgba(127,212,154,.45);background:rgba(127,212,154,.1);color:#9fe0b5;cursor:pointer}" +
         "pre.ov .ov-bar button[aria-pressed=false]{opacity:.55}" +
         "pre.ov code{display:block}" +
         ".ov-l{display:block;min-height:1.2em}" +
-        ".ov-n{display:inline-block;min-width:2.2em;margin-right:.9em;padding-right:.5em;text-align:right;color:#5f8a70;border-right:1px solid rgba(127,212,154,.25);user-select:none;-webkit-user-select:none}" +
+        ".ov-n{display:inline-block;min-width:2.2em;margin-right:.9em;padding-right:.5em;text-align:right;color:#7ba58b;border-right:1px solid rgba(127,212,154,.25);user-select:none;-webkit-user-select:none}" +
         ".ov-in{background:rgba(0,149,246,.22);border-radius:3px;box-shadow:0 0 0 1px rgba(0,149,246,.35) inset}" +
         ".ov-err .ov-t{color:#ff8a80}" +
-        ".ov-w{margin-left:1.4em;color:#8fb3a0;font-size:.86em;user-select:none;-webkit-user-select:none;white-space:pre-wrap}" +
+        ".ov-w{margin-left:1.4em;color:#8fb3a0;font-size:.92em;user-select:none;-webkit-user-select:none;white-space:pre-wrap}" +
         ".ov-w b{font-style:normal;color:#b8e0c8;font-weight:600}" +
         ".ov-w .ov-k{color:#7fb2ff}" +
         "pre.ov.ov-nowhy .ov-w{display:none}" +

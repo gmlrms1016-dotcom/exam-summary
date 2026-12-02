@@ -16,9 +16,9 @@
 </script>
 <style>
     :root{--bg:#f4f6f4;--card:#fff;--line:#d7ddd7;--ink:#1d241e;--ink2:#5d6a60;--main:#2d6a4f;
-          --in:#16a34a;--out:#e5484d;--pick:#d97706;--scan:#2563eb;--code:#0f1b14;--codet:#dff5e6;--null:#9aa3a0;}
+          --in:#16a34a;--out:#e5484d;--pick:#d97706;--scan:#2563eb;--code:#0f1b14;--codet:#dff5e6;--null:#646c69;}
     html[data-theme=dark]{--bg:#0c1014;--card:#13171b;--line:#262a2f;--ink:#f5f5f5;--ink2:#a8a8a8;--main:#4cb5f9;
-          --in:#4cc38a;--out:#ff6369;--pick:#ffb547;--scan:#6b9cff;--code:#0b120e;--codet:#dff5e6;--null:#6f7774;}
+          --in:#4cc38a;--out:#ff6369;--pick:#ffb547;--scan:#6b9cff;--code:#0b120e;--codet:#dff5e6;--null:#8d9692;}
     *{box-sizing:border-box}
     html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","맑은 고딕",sans-serif;}
     .wrap{max-width:1000px;margin:0 auto;padding:14px 14px 18px;}
@@ -27,7 +27,7 @@
     code{font-family:Consolas,"D2Coding",Menlo,monospace;}
     .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px;}
     .tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 6px;font-size:14px;font-weight:800;cursor:pointer;line-height:1.3;}
-    .tab small{display:block;font-weight:600;font-size:11.5px;color:var(--ink2);}
+    .tab small{display:block;font-weight:600;font-size:12px;color:var(--ink2);}
     .tab[aria-selected=true]{border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main);background:color-mix(in srgb,var(--main) 16%,var(--card));}
     .btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
     .btns button{font-size:13.5px;font-weight:800;border:1px solid var(--main);background:var(--main);color:#fff;border-radius:9px;padding:7px 11px;cursor:pointer;}
@@ -182,7 +182,7 @@
     }
     function drawSrc(cls) { var s = TAB[tab].src; $("src").innerHTML = srcTable(s[0], cls && cls[0]) + srcTable(s[1], cls && cls[1]); tell(); }
     function drawRes(cols, rows, cls) {
-        $("res").innerHTML = "<table><tr>" + cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" +
+        $("res").innerHTML = "<table data-band-mode=\"group\"><tr>" + cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" +
             (rows.length ? rows.map(function (r, i) { return '<tr class="' + ((cls && cls[i]) || "") + '">' + r.map(td).join("") + "</tr>"; }).join("") : '<tr><td colspan="' + cols.length + '" style="color:var(--ink2)">(결과 행이 쌓이는 곳)</td></tr>') + "</table>";
         $("meta").innerHTML = '<span class="chip k">카디널리티(행 수) ' + rows.length + '</span><span class="chip">차수(열 수) ' + cols.length + "</span>";
         tell();
@@ -303,6 +303,7 @@
     setTab(h0 ? h0[1] : q0 ? q0[1] : "ep");
 })();
 </script>
-<script src="../../figink.js?v=202611260939"></script>
+<script src="../../tableband.js?v=202612022025"></script>
+<script src="../../figink.js?v=202612022025"></script>
 </body>
 </html>

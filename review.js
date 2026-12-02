@@ -89,7 +89,7 @@
 
     // ---- 스타일 주입 ----
     var css = ""
-        + "#rv-fab{position:fixed;right:18px;bottom:18px;z-index:9998;background:#d9772b;color:#fff;border:none;"
+        + "#rv-fab{position:fixed;right:18px;bottom:18px;z-index:9998;background:#ad5410;color:#fff;border:none;"
         + "border-radius:50px;padding:13px 18px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);font-family:inherit;}"
         + "#rv-fab:hover{filter:brightness(1.05);}"
         // 폰에서는 아래에서 올라오는 시트(손잡이를 아래로 끌어 닫기), PC 에서는 가운데 카드
