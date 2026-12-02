@@ -10,6 +10,9 @@
    - 행(tr) 배경으로만 칠하고 규칙 우선순위는 0(:where) → 칸에 직접 칠한 색(실험실 강조 · 빈칸 · 인라인 색)과
      페이지가 정한 행 색(실제시험 카드 등)이 늘 이김
    - 칠하지 않는 표: 엑셀 모양 시트(.xl-sheet) · data-noband · 머리 행(th 만 있는 행 · thead · tfoot)
+   - 표 글자는 모두 가운데 정렬 (2026-12-02 사용자: “테이블에 글자를 모두 가운데 정렬해”)
+       → 페이지 · 칸마다 적은 왼쪽 정렬보다 우선(!important) · 앞으로 새로 만드는 표도 저절로 가운데
+       → 예외: 엑셀 모양 시트(.xl-sheet — 진짜 엑셀처럼 글자 왼쪽 · 숫자 오른쪽) · 칸 안 코드 블록(pre — 줄 왼쪽 맞춤이라야 들여쓰기가 보임)
    - 나중에 그려지는 표(채점 결과 · 실험실 애니메이션 · 실제시험)도 MutationObserver 로 화면에 그려지기 전에 칠함
    - theme.js 가 모든 페이지에 불러옴 · theme.js 를 안 쓰는 실험실 페이지(weeks/anim)는 직접 <script src="../../tableband.js">
    ===================================================================== */
@@ -29,7 +32,9 @@
         "html[data-theme=dark]{--tb-a:#232931;--tb-b:#111418}" +               // 다크: 연한 어두운색 · 진한 어두운색
         ":where(tr[data-band=a]){background-color:var(--tb-a)}" +
         ":where(tr[data-band=b]){background-color:var(--tb-b)}" +
-        ".oq-gtbl tr[data-band]>td:not(.h){background:transparent}";          // 결과 입력 칸 표(outquiz)는 칸이 카드 색으로 덮여 있어서 비움
+        ".oq-gtbl tr[data-band]>td:not(.h){background:transparent}" +         // 결과 입력 칸 표(outquiz)는 칸이 카드 색으로 덮여 있어서 비움
+        "table:not(.xl-sheet) :is(th,td){text-align:center!important}" +       // 표 글자 = 모두 가운데
+        "table:not(.xl-sheet) :is(th,td) pre{text-align:left}";                // 칸 안 코드 블록은 줄 왼쪽 맞춤 (들여쓰기 보이게)
     (document.head || document.documentElement).appendChild(css);
 
     function text(cell) { return cell ? (cell.textContent || "").replace(/\s+/g, " ").trim() : ""; }

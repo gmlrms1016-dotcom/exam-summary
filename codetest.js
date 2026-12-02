@@ -62,7 +62,7 @@
         + ".ct-lbl{font-size:12.5px;font-weight:800;margin:6px 0 2px;}"
         + ".ct-tblwrap{overflow-x:auto;max-width:100%;}"
         + ".ct-tbl{border-collapse:collapse;width:auto;margin:2px 0 0;font-size:13px;background:var(--card);}"
-        + ".ct-tbl th,.ct-tbl td{border:1px solid var(--line);padding:5px 10px;text-align:left;white-space:nowrap;}"
+        + ".ct-tbl th,.ct-tbl td{border:1px solid var(--line);padding:5px 10px;text-align:center;white-space:nowrap;}"
         + ".ct-tbl th{background:#dcebe1;}"
         + ".ct-null{color:#646c69;font-style:italic;font-size:12px;}"
         + ".ct-note{font-size:13px;color:var(--ink-2,#5e6b62);margin:4px 0 8px;line-height:1.6;}"

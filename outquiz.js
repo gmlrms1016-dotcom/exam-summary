@@ -56,7 +56,7 @@
         + ".oq-tblwrap{overflow-x:auto;max-width:100%;margin-top:4px;}"
         + ".oq-key .oq-tblwrap::before{content:\"✅ 실제 실행 결과\";display:block;font-size:12.5px;font-weight:800;margin-bottom:4px;}"
         + ".oq-tbl{border-collapse:collapse;width:auto;margin:0;font-size:13.5px;background:var(--card);}"
-        + ".oq-tbl th,.oq-tbl td{border:1px solid var(--line);padding:5px 10px;text-align:left;white-space:nowrap;}"
+        + ".oq-tbl th,.oq-tbl td{border:1px solid var(--line);padding:5px 10px;text-align:center;white-space:nowrap;}"
         + ".oq-tbl th{background:#dcebe1;}"
         + ".oq-tbl .oq-null{color:#646c69;font-style:italic;font-size:12px;}"
         + "#oq-score{font-weight:800;margin:6px 0 2px;}";
@@ -405,7 +405,7 @@
         + ".oq-gtbl{border-collapse:collapse;margin:0;width:auto;}"
         + ".oq-gtbl td{border:1px solid var(--line);padding:0;background:var(--card);}"
         + ".oq-gtbl td.h{background:rgba(127,127,127,.14);}"
-        + ".oq-cell{display:block;width:7.5em;box-sizing:border-box;border:0;margin:0;background:transparent;color:var(--ink,#222);font-family:Consolas,\"D2Coding\",Menlo,monospace;font-size:16px;padding:8px 10px;outline:none;}"   /* 16px 밑이면 아이폰이 누를 때 확대 */
+        + ".oq-cell{display:block;width:7.5em;box-sizing:border-box;border:0;margin:0;background:transparent;color:var(--ink,#222);font-family:Consolas,\"D2Coding\",Menlo,monospace;font-size:16px;padding:8px 10px;outline:none;text-align:center;}"   /* 16px 밑이면 아이폰이 누를 때 확대 */
         + "@media (max-width:480px){.oq-cell{width:5.4em;padding:8px 8px;}}"   /* 폰: 기본 3열이 스크롤 없이 들어가게 */
         + ".oq-gtbl td.h .oq-cell{font-weight:800;}"
         + ".oq-cell:focus{box-shadow:inset 0 0 0 2px var(--main);}"
