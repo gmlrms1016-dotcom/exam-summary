@@ -566,6 +566,12 @@
     <text x="94" y="340" text-anchor="middle" class="s b">③ SELECT B → a · b</text></g>
   <g data-s="4"><text x="14" y="390" class="s b" style="fill:var(--ap)">WHERE C = (괄호 안 2행) → ERROR 1242 → IN</text></g>
 </svg>
+<svg data-fig="notex14" viewBox="0 0 600 420" role="img" aria-label="부서마다 그 부서 사원이 있는지 확인해서 한 명도 없는 총무만 남는 NOT EXISTS" hidden>
+  <g><text x="14" y="26" class="b m">department D</text><text x="330" y="26" class="b m">employee E</text><text x="586" y="60" text-anchor="end" class="s m">조건 E.dno = D.deptno</text><path class="ln" d="M14,38 L586,38"/><rect x="14" y="52" width="170" height="44" rx="8" style="fill:var(--inh);fill-opacity:.15;stroke:var(--inh);stroke-width:2"/><text x="99" y="80" text-anchor="middle" class="b m">1 영업</text><rect x="14" y="122" width="170" height="44" rx="8" style="fill:var(--inh);fill-opacity:.15;stroke:var(--inh);stroke-width:2"/><text x="99" y="150" text-anchor="middle" class="b m">2 기획</text><rect x="14" y="192" width="170" height="44" rx="8" style="fill:var(--inh);fill-opacity:.15;stroke:var(--inh);stroke-width:2"/><text x="99" y="220" text-anchor="middle" class="b m">3 개발</text><rect x="14" y="262" width="170" height="44" rx="8" style="fill:var(--inh);fill-opacity:.15;stroke:var(--inh);stroke-width:2"/><text x="99" y="290" text-anchor="middle" class="b m">4 총무</text></g>
+  <g data-s="1"><path class="dash" d="M186,74 L322,74"/><text x="330" y="80" class="s m" style="fill:var(--pa)">박영권 · 김상원</text><path class="dash" d="M186,144 L322,144"/><text x="330" y="150" class="s m" style="fill:var(--pa)">김창섭 · 조민희 · 이성래</text><path class="dash" d="M186,214 L322,214"/><text x="330" y="220" class="s m" style="fill:var(--pa)">이수민 · 최종철</text><path class="dash" d="M186,284 L322,284"/><text x="330" y="290" class="s m">(없음)</text></g>
+  <g data-s="2"><text x="586" y="100" text-anchor="end" class="s b" style="fill:var(--ap)">있음 → 거짓 ✕</text><text x="586" y="170" text-anchor="end" class="s b" style="fill:var(--ap)">있음 → 거짓 ✕</text><text x="586" y="240" text-anchor="end" class="s b" style="fill:var(--ap)">있음 → 거짓 ✕</text><text x="586" y="310" text-anchor="end" class="s b" style="fill:var(--ex)">없음 → 참 ⭕</text></g>
+  <g data-s="3"><rect x="150" y="358" width="300" height="50" rx="10" style="fill:var(--ex);fill-opacity:.15;stroke:var(--ex);stroke-width:2.5"/><text x="300" y="390" text-anchor="middle" class="b">결과: 총무</text></g>
+</svg>
 
     </div>
     <div class="ctl">
@@ -734,7 +740,14 @@
             "<b>② 바깥 WHERE</b> — <code>C IN ('x', 'y')</code> → R1 의 <b>1 a x · 2 b x</b> (y 인 행은 없고 w 는 ✕)",
             "<b>③ SELECT B</b> → <b>a · b</b> (2행)",
             "괄호 안이 2행인데 <code>WHERE C = (…)</code> 로 쓰면 <b>ERROR 1242</b> → <code>IN</code> (= ANY 도 같은 결과)" ],
-          note: "MySQL 8.4 로 실행한 값 · 🤖 기말 4번 “13주차 4번 실행결과” = 이 문제로 보임 · 하위질의는 12주차 필수 출제 (<a href=\"../데이터베이스관리-13주차.html\" target=\"_top\">13주차 페이지</a>)" }
+          note: "MySQL 8.4 로 실행한 값 · 🤖 기말 4번 “13주차 4번 실행결과” = 이 문제로 보임 · 하위질의는 12주차 필수 출제 (<a href=\"../데이터베이스관리-13주차.html\" target=\"_top\">13주차 페이지</a>)" },
+        { id: "notex14", week: 14, tab: "⑳ 🔥 NOT EXISTS",  src: "14주차 강의자료 21쪽 · 수업 2.sql — 24) 사원들이 한 명도 소속되지 않은 부서명 (NOT EXISTS)",
+          steps: [
+            "<b>① 부서를 하나씩</b> — 바깥 <code>FROM department D</code> 의 행마다 괄호 안을 다시 실행 (괄호 안이 바깥 D 를 씀)",
+            "<b>② 괄호 안</b> <code>SELECT * FROM employee E WHERE D.deptno = E.dno</code> → 그 부서 사원 · 영업 2명 · 기획 3명 · 개발 2명 · 총무 0명",
+            "<b>③ NOT EXISTS</b> = 괄호 안 결과가 <b>없으면</b> 참 → 영업 · 기획 · 개발은 거짓 · <b>총무만 참</b>",
+            "결과 <b>총무</b> — EXISTS 로 바꾸면 반대로 영업 · 기획 · 개발" ],
+          note: "맥 MySQL 8.4 로 실행한 값 · ✍️ 노션 “EXISTS 존재하면 참 · NOT EXISTS 존재하지 않으면 참” · 13주차 ✍️ “강의자료 30 · 31쪽 시험에 출제” (<a href=\"../데이터베이스관리-14주차.html\" target=\"_top\">14주차 페이지</a>)" }
     ];
 
     var tabsBox = document.getElementById("tabs"), cap = document.getElementById("cap"), src = document.getElementById("src"),

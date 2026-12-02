@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202611260939"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>데이터베이스관리 14주차 · &lt;12월 2일&gt; 🔥 기말 SQL 작성 80점 = 과제2 · 자유과제1 · 2 · 🔥 =SOME 실행결과 · 🔥 9쪽 COUNT · 뷰 · NOT EXISTS · 상관중첩질의 · ALL · ANY</title>
+    <meta name="description" content="데이터베이스관리 14주차 정리 — &lt;12월 2일&gt; 🔥 기말 SQL 작성 80점 = 과제2 · 자유과제1 · 2 · 🔥 =SOME 실행결과 · 🔥 9쪽 COUNT · 뷰 · NOT EXISTS · 상관중첩질의 · ALL · ANY">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="데이터베이스관리 14주차 · &lt;12월 2일&gt; 🔥 기말 SQL 작성 80점 = 과제2 · 자유과제1 · 2 · 🔥 =SOME 실행결과 · 🔥 9쪽 COUNT · 뷰 · NOT EXISTS · 상관중첩질의 · ALL · ANY">
+    <meta property="og:description" content="데이터베이스관리 14주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202611260939">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#e5484d;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#e5484d;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#e5484d;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#e5484d;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#6b776e;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#6b776e;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#6b776e;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#6b776e;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#6b776e;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#6b776e;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#6b776e;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../데이터베이스관리.html">← 데이터베이스관리 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🗄️ 데이터베이스관리 · 14주차</h1>
+        <p>&lt;12월 2일&gt; 🔥 기말 SQL 작성 80점 = 과제2 · 자유과제1 · 2 · 🔥 =SOME 실행결과 · 🔥 9쪽 COUNT · 뷰 · NOT EXISTS · 상관중첩질의 · ALL · ANY</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="데이터베이스관리-13주차.html">‹ 이전 · <b>13주차</b><br><small>🔥 조인 카디널리티 (R · S) · 🔥 하위질의 IN · ALL · SOME · ANY · 자체조인 · 🔥 기말 120점 구성</small></a><a class="next" href="데이터베이스관리-15주차-기말고사.html">다음 · <b>15주차 기말고사</b> ›<br><small>기말고사 시험문제 정리 (9 ~ 14주차 반영)</small></a></nav>
+
+<div class="tip">자료: 노션 필기(12/2) · 📷 수업 화면 사진(기말고사 120점 안내) · <b>DB-Lect14-sub3-quiz-stu-pdf.pdf</b> (22쪽 · 퀴즈 복습) · 수업 Workbench 파일 1 ~ 3.sql · 실습 엑셀 dy262DB1-SQL실습05-w14 · 실습 txt · 결과는 맥 MySQL 8.4 로 직접 실행한 값이에요 (학교 Workbench 와 같은 기본 설정 STRICT 모드). 🤖 = 강의자료에 없는 설명 · ⚠️ = 정정 · 팩트체크</div>
+<section class="card" id="s1">
+<h2>🎨 14주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/데이터베이스관리-그림정리.html?week=14" title="14주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/데이터베이스관리-그림정리.html?week=14" target="_blank" rel="noopener">🎬 14주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,1400)+"px";});});</script>
+<ul><li>🔥 NOT EXISTS — 부서마다 “그 부서 사원이 있나?” 를 하나씩 확인 → 한 명도 없는 <b>총무</b> 만</li></ul>
+</section>
+<div class="wk-hot"><div class="wk-hot-h">🔥 기말고사 — 교수님이 찍어 준 문제</div>
+<section class="card wk-hot-sec" id="s2">
+<h2>📢 🔥 기말고사 120점 구성 (✍️ 노션 · 📷 수업 화면)</h2>
+<table class="ref">
+<tbody>
+<tr><th>배점</th><th>무엇</th><th>공부할 곳</th></tr>
+<tr><td><b>80점</b> = SQL 작성 <b>8문제 × 10점</b></td><td>📷 <b>[과제2] 학생 · 수강 · 과목</b> · <b>[자유과제2]</b> · <b>[자유과제1]</b> · ✍️ “<b>중첩질의 SELECT FROM WHERE 3개 연결되어 있는거</b>”</td><td>아래 4절 (예제5-17c 중첩 3단계) · <a href="데이터베이스관리-13주차.html">13주차</a> 7절 과제</td></tr>
+<tr><td><b>10점</b></td><td>✍️ 4장 <b>동등조인 · 왼쪽조인 · 오른쪽조인 · 완전외부조인</b> — “<b>실행결과를 쓰시오</b>”</td><td><a href="데이터베이스관리-12주차.html">12주차</a> · <a href="데이터베이스관리-13주차.html">13주차</a> 1절</td></tr>
+<tr><td>5장</td><td>✍️ 필기에 “5장=” 만 있고 점수 · 내용은 비어 있음 → 확인 못 함</td><td></td></tr>
+<tr><td>6장</td><td>✍️ “<b>VIEW 를 교재 6장 시험범위를 퉁침</b>” — 6장은 <b>VIEW</b> 문제로</td><td>아래 2절</td></tr>
+</tbody></table>
+<ul><li>✍️ “기말고사 (120점 / 4 = 30점)” — 120점 만점을 <b>30%</b> 로 환산 · 범위 <b>교재 4 · 5 · 6장</b></li><li>✍️ <b>오늘 강의자료 시험문제</b> — <b>5쪽 실행결과 2개 중 위의 것</b> (아래 1절 1번) · <b>9쪽 전체</b> (Quiz 3-01 5점 문제 + VIEW · 아래 2절)</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s3">
+<h2>1. 🔥 [Quiz 3-01] 서브쿼리 · 그룹화 (R · S) — 강의자료 5쪽 · ✍️ 위의 것 = 시험</h2>
+<table class="ref">
+<tbody style="min-width:162px;">
+<tr><th>R</th><th></th><th></th><th>S</th><th></th></tr>
+<tr><td><b>A</b></td><td><b>B</b></td><td></td><td><b>C</b></td><td><b>D</b></td></tr>
+<tr><td>a</td><td>2</td><td></td><td>a</td><td>1</td></tr>
+<tr><td>b</td><td>4</td><td></td><td>b</td><td>2</td></tr>
+<tr><td>c</td><td>2</td><td></td><td>c</td><td>4</td></tr>
+<tr><td>c</td><td>4</td><td></td><td></td><td></td></tr>
+<tr><td>c</td><td>6</td><td></td><td></td><td></td></tr>
+</tbody></table>
+<pre><code class="language-sql">-- 1) 실행결과는 무엇인가 (🔥 ✍️ 시험 — 5쪽 위 문제)
+SELECT COUNT(*)                       -- 조건에 맞는 R 의 행 개수
+FROM R                                -- R 의 5행을 하나씩
+WHERE B =SOME ( SELECT D FROM S );    -- 괄호 안 먼저 → S 의 D = {1, 2, 4} → B 가 그중 하나와 같으면(=SOME = IN) 참</code></pre>
+<pre class="io"><code class="language-text">COUNT(*)
+4</code></pre>
+<ul><li>괄호 안 → D = <b>{1, 2, 4}</b> → R 의 B 를 하나씩: a <b>2</b> ⭕ · b <b>4</b> ⭕ · c <b>2</b> ⭕ · c <b>4</b> ⭕ · c 6 ✕ → <b>4</b></li><li><code>=SOME</code> = <code>=ANY</code> = <code>IN</code> (하나라도 같으면 참)</li></ul>
+<pre><code class="language-sql">-- 2) 실행결과는 무엇인가 (5쪽 아래 문제)
+SELECT D, AVG(B)                      -- 그룹마다 D 와 B 의 평균
+FROM R, S                             -- R × S
+WHERE A = C                           -- A 와 C 가 같은 것만 → (a,2,a,1) (b,4,b,2) (c,2,c,4) (c,4,c,4) (c,6,c,4)
+GROUP BY D                            -- D 로 묶기 → D=1 은 1행 · D=2 는 1행 · D=4 는 3행
+HAVING COUNT(*) &gt; 1;                  -- 2행 이상인 그룹만 → D=4 만 남음</code></pre>
+<pre class="io"><code class="language-text">D | AVG(B)
+4 | 4.0000</code></pre>
+<ul><li>D=4 그룹의 B = 2 · 4 · 6 → 평균 <b>4</b> (MySQL 은 <code>4.0000</code> 으로 보여 줌)</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s4">
+<h2>2. 🔥 [Quiz 3-01] 집계함수 · 뷰 (고객) — 강의자료 9쪽 · ✍️ “9쪽 전체” 시험</h2>
+<p>고객(고객아이디, <b>고객이름 NOT NULL</b>, 나이, 등급, 직업, 적립금) — apple 정소화 학생 1000 · banana 김선우 간호사 2500 · carrot 고명석 교사 4500 · orange 김용축 학생 <b>NULL</b> · melon 성원용 회사원 5000 · peach 오형준 의사 300 · pear 채광주 회사원 500</p>
+<pre><code class="language-sql">-- 1) 다음 실행결과는 무엇인가?
+SELECT COUNT(*),                      -- 모든 행 → 7
+       COUNT(적립금),                  -- NULL 을 뺀 개수 → orange 가 NULL → 6
+       COUNT(DISTINCT 직업)            -- 직업 종류 → 학생 · 간호사 · 교사 · 회사원 · 의사 → 5
+FROM 고객;</code></pre>
+<pre class="io"><code class="language-text">COUNT(*) | COUNT(적립금) | COUNT(DISTINCT 직업)
+7        | 6            | 5</code></pre>
+<pre><code class="language-sql">-- 뷰(view) = 가상의 테이블 · 학생 고객만 보여 주는 창
+CREATE VIEW 고객_학생 as
+SELECT 고객아이디, 등급, 직업, 적립금   -- 고객이름 · 나이는 뷰에 없음
+FROM 고객
+WHERE 직업 = '학생';                   -- apple · orange 두 행이 보임
+
+-- 2) 다음 실행결과는 무엇인가?
+insert into 고객_학생 values('shinme','gold','학생',500);   -- 뷰에 넣으면 실제로는 고객 테이블에 들어가야 함
+select * from 고객 where 고객아이디='shinme';               -- 들어갔는지 확인</code></pre>
+<pre class="io"><code class="language-text">ERROR 1423 (HY000): Field of view '…고객_학생' underlying table doesn't have a default value
+(select 결과 → 0행 · 빈 결과)</code></pre>
+<ul><li>뷰에는 <b>고객이름 열이 없어서</b> 고객이름을 채울 수 없어요 → 고객 테이블의 고객이름은 <b>NOT NULL · 기본값 없음</b> → MySQL 이 <b>오류</b>를 내고 아무것도 안 넣어요 → 그래서 select 는 <b>0행</b></li><li>🤖 학교 Workbench 와 같은 <b>STRICT 모드</b>(기본 설정)에서 확인한 결과 · 엄격 모드를 끈 MySQL 에서 어떻게 되는지는 안 해 봤어요</li><li>✍️ 실습 txt — 뷰 = <b>가상의 테이블</b> · 장점 1) <b>보안성</b> (보여 줄 열 · 행만) 2) <b>사용의 편의성</b> (복잡한 SELECT 를 이름 하나로)</li></ul>
+</section>
+</div>
+<section class="card" id="s5">
+<h2>3. 하위질의 [실습 2-1] (department · employee) — 20 · 21 · 24 NOT EXISTS · 25 상관중첩질의</h2>
+<p>department(1 영업 · 2 기획 · 3 개발 · 4 총무) · employee(2106 김창섭 대리 2 · 3426 박영권 과장 1 · 3011 이수민 부장 3 · 1003 조민희 과장 2 · 3427 최종철 사원 3 · 1365 김상원 사원 1 · 4377 이성래 이사 2)</p>
+<pre><code class="language-sql">-- 20) 박영권과 같은 직급을 갖는 모든 사원들의 이름과 직급을 검색하라
+SELECT empname, title
+FROM employee
+WHERE title = (SELECT title FROM employee WHERE empname = '박영권');   -- 괄호 안 → '과장' 한 개 → = 로 비교</code></pre>
+<pre class="io"><code class="language-text">조민희 과장
+박영권 과장</code></pre>
+<pre><code class="language-sql">-- 21) 영업부나 개발부에 근무하는 사원들의 이름 (IN) · 21-02) 근무하지 않는 사원 (NOT IN)
+SELECT empname FROM employee
+WHERE dno IN (SELECT deptno FROM department WHERE deptname IN ('영업','개발'));       -- 괄호 안 → {1, 3}
+SELECT empname FROM employee
+WHERE dno NOT IN (SELECT deptno FROM department WHERE deptname IN ('영업','개발'));   -- {1, 3} 이 아닌 사원</code></pre>
+<pre class="io"><code class="language-text">21)    김상원 · 박영권 · 이수민 · 최종철
+21-02) 조민희 · 김창섭 · 이성래</code></pre>
+<pre><code class="language-sql">-- 🔥 24) 사원들이 한 명도 소속되지 않은 부서명을 검색하라 (NOT EXISTS 사용) — 수업 2.sql
+select deptname
+from   department D                    -- 부서를 하나씩 D 로
+where  NOT EXISTS (select *            -- 괄호 안 결과가 하나도 없으면 참
+                   from   employee E
+                   where  D.deptno = E.dno);   -- 지금 부서 D 에 속한 사원</code></pre>
+<pre class="io"><code class="language-text">총무</code></pre>
+<ul><li><code>EXISTS</code> = 괄호 안 결과가 <b>있으면</b> 참 · <code>NOT EXISTS</code> = <b>없으면</b> 참 (✍️ “존재하면 참, 아니면 거짓”)</li><li>부서마다 괄호 안을 다시 실행 — 영업 · 기획 · 개발은 사원이 있음 → 거짓 · <b>총무(4)</b> 는 사원이 없음 → 참</li></ul>
+<pre><code class="language-sql">-- 🔥 25) 자신이 속한 부서의 사원들의 평균급여보다 많은 급여를 받는 사원 (상관중첩질의) — 실습 txt 판
+select empname, dno, salary
+from   employee E                      -- 바깥 사원을 하나씩 E 로
+where  salary &gt; (select AVG(salary)
+                 from   employee       -- 안쪽은 별칭 없이
+                 where  E.dno = employee.dno);   -- 바깥 사원 E 와 같은 부서 사원들의 평균</code></pre>
+<pre class="io"><code class="language-text">이수민 3 4000000
+박영권 1 3000000
+이성래 2 5000000</code></pre>
+<ul><li>부서 평균 — 1부 <b>225만</b> · 2부 <b>350만</b> · 3부 <b>275만</b> → 그보다 많은 사원 = 박영권(1부 300) · 이성래(2부 500) · 이수민(3부 400)</li><li><b>상관중첩질의</b> = 괄호 안이 바깥 행(E)을 써서 바깥 행마다 다시 실행되는 하위질의</li><li>⚠️ <b>강의자료 22쪽(· 3쪽)은 안쪽도 <code>from employee E</code></b> 로 적혀 있어서 그대로 치면 <code>ERROR 1054: Unknown column 'employee.dno'</code> (맥 MySQL 확인) → 안쪽에 별칭 E 를 붙이면 바깥 E 가 가려지고 employee 라는 이름도 못 씀 → <b>실습 txt 처럼 안쪽은 별칭 없이</b></li></ul>
+</section>
+<section class="card" id="s6">
+<h2>4. 🔥 univdb [자유과제2] 예제 5-17c · d · e — 중첩 3개 연결 · EXISTS · NOT EXISTS (수업 3.sql)</h2>
+<p>학생(s001 김연아 · s002 홍길동 · s003 이승엽 · s004 이영애 · s005 송윤아 · s006 홍길동 · s007 이은진) · 과목(c001 데이터베이스 · <b>c002 정보보호</b> · c003 모바일웹 · c004 철학개론 · c005 전공글쓰기) · 수강(s001 c002 · s004 c005 · s003 c002 · s002 c001 · s001 c004 · s004 c003 · s001 c005 · s003 c001 · s004 c002)</p>
+<pre><code class="language-sql">-- 🔥 예제5-17c) 정보보호 과목을 수강한 학생의 이름 — ✍️ “중첩질의 SELECT FROM WHERE 3개 연결”
+SELECT 이름
+FROM 학생
+WHERE 학번 IN (SELECT 학번                          -- ② 그 과목을 수강한 학번들 → s001 · s003 · s004
+               FROM 수강
+               WHERE 과목번호 = (SELECT 과목번호      -- ① 맨 안쪽 먼저 → '정보보호' 의 과목번호 → 'c002'
+                                 FROM 과목
+                                 WHERE 이름 = '정보보호'));
+-- 같은 결과 (조인)
+SELECT 학생.이름
+FROM 학생, 수강, 과목
+WHERE 과목.이름 = '정보보호' AND 학생.학번 = 수강.학번 AND 수강.과목번호 = 과목.과목번호;</code></pre>
+<pre class="io"><code class="language-text">김연아
+이승엽
+이영애</code></pre>
+<ul><li><b>맨 안쪽부터</b> — ① 과목 → c002 (1개라 <code>=</code>) → ② 수강 → s001 · s003 · s004 (여러 개라 <code>IN</code>) → ③ 학생 → 이름</li></ul>
+<pre><code class="language-sql">-- 예제5-17d) 과목번호가 c002 인 과목을 수강한 학생의 이름 (EXISTS)
+SELECT 이름
+FROM 학생
+WHERE EXISTS (SELECT *
+              FROM 수강
+              WHERE 수강.학번 = 학생.학번 AND 과목번호 = 'c002');   -- 이 학생이 c002 를 수강한 기록이 있으면 참
+-- 예제5-17e) 한 과목도 수강하지 않은 학생의 이름 (NOT EXISTS)
+SELECT 이름
+FROM 학생
+WHERE NOT EXISTS (SELECT *
+                  FROM 수강
+                  WHERE 학생.학번 = 수강.학번);                      -- 이 학생의 수강 기록이 하나도 없으면 참</code></pre>
+<pre class="io"><code class="language-text">5-17d) 김연아 · 이승엽 · 이영애
+5-17e) 송윤아 · 홍길동 · 이은진</code></pre>
+<ul><li>5-17e 의 홍길동은 <b>s006</b> (s002 홍길동은 데이터베이스를 수강해서 빠짐) · 반대로 <code>EXISTS</code> 만 쓰면 수강한 학생 김연아 · 홍길동(s002) · 이승엽 · 이영애</li><li>수업 3.sql 의 <code>SELECT DISTINCT 이름 FROM 학생, 수강 WHERE 학생.학번 = 수강.학번;</code> = 수강 신청한 학생 (조인 · 중복 제거) → EXISTS 와 같은 4명</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>5. ALL · ANY · SOME · IN 요약 (19쪽) · [예제 62] 과일</h2>
+<table class="ref">
+<tbody>
+<tr><th>연산</th><th>뜻</th><th>같은 것</th></tr>
+<tr><td><code>ALL</code></td><td>하위질의 <b>모든</b> 결과에 대해 참이어야 (✍️ “모두 만족 · and”)</td><td><code>NOT IN</code> = <code>&lt;&gt;ALL</code></td></tr>
+<tr><td><code>ANY</code> · <code>SOME</code></td><td><b>하나 이상</b>에 대해 참이면 (✍️ “하나만 만족해도 참 · or”)</td><td><code>=ANY</code> = <code>IN</code></td></tr>
+<tr><td><code>&gt; ALL</code></td><td>가장 <b>큰</b> 값보다 큼</td><td></td></tr>
+<tr><td><code>&gt; ANY</code></td><td>가장 <b>작은</b> 값보다만 크면 됨</td><td></td></tr>
+</tbody></table>
+<pre><code class="language-sql">-- [예제 62] 과일(과일코드 10 오렌지 · 15 키위 · 19 파인애플) — 비교 조건이 참인 것은?
+SELECT * FROM 과일 WHERE 21 NOT IN (SELECT 과일코드 FROM 과일);   -- ① 21 은 {10, 15, 19} 에 없음 → 참
+SELECT * FROM 과일 WHERE 19 &lt; ANY  (SELECT 과일코드 FROM 과일);   -- ② 19 보다 큰 코드가 없음 → 거짓
+SELECT * FROM 과일 WHERE 15 &lt; ALL  (SELECT 과일코드 FROM 과일);   -- ③ 10 · 15 보다 크지 않음 → 거짓
+SELECT * FROM 과일 WHERE 19 =ALL   (SELECT 과일코드 FROM 과일);   -- ④ 10 · 15 와 다름 → 거짓</code></pre>
+<pre class="io"><code class="language-text">정답 ① (MySQL 로 네 조건을 직접 계산 → 1 0 0 0)</code></pre>
+</section>
+<section class="card" id="s8">
+<h2>6. (복습) [Quiz 2] 직원 집계함수 · GROUP BY (8쪽)</h2>
+<p>직원(161353 김미나 대리 2300 · 181323 최영락 사원 1900 · 151453 홍진호 과장 2800 · 135485 구준표 과장 3000 · 104895 김나래 팀장 3600 · 165484 김하늘 대리 2400)</p>
+<table class="ref">
+<tbody>
+<tr><th>문제</th><th>SQL</th><th>결과</th></tr>
+<tr><td>1) 최대 연봉</td><td><code>SELECT MAX(연봉) FROM 직원;</code></td><td>3600</td></tr>
+<tr><td>2) 사원수</td><td><code>SELECT COUNT(*) FROM 직원;</code></td><td>6</td></tr>
+<tr><td>3) 직책 개수 (중복 없이)</td><td><code>SELECT COUNT(DISTINCT 직책) FROM 직원;</code></td><td>4</td></tr>
+<tr><td>4) 직책별 연봉 평균</td><td><code>SELECT 직책, AVG(연봉) FROM 직원 GROUP BY 직책;</code></td><td>팀장 3600 · 과장 2900 · 대리 2350 · 사원 1900</td></tr>
+<tr><td>5) 직책별 사원수</td><td><code>SELECT 직책, COUNT(*) FROM 직원 GROUP BY 직책;</code></td><td>팀장 1 · 과장 2 · 대리 2 · 사원 1</td></tr>
+<tr><td>6) 연봉 2500 이상인 사원이 2명 이상인 직책의 사원수</td><td><code>SELECT 직책, COUNT(*) FROM 직원 WHERE 연봉 &gt;= 2500 GROUP BY 직책 HAVING COUNT(*) &gt;= 2;</code></td><td>과장 2</td></tr>
+</tbody></table>
+<ul><li>실행 순서 (8쪽) — 1 FROM → 2 WHERE → 3 GROUP BY → 4 HAVING → 5 SELECT → 6 ORDER BY · <a href="데이터베이스관리-11주차.html">11주차</a> ✍️ “직원 퀴즈 3번부터 시험문제”</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>7. 그 밖의 퀴즈 (객관식 · 15 · 16 · 17쪽)</h2>
+<ul><li>20번 — S-AGE 가 18 이 10개 · 19 가 35개 · 20 이 5개일 때 <code>SELECT DISTINCT S-AGE</code> → 18 · 19 · 20 <b>3행</b> · <code>WHERE S-AGE &gt; 19</code> → 20 <b>1행</b> → 정답 <b>④ 3, 1</b></li><li>26번 — 독일어과 50 · 중국어과 30 · 영어영문학과 50 → <code>COUNT(dept)</code> = <b>130</b> · <code>COUNT(DISTINCT dept)</code> = <b>3</b></li><li>17쪽 (ans) — 사원 · 직원 테이블을 같은 레코드 없이 통합 → <code>SELECT 사원, 직급 FROM 사원 UNION SELECT 사원, 직급 FROM 직원</code> (<code>UNION</code> = 중복 제거 · <code>UNION ALL</code> = 중복도 그대로)</li><li>11 · 12 · 14쪽 (60번 집합 · 10번 관계대수 · 06번 인사 · 차량)은 표가 그림이라 이번 정리에서는 답을 확인 못 했어요</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>8. 한 줄 정리</h2>
+<ul><li>🔥 기말 = 120점 → 30% · <b>SQL 작성 80점(8 × 10 · 과제2 · 자유과제1 · 2 · 중첩 3단계)</b> · <b>4장 조인 실행결과 10점</b> · <b>6장 = VIEW</b></li><li>🔥 5쪽 <code>B =SOME (SELECT D FROM S)</code> → <b>4</b> · 🔥 9쪽 <code>COUNT(*)</code> 7 · <code>COUNT(적립금)</code> 6 · <code>COUNT(DISTINCT 직업)</code> 5 · 뷰에 insert → <b>오류 · 0행</b> (고객이름 NOT NULL)</li><li><code>NOT EXISTS</code> → 총무 · 상관중첩질의 → 이수민 · 박영권 · 이성래 · ⚠️ 22쪽 코드는 안쪽 별칭 E 때문에 오류</li><li>5-17c 중첩 3단계 → 김연아 · 이승엽 · 이영애 · 5-17e NOT EXISTS → 송윤아 · 홍길동 · 이은진 · <code>=ANY</code> = <code>IN</code> · <code>NOT IN</code> = <code>&lt;&gt;ALL</code></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="데이터베이스관리-13주차.html">‹ 이전 · <b>13주차</b><br><small>🔥 조인 카디널리티 (R · S) · 🔥 하위질의 IN · ALL · SOME · ANY · 자체조인 · 🔥 기말 120점 구성</small></a><a class="next" href="데이터베이스관리-15주차-기말고사.html">다음 · <b>15주차 기말고사</b> ›<br><small>기말고사 시험문제 정리 (9 ~ 14주차 반영)</small></a></nav>
+
+    <p class="wk-src">노션 「데이터베이스관리 · 14주차」 페이지를 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202611260939"></script>
+</body>
+</html>
