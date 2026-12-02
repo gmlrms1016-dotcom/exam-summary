@@ -58,7 +58,7 @@
         + ".oq-tbl{border-collapse:collapse;width:auto;margin:0;font-size:13.5px;background:var(--card);}"
         + ".oq-tbl th,.oq-tbl td{border:1px solid var(--line);padding:5px 10px;text-align:center;white-space:nowrap;}"
         + ".oq-tbl th{background:#dcebe1;}"
-        + ".oq-tbl .oq-null{color:#646c69;font-style:italic;font-size:12px;}"
+        + ".oq-tbl .oq-null{color:#646c69;font-style:italic;font-size:.9em;}"
         + "#oq-score{font-weight:800;margin:6px 0 2px;}";
     css += "span.oq-nl{color:#646c69;font-size:12px;margin-left:2px;}"   // span 만 — 같은 이름의 ‘↵ 다음 줄’ 버튼 글자가 회색이 되지 않게 (2026-12-02)
         + ".oq-sp{background:rgba(217,83,79,.18);border-radius:3px;}"
