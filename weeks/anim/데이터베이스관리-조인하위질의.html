@@ -25,7 +25,7 @@
     h1{font-size:20px;margin:2px 0 4px;}
     .sub{margin:0 0 10px;color:var(--ink2);font-size:13.5px;line-height:1.55;}
     code{font-family:Consolas,"D2Coding",Menlo,monospace;}
-    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;}
+    .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px;}
     .tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 6px;font-size:14px;font-weight:800;cursor:pointer;line-height:1.3;}
     .tab small{display:block;font-weight:600;font-size:11.5px;color:var(--ink2);}
     .tab[aria-selected=true]{border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main);background:color-mix(in srgb,var(--main) 16%,var(--card));}
@@ -70,13 +70,14 @@
 <body>
 <div class="wrap" id="box">
     <h1>🗄️ 조인 · 하위질의 실험실</h1>
-    <p class="sub">버튼을 누르면 두 테이블의 행이 <b>어떻게 짝지어지는지</b> · 결과 행이 하나씩 쌓이는 모습 · <b>카디널리티(행 수) · 차수(열 수)</b>를 보여 줘요 — 11 · 12 · 13주차 수업 테이블과 SQL 그대로</p>
+    <p class="sub">버튼을 누르면 두 테이블의 행이 <b>어떻게 짝지어지는지</b> · 결과 행이 하나씩 쌓이는 모습 · <b>카디널리티(행 수) · 차수(열 수)</b>를 보여 줘요 — 11 ~ 14주차 수업 테이블과 SQL 그대로</p>
 
     <div class="tabs" role="tablist">
         <button type="button" class="tab" data-tab="ep">🔗 emp · project<small>12주차 Quiz 7 · 조인 6가지</small></button>
         <button type="button" class="tab" data-tab="rs">🔗 R · S<small>13주차 Quiz 1-1 · 카디널리티</small></button>
         <button type="button" class="tab" data-tab="un">➕ UNION<small>12주차 정회원 · 준회원</small></button>
         <button type="button" class="tab" data-tab="sq">🔍 하위질의<small>13주차 stu · pro · IN · ALL · ANY</small></button>
+        <button type="button" class="tab" data-tab="ex">🔥 EXISTS · 상관<small>14주차 department · employee</small></button>
     </div>
     <div class="btns" id="btns"></div>
     <div class="tools"><label><input type="checkbox" id="fast"> ⚡ 움직임 끄기</label><span id="hint"></span></div>
@@ -107,13 +108,16 @@
         "정회원": { cols: ["번호", "이름"], rows: [[1, "홍길동"], [2, "임꺽정"]] },
         "준회원": { cols: ["번호", "이름"], rows: [[1, "홍길동"], [3, "박찬호"], [4, "선동열"]] },
         stu: { cols: ["sno", "sname", "dept", "sage"], rows: [["s1", "유준호", "컴퓨터", 23], ["s2", "오정민", "컴퓨터", 34], ["s3", "이태현", "건축", 22], ["s4", "신현주", "건축", 21]] },
-        pro: { cols: ["pno", "pname", "dept", "page"], rows: [["p1", "이정무", "컴퓨터", 36], ["p2", "우태하", "컴퓨터", 32], ["p3", "이성민", "건축", 45]] }
+        pro: { cols: ["pno", "pname", "dept", "page"], rows: [["p1", "이정무", "컴퓨터", 36], ["p2", "우태하", "컴퓨터", 32], ["p3", "이성민", "건축", 45]] },
+        department: { cols: ["deptno", "deptname", "floor"], rows: [[1, "영업", 8], [2, "기획", 10], [3, "개발", 9], [4, "총무", 7]] },
+        employee: { cols: ["empno", "empname", "title", "manager", "salary", "dno"], rows: [[2106, "김창섭", "대리", 1003, 2500000, 2], [3426, "박영권", "과장", 4377, 3000000, 1], [3011, "이수민", "부장", 4377, 4000000, 3], [1003, "조민희", "과장", 4377, 3000000, 2], [3427, "최종철", "사원", 3011, 1500000, 3], [1365, "김상원", "사원", 3426, 1500000, 1], [4377, "이성래", "이사", null, 5000000, 2]] }
     };
     var TAB = {
         ep: { src: ["emp", "project"], hint: "pno 가 같은 행끼리 짝 · 신동엽은 pno 가 NULL · 104 다모여는 사원이 없음" },
         rs: { src: ["R", "S"], hint: "✍️ 시험출제 — 결과 릴레이션의 카디널리티(행 수)는?" },
         un: { src: ["정회원", "준회원"], hint: "✍️ “시험에는 합집합 하나만 출제” · 두 SELECT 의 열 개수 · 순서가 같아야 함" },
-        sq: { src: ["stu", "pro"], hint: "괄호 안(하위질의)을 먼저 실행 → 그 결과로 바깥 WHERE 를 걸러요" }
+        sq: { src: ["stu", "pro"], hint: "괄호 안(하위질의)을 먼저 실행 → 그 결과로 바깥 WHERE 를 걸러요" },
+        ex: { src: ["department", "employee"], hint: "🔥 NOT EXISTS · 상관중첩질의 = 바깥 행마다 괄호 안을 다시 실행 (✍️ 13주차 “30 · 31페이지 … 시험에 출제함”)" }
     };
     // ── 조인 (짝을 하나씩) ────────────────────────────────
     function J(l, r, on, type, pick) { return { l: l, r: r, on: on, type: type, pick: pick }; }
@@ -144,6 +148,14 @@
             { k: "q4", t: "3-4) > SOME (= ANY)", sql: "SELECT sno, sname, sage\nFROM stu\nWHERE sage > SOME (SELECT page FROM pro);" },
             { k: "q5", t: "3-5) = MAX", sql: "SELECT sname, sage\nFROM stu\nWHERE sage = (SELECT MAX(sage) FROM stu);" },
             { k: "q6", t: "3-6) 학과마다 최고령 (상관)", sql: "select sname, dept, sage\nfrom   stu S1\nwhere  sage IN (select MAX(sage)\n                from   stu S2\n                where  S1.dept = S2.dept);" }
+        ],
+        ex: [
+            { k: "e20", t: "20) = (박영권 직급)", sql: "SELECT empname, title\nFROM employee\nWHERE title = (SELECT title\n               FROM employee\n               WHERE empname = '박영권');" },
+            { k: "e21", t: "21) IN (영업 · 개발)", sql: "SELECT empname\nFROM employee\nWHERE dno IN (SELECT deptno\n              FROM department\n              WHERE deptname IN ('영업','개발'));" },
+            { k: "e21n", t: "21-02) NOT IN", sql: "SELECT empname\nFROM employee\nWHERE dno NOT IN (SELECT deptno\n                  FROM department\n                  WHERE deptname IN ('영업','개발'));" },
+            { k: "e24", t: "🔥 24) NOT EXISTS", sql: "select deptname\nfrom   department D\nwhere  NOT EXISTS (select *\n                   from   employee E\n                   where  D.deptno = E.dno);" },
+            { k: "e24x", t: "EXISTS (반대)", sql: "select deptname\nfrom   department D\nwhere  EXISTS (select *\n               from   employee E\n               where  D.deptno = E.dno);" },
+            { k: "e25", t: "🔥 25) 상관중첩 (부서 평균)", sql: "select empname, dno, salary\nfrom   employee E\nwhere  salary > (select AVG(salary)\n                 from   employee\n                 where  E.dno = employee.dno);" }
         ]
     };
     // 하위질의: inner(바깥 행) → 값 목록 · test(바깥 행, 목록) → [참/거짓, 설명]
@@ -153,6 +165,12 @@
         q3: { outer: "pro", used: function () { return true; }, innerFrom: "stu", inner: function () { return T.stu.rows.map(function (s) { return s[3]; }); }, test: function (p, L) { var ok = L.every(function (x) { return p[3] > x; }); return [ok, p[3] + " > ALL (" + L.join(", ") + ") → 가장 큰 " + Math.max.apply(null, L) + " 보다 커야 → " + (p[3] > Math.max.apply(null, L))]; }, pick: [0, 1, 3], w: "<b>ALL</b> = 괄호 안 <b>모두</b>보다 커야 → 가장 큰 34 보다 커야 참 → 이정무 36 · 이성민 45 (우태하 32 는 34 보다 작음)" },
         q4: { outer: "stu", used: function () { return true; }, innerFrom: "pro", inner: function () { return T.pro.rows.map(function (p) { return p[3]; }); }, test: function (s, L) { var ok = L.some(function (x) { return s[3] > x; }); return [ok, s[3] + " > SOME (" + L.join(", ") + ") → 가장 작은 " + Math.min.apply(null, L) + " 보다 크면 → " + ok]; }, pick: [0, 1, 3], w: "<b>SOME = ANY</b> = 괄호 안 <b>하나라도</b>보다 크면 참 → 가장 작은 32 보다 크면 → 오정민 34 (✍️ “위랑 아래랑 같음” — ANY 로 써도 같음)" },
         q5: { outer: "stu", used: function () { return true; }, innerFrom: "stu", inner: function () { return [Math.max.apply(null, T.stu.rows.map(function (s) { return s[3]; }))]; }, test: function (s, L) { return [s[3] === L[0], s[3] + " = " + L[0]]; }, pick: [1, 3], w: "괄호 안 <b>MAX(sage) → 34</b> (1행이라 <code>=</code>) → sage 가 34 인 학생 → 오정민" },
+        e20: { outer: "employee", innerFrom: "employee", used: function (e) { return e[1] === "박영권"; }, inner: function () { return T.employee.rows.filter(function (e) { return e[1] === "박영권"; }).map(function (e) { return e[2]; }); }, test: function (e, L) { return [e[2] === L[0], e[1] + " · '" + e[2] + "' = '" + L[0] + "'"]; }, pick: [1, 2], w: "① 괄호 안 먼저 — 박영권의 title → <b>'과장'</b> (1행이라 <code>=</code>) ② 직급이 과장인 사원 → 박영권 · 조민희" },
+        e21: { outer: "employee", innerFrom: "department", used: function (d) { return d[1] === "영업" || d[1] === "개발"; }, inner: function () { return T.department.rows.filter(function (d) { return d[1] === "영업" || d[1] === "개발"; }).map(function (d) { return d[0]; }); }, test: function (e, L) { return [L.indexOf(e[5]) >= 0, e[1] + " · dno " + e[5] + " IN (" + L.join(", ") + ")"]; }, pick: [1], w: "① 괄호 안 — 영업 · 개발의 deptno → <b>1 · 3</b> (2행이라 <code>IN</code>) ② dno 가 1 이나 3 인 사원 → 박영권 · 이수민 · 최종철 · 김상원" },
+        e21n: { outer: "employee", innerFrom: "department", used: function (d) { return d[1] === "영업" || d[1] === "개발"; }, inner: function () { return T.department.rows.filter(function (d) { return d[1] === "영업" || d[1] === "개발"; }).map(function (d) { return d[0]; }); }, test: function (e, L) { return [L.indexOf(e[5]) < 0, e[1] + " · dno " + e[5] + " NOT IN (" + L.join(", ") + ")"]; }, pick: [1], w: "<code>NOT IN</code> = 괄호 안 값 <b>어느 것과도 같지 않으면</b> 참 (= <code>&lt;&gt;ALL</code>) → dno 가 2 인 김창섭 · 조민희 · 이성래" },
+        e24: { outer: "department", innerFrom: "employee", corr: true, inner: function (d) { return T.employee.rows.filter(function (e) { return e[5] === d[0]; }).map(function (e) { return e[1]; }); }, rel: function (d, e) { return e[5] === d[0]; }, msg: function (d) { return "부서 D = " + d[1] + "(deptno " + d[0] + ") 로 괄호 안을 다시 실행 · E.dno = " + d[0] + " 인 사원"; }, test: function (d, L) { return [L.length === 0, d[1] + " 의 사원 " + L.length + "명 → NOT EXISTS = " + (L.length ? "있으니까 거짓" : "없으니까 참")]; }, pick: [1], w: "부서마다 괄호 안을 다시 실행 — 영업 · 기획 · 개발은 사원이 <b>있음 → 거짓</b> · 총무는 <b>0명 → 참</b> → 결과 <b>총무</b> 1행" },
+        e24x: { outer: "department", innerFrom: "employee", corr: true, inner: function (d) { return T.employee.rows.filter(function (e) { return e[5] === d[0]; }).map(function (e) { return e[1]; }); }, rel: function (d, e) { return e[5] === d[0]; }, msg: function (d) { return "부서 D = " + d[1] + "(deptno " + d[0] + ") 로 괄호 안을 다시 실행 · E.dno = " + d[0] + " 인 사원"; }, test: function (d, L) { return [L.length > 0, d[1] + " 의 사원 " + L.length + "명 → EXISTS = " + (L.length ? "있으니까 참" : "없으니까 거짓")]; }, pick: [1], w: "<code>EXISTS</code> = 괄호 안 결과가 <b>한 행이라도 있으면</b> 참 (✍️ “존재하면 참, 아니면 거짓”) → 사원이 있는 영업 · 기획 · 개발 · NOT EXISTS 와 정반대" },
+        e25: { outer: "employee", innerFrom: "employee", corr: true, inner: function (e) { var a = T.employee.rows.filter(function (x) { return x[5] === e[5]; }).map(function (x) { return x[4]; }); return [a.reduce(function (t, v) { return t + v; }, 0) / a.length]; }, rel: function (e, x) { return x[5] === e[5]; }, msg: function (e) { return "사원 E = " + e[1] + "(dno " + e[5] + ") 와 같은 부서 사원들의 AVG(salary)"; }, test: function (e, L) { return [e[4] > L[0], e[1] + " " + e[4] + " > 부서 평균 " + L[0]]; }, pick: [1, 5, 4], w: "괄호 안이 바깥 <b>E.dno</b> 를 써서 <b>사원마다 다시</b> 실행 = <b>상관중첩질의</b> · 부서 평균 1부 2250000 · 2부 3500000 · 3부 2750000 → 박영권 · 이수민 · 이성래 · ⚠️ 강의자료 22쪽처럼 안쪽에도 별칭 E 를 붙이면 ERROR 1054" },
         q6: { outer: "stu", corr: true, innerFrom: "stu", inner: function (s) { return [Math.max.apply(null, T.stu.rows.filter(function (x) { return x[2] === s[2]; }).map(function (x) { return x[3]; }))]; }, test: function (s, L) { return [L.indexOf(s[3]) >= 0, s[1] + "(" + s[2] + ") → 같은 학과 MAX = " + L[0] + " → " + s[3] + " IN (" + L[0] + ")"]; }, pick: [1, 2, 3], w: "괄호 안이 바깥 <b>S1.dept</b> 를 써서 <b>바깥 행마다 다시</b> 실행 = <b>상관 중첩 질의</b> → 컴퓨터 34 · 건축 22 → 오정민 · 이태현" }
     };
 
@@ -225,8 +243,8 @@
         return out;
     }
     async function runSub(q) {
-        var s = SQ[q.k], O = T[s.outer], out = [], cols = s.pick.map(function (i) { return O.cols[i]; }), dt = 420;
-        var innerT = s.innerFrom || (s.outer === "stu" ? "pro" : "stu"), side = TAB.sq.src.indexOf(innerT), oside = TAB.sq.src.indexOf(s.outer);
+        var s = SQ[q.k], O = T[s.outer], out = [], cols = s.pick.map(function (i) { return O.cols[i]; }), dt = 420, src = TAB[tab].src;
+        var innerT = s.innerFrom || (s.outer === "stu" ? "pro" : "stu"), side = src.indexOf(innerT), oside = src.indexOf(s.outer), IR = T[innerT].rows;
         drawRes(cols, []);
         var L = null;
         if (!s.corr) {
@@ -238,10 +256,11 @@
         }
         for (var i = 0; i < O.rows.length; i++) {
             var row = O.rows[i];
-            if (s.corr) { L = s.inner(row); $("inner").hidden = false; $("inner").innerHTML = "① 이 행의 학과(" + esc(row[2]) + ")로 괄호 안을 다시 실행 → " + L.map(function (x) { return '<span class="v">' + esc(x) + "</span>"; }).join(""); }
-            var r = s.test(row, L), c2 = [[], []];
-            c2[oside] = mk(O.rows.length, function (k) { return k === i ? (r[0] ? "hit" : "miss") : ""; });
-            if (s.corr) c2[side === oside ? 1 - oside : side] = [];
+            if (s.corr) { L = s.inner(row); $("inner").hidden = false; $("inner").innerHTML = "① " + (s.msg ? esc(s.msg(row)) : "이 행의 학과(" + esc(row[2]) + ")로 괄호 안을 다시 실행") + " → " + (L.length ? L.map(function (x) { return '<span class="v">' + esc(x) + "</span>"; }).join("") : '<span class="v">0행 (없음)</span>'); }
+            var r = s.test(row, L), c2 = [[], []], base = [];
+            if (s.corr && s.rel) { c2[side] = mk(IR.length, function (k) { return s.rel(row, IR[k]) ? "used" : ""; }); if (side === oside) base = c2[side]; }
+            c2[oside] = mk(O.rows.length, function (k) { return k === i ? (r[0] ? "hit" : "miss") : (base[k] || ""); });
+            if (s.corr && !s.rel) c2[side === oside ? 1 - oside : side] = [];
             drawSrc(c2);
             $("why").innerHTML = "② " + esc(r[1]) + " → <b>" + (r[0] ? "참 · 결과에 넣음" : "거짓 · 뺌") + "</b>";
             if (r[0]) { out.push(s.pick.map(function (k) { return row[k]; })); drawRes(cols, out, mk(out.length, function (k) { return k === out.length - 1 ? "new" : ""; })); }
@@ -280,7 +299,7 @@
     function tell() { try { if (parent !== window) parent.postMessage({ wkAnimH: Math.ceil(box.getBoundingClientRect().height) + 4 }, "*"); } catch (e) { } }
     if (window.ResizeObserver) new ResizeObserver(tell).observe(box);
     window.addEventListener("load", tell);
-    var q0 = /[?&]tab=(ep|rs|un|sq)\b/.exec(location.search), h0 = /^#(ep|rs|un|sq)$/.exec(location.hash);
+    var q0 = /[?&]tab=(ep|rs|un|sq|ex)\b/.exec(location.search), h0 = /^#(ep|rs|un|sq|ex)$/.exec(location.hash);
     setTab(h0 ? h0[1] : q0 ? q0[1] : "ep");
 })();
 </script>
