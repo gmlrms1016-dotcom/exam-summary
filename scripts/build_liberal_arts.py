@@ -6,8 +6,10 @@
 바뀌는 것은 '과목 선택 내용물'뿐이다.
 - 제목 · 설명: 전공 → 교양
 - 공용 파일 경로: theme.js · schedule.js · haksa.json → ../ (한 폴더 아래라서)
-- 1학년 1학기: 버튼만 남기고 잠금 (1학기 화면 · 과목 허브는 만들지 않음)
-- 1학년 2학기: 중간·기말 과목 카드를 교양 과목으로 교체, 시험 시각·기말 잠금 기준도 교양 과목으로
+- 1학년 1학기: 버튼만 남기고 잠금 (1학기 화면은 만들지 않음)
+- 1학년 2학기: 과목 카드(한 벌 · data-mid · data-final)를 교양 과목으로 교체
+  → 제목 '2학기 중간고사 ↔ 기말고사' · 카운트다운은 전공과 같은 JS 가 학사일정 + 교양 카드로 자동 (2026-12-03)
+- 오답노트 링크(전공 2학기 화면 아래)는 빼기 — 교양 폴더에는 오답노트.html 이 없음
 - 전공 사이트에는 교양으로 가는 링크를 만들지 않는다 (즐겨찾기로만 들어옴)
 - (숨김) 첫 화면 카운트다운 카드를 일→시간→분→초 순서로 누르면 전공 ↔ 교양 이동 — 교양 쪽 목적지는 "../"
 """
@@ -55,15 +57,15 @@ def sub(text, old, new, count=1):
     return text.replace(old, new)
 
 
-def cards(kind):
+def cards():
     out = []
     for s in SUBJECTS:
         out.append(
-            '            <a class="subject" data-file="%s" data-exam="%s" href="%s">\n'
+            '            <a class="subject" data-file="%s" data-mid="%s" data-final="%s" href="%s">\n'
             '                <span class="subj-ic">%s</span>\n'
             '                <span class="subj-body"><span class="subj-name">%s</span><span class="subj-desc">%s</span></span>\n'
             '                <span class="subj-state"></span>\n'
-            '            </a>' % (s["file"], s[kind], s["file"], s["icon"], s["name"], s["desc"]))
+            '            </a>' % (s["file"], s["mid"], s["final"], s["file"], s["icon"], s["name"], s["desc"]))
     return "\n".join(out)
 
 
@@ -91,34 +93,32 @@ def main():
     m = re.search(r'            <button class="bigbtn" type="button" data-go="sem1">\n(.*?)\n            </button>\n', s, re.S)
     assert m, "홈의 1학년 1학기 버튼을 못 찾음"
     icon = re.search(r'(<span class="bb-ic[^"]*">.*?</svg></span>)', m.group(1), re.S).group(1)
-    locked = ('            <button class="bigbtn soon" type="button" disabled aria-disabled="true" title="교양 1학기는 정리하지 않아요">\n'
+    term1 = re.search(r'<section class="screen" id="sem1" data-term="([^"]+)"', s).group(1)   # 첫 화면 배치(학사일정 위 · 밑)용 학기
+    locked = ('            <button class="bigbtn soon" type="button" disabled aria-disabled="true" data-term="%s" title="교양 1학기는 정리하지 않아요">\n'
               '                %s\n'
               '                <span class="bb-body"><span class="bb-t">1학년 1학기 <span class="tag-done">잠김</span></span></span>\n'
-              '            </button>\n' % icon)
+              '            </button>\n' % (term1, icon))
     s = s[:m.start()] + locked + s[m.end():]
     a = s.index("    <!-- ════════ 1학년 1학기 ════════ -->")
     b = s.index("    <!-- ════════ 1학년 2학기 ════════ -->")
     s = s[:a] + s[b:]
     assert 'id="sem1"' not in s and 'id="sem1-final"' not in s
 
-    # ④ 1학년 2학기: 시험 버튼 시각 · 기말 잠금 기준 · 과목 카드
-    s = sub(s, 'data-go="sem2-mid" data-exam-target="2026-10-19T14:00:00"', 'data-go="sem2-mid" data-exam-target="%s"' % first_mid)
-    s = sub(s, 'data-go="sem2-final" data-exam-target="2026-12-07T14:00:00"', 'data-go="sem2-final" data-exam-target="%s"' % first_final)
-    s = re.sub(r'data-unlock-after="[^"]*"', 'data-unlock-after="%s"' % ",".join(x["file"] for x in SUBJECTS), s)
-    for kind, list_id in (("mid", "sem2-mid-list"), ("final", "sem2-final-list")):
-        pat = re.compile(r'(<div class="subjects" id="%s">\n)(.*?)(\n        </div>)' % list_id, re.S)
-        assert pat.search(s), list_id
-        s = pat.sub(lambda mm: mm.group(1) + cards(kind) + mm.group(3), s, count=1)
+    # ④ 1학년 2학기: 과목 카드 한 벌(data-mid · data-final)을 교양 과목으로 + 오답노트 링크 빼기
+    pat = re.compile(r'(<div class="subjects" id="sem2-list">\n)(.*?)(\n        </div>)', re.S)
+    assert len(pat.findall(s)) == 1, "sem2-list"
+    s = pat.sub(lambda mm: mm.group(1) + cards() + mm.group(3), s, count=1)
+    wn = re.compile(r'\n        <a class="wn-entry" href="오답노트\.html".*?\n        </a>', re.S)
+    assert len(wn.findall(s)) == 1, "오답노트 링크"
+    s = wn.sub("", s, count=1)
 
     # ⑤ (숨김) 카운트다운 일→시간→분→초 이스터에그: 교양에서는 전공 첫 화면으로
     s = sub(s, 'var SWITCH_TO = "liberal-arts-courses/";', 'var SWITCH_TO = "../";')
 
-    # ⑥ 2학기 중간 · 기말 카운트다운 기준 시각
-    s = re.sub(r'(mid:\s*")[^"]*(")', lambda mm: mm.group(1) + first_mid + mm.group(2), s, count=1)
-    s = re.sub(r'(final:\s*")[^"]*(")', lambda mm: mm.group(1) + first_final + mm.group(2), s, count=1)
-
-    for word in ("프로그래밍언어실습.html", "운영체제실습.html", "데이터베이스관리.html", "자바프로그래밍.html"):
-        assert word not in s.split("<script>")[0] or word in s.split("과목 추가법")[1][:2000], word
+    # 전공 과목 · 오답노트가 화면(주석 빼고)에 남지 않았는지
+    body = re.sub(r"<!--.*?-->", "", s.split("<script>")[0], flags=re.S)
+    for word in ("프로그래밍언어실습.html", "운영체제실습.html", "웹프로그래밍.html", "데이터베이스관리.html", "자바프로그래밍.html", "오답노트.html"):
+        assert word not in body, word
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w", encoding="utf-8").write(s)
     print("교양 첫 화면 생성: liberal-arts-courses/index.html · 중간 %s · 기말 %s" % (first_mid, first_final))
