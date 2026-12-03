@@ -105,6 +105,24 @@
     (document.head || root).appendChild(pre);
     if (theme === "dark") root.classList.add("theme-pending");
 
+    // ---- 꼬리말(© 줄) = 첫 화면 맨 밑(응원 메시지 밑) .foot 과 똑같이 (2026-12-03 사용자: 과목 페이지 꼬리말이 카드로 과하게 감싸져 있음) ----
+    //  과목 · 주차 · 그림 · 실제시험 페이지의 <footer class="page-head"><p>COPYRIGHT …</p></footer> 를 카드 없이
+    //  글씨체 · 크기 · 굵기 · 줄 간격 · 색 · 위 간격 = index.html .foot 값 그대로 (라이트 #5e6b62 · 다크 #8e8e8e = 첫 화면 --ink-2)
+    var foot = document.createElement("style");
+    foot.id = "site-foot-css";
+    foot.setAttribute("data-theme-skip", "");
+    foot.textContent =
+        'footer.page-head{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:26px 0 24px!important;text-align:center!important}' +
+        'footer.page-head::before,footer.page-head::after{content:none!important}' +
+        'footer.page-head p{margin:0!important;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif!important;' +
+        'font-size:12px!important;font-weight:400!important;line-height:1.6!important;letter-spacing:normal!important;text-transform:none!important;color:#5e6b62!important;opacity:1!important}' +
+        'html[data-theme="dark"] footer.page-head p{color:#8e8e8e!important}' +
+        // 필기 막대(ink.js · 아래에 떠 있는 유리 막대 = 화면 아래 127px)가 켜져 있으면 맨 밑 © 줄이 막대에 가려짐 → 그때만 밑 여백을 더 (폰 · 막대 끔 · 최소화 · 위에 붙임은 그대로)
+        'html:not(.ink-min):not(.ink-mkoff):has(.ink-dock.d-bottom) footer.page-head{margin-bottom:140px!important}' +
+        // 폰처럼 좁은 화면 = © 줄이 거의 가로 꽉 참 → 오른쪽 아래 ↑(맨 위로) · '틀린 문제 복사' 버튼(화면 아래 121px 까지)에 가리지 않게 밑 여백을 더
+        '@media (max-width:640px){footer.page-head{margin-bottom:110px!important}}';
+    (document.head || root).appendChild(foot);
+
     // ---- motion.js 가 준비될 때까지 본문을 잠깐 투명하게 (카드가 한 번 보였다가 다시 떠오르는 깜빡임 방지) ----
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (selfSrc && !calm) {
@@ -677,6 +695,15 @@
     }
 
     function start() {
+        // © 줄 글씨체 = 첫 화면과 같은 Pretendard — 첫 화면만 jsDelivr 에서 불러오고 과목 · 주차 · 실제시험 페이지는 안 불러옴
+        //  → 꼬리말이 있는 페이지에만 첫 화면과 똑같은 주소로 (첫 화면에서 넘어오면 이미 받아 둔 글꼴을 그대로 씀)
+        if (document.querySelector("footer.page-head") && !document.querySelector('link[href*="pretendard"]')) {
+            var pf = document.createElement("link");
+            pf.rel = "stylesheet";
+            pf.href = "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css";
+            pf.setAttribute("data-theme-skip", "");
+            document.head.appendChild(pf);
+        }
         try { markExamWords(); } catch (e) { }
         window.addEventListener("load", function () { setTimeout(function () { try { markExamWords(); } catch (e) { } }, 800); });   // 뒤늦게 그려지는 글(일정 · 첫 화면)도 한 번 더
         var st = document.createElement("style");
