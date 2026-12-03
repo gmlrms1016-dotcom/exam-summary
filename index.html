@@ -3,7 +3,8 @@
 <!--   #home  개강 카운트다운 + 학기 버튼(1학년만 노출, 2~4학년은 hidden)   -->
 <!--   #sem1 ~ #sem8  학기 버튼 → 바로 과목 카드 (중간/기말 버튼 단계 없음) -->
 <!--   · 제목 'N학기 중간고사 ↔ 기말고사' + 카운트다운 = 학사일정대로 자동  -->
-<!--   · 2~4학년 학기 버튼은 home 에서 hidden — 때가 되면 hidden 만 지우면 됨-->
+<!--     (기말까지 끝나면 제목 'N학기' · 밑 줄 '수고했어요!' 만)            -->
+<!--   · 학기 버튼 위치 · 잠금(개강 전)은 JS(placeSemBtns)가 학년 따라 자동 -->
 <!--   · SCREENS 는 .screen 을 자동 수집 → 화면 추가해도 JS 수정 불필요      -->
 <!--  시험 일정/완료 판정은 schedule.js(EXAM_SCHEDULE) 공유                  -->
 <!--  ▸ .subjects 안에 .subject[data-file][data-mid][data-final] 카드만 넣으면 -->
@@ -403,6 +404,7 @@
     <!-- ════════ 학기 화면 — 학기 버튼을 누르면 바로 과목 카드 (2026-12-03 사용자) ════════
          · 학기마다 화면 하나: <section class="screen" id="semN" data-term="학년도-학기"> (중간/기말 버튼 단계 없음)
          · 제목 'N학기 중간고사' ↔ 'N학기 기말고사' 와 바로 아래 카운트다운 줄은 JS 가 자동
+           (기말고사까지 끝나면 제목 'N학기' 만 · 밑 줄 '수고했어요!' 만 — '기말고사' · '끝 ·' 글자 없이 · 2026-12-03 사용자)
            (학사일정 haksa.json 의 그 학기 중간고사 · 기말고사 줄 + 과목 카드의 내 시험 시각)
            → 내 중간고사가 모두 끝나면(마지막 시험 시작 +1시간 · 카드가 없으면 학사일정 중간고사 마지막 날) 기말고사로 바뀜
          · 과목 카드는 한 벌: data-mid = 중간고사 시작 · data-final = 기말고사 시작 → JS 가 지금 시험 시각을 data-exam 으로 넣음
@@ -801,9 +803,10 @@
         document.querySelectorAll(".screen[data-term]").forEach(function (sec) {
             var now = nowMs(), mid = termPeriod(sec, "mid"), fin = termPeriod(sec, "final");
             var kind = (mid ? now < mid.end : !fin) ? "mid" : "final", p = kind === "mid" ? mid : fin, word = TERM[kind];
+            var over = kind === "final" && p && now >= p.end;   // 기말고사까지 끝난 학기 → 제목 'N학기' · 밑 줄 '수고했어요!' 만 ('기말고사' · '끝 ·' 글자 없이 · 2026-12-03 사용자)
             var h1 = sec.querySelector("[data-term-title]");
-            if (h1 && h1.textContent !== h1.dataset.termTitle + " " + word)   // 시험 글자는 theme.js 처럼 빨갛게(.exam-word) 유지
-                h1.innerHTML = esc(h1.dataset.termTitle) + ' <span class="exam-word">' + word + "</span>";
+            if (h1 && h1.textContent !== (over ? h1.dataset.termTitle : h1.dataset.termTitle + " " + word))   // 시험 글자는 theme.js 처럼 빨갛게(.exam-word) 유지
+                h1.innerHTML = esc(h1.dataset.termTitle) + (over ? "" : ' <span class="exam-word">' + word + "</span>");
             sec.querySelectorAll(".subject").forEach(function (a) {    // 카드 → 이번 시험 시각(data-exam) · 설명 맨 앞 '월 14:00' 도 그 시각으로
                 var iso = a.getAttribute("data-" + kind) || "";
                 if (a.dataset.exam === iso) return;
@@ -816,7 +819,7 @@
             sub.hidden = !p;                          // 날짜를 모르는 학기(학사일정 · 카드 모두 없음)는 줄을 숨김
             if (!p) return;
             var diff = p.start - now;
-            var html = '<span class="t-cd">' + (diff > 0 ? word + "까지 " + chip(diff) : now < p.end ? word + " 기간 · 화이팅!" : word + " 끝 · 수고했어요!") + "</span>" +
+            var html = '<span class="t-cd">' + (diff > 0 ? word + "까지 " + chip(diff) : now < p.end ? word + " 기간 · 화이팅!" : "수고했어요!") + "</span>" +
                        '<span class="t-date">' + IC.cal + p.src + " " + esc(p.label) + "</span>";
             if (sub._html !== html) { sub._html = html; sub.innerHTML = html; }
         });
