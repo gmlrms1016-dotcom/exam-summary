@@ -128,7 +128,7 @@
         .backbtn:hover { color:var(--main-d); }
         .head h1 { font-size:24px; font-weight:800; letter-spacing:-.2px; }
         .head .sub { font-size:13.5px; color:var(--ink-2); margin-top:4px; font-variant-numeric:tabular-nums; }
-        /* 학기 화면 제목 아래: '기말고사까지 D-3 · 07:59:30' + 학사일정 날짜 (JS · tickTerms) */
+        /* 학기 화면 제목 아래: '기말고사까지 D-3 · 07:59:30' + '📅 시험기간 : 12.07 (월) ~ 12.11 (금)' (JS · tickTerms) */
         .head .sub .t-cd { display:block; font-weight:700; }
         .head .sub .t-date { display:flex; align-items:center; gap:5px; margin-top:2px; font-size:12.5px; }
         .head .sub .t-date svg { width:14px; height:14px; flex:none; }
@@ -770,7 +770,7 @@
          (끝 = 내 마지막 중간 시험 시작 + 1시간 · 카드가 없는 학기는 학사일정 중간고사 마지막 날 자정)
        · 시험 기간은 학사일정(시험 주간 월~금)이 아니라 내 시간표 기준 (2026-10-23 사용자: 운영체제 목 14:00 → 15:00 에 끝 · 금요일 공강)
          → 카운트다운은 내 첫 시험 시작까지 · 카드가 없는 학기만 학사일정 시험 첫날 0시까지
-       · 날짜 줄은 학사일정 그대로 (haksa.json 에 그 학기가 없으면 '내 시험' 첫날 ~ 마지막 날)
+       · 날짜 줄 = '📅 시험기간 : 12.07 (월) ~ 12.11 (금)' (2026-12-03 사용자) — 날짜는 학사일정 그대로 (haksa.json 에 그 학기가 없으면 내 시험 첫날 ~ 마지막 날)
        · 교양 첫 화면은 교양 과목 카드로 따로 계산 (build_liberal_arts.py) */
     var HAKSA = [];                                   // haksa.json 의 events — 아래 학사일정 목록 스크립트도 같은 응답을 씀(window.haksaReady)
     window.haksaReady = fetch("haksa.json", { cache: "no-cache" })
@@ -789,15 +789,15 @@
         }
         return null;
     }
-    function termPeriod(sec, kind) {                  // { start, end, label, src } — 그 학기의 그 시험 · 모르면 null
+    function termPeriod(sec, kind) {                  // { start, end, label } — 그 학기의 그 시험 · 모르면 null
         var h = haksaExam(sec.dataset.term, TERM[kind]);
         var t = [].map.call(sec.querySelectorAll(".subject[data-" + kind + "]"), function (a) { return new Date(a.getAttribute("data-" + kind)).getTime(); })
                   .filter(function (x) { return !isNaN(x); });
         if (t.length) {
             var s = Math.min.apply(null, t), e = Math.max.apply(null, t);
-            return { start: s, end: e + GRACE, label: h ? h.label : (md(s) === md(e) ? md(s) : md(s) + " ~ " + md(e)), src: h ? "학사일정" : "내 시험" };
+            return { start: s, end: e + GRACE, label: h ? h.label : (md(s) === md(e) ? md(s) : md(s) + " ~ " + md(e)) };
         }
-        return h ? { start: new Date(h.start + "T00:00:00").getTime(), end: new Date(h.end + "T00:00:00").getTime() + DAY, label: h.label, src: "학사일정" } : null;
+        return h ? { start: new Date(h.start + "T00:00:00").getTime(), end: new Date(h.end + "T00:00:00").getTime() + DAY, label: h.label } : null;
     }
     function tickTerms() {
         document.querySelectorAll(".screen[data-term]").forEach(function (sec) {
@@ -820,7 +820,7 @@
             if (!p) return;
             var diff = p.start - now;
             var html = '<span class="t-cd">' + (diff > 0 ? word + "까지 " + chip(diff) : now < p.end ? word + " 기간 · 화이팅!" : "수고했어요!") + "</span>" +
-                       '<span class="t-date">' + IC.cal + p.src + " " + esc(p.label) + "</span>";
+                       '<span class="t-date" data-no-examred>' + IC.cal + "시험기간 : " + esc(p.label) + "</span>";   // 📅 시험기간 : 12.07 (월) ~ 12.11 (금) (2026-12-03 사용자) · 날짜 줄이라 theme.js 빨간 글자 X (예전 '학사일정' 처럼 회색 · 상태마다 같게)
             if (sub._html !== html) { sub._html = html; sub.innerHTML = html; }
         });
     }
