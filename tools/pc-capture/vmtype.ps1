@@ -28,6 +28,11 @@
     VMware 가 맨 앞에서 밀려나면 한 번 다시 앞으로 가져와 확인된 뒤에만 이어서 침 (2026-11-26: 크롬 · Claude 창이 앞으로 와서 자주 멈췄음)
   ⚠️ 화면의 프롬프트를 읽지 못함 → 보내기 전에 vmcapture.ps1 -TextOnly 로 찍어 열어 보고 root 프롬프트(#)인지 확인 · su 가 실패했으면 멈추기
      (2026-11-12: rocky 상태에 dnf 를 보내 오류 · su 실패 뒤에도 다음 명령을 보냄) · 오래 걸리는 명령은 찍은 그림에서 끝났는지(Complete! 등) 확인
+  ⚠️ 2026-12-03 학교 PC (운영체제실습 14주차 실기) 에서 막힌 것:
+     · VM 안에 Firefox 가 떠 있으면 글자가 Firefox 찾기 칸으로 들어감 → Firefox 를 닫고 터미널을 VM 안 맨 앞에 둔 뒤 치기
+     · 몇 번은 키가 VMware 자체로 들어가 VM 설정 창 · 새 VM 마법사가 뜨거나 해상도가 작아짐(View → Fit Guest Now 로 복구) · 명령 앞에 = 가 붙기도 함
+       → 원인은 확인 못 함 · 찍은 그림을 명령마다 꼭 열어 보고 이상하면 멈추기
+     · VMware 창이 작으면 글자만 자르기가 VMware 라이브러리 패널을 찍음 → 이제 시작할 때 VMware 창을 최대화함 (-KeepWindow 면 안 함) · VM 안 터미널도 최대화해 두기
     -KeepWindow  글자 부분만 자르지 않고 창 통째로 (제목 줄 그대로 · 보통 안 씀) · -PageCm 17 = 워드 본문 폭(cm) = word width 의 최대값
   출력은 영어 (Claude Code 가 읽을 때 한글이 깨지지 않게): SAVED: 경로 | 가로 x 세로 px | text only … | word width …cm | cmd: … · 문제가 있으면 ERROR: …
   word width = 글자 줄 간격(보통 16px)이 워드에서 0.42cm(본문 글자쯤)가 되는 폭 · 본문 폭보다 넓은 출력만 본문 폭 → 그림마다 글자 크기가 비슷하게
@@ -411,6 +416,10 @@ function Stop-IfNotFront($what) {                 # 맨 앞이 그 VMware 창이
 
 # 4) 앞으로 가져오기 → Ctrl+G 로 입력을 VM 에
 if ([VmType]::IsIconic($hWnd)) { [void][VmType]::ShowWindow($hWnd, 9); Start-Sleep -Milliseconds 600 }
+if (-not $KeepWindow) {                            # 글자만 자르기는 VMware 창이 최대화돼 있어야 라이브러리 패널을 안 찍음 (2026-12-03 학교 PC)
+    [void][VmType]::ShowWindow($hWnd, 3); Start-Sleep -Milliseconds 800
+    Write-Output "NOTE: maximized the VMware window (text-only crop needs it)"
+}
 [VmType]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero); [VmType]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)
 [void][VmType]::SetForegroundWindow($hWnd)
 Start-Sleep -Milliseconds 500
