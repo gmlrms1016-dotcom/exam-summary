@@ -1,6 +1,6 @@
 # exam-summary — Claude 작업 안내 (클라우드 세션 · 로컬 공통)
 
-동양미래대학교 컴퓨터공학과 1학년 윤희근의 시험 공부 사이트. 빌드 없는 정적 사이트이고 `main` 에 push(또는 PR merge)하면 GitHub Pages 로 자동 배포된다 → https://gmlrms1016-dotcom.github.io/exam-summary/
+동양미래대학교 컴퓨터공학과 1학년 윤희근(영문 `Yoon Hee Geun` — 저작권 줄은 `HEEGEUN YOON` · `Yun Hui-geun` 같은 로마자 표기법 철자 X)의 시험 공부 사이트. 빌드 없는 정적 사이트이고 `main` 에 push(또는 PR merge)하면 GitHub Pages 로 자동 배포된다 → https://gmlrms1016-dotcom.github.io/exam-summary/
 자세한 규칙은 `README.md` — 작업 전에 관련 절을 먼저 읽는다 (디자인 시스템 · 컴포넌트 레퍼런스 · "이번 주차 정리해줘" 기본 작업 · SQL 코딩테스트 · 과목 로고).
 
 ## 말투

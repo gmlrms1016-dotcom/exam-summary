@@ -22,7 +22,7 @@
     powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\tools\vmcapture.ps1" -Out "C:\경로\과제1.png"
     -Title "Server(B)"   제목에 VMware 와 이 글자가 있는 창 (지금 열린 VM 탭 이름이 제목에 나옴)
     -Process code        VMware 말고 다른 프로그램의 창 (프로세스 이름: code · cmd · WindowsTerminal · notepad …)
-    -Window yunhuigeun   VMware 말고 제목에 이 글자가 있는 아무 창
+    -Window Telnet       VMware 말고 제목에 이 글자가 있는 아무 창 (예: Telnet · "Windows PowerShell" — 학교 PC 는 창 제목을 바꾸지 않으므로 원래 제목 글자로)
     -Method Auto         기본 — VMware 창 · MySQL Workbench = Screen (앞으로 가져와 화면에서 복사 · 맨 앞이 안 되면 ERROR) · 그 밖의 -Process / -Window 창 = PrintWindow (가려져도 깨끗)
     -Method PrintWindow  VMware 도 PrintWindow 로 (뒤에 있으면 예전 화면이 찍힐 수 있음) · -Method Screen = 그 밖의 창도 화면 복사
     -Client              창 테두리 · 제목 줄을 빼고 안쪽만 (규칙상 보통 안 씀 — 제목 줄은 살림)

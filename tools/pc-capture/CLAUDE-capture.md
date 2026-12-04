@@ -2,7 +2,7 @@
 ## 📸 화면 캡처 규칙 — 항상 지킴 (사용자가 따로 말하지 않아도)
 - 캡처는 새 코드를 짜지 말고 이 스크립트로 찍는다:
   `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.claude\tools\vmcapture.ps1" -Out "<저장할 경로>.png"`
-  - VM 탭을 고를 때 `-Title "Server(B)"` · VMware 말고 다른 창은 `-Process code`(프로세스 이름) · `-Window yunhuigeun`(제목 글자)
+  - VM 탭을 고를 때 `-Title "Server(B)"` · VMware 말고 다른 창은 `-Process code`(프로세스 이름) · `-Window "Telnet"`(제목 글자 · 학교 PC 는 원래 제목 그대로라 원래 제목 글자로)
   - **VMware 창은 앞으로 가져와 화면에서 복사(Screen)가 기본** (2026-11-12 학교 PC: VMware 가 뒤에 있을 때 PrintWindow 가 몇 분 전 콘솔을 찍어 오류 화면이 과제 캡처로 저장될 뻔함) · 그 밖의 창(`-Process` · `-Window` — 텔넷 · 원격 데스크톱 · VS Code …)은 PrintWindow — 창이 스스로 그리게 해서 다른 창에 가려져 있어도 깨끗 · **찍은 뒤 꼭 그림을 열어 지금 화면인지 확인**
   - **MySQL Workbench 도 Screen 이 기본** (`-Process MySQLWorkbench` — 2026-11-18 학교 PC: 화면 배율 125% 에서 PrintWindow 로 찍으면 그림 오른쪽 · 아래가 검은 여백으로 남음 · Screen 으로 찍으니 깨끗) — Workbench 가 앞으로 나오니 찍은 뒤 Claude 창을 다시 앞으로
   - 원격 데스크톱(mstsc)은 첫 확인 창(인증서 등)을 누른 뒤 찍기 (안 누르면 `could not read window size (w=0 h=0)`) · 창이 작으면 가로 스크롤바가 같이 찍히므로 `mstsc /v:IP /w:1280 /h:800` 처럼 크기를 정하거나 최대화 뒤 찍기
