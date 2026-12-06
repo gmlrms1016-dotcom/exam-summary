@@ -10,14 +10,15 @@
  *    → 넣은 것은 손가락 · 마우스로 눌러 고르고 끌어 옮김 · 손잡이로 크기 · 위 메뉴로 색 · 굵기 · 채우기 · 복제 · 삭제
  *  - 올가미: 둘러서 고르기 → 끌어 옮기기 · 잘라내기 · 복사 · 붙여넣기 · 복제 · 색 바꾸기 · 삭제
  *  - 자: 한 손가락 · 마우스로 끌어 옮기고, 두 손가락 · 휠 · 손잡이로 돌림(각도 표시 · 0 · 45 · 90° 에 착 붙음) → 자 가장자리를 따라 그으면 곧은 선
- *  - 모양 인식: 그리다가 멈추고 꾹 → 선 · 원(타원) · 사각형 · 삼각형으로 바뀜
+ *  - 모양 인식: 그리다가 멈추고 꾹 → 선 · 원(타원) · 사각형 · 삼각형으로 바뀜 — 2026-12-06 부터 기본 끔 · ⋯ → 모양 자동완성을 켰을 때만
  *  - 펜슬을 화면 가까이 대면(호버) 촉 크기 · 색 미리보기 · 손가락으로 그리기 · 마우스로 그리기 · 필기 숨기기
  *  - 필기 켜기 · 끄기 (2026-10-19 '애플펜슬로 스크롤하고 싶은 사람') → 끄면 펜슬도 손가락처럼 스크롤 · 쓴 필기는 그대로 보임
  *  - v4 (2026-10-23 사용자: 'UI · UX 구분이 안 갈 정도로 똑같이') — 맥의 아이패드 시뮬레이터(iPadOS 27 미리보기)를 띄워 실제 화면을 보고 맞춤
  *    · 오른쪽 위 ⓐ 마크업 버튼 = 필기 켜기 · 끄기 (켜면 파란 동그라미 + 아래에서 막대가 올라옴 · 끄면 막대가 사라지고 펜슬로 스크롤)
  *    · 알약 모양 유리 막대: 실행 취소 · 실행 복귀 | 펜 · 파인라이너 · 마커 · 지우개 · 연필 · 자 (옆으로 밀면 수채화 · 크레용 · 만년필 · 올가미) | 색 2 × 3 (검정 · 파랑 · 초록 / 노랑 · 빨강 · 색상환) | + · ⋯
  *    · 도구 한 번 더 → 손글씨 견본 굵기 5단계 + 체크무늬 불투명도 · 지우개 = 픽셀 지우개 | 대상 지우개 + 크기 5
- *    · + = 스티커 · 텍스트 · 서명 · 모양 · 확대경 추가 · ⋯ = 자동 최소화 · 손가락으로 그리기 · 펜슬 설정…
+ *    · + = 스티커 · 텍스트 · 서명 · 모양 · 확대경 추가 · ⋯ = 자동 최소화 · 손가락으로 그리기 · 모양 자동완성 · 펜슬 설정…
+ *    · 지우는 동안 지우개 크기만 한 원(회색 테두리 · 흰 안쪽 — 아이패드 PDF 처럼 · 2026-12-06)이 펜슬 · 손가락 · 마우스를 따라다님
  *    · 위 손잡이를 끌어 위 · 아래로 · 모서리로 끌면 지금 도구가 든 유리 동그라미로 작게 (누르면 다시 펼침)
  *  - 필기는 그 기기 브라우저(IndexedDB `study-ink`)에 페이지 주소별로 저장 · 설정은 localStorage `ink:prefs2`
  *  - 획 · 넣은 것마다 그 자리의 글 블록(문단 · 코드 · 표 · 접기 …)에 붙여 저장 → 스크롤 · 접기 열고 닫기에 같이 움직임
@@ -39,7 +40,7 @@
     var WIDTHS = {
         pen: [1.6, 3.5, 5.6, 8.4, 12], monoline: [1, 2, 3, 5, 8], fountain: [2, 3.5, 5, 7, 10], reed: [5, 13, 21, 29, 40],
         marker: [8, 12, 18, 26, 36], pencil: [1.2, 2, 3, 4.6, 7], crayon: [3, 5, 8, 12, 18],
-        watercolor: [8, 14, 22, 32, 46], eraser: [8, 14, 22, 34, 50]
+        watercolor: [8, 14, 22, 32, 46], eraser: [8, 14, 22, 34, 65]   // 지우개 가장 큰 크기 50 → 65 (지워지는 범위 1.3배 · 2026-12-06 사용자)
     };
     var RANGE = { pen: [0.5, 16], monoline: [0.5, 14], fountain: [1, 18], reed: [5, 40], marker: [4, 48], pencil: [0.6, 12], crayon: [2, 28], watercolor: [4, 64], eraser: [4, 80] };
     var QUICK = ["auto", "#157efb", "#53d769", "#fed030", "#fc3142"];   // 미리보기 막대 색을 화면에서 그대로 뽑음          // 막대의 색 5개 (아이패드 기본: 검정 · 파랑 · 초록 · 노랑 · 빨강)
@@ -47,7 +48,7 @@
 
     /* ===================== 설정 (모든 페이지 공통) ===================== */
     var DEF = {
-        tool: "pen", lastDraw: "pen", open: true, finger: false, mouse: false, hidden: false, autoMin: false, off: false,
+        tool: "pen", lastDraw: "pen", open: true, finger: false, mouse: false, hidden: false, autoMin: false, off: false, shape: false,   // shape = 모양 자동완성 (2026-12-06 기본 끔 · ⋯ 메뉴에서 켬)
         dock: "bottom", corner: "bl", ruler: false, rul: { cx: 0, cy: 0, ang: 0 },
         pen: { c: "auto", w: 3.5, o: 1 }, monoline: { c: "auto", w: 2, o: 1 }, fountain: { c: "auto", w: 3.5, o: 1 }, reed: { c: "auto", w: 29, o: 1 },
         marker: { c: "#fed030", w: 18, o: 0.8 }, pencil: { c: "#157efb", w: 2, o: 0.5 }, crayon: { c: "#fc3142", w: 8, o: 0.9 },
@@ -84,6 +85,7 @@
         if (TOOLS.indexOf(out.tool) < 0) out.tool = "pen";
         if (INK.indexOf(out.lastDraw) < 0) out.lastDraw = "pen";
         if (out.eraser.mode === "stroke") out.eraser.mode = "object";
+        if (out.eraser.w === 50) { out.eraser.w = 65; migrated = true; }   // 예전 가장 큰 지우개를 쓰던 기기 → 새 가장 큰 크기 (2026-12-06)
         if (!/^(bottom|top)$/.test(out.dock)) out.dock = "bottom";          // v4: 위 · 아래에만 붙음 (예전 왼쪽 · 오른쪽은 아래로)
         if (!/^(tl|tr|bl|br)$/.test(out.corner)) out.corner = "bl";
         if (!out.saved.length) out.saved = out.recent.length ? out.recent.slice(0, 10) : ["#157efb", "#53d769", "#fed030", "#fc3142"];   // 내 색 기본 = Apple 처럼 파랑 · 초록 · 노랑 · 빨강
@@ -710,7 +712,7 @@
         closePop();
         if (osel) { osel = null; renderAll(); }
         root.classList.add("ink-drawing");
-        if (P.tool === "eraser") { drag = { kind: "erase", snap: strokes.slice(), changed: false }; eraseAt(x, y); return; }
+        if (P.tool === "eraser") { drag = { kind: "erase", snap: strokes.slice(), changed: false }; eraserRing(e); eraseAt(x, y); return; }
         if (P.tool === "lasso") {
             selMenu = null;
             if (sel.length && selPoly && selPoly.some(function (pl) { return inPoly(x, y, pl); })) { drag = { kind: "move", sx: x, sy: y, dx: 0, dy: 0 }; showSelBar(); }   // 둘레 안: 끌면 옮기기 · 톡 = 메뉴
@@ -737,7 +739,7 @@
             return;
         }
         var x = docX(e), y = docY(e);
-        if (drag.kind === "erase") eraseAt(x, y);
+        if (drag.kind === "erase") { eraserRing(e); eraseAt(x, y); }
         else if (drag.kind === "lasso") { drag.pts.push(f1(x), f1(y)); lassoPath.setAttribute("d", polyD(drag.pts)); }   // 그리는 동안은 열린 점선 (아이패드와 같음)
         else if (drag.kind === "move") {
             drag.dx = x - drag.sx; drag.dy = y - drag.sy;
@@ -754,6 +756,7 @@
         if (cur) { endStroke(); return; }
         var d = drag; drag = null;
         if (d.kind === "erase") {
+            hideRing();
             if (d.changed) { undoS.push(d.snap); if (undoS.length > 120) undoS.shift(); redoS = []; commit(); }
         } else if (d.kind === "lasso") {
             lassoPath.style.display = "none";
@@ -788,20 +791,36 @@
 
     /* ---------- 펜슬 호버 미리보기 (아이패드: 펜슬을 화면 가까이 대면 촉 미리보기) ---------- */
     var hoverEl = null, hoverT = 0;
+    function hoverBox() {
+        if (!hoverEl) { hoverEl = document.createElement("div"); hoverEl.className = "ink-hover"; hoverEl.setAttribute("data-theme-skip", ""); document.body.appendChild(hoverEl); }
+        return hoverEl;
+    }
     function hover(e) {
         if (P.hidden || P.off || exempt(e.target) || P.tool === "lasso") return;
-        if (!hoverEl) { hoverEl = document.createElement("div"); hoverEl.className = "ink-hover"; hoverEl.setAttribute("data-theme-skip", ""); document.body.appendChild(hoverEl); }
-        var t = P.tool, w = t === "eraser" ? P.eraser.w : P[t].w;
-        var sz = Math.max(4, t === "eraser" ? w : LINE_T[t] ? w : w * 1.1);
-        hoverEl.style.width = hoverEl.style.height = sz + "px";
-        hoverEl.style.left = (e.clientX - sz / 2) + "px"; hoverEl.style.top = (e.clientY - sz / 2) + "px";
-        hoverEl.style.background = t === "eraser" ? "rgba(255,255,255,.25)" : colorOf(P[t].c);
-        hoverEl.style.opacity = t === "eraser" ? 1 : Math.max(0.35, P[t].o * 0.8);
-        hoverEl.classList.toggle("er", t === "eraser");
-        hoverEl.style.display = "block";
+        if (P.tool === "eraser") { eraserRing(e); hoverT = setTimeout(hideRing, 260); return; }
+        var h = hoverBox(), t = P.tool, w = P[t].w;
+        var sz = Math.max(4, LINE_T[t] ? w : w * 1.1);
+        h.classList.remove("er");
+        h.style.width = h.style.height = sz + "px";
+        h.style.left = (e.clientX - sz / 2) + "px"; h.style.top = (e.clientY - sz / 2) + "px";
+        h.style.background = colorOf(P[t].c);
+        h.style.opacity = Math.max(0.35, P[t].o * 0.8);
+        h.style.display = "block";
         clearTimeout(hoverT);
-        hoverT = setTimeout(function () { hoverEl.style.display = "none"; }, 260);
+        hoverT = setTimeout(hideRing, 260);
     }
+    /* 지우개 원 — 지우는 동안 지우개 크기(지름 = P.eraser.w = 지워지는 범위)만 한 원이 펜슬 · 손가락 · 마우스를 따라다님
+       아이패드 PDF 처럼 회색 테두리 + 흰 안쪽 (2026-12-06 사용자: “지우개로 지울때 동그랗게 내가 어디를 지우고 있는지 지우개 크기별로 원이 나오게”) */
+    function eraserRing(e) {
+        var h = hoverBox(), sz = Math.max(4, P.eraser.w);
+        clearTimeout(hoverT);
+        h.classList.add("er");
+        h.style.background = ""; h.style.opacity = "";
+        h.style.width = h.style.height = sz + "px";
+        h.style.left = (e.clientX - sz / 2) + "px"; h.style.top = (e.clientY - sz / 2) + "px";
+        h.style.display = "block";
+    }
+    function hideRing() { clearTimeout(hoverT); if (hoverEl) hoverEl.style.display = "none"; }
 
     /* ---------- 펜 · 모노라인 · 만년필 · 마커 · 연필 · 크레용 · 수채화 ---------- */
     function startStroke(x, y, p, kind) {
@@ -836,6 +855,7 @@
         rafId = window.requestAnimationFrame ? window.requestAnimationFrame(go) : setTimeout(go, 16);
     }
     /* ---------- 모양 인식 — iPadOS 미리보기처럼 (2026-10-23 · 10-26 v6: 시뮬레이터에서 같은 획을 그려 결과를 겹쳐 맞춤) ----------
+       2026-12-06 사용자: “하트도 똑바로 못 그리고 이상한 도형이 나옴 · a 를 쓰려니까 동그라미가 그려짐” → 기본 끔 · ⋯ 메뉴 「모양 자동완성」 을 켰을 때만 (P.shape)
        그리다가 멈추고 꾹(0.5초) → 반듯한 모양으로 바뀜 · 손을 떼지 않고 움직이면 크기 · 방향(열린 모양은 끝점)을 바꿀 수 있음
        · 원 · 타원 · 정사각형(가로 ÷ 세로 1.35 미만) · 직사각형 · 정삼각형 · 별 · 정오각형 · 정육각형(반지름 = (가로 + 세로) ÷ 4)
        · 하트 · 구름 = 미리보기가 바꿔 준 모양을 따라 그린 틀 · 말풍선 = 타원 + 곧은 꼬리(꼬리 방향 ± 13°) · 블록 화살표(머리 폭 = 몸통 × 2 · 45°)
@@ -843,7 +863,7 @@
        결과는 획 굵기가 한결같은 선(geo) — 테두리 대신 stroke 로 그려 모서리 · 곡선이 깨끗함 */
     function armHold() {
         clearTimeout(holdT);
-        if (!cur || cur.straight || cur.edge) return;
+        if (!P.shape || !cur || cur.straight || cur.edge) return;   // ⋯ → 모양 자동완성을 켰을 때만 (기본 끔 · 2026-12-06 — 하트 · 글자 a 가 이상한 모양 · 원으로 바뀌던 문제)
         holdT = setTimeout(function () {
             if (!cur || cur.straight || cur.plen < 24) return;
             var res = recognize(cur.st.pts, cur.st.w);
@@ -1928,7 +1948,7 @@
         ".ink-text.on{box-shadow:0 0 0 1.5px #0a84ff} .ink-text.edit{pointer-events:auto;box-shadow:0 0 0 2px #0a84ff;background:rgba(10,132,255,.06);-webkit-user-select:text;user-select:text;cursor:text}",
         ".ink-mag{position:absolute;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #8e8e93,0 6px 18px rgba(0,0,0,.35);background:var(--bg,#fff);pointer-events:none}",
         ".ink-mag.on{box-shadow:0 0 0 3px #0a84ff,0 6px 18px rgba(0,0,0,.35)} .ink-mag-in{position:absolute;left:0;top:0;transform-origin:0 0}",
-        ".ink-hover{position:fixed;z-index:10006;border-radius:50%;pointer-events:none;display:none;box-shadow:0 0 0 1px rgba(255,255,255,.75),0 0 0 2px rgba(0,0,0,.25)} .ink-hover.er{box-shadow:0 0 0 1.5px rgba(127,127,127,.9)}",
+        ".ink-hover{position:fixed;z-index:10006;border-radius:50%;pointer-events:none;display:none;box-shadow:0 0 0 1px rgba(255,255,255,.75),0 0 0 2px rgba(0,0,0,.25)} .ink-hover.er{box-sizing:border-box;background:rgba(255,255,255,.16);border:2px solid #a8a8ad;box-shadow:none} html[data-theme=light] .ink-hover.er{background:rgba(255,255,255,.82);border-color:#bfbfbf}",   // 지우개 원 = 아이패드 PDF 지우개처럼 회색 테두리 · 흰 안쪽 (2026-12-06)
         "html.ink-drawing body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}",
         "html.ink-finger{touch-action:none} html.ink-picking,html.ink-picking *{cursor:crosshair!important}",
         ".ink-ui{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Apple SD Gothic Neo','Pretendard',sans-serif;color:var(--ink-text);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}",
@@ -2449,7 +2469,7 @@
         pop.appendChild(mi("trash", "서명 지우기", function () { if (confirm("저장한 서명을 모두 지울까요?")) { SIGS = []; saveSigs(); closePop(); } }, "danger"));
     }
 
-    /* ---------- ⋯ 메뉴 (자동 최소화 · 손가락으로 그리기 · 펜슬 설정…) ---------- */
+    /* ---------- ⋯ 메뉴 (자동 최소화 · 손가락으로 그리기 · 모양 자동완성 · 펜슬 설정…) ---------- */
     function tog(label, key, after) {
         var b = button("ink-mi" + (P[key] ? " on" : ""), '<span class="sp">' + label + '</span><span class="ink-tog"></span>', label, function () {
             P[key] = !P[key]; savePrefs(); b.classList.toggle("on", P[key]); if (after) after(); syncUI();
@@ -2461,6 +2481,7 @@
         pop.classList.add("menu");
         pop.appendChild(tog("자동 최소화", "autoMin"));
         pop.appendChild(tog("손가락으로 그리기", "finger"));
+        pop.appendChild(tog("모양 자동완성", "shape", function () { clearTimeout(holdT); }));   // 그리다 멈추고 꾹 → 선 · 원 · 사각형 (기본 끔 · 2026-12-06)
         pop.appendChild(el("div", "ink-mhr"));
         pop.appendChild(button("ink-mi", '<span class="sp">펜슬 설정…</span>', "펜슬 설정", function () { togglePop("pencil", B.more); }));
     }
@@ -2471,7 +2492,7 @@
         pop.appendChild(tog("필기 숨기기", "hidden", function () { renderAll(); placeRuler(); }));
         pop.appendChild(el("div", "ink-mhr"));
         pop.appendChild(mi("trash", "이 페이지 필기 모두 지우기", function () { closePop(); doClear(); }, "danger"));
-        pop.appendChild(el("p", "ink-note", "위 ⓐ 버튼으로 필기를 끄면 펜슬로 스크롤돼요 · 그리다 멈추고 꾹 → 선 · 원 · 사각형 · 손잡이를 모서리로 끌면 작게 · 필기는 이 기기 브라우저에 저장돼요"));
+        pop.appendChild(el("p", "ink-note", "위 ⓐ 버튼으로 필기를 끄면 펜슬로 스크롤돼요 · ⋯ → 모양 자동완성을 켜면 그리다 멈추고 꾹 → 선 · 원 · 사각형 · 손잡이를 모서리로 끌면 작게 · 필기는 이 기기 브라우저에 저장돼요"));
     }
 
     /* ---------- 상태 반영 ---------- */
@@ -2522,7 +2543,7 @@
             if (cur && cur.el && cur.el.parentNode === gMarker) gMarker.removeChild(cur.el);
             cur = null; drag = null; layerCur.innerHTML = ""; lassoPath.style.display = "none";
             root.classList.remove("ink-drawing");
-            if (hoverEl) hoverEl.style.display = "none";
+            hideRing();
             if (sel.length || osel) { sel = []; osel = null; }
             if (picking) { picking = false; root.classList.remove("ink-picking"); }
         }

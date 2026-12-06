@@ -6,6 +6,7 @@
  *  - 펜슬 = 언제나 필기 · 손가락 · 마우스 = 그림 아래 ✏️ 버튼을 켰을 때 (figink:prefs)
  *  - 저장: 이 기기 브라우저 localStorage figink:<그림 파일 경로>:<그림 id> — 다른 기기와 공유되지 않음
  *  - 같은 그림을 여러 곳에 끼워도(?week= · ?weeks= · #탭) 파일 경로가 같아서 필기가 같이 보임
+ *  - 지우는 동안 지우개 크기만 한 원(회색 테두리 · 흰 안쪽 — ink.js 와 같음 · 2026-12-06)
  */
 (function () {
     "use strict";
@@ -92,6 +93,15 @@
         });
         if (arr.length !== n) { save(c.id, arr); render(c.svg); }
     }
+    var ring = null;                                           // 지우개 원 — 지우는 동안 지우개 크기만 한 원 (ink.js 와 같은 모양 · 2026-12-06)
+    function showRing(e) {
+        if (!ring) { ring = document.createElement("div"); ring.className = "fi-ring"; ring.setAttribute("data-theme-skip", ""); document.body.appendChild(ring); }
+        var ip = inkPrefs(), sz = Math.max(4, (ip.eraser && ip.eraser.w) || 22);
+        ring.style.width = ring.style.height = sz + "px";
+        ring.style.left = (e.clientX - sz / 2) + "px"; ring.style.top = (e.clientY - sz / 2) + "px";
+        ring.style.display = "block";
+    }
+    function hideRing() { if (ring) ring.style.display = "none"; }
     var cur = null;
     function onDown(e) {
         var svg = e.target && e.target.closest ? e.target.closest("svg[data-fig]") : null;
@@ -103,6 +113,7 @@
         var ip = inkPrefs(), s = perPx(svg), id = svg.getAttribute("data-fig");
         if (FP.erase || ip.tool === "eraser") {
             cur = { svg: svg, id: id, erase: true, r: ((ip.eraser && ip.eraser.w) || 22) * s / 2 };
+            showRing(e);
             eraseAt(cur, p[0], p[1]);
             return;
         }
@@ -118,7 +129,7 @@
         e.preventDefault();
         var p = toSvg(cur.svg, e);
         if (!p) return;
-        if (cur.erase) { eraseAt(cur, p[0], p[1]); return; }
+        if (cur.erase) { showRing(e); eraseAt(cur, p[0], p[1]); return; }
         var a = cur.st.p;
         if (Math.abs(p[0] - a[a.length - 2]) + Math.abs(p[1] - a[a.length - 1]) < 0.8) return;
         a.push(p[0], p[1]);
@@ -127,6 +138,7 @@
     function onUp() {
         if (!cur) return;
         if (!cur.erase) { var arr = load(cur.id); arr.push(cur.st); save(cur.id, arr); }
+        hideRing();
         cur = null;
     }
     function blockTouch(e) {                                   // 그림 위 펜슬 터치는 스크롤 · 확대 막기
@@ -182,7 +194,9 @@
 
     function init() {
         var mk = document.createElement("style");
-        mk.textContent = "html[data-theme=light] svg[data-fig] .fi-mk{mix-blend-mode:multiply} html[data-theme=dark] svg[data-fig] .fi-mk{mix-blend-mode:screen}";
+        mk.textContent = "html[data-theme=light] svg[data-fig] .fi-mk{mix-blend-mode:multiply} html[data-theme=dark] svg[data-fig] .fi-mk{mix-blend-mode:screen}"
+            + ".fi-ring{position:fixed;z-index:10006;border-radius:50%;pointer-events:none;display:none;box-sizing:border-box;background:rgba(255,255,255,.16);border:2px solid #a8a8ad}"
+            + "html[data-theme=light] .fi-ring{background:rgba(255,255,255,.82);border-color:#bfbfbf}";
         document.head.appendChild(mk);
         renderAll();
         ui();
