@@ -20,6 +20,7 @@
  *    · + = 스티커 · 텍스트 · 서명 · 모양 · 확대경 추가 · ⋯ = 자동 최소화 · 손가락으로 그리기 · 모양 자동완성 · 펜슬 설정…
  *    · 지우는 동안 지우개 크기만 한 원(회색 테두리 · 흰 안쪽 — 아이패드 PDF 처럼 · 2026-12-06)이 펜슬 · 손가락 · 마우스를 따라다님
  *    · 위 손잡이를 끌어 위 · 아래로 · 모서리로 끌면 지금 도구가 든 유리 동그라미로 작게 (누르면 다시 펼침)
+ *    · 2026-12-06 왼쪽 · 오른쪽 가장자리에도 붙음 = 세로 막대 (도구 끝이 화면 안쪽 · 폭 640px 이하 · 높이 560px 미만 화면은 아래)
  *  - 필기는 그 기기 브라우저(IndexedDB `study-ink`)에 페이지 주소별로 저장 · 설정은 localStorage `ink:prefs2`
  *  - 획 · 넣은 것마다 그 자리의 글 블록(문단 · 코드 · 표 · 접기 …)에 붙여 저장 → 스크롤 · 접기 열고 닫기에 같이 움직임
  */
@@ -86,7 +87,7 @@
         if (INK.indexOf(out.lastDraw) < 0) out.lastDraw = "pen";
         if (out.eraser.mode === "stroke") out.eraser.mode = "object";
         if (out.eraser.w === 50) { out.eraser.w = 65; migrated = true; }   // 예전 가장 큰 지우개를 쓰던 기기 → 새 가장 큰 크기 (2026-12-06)
-        if (!/^(bottom|top)$/.test(out.dock)) out.dock = "bottom";          // v4: 위 · 아래에만 붙음 (예전 왼쪽 · 오른쪽은 아래로)
+        if (!/^(bottom|top|left|right)$/.test(out.dock)) out.dock = "bottom";   // v4 는 위 · 아래만 → 2026-12-06 왼쪽 · 오른쪽 다시 (세로 막대)
         if (!/^(tl|tr|bl|br)$/.test(out.corner)) out.corner = "bl";
         if (!out.saved.length) out.saved = out.recent.length ? out.recent.slice(0, 10) : ["#157efb", "#53d769", "#fed030", "#fc3142"];   // 내 색 기본 = Apple 처럼 파랑 · 초록 · 노랑 · 빨강
         return out;
@@ -1976,6 +1977,17 @@
         ".ink-tool .ink-art{position:absolute;left:4.75px;width:40px;height:90px;bottom:-20px;transition:transform .24s cubic-bezier(.25,1.35,.4,1);filter:drop-shadow(0 .8px 1.2px rgba(0,0,0,.16))}",
         ".ink-tool.on .ink-art{transform:translateY(-17.5px)}",
         ".ink-dock.d-top .ink-tool .ink-art{bottom:auto;top:-20px;transform:rotate(180deg)} .ink-dock.d-top .ink-tool.on .ink-art{transform:rotate(180deg) translateY(-17.5px)}",
+        // 왼쪽 · 오른쪽 세로 막대 (2026-12-06 사용자: “펜슬 팔레트가 위,아래만 감 · 왼쪽 오른쪽도 가게 바꿔”) — 가로 막대를 그대로 세운 모양
+        //  위부터 손잡이 · 실행 취소 · 실행 복귀 | 도구(끝이 화면 안쪽을 봄 · 고르면 안쪽으로 17.5 나옴 · 위아래로 밀면 나머지 도구) | 색 2 × 3 | + · ⋯
+        ".ink-dock.d-left,.ink-dock.d-right{left:calc(21px + env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);width:106px;height:auto;max-height:calc(100vh - 150px);flex-direction:column;align-items:center;padding:26px 0 23px}",
+        ".ink-dock.d-right{left:auto;right:calc(21px + env(safe-area-inset-right,0px))}",
+        ".ink-dock.d-left.enter{transform:translateY(-50%) translateX(-150%)} .ink-dock.d-right.enter{transform:translateY(-50%) translateX(150%)}",
+        ".ink-dock.d-left .ink-tools,.ink-dock.d-right .ink-tools{flex:0 1 302px;width:100%;height:auto;min-height:0;margin:23px 0 0;padding:1px 0;flex-direction:column;align-items:stretch;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y proximity;",
+        "-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}",
+        ".ink-dock.d-left .ink-tool,.ink-dock.d-right .ink-tool{flex:0 0 49.5px;width:100%;height:49.5px}",
+        ".ink-dock.d-left .ink-tool .ink-art{left:5px;top:-20.25px;bottom:auto;transform:rotate(90deg)} .ink-dock.d-left .ink-tool.on .ink-art{transform:translateX(17.5px) rotate(90deg)}",
+        ".ink-dock.d-right .ink-tool .ink-art{left:auto;right:5px;top:-20.25px;bottom:auto;transform:rotate(-90deg)} .ink-dock.d-right .ink-tool.on .ink-art{transform:translateX(-17.5px) rotate(-90deg)}",
+        ".ink-dock.d-left .ink-cols,.ink-dock.d-right .ink-cols{grid-template-columns:repeat(2,31px);gap:12px;margin:13px 0}",
         ".ink-cols{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,31px);grid-auto-rows:31px;gap:10px 12px;margin:0 13px 0 auto}",
         ".ink-qc{width:31px;height:31px;border-radius:50%!important;position:relative;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12)}",
         ".ink-qc.on{box-shadow:inset 0 0 0 2.6px var(--ring,#000),inset 0 0 0 5.4px #fff}",   // Apple: 크기는 그대로 · 바깥 테 + 흰 틈 + 가운데 색
@@ -2180,7 +2192,9 @@
         var l = x < m, r = x > W - m, t = y < m + 40, b = y > H - m;
         return (t && l) ? "tl" : (t && r) ? "tr" : (b && l) ? "bl" : (b && r) ? "br" : null;
     }
-    function dockDrag(grab) {                                  // 손잡이(또는 빈 곳)를 끌어 위 · 아래에 붙이기 · 모서리로 끌면 동그라미로 작게
+    function sideOK() { return innerWidth > 640 && innerHeight >= 560; }   // 세로 막대(왼쪽 · 오른쪽)는 넓고 높은 화면만 — 좁으면 아래
+    function dockSide() { var d = P.dock; return (d === "left" || d === "right") ? (sideOK() ? d : "bottom") : (d === "top" ? "top" : "bottom"); }
+    function dockDrag(grab) {                                  // 손잡이(또는 빈 곳)를 끌어 위 · 아래 · 왼쪽 · 오른쪽에 붙이기 · 모서리로 끌면 동그라미로 작게
         var st = null;
         function down(e) {
             if (e.target !== grab && (e.target !== dock)) return;
@@ -2196,7 +2210,7 @@
             if (!st.moved) closePop();
             st.moved = true;
             dock.classList.add("dragging");
-            dock.style.cssText = "left:" + (st.l + dx) + "px;top:" + (st.t + dy) + "px;bottom:auto;transform:none";
+            dock.style.cssText = "left:" + (st.l + dx) + "px;top:" + (st.t + dy) + "px;right:auto;bottom:auto;transform:none";
         });
         function end(e) {
             if (!st) return;
@@ -2206,7 +2220,8 @@
             if (!moved) return;
             var c = nearCorner(e.clientX, e.clientY);
             if (c) { P.corner = c; setOpen(false); return; }
-            P.dock = e.clientY < innerHeight / 2 ? "top" : "bottom";
+            var x = e.clientX, y = e.clientY, dist = { bottom: innerHeight - y, top: y, left: x, right: innerWidth - x };
+            P.dock = (sideOK() ? ["bottom", "top", "left", "right"] : ["bottom", "top"]).reduce(function (a, b) { return dist[b] < dist[a] ? b : a; });   // 놓은 곳에서 가장 가까운 가장자리
             savePrefs(); syncUI();
         }
         dock.addEventListener("pointerup", end);
@@ -2262,8 +2277,14 @@
         if (!anchor) return;
         var r = anchor.getBoundingClientRect(), d = dock.getBoundingClientRect();
         var w = pop.offsetWidth, h = pop.offsetHeight, W = innerWidth, H = innerHeight, x, y;
+        var side = dockSide();
         x = r.left + r.width / 2 - w / 2;
-        if (P.dock === "top") { y = d.bottom + 10; pop.style.transformOrigin = "50% 0"; }
+        if (side === "left" || side === "right") {             // 세로 막대: 막대 옆 · 누른 버튼 높이
+            x = side === "left" ? d.right + 10 : d.left - w - 10;
+            y = r.top + r.height / 2 - h / 2;
+            pop.style.transformOrigin = side === "left" ? "0 50%" : "100% 50%";
+        }
+        else if (side === "top") { y = d.bottom + 10; pop.style.transformOrigin = "50% 0"; }
         else { y = d.top - h - 10; pop.style.transformOrigin = "50% 100%"; }
         pop.style.left = Math.min(Math.max(10, x), W - w - 10) + "px";
         pop.style.top = Math.min(Math.max(10, y), H - h - 10) + "px";
@@ -2515,7 +2536,7 @@
         B.cw.style.boxShadow = "inset 0 0 0 2.6px " + colorOf(dc.c) + ",inset 0 0 0 5.4px #fff";
         B.undo.disabled = !undoS.length;
         B.redo.disabled = !redoS.length;
-        dock.className = "ink-dock ink-ui ink-glass d-" + (P.dock === "top" ? "top" : "bottom");
+        dock.className = "ink-dock ink-ui ink-glass d-" + dockSide();
         fab.className = "ink-fab ink-ui ink-glass c-" + (/^(tl|tr|bl|br)$/.test(P.corner) ? P.corner : "bl");
         var ft = P.tool;
         var fk = ft + "|" + (P[ft] && P[ft].c) + "|" + isDark();
@@ -2577,7 +2598,7 @@
             if (popKind && !inUI(e.target)) closePop();
         }, true);
         document.addEventListener("toggle", relayout, true);
-        window.addEventListener("resize", function () { relayout(); closePop(); placeRuler(); placeSelBar(); });
+        window.addEventListener("resize", function () { relayout(); closePop(); placeRuler(); placeSelBar(); syncUI(); });
         window.addEventListener("scroll", function () { placeSelBar(); }, { passive: true });
         window.addEventListener("load", relayout);
         if (window.ResizeObserver) new ResizeObserver(relayout).observe(document.body);
