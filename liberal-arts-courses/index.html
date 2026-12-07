@@ -7,7 +7,7 @@
 <!--     (기말까지 끝나면 제목 'N학기' · 밑 줄 '수고했어요!' 만)            -->
 <!--   · 학기 버튼 위치 · 잠금(개강 전)은 JS(placeSemBtns)가 학년 따라 자동 -->
 <!--   · SCREENS 는 .screen 을 자동 수집 → 화면 추가해도 JS 수정 불필요      -->
-<!--  시험 일정/완료 판정은 schedule.js(EXAM_SCHEDULE) 공유                  -->
+<!--  과목 페이지 복습 전환 = schedule.js(EXAM_SCHEDULE) · 카드와 같은 시각  -->
 <!--  ▸ .subjects 안에 .subject[data-file][data-mid][data-final] 카드만 넣으면 -->
 <!--    카운트다운·정렬·'복습 모드' 전환이 전부 자동                        -->
 <!--  ▸ 디자인 토큰·컴포넌트·확장 방법은 README.md "개발 가이드" 참고        -->
@@ -17,7 +17,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <script src="../theme.js?v=202612062056"></script>
+    <script src="../theme.js?v=202612071726"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1b4d39">
     <meta name="description" content="동양미래대학교 교양 시험 정리 — 과목별 남은 시간 실시간 카운트다운">
@@ -36,7 +36,7 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-    <script src="../schedule.js?v=202612062056"></script>
+    <script src="../schedule.js?v=202612071726"></script>
     <style>
         :root {
             --main:#2d6a4f; --main-d:#1b4d39; --point:#ad5410;
@@ -161,7 +161,7 @@
         .pill { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; padding:6px 12px;
                 border-radius:var(--r-pill); font-variant-numeric:tabular-nums; white-space:nowrap; }
         .pill svg { width:13px; height:13px; flex:none; }
-        .pill.soon { background:#fff1e6; color:#b3590f; border:1px solid #f3d3ad; }   /* 임박(2일 미만) */
+        .pill.soon { background:#fff1e6; color:#b3590f; border:1px solid #f3d3ad; }   /* 임박(남은 시간 24:00:00 부터 · 다크 = 파랑) */
         .pill.wk   { background:#eef3f7; color:#33546c; border:1px solid #d3e0ea; }   /* 여유 */
         .pill.live { background:#fde7e7; color:#b3261e; border:1px solid #f3b4ab; }   /* 시험 중 */
         .pill.fin  { background:#e7f1ea; color:#2d6a4f; border:1px solid #c7e0d2; }   /* 완료·복습 */
@@ -527,7 +527,7 @@
         breakStart: "2026-12-12T00:00:00",   // 동계방학 시작 (26.12.12 토)
         nextOpen:   "2027-03-02T09:00:00"    // 2학년 1학기 개강 (동계방학 27.02.28 종료 · 3/1 삼일절 → 3/2)
     };
-    var DAY = 86400000, NEAR = 2 * DAY;               // 2일 미만이면 '임박'
+    var DAY = 86400000, NEAR = DAY;                   // 남은 시간 24시간 0분 0초부터 '임박'(.soon · 다크 = 파랑 · 2026-12-07 사용자 · 전엔 2일 미만)
     var WEEK = 7 * DAY;                               // 만 7일(168시간) 이하면 여유 칩도 흔들림(.urgent)
     // 미리보기: 주소 뒤 ?now=2026-10-14T12:00 이면 그 시각인 것처럼 카운트다운 · 칩을 보여 줌 (화면만 · 저장 X)
     var SHIFT = (function () {
@@ -613,7 +613,7 @@
                     a.dataset.fin = "0"; a.classList.remove("fin");
                     a.setAttribute("href", file);
                     if (diff > 0) {
-                        setPill(st, "pill " + (diff < NEAR ? "soon" : diff <= WEEK ? "wk urgent" : "wk"), IC.clock + ' ' + chipHTML(diff));
+                        setPill(st, "pill " + (Math.floor(diff / 1000) * 1000 <= NEAR ? "soon" : diff <= WEEK ? "wk urgent" : "wk"), IC.clock + ' ' + chipHTML(diff));   // 칩 시계(초 아래 버림)가 D-1 · 00:00:00 = 24시간 0분 0초를 보이는 순간부터 임박
                     } else {
                         setPill(st, "pill live", IC.cap + ' 시험 중');
                     }
@@ -823,6 +823,17 @@
     }
 
     function tickAll() { tickHero(); tickTerms(); placeSemBtns(); tickHub(); }
+    /* 카드 시험 시각(data-mid · data-final) ≠ schedule.js 면 콘솔 경고 — 과목 페이지 복습 전환은 schedule.js 를 보므로 둘 다 고쳐야 함
+       (2026-12-07: schedule.js 에 기말 시각이 없어 2학기 모든 과목 페이지가 '시험 종료 · 복습 모드'로 열렸던 일) */
+    [].forEach.call(document.querySelectorAll(".subject[data-file]"), function (a) {
+        var e = (window.EXAM_SCHEDULE || {})[a.dataset.file];
+        if (!e) return;
+        if (typeof e === "string") e = { final: e };
+        ["mid", "final"].forEach(function (k) {
+            var card = a.getAttribute("data-" + k) || "", js = e[k] || "";
+            if (card !== js) console.warn("[schedule.js] " + a.dataset.file + " " + k + " 시각이 카드와 다름 — 카드 " + (card || "없음") + " · schedule.js " + (js || "없음"));
+        });
+    });
     tickAll();
     setInterval(tickAll, 1000);
     route();
