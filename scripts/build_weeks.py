@@ -108,6 +108,10 @@ def split_row(line):
 #    ⑥ **SQL 표만** (2026-12-08 사용자: “이건 왜 바꾼거임? SQL문제만 바꿔야지..” — 배점표 같은 일반 표까지 바뀌었음)
 #       SQL 표 = 표 바로 위 한 줄이 스키마 표기 `이름(열, 열 …)` 이거나, 머리 칸이 모두 열 이름 · 함수 · 식 (cno · 고객아이디 · COUNT(*) · R.B · col1+col2)
 #       머리에 설명 낱말(뜻 · 내용 · 결과 · 배점 …) · 띄어 쓴 말 · ✍️ · `코드` · 빈 칸이 하나라도 있으면 일반 표 → 사이트 표 모양 그대로 (이름표 · 나란히 X)
+#    ⑦ 같은 표를 쓰는 문제가 많으면 표를 다시 (sql_repeat_tables · 2026-12-09 사용자: “같은 테이블에 문제가 많으면 … 테이블을 아래에 또 써”)
+#       — 이름표 붙은 데이터 표와 그 표를 쓰는 문제(SQL + 실행결과)가 한 화면에 안 들어올 만큼 멀어지면(어림 480px · 사이에 다른 문제 · 설명이 있을 때만)
+#         그 문제 바로 앞에 ‘↻ 같은 표 다시’ + 그 문제가 쓰는 표들 · INSERT · UPDATE · DELETE 로 바뀐 표는 다시 안 넣음 · 원고는 그대로 (빌드 때만 넣음)
+#       · 그래서 SQL 문제 절에는 **쓰는 표를 이름표와 함께 꼭** (2026-12-09 사용자: “테이블 없이 어떻게 풀라는거니” — 빨간 상자에 SQL · 결과만 있었음)
 SQL_SUBJECTS = {"데이터베이스관리"}
 SQL_PAGE = False        # 지금 만드는 페이지가 SQL 과목인지 (main 이 과목마다 정함)
 SQL_HEAD_WORDS = {      # 열 이름처럼 한 낱말이지만 설명 표의 머리인 것 (이게 하나라도 있으면 일반 표)
@@ -198,6 +202,246 @@ def sql_layout(parts):
             out.append(parts[i][2:] if k else parts[i])
             i += 1
     return out
+
+
+SQL_AGAIN = "\x05sq-again"          # sql_repeat_tables 가 넣는 ‘↻ 같은 표 다시’ 줄 (render_md 가 작은 초록 글자로 · 원고에는 안 씀)
+SQL_AGAIN_GAP = 480                  # 표 윗변 → 문제 윗변이 이보다 멀면(어림 px · 1024px 화면) 그 문제 앞에 표를 다시 = 표와 문제가 한 화면에
+SQL_W = 886                          # 카드 안 글 폭 (1024px 화면에서 잰 값 · 아래 높이 어림의 숫자들도 그 화면에서 잼)
+SQL_NOT_TABLE = {"count", "sum", "avg", "max", "min", "round", "select", "values", "dual"}
+
+
+def sql_refs(sql):
+    """SQL 글이 (쓰는 표, 바꾸는 표) — 소문자 · 같은 블록에서 CREATE 한 표 · 뷰는 뺌 (그 블록이 처음 만드는 것)"""
+    s = re.sub(r"--[^\n]*|/\*.*?\*/", " ", sql, flags=re.S)
+    made = {x.lower() for x in re.findall(r"\bCREATE\s+(?:OR\s+REPLACE\s+)?(?:TABLE|VIEW)\s+(?:IF\s+NOT\s+EXISTS\s+)?`?([^\W\d]\w*)", s, re.I)}
+    use = set()
+    for m in re.finditer(r"\bFROM\s+(.+?)(?=\b(?:WHERE|GROUP|ORDER|HAVING|UNION|LIMIT)\b|;|\)|$)", s, re.I | re.S):
+        for piece in re.split(r",|\bJOIN\b", m.group(1), flags=re.I):    # FROM R, S · R NATURAL JOIN S · employee E
+            w = re.match(r"\s*`?([^\W\d]\w*)", piece)
+            if w:
+                use.add(w.group(1).lower())
+    use |= {x.lower() for x in re.findall(r"\b(?:JOIN|INTO|UPDATE)\s+`?([^\W\d]\w*)", s, re.I)}
+    change = {x.lower() for x in re.findall(r"\b(?:INSERT\s+INTO|UPDATE|DELETE\s+FROM|ALTER\s+TABLE|TRUNCATE\s+(?:TABLE\s+)?|DROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?)\s*`?([^\W\d]\w*)", s, re.I)}
+    return use - made - SQL_NOT_TABLE, change - made
+
+
+def _em(s):
+    """글자 폭 어림 (em) — 한글 1 · 영문 · 숫자 0.56 · 공백 0.28 · 그 밖 0.45 (마크다운 표시는 빼고)"""
+    s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s).replace("**", "").replace("`", "").replace("__", "")
+    n = 0.0
+    for ch in s:
+        o = ord(ch)
+        if 0xAC00 <= o <= 0xD7A3 or 0x1100 <= o <= 0x11FF or 0x3000 <= o <= 0x9FFF or 0xFF00 <= o <= 0xFF60 or o > 0xFFFF:
+            n += 1.0
+        elif ch.isalnum():
+            n += 0.56
+        else:
+            n += 0.28 if ch == " " else 0.45
+    return n
+
+
+def _cols(s):
+    """고정폭 글꼴(코드) 칸 수 — 한글 · 넓은 기호 2칸"""
+    return sum(2 if (0xAC00 <= ord(c) <= 0xD7A3 or 0x1100 <= ord(c) <= 0x11FF or 0x2190 <= ord(c) <= 0x9FFF
+                     or 0xFF00 <= ord(c) <= 0xFF60 or ord(c) > 0xFFFF) else 1 for c in s)
+
+
+def _nl(text, cap):
+    """글 한 줄이 화면에서 몇 줄로 접히는지 어림"""
+    return max(1, -int(-_em(text) // cap))
+
+
+def _sq_box(rows, caption=False):
+    """SQL 표 한 개 (폭, 높이) 어림 — 13.5px 글자 · 행 27px · 이름표 24px"""
+    cells = [split_row(r) for r in rows if not re.match(r"^\|?\s*:?-{2,}", r.strip())]
+    ncol = max(len(c) for c in cells)
+    emsum = sum(max(_em(r[j]) if j < len(r) else 0 for r in cells) for j in range(ncol))
+    return min(SQL_W, 4.35 + 12.27 * emsum + 20.92 * ncol), 5 + 27 * len(cells) + (24 if caption else 0)
+
+
+def _wrap_h(boxes, width, gx, gy):
+    """flex-wrap 으로 옆으로 놓은 상자들 (폭, 높이) 의 전체 높이"""
+    total, line_w, line_h = 0, -1, 0
+    for w, h in boxes:
+        if line_w >= 0 and line_w + gx + w > width:
+            total += line_h + gy
+            line_w, line_h = -1, 0
+        line_w = w if line_w < 0 else line_w + gx + w
+        line_h = max(line_h, h)
+    return total + line_h
+
+
+def _out_box(code):
+    """```output 한 개 (폭, 높이) — `열 | 열` 줄이면 결과 표 · 아니면 출력 상자"""
+    rows = [l for l in code if l.strip()]
+    if len(rows) >= 2 and all("|" in r for r in rows):
+        return _sq_box(rows)
+    return min(SQL_W, 34 + 7.15 * max([_cols(x) for x in code] or [0])), 24 + 20.15 * len(code)
+
+
+def _pair_h(code, boxes):
+    """```sql + 실행결과(.sq-pair) 높이 어림 — 코드 54 + 20.2 × 줄 · 결과는 자리가 되면 코드 오른쪽, 아니면 아래"""
+    code_h = 54.4 + 20.17 * len(code)
+    pre_w = min(SQL_W, max(360, 34 + 7.15 * max([_cols(x) for x in code] or [0])))
+    natural = sum(w for w, _ in boxes) + 16 * max(0, len(boxes) - 1)
+    side = pre_w + 18 + natural <= SQL_W
+    out_h = 22 + _wrap_h(boxes, SQL_W - pre_w - 18 if side else SQL_W, 16, 10)
+    return (max(code_h, out_h) if side else code_h + 12 + out_h) + 24
+
+
+def sql_repeat_tables(md):
+    """🗄️ 같은 표를 쓰는 문제가 많으면 그 표를 아래에 또 (2026-12-09 사용자: “같은 테이블에 문제가 많으면 스크롤하면서 보면서 풀기 힘드니까
+    같은 테이블에 문제가 많으면 테이블을 아래에 또 써”)
+    — ## 절마다 이름표(`이름(열, …)` 바로 밑 표 = 데이터 표)와 그 표가 놓인 높이(어림)를 기억 → 문제(```sql + 바로 다음 실행결과)가
+      쓰는 표가 SQL_AGAIN_GAP 보다 멀고 표와 문제 사이에 다른 것(문제 · 설명)이 있으면 그 문제 바로 앞에 ‘↻ 같은 표 다시’ + 그 문제가 쓰는 표들
+      (= 표와 문제를 한 화면에서 보며 풀게 · 높이는 1024px 화면에서 잰 값으로 어림 — 블록마다 글자 수 · 줄 수 · 표 행 수로)
+    · 원고에 직접 다시 쓴 표도 ‘보인 것’ 으로 셈 · INSERT · UPDATE · DELETE · ALTER · DROP 으로 바뀐 표는 그 절에서 다시 안 넣음 (바뀐 표와 헷갈림
+      · 같은 블록에서 CREATE 한 표에 처음 넣는 INSERT 는 괜찮음) · 실행결과 자리의 표 · :::exam 시험 안내 카드 · 접힌 <details> 안은 그대로"""
+    L = md.split("\n")
+    N = len(L)
+    out, shown, changed, seq, y = [], {}, set(), 0, 0.0   # shown = 이름 → {줄, 놓인 높이(윗변), 순서, 그 표 묶음(아랫변)}
+    isrow = lambda k: k < N and L[k].startswith("|")
+    iscap = lambda k: (k + 1 < N and L[k].strip() and isrow(k + 1) and not L[k].startswith(("|", "#", ">", "- ", ":::", "```"))
+                       and (k == 0 or not L[k - 1].strip() or L[k - 1].startswith("#")))
+
+    def fence_end(k):
+        j = k + 1
+        while j < N and not L[j].startswith("```"):
+            j += 1
+        return j
+
+    def table_at(k):                                   # k = 이름표 또는 표 첫 줄 → (이름표, 표 줄들, 다음 k)
+        cap = L[k].strip() if iscap(k) else None
+        j = k + 1 if cap else k
+        e = j
+        while isrow(e):
+            e += 1
+        return cap, L[j:e], e
+
+    i = 0
+    while i < N:
+        ln = L[i]
+        if ln.strip() == ":::exam" or ln.strip() == "<details>":     # 시험 안내 카드 · 접기 — 통째로 그대로
+            close = ":::" if ln.strip() == ":::exam" else "</details>"
+            j = i + 1
+            while j < N and L[j].strip() != close:
+                j += 1
+            out += L[i:j + 1]
+            y += 52
+            i = j + 1
+            continue
+        if ln.startswith("## "):
+            shown, changed, y = {}, set(), 60.0
+            out.append(ln)
+            i += 1
+            continue
+        if ln.startswith("```"):
+            j = fence_end(i)
+            lang, code = ln[3:].strip(), L[i + 1:j]
+            if lang == "sql":
+                k, boxes = j + 1, []                   # 바로 뒤 실행결과 (빈 줄 · 표 · ```output 만)
+                while True:
+                    while k < N and not L[k].strip():
+                        k += 1
+                    if k < N and (isrow(k) or iscap(k)):
+                        cap, rows, k = table_at(k)
+                        boxes.append(_sq_box(rows, cap))
+                    elif k < N and L[k].strip() == "```output":
+                        e = fence_end(k)
+                        boxes.append(_out_box(L[k + 1:e]))
+                        k = e + 1
+                    else:
+                        break
+                if boxes:                              # 문제 = SQL + 실행결과
+                    use, change = sql_refs("\n".join(code))
+                    have = sorted((n for n in use if n in shown and n not in changed), key=lambda n: shown[n]["seq"])
+                    if any(y - shown[n]["top"] > SQL_AGAIN_GAP and y - shown[n]["run"]["bottom"] > 120 for n in have):   # 멀고 · 표와 문제 사이에 다른 게 있으면
+                        while out and not out[-1].strip():
+                            out.pop()
+                        out += ["", SQL_AGAIN, ""]
+                        y += 22
+                        run = {"bottom": y + _wrap_h([_sq_box(shown[n]["lines"][1:], True) for n in have], SQL_W, 22, 12) + 24}
+                        for n in have:
+                            out += shown[n]["lines"] + [""]
+                            shown[n]["top"], shown[n]["run"] = y, run
+                        y = run["bottom"]
+                    changed |= change
+                    while k > j + 1 and not L[k - 1].strip():
+                        k -= 1
+                    out += L[i:k]
+                    y += _pair_h(code, boxes)
+                    i = k
+                    continue
+                y += 54.4 + 20.17 * len(code) + 20
+            elif lang == "output":
+                y += _out_box(code)[1] + 20
+            elif lang.startswith("sheet"):
+                y += 28 * len(code) + 70
+            else:
+                y += 54.4 + 20.17 * len(code) + 20
+            out += L[i:j + 1]
+            i = j + 1
+            continue
+        if isrow(i) or iscap(i):                       # 표 묶음 (빈 줄로만 떨어진 표 = 옆으로 나란히)
+            boxes, k, run = [], i, {"bottom": y}
+            while True:
+                cap, rows, e = table_at(k)
+                head = split_row(rows[0])
+                if is_sql_table(head, cap):
+                    boxes.append(_sq_box(rows, cap))
+                    if cap and SQL_SCHEMA.fullmatch(cap):
+                        name = re.match(r"[^\W\d]\w*", cap).group(0).lower()
+                        if name not in SQL_NOT_TABLE:
+                            shown[name] = {"lines": [cap] + rows, "top": y, "seq": seq, "run": run}
+                            seq += 1
+                            changed.discard(name)
+                else:                                  # 설명 표 (사이트 표) — 행마다 칸에서 가장 긴 글이 접히는 줄 수
+                    cells = [split_row(r) for r in rows if not re.match(r"^\|?\s*:?-{2,}", r.strip())]
+                    ncol = max(len(c) for c in cells)
+                    y += sum(14 + 26 * max(_nl(c, max(8, 52 / ncol * 1.3)) for c in r) for r in cells) + 20
+                out += L[k:e]
+                n2 = e
+                while n2 < N and not L[n2].strip():
+                    n2 += 1
+                if n2 < N and (isrow(n2) or iscap(n2)) and is_sql_table(split_row(table_at(n2)[1][0]), table_at(n2)[0]) and boxes:
+                    out += L[e:n2]
+                    k = n2
+                    continue
+                i = e
+                break
+            if boxes:
+                y += _wrap_h(boxes, SQL_W, 22, 12) + 24
+                run["bottom"] = y
+            continue
+        if ln.startswith("> "):
+            j = i
+            while j < N and L[j].startswith("> "):
+                j += 1
+            y += sum(23.8 * _nl(x[2:], 60) for x in L[i:j]) + 40
+        elif re.match(r"^( *)(- |\d+\. )", ln):
+            j = i
+            while j < N and re.match(r"^( *)(- |\d+\. )", L[j]):
+                j += 1
+            y += sum(28 * _nl(x, 50) + 6 for x in L[i:j]) + 16
+        elif ln.startswith("### "):
+            j, y = i + 1, y + 50
+        elif ln.startswith("#### "):
+            j, y = i + 1, y + 48
+        elif ln.strip().startswith("🎬 ["):
+            j, y = i + 1, y + 710
+        elif ln.strip().startswith("!["):
+            j, y = i + 1, y + 320
+        elif ln.strip():
+            j = i
+            while j < N and L[j].strip() and not L[j].startswith(("```", "|", "> ", "#", "- ", ":::")) and not iscap(j):
+                j += 1
+            j = max(j, i + 1)
+            y += sum(28 * _nl(x, 52) for x in L[i:j]) + 16
+        else:
+            j = i + 1
+        out += L[i:j]
+        i = j
+    return "\n".join(out)
 
 
 def render_table(rows, caption=None, sql=False):
@@ -998,6 +1242,9 @@ def render_md(md):
         elif line.strip() == "</details>":
             flush()
             parts.append("</details>")
+        elif line == SQL_AGAIN:                          # 🗄️ 같은 표 다시 (sql_repeat_tables) — ‘▶ 실행결과’ 와 같은 작은 초록 글자 · 앞 문제의 결과와 떨어지게
+            flush()
+            parts.append('<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>')
         elif not line.strip():
             flush()
         else:
@@ -1299,7 +1546,8 @@ def main(site_key=""):
             src = os.path.join(SRC, page_name(subject, week) + ".md")
             if os.path.exists(src):
                 raw = open(src, encoding="utf-8").read()
-                weeks[week] = render_md(inject_hot(raw, subject, week, SRC) if week in EXAMS else lift_top(raw, subject, week, SRC))
+                md = inject_hot(raw, subject, week, SRC) if week in EXAMS else lift_top(raw, subject, week, SRC)
+                weeks[week] = render_md(sql_repeat_tables(md) if SQL_PAGE else md)   # 🗄️ 같은 표 문제가 많으면 표를 다시
         data[subject] = {w: t for w, (t, _) in weeks.items()}
         order = sorted(weeks)
         for idx, week in enumerate(order):

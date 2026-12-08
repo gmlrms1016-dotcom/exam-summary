@@ -130,6 +130,7 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 <h2>1. 🔥 [Quiz 11-1] 직원 — 집계함수 · GROUP BY · HAVING (강의자료 4쪽) · 3번부터 시험</h2>
 <p><span class="wk-tag note">✍️ 필기</span> — “직원테이블 퀴즈 3번문제(직책의 개수를 중복없이 검색하시오)부터 시험문제” → <b>3 · 4 · 5 · 6번</b></p>
 <div class="sq-row"><div class="sq-t">
+<div class="sq-cap">직원(<u>직원코드</u>, 성명, 직책, 연봉)</div>
 <div class="sq-scroll"><table class="sq" data-theme-skip>
 <tr><th>직원코드</th><th>성명</th><th>직책</th><th>연봉</th></tr>
 <tr><td>161353</td><td>김미나</td><td>대리</td><td>2300</td></tr>
@@ -164,6 +165,18 @@ SELECT COUNT(*) FROM 직원;                                   -- 2) 사원수 �
 <tr><td>6</td></tr>
 </table></div></div></div></div>
 <h3>🔥 3) 직책의 개수를 중복없이 검색하시오</h3>
+<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">직원(<u>직원코드</u>, 성명, 직책, 연봉)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>직원코드</th><th>성명</th><th>직책</th><th>연봉</th></tr>
+<tr><td>161353</td><td>김미나</td><td>대리</td><td>2300</td></tr>
+<tr><td>181323</td><td>최영락</td><td>사원</td><td>1900</td></tr>
+<tr><td>151453</td><td>홍진호</td><td>과장</td><td>2800</td></tr>
+<tr><td>135485</td><td>구준표</td><td>과장</td><td>3000</td></tr>
+<tr><td>104895</td><td>김나래</td><td>팀장</td><td>3600</td></tr>
+<tr><td>165484</td><td>김하늘</td><td>대리</td><td>2400</td></tr>
+</table></div></div></div>
 <div class="sq-pair"><pre><code class="language-sql">SELECT COUNT(DISTINCT 직책)                                  -- ② 같은 직책은 한 번만 세기
 FROM 직원;                                                   -- ① 직책 6칸 = 대리 · 사원 · 과장 · 과장 · 팀장 · 대리 → 종류 4개</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
 <div class="sq-scroll"><table class="sq" data-theme-skip>
@@ -171,6 +184,18 @@ FROM 직원;                                                   -- ① 직책 6�
 <tr><td>4</td></tr>
 </table></div></div></div></div>
 <h3>🔥 4) 직책별 연봉의 평균 · 5) 직책별 사원수</h3>
+<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">직원(<u>직원코드</u>, 성명, 직책, 연봉)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>직원코드</th><th>성명</th><th>직책</th><th>연봉</th></tr>
+<tr><td>161353</td><td>김미나</td><td>대리</td><td>2300</td></tr>
+<tr><td>181323</td><td>최영락</td><td>사원</td><td>1900</td></tr>
+<tr><td>151453</td><td>홍진호</td><td>과장</td><td>2800</td></tr>
+<tr><td>135485</td><td>구준표</td><td>과장</td><td>3000</td></tr>
+<tr><td>104895</td><td>김나래</td><td>팀장</td><td>3600</td></tr>
+<tr><td>165484</td><td>김하늘</td><td>대리</td><td>2400</td></tr>
+</table></div></div></div>
 <div class="sq-pair"><pre><code class="language-sql">SELECT 직책, AVG(연봉)                                       -- ③ 묶음마다 평균 (대리 = (2300 + 2400) ÷ 2)
 FROM 직원                                                    -- ① 직원에서
 GROUP BY 직책;                                               -- ② 같은 직책끼리 한 묶음
@@ -192,6 +217,18 @@ GROUP BY 직책;                                               -- ② 같은 직
 <tr><td>사원</td><td>1</td></tr>
 </table></div></div></div></div>
 <h3>🔥 6) 연봉이 2500 이상인 사원이 2명 이상인 직책의 사원수</h3>
+<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">직원(<u>직원코드</u>, 성명, 직책, 연봉)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>직원코드</th><th>성명</th><th>직책</th><th>연봉</th></tr>
+<tr><td>161353</td><td>김미나</td><td>대리</td><td>2300</td></tr>
+<tr><td>181323</td><td>최영락</td><td>사원</td><td>1900</td></tr>
+<tr><td>151453</td><td>홍진호</td><td>과장</td><td>2800</td></tr>
+<tr><td>135485</td><td>구준표</td><td>과장</td><td>3000</td></tr>
+<tr><td>104895</td><td>김나래</td><td>팀장</td><td>3600</td></tr>
+<tr><td>165484</td><td>김하늘</td><td>대리</td><td>2400</td></tr>
+</table></div></div></div>
 <div class="sq-pair"><pre><code class="language-sql">SELECT 직책, COUNT(*)                                        -- ⑤ 직책 · 사원수
 FROM 직원                                                    -- ① 직원에서
 WHERE 연봉&gt;=2500                                             -- ② 행 조건 먼저 → 홍진호 2800 · 구준표 3000 · 김나래 3600 만 남음
@@ -208,6 +245,7 @@ HAVING COUNT(*)&gt;=2;                                          -- ④ 그룹 �
 <p><span class="wk-tag note">✍️ 필기</span> — “-- 1) <b>기말고사 문제</b> <code>SELECT sum(col2) FROM tab1;</code>” · 실습 엑셀 quiz-3 시트 “<b>중요! 기말고사 시험문제</b>”</p>
 <div class="tip">다음 중 테이블 tab1 에 아래와 같은 데이터가 존재할 경우에 대한 설명으로 가장 적절한 것은? (각 칼럼의 타입은 number 이다.)<br>① <code>select sum(col2) from tab1</code> 의 결과는 NULL 이다. · ② <code>select sum(col1 + col2 + col3) from tab1</code> 의 결과는 185 이다. · ③ <code>select sum(col2 + col3) from tab1</code> 의 결과는 90 이다. · ④ <code>select sum(col2) + sum(col3) from tab1</code> 의 결과는 90 이다.</div>
 <div class="sq-row"><div class="sq-t">
+<div class="sq-cap">tab1(col1, col2, col3)</div>
 <div class="sq-scroll"><table class="sq" data-theme-skip>
 <tr><th>col1</th><th>col2</th><th>col3</th></tr>
 <tr><td>10</td><td>20</td><td class="sq-null">NULL</td></tr>
@@ -225,6 +263,15 @@ SELECT col1, col2, col3, col1+col2+col3, col2+col3 FROM tab1;   -- 🤖 행마�
 <tr><td>15</td><td class="sq-null">NULL</td><td class="sq-null">NULL</td><td class="sq-null">NULL</td><td class="sq-null">NULL</td></tr>
 <tr><td>50</td><td>70</td><td>20</td><td>140</td><td>90</td></tr>
 </table></div></div></div></div>
+<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">tab1(col1, col2, col3)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>col1</th><th>col2</th><th>col3</th></tr>
+<tr><td>10</td><td>20</td><td class="sq-null">NULL</td></tr>
+<tr><td>15</td><td class="sq-null">NULL</td><td class="sq-null">NULL</td></tr>
+<tr><td>50</td><td>70</td><td>20</td></tr>
+</table></div></div></div>
 <pre><code class="language-sql">select sum(col2) from tab1;                                  -- ① 집계함수는 NULL 을 빼고 → 20 + 70 = 90
 select sum(col1 + col2 + col3) from tab1;                    -- ② 행마다 NULL · NULL · 140 → NULL 을 빼고 합 → 140
 select sum(col2 + col3) from tab1;                           -- ③ 행마다 NULL · NULL · 90 → 90
@@ -518,6 +565,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <h2>8. 🔥 univDB — 예제 5-8-2 · 예제 5-9 (과제02 범위) · ✍️ 5-8-2 = 시험에 나옴</h2>
 <p><span class="wk-tag note">✍️ 필기</span> — “예제5-8-2) 전체학생수, 주소를 입력한 학생수, 주소의 종류를 중복없이 검색한 개수를 검색하시오 <b>--시험에 나옴</b>”</p>
 <div class="sq-row"><div class="sq-t">
+<div class="sq-cap">학생(<u>학번</u>, 이름, 주소, 학년, 나이, 성별, 휴대폰번호, 소속학과)</div>
 <div class="sq-scroll"><table class="sq" data-theme-skip>
 <tr><th>학번</th><th>이름</th><th>주소</th><th>학년</th><th>나이</th><th>성별</th><th>휴대폰번호</th><th>소속학과</th></tr>
 <tr><td>s001</td><td>김연아</td><td>서울 서초</td><td>4</td><td>23</td><td>여</td><td>010-1111-2222</td><td>컴퓨터</td></tr>
@@ -535,6 +583,19 @@ FROM 학생;                                                   -- 학생 7명 (s
 <tr><td>7</td><td>6</td><td>5</td></tr>
 </table></div></div></div></div>
 <div class="tip">🔥 <code>COUNT(*)</code> = <b>7</b> (모든 행) · <code>COUNT(주소)</code> = <b>6</b> (이승엽의 주소 NULL 만 빠짐 · 홍길동의 <b>'미정' 은 값</b>이라 셈 — 주소의 DEFAULT 가 '미정') · <code>COUNT(DISTINCT 주소)</code> = <b>5</b> (경기 분당 2명 → 한 번 · NULL 은 빼고) — 서울 서초 · 미정 · 경기 분당 · 서울 종로 · 경기 과천</div>
+<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">학생(<u>학번</u>, 이름, 주소, 학년, 나이, 성별, 휴대폰번호, 소속학과)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>학번</th><th>이름</th><th>주소</th><th>학년</th><th>나이</th><th>성별</th><th>휴대폰번호</th><th>소속학과</th></tr>
+<tr><td>s001</td><td>김연아</td><td>서울 서초</td><td>4</td><td>23</td><td>여</td><td>010-1111-2222</td><td>컴퓨터</td></tr>
+<tr><td>s002</td><td>홍길동</td><td>미정</td><td>1</td><td>26</td><td>남</td><td class="sq-null">NULL</td><td>통계</td></tr>
+<tr><td>s003</td><td>이승엽</td><td class="sq-null">NULL</td><td>3</td><td>30</td><td>남</td><td class="sq-null">NULL</td><td>정보통신</td></tr>
+<tr><td>s004</td><td>이영애</td><td>경기 분당</td><td>2</td><td class="sq-null">NULL</td><td>여</td><td>010-4444-5555</td><td>정보통신</td></tr>
+<tr><td>s005</td><td>송윤아</td><td>경기 분당</td><td>4</td><td>23</td><td>여</td><td>010-6666-7777</td><td>컴퓨터</td></tr>
+<tr><td>s006</td><td>홍길동</td><td>서울 종로</td><td>2</td><td>26</td><td>남</td><td>010-8888-9999</td><td>컴퓨터</td></tr>
+<tr><td>s007</td><td>이은진</td><td>경기 과천</td><td>1</td><td>23</td><td>여</td><td>010-2222-3333</td><td>경영</td></tr>
+</table></div></div></div>
 <div class="sq-pair"><pre><code class="language-sql">SELECT 성별, AVG(나이)                                        -- ✍️ 예제5-9 내 답 — 여학생의 평균 나이
 FROM 학생
 WHERE 성별='여';                                              -- 여 4명 중 나이가 NULL 인 이영애는 AVG 에서 빠짐 → (23 + 23 + 23) ÷ 3</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
@@ -659,6 +720,22 @@ ON freshman.name = dmember.name;                             -- 방법1 (WHERE) 
 </table></div></div></div></div>
 <div class="tip">✍️ 내 필기 (방법1 · 방법2) ✅ · 🤖 <code>SELECT * FROM freshman NATURAL JOIN dmember;</code> 도 같은 3열 2행 · ⚠️ 자연조인에서 <code>freshman.</code> 을 빼고 <code>SELECT name, …</code> 이라 쓰면 <b>ERROR 1052</b> (Column 'name' in field list is ambiguous — 두 테이블에 다 있어서) → <code>테이블.열</code> 로 써야 해요.</div>
 <h3>4. 왼쪽 외부조인 · 5. 오른쪽 외부조인</h3>
+<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">freshman(name, address)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>name</th><th>address</th></tr>
+<tr><td>김광식</td><td>서울</td></tr>
+<tr><td>김현정</td><td>대전</td></tr>
+<tr><td>조영수</td><td>대전</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">dmember(name, dept_name)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>name</th><th>dept_name</th></tr>
+<tr><td>김광식</td><td>컴퓨터공학과</td></tr>
+<tr><td>김현정</td><td>산업공학과</td></tr>
+<tr><td>이진영</td><td>전자공학과</td></tr>
+</table></div></div></div>
 <div class="sq-pair"><pre><code class="language-sql">SELECT * FROM freshman LEFT OUTER JOIN dmember               -- 4. 왼쪽(freshman) 행은 짝이 없어도 모두
 ON freshman.name = dmember.name;                             -- 조영수는 짝이 없어 dmember 쪽이 NULL
 SELECT * FROM freshman RIGHT OUTER JOIN dmember              -- 5. 오른쪽(dmember) 행은 모두
@@ -676,6 +753,22 @@ ON freshman.name = dmember.name;                             -- 이진영은 짝
 <tr><td class="sq-null">NULL</td><td class="sq-null">NULL</td><td>이진영</td><td>전자공학과</td></tr>
 </table></div></div></div></div>
 <h3>6. 완전 외부조인 — MySQL 은 UNION 으로</h3>
+<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">freshman(name, address)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>name</th><th>address</th></tr>
+<tr><td>김광식</td><td>서울</td></tr>
+<tr><td>김현정</td><td>대전</td></tr>
+<tr><td>조영수</td><td>대전</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">dmember(name, dept_name)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>name</th><th>dept_name</th></tr>
+<tr><td>김광식</td><td>컴퓨터공학과</td></tr>
+<tr><td>김현정</td><td>산업공학과</td></tr>
+<tr><td>이진영</td><td>전자공학과</td></tr>
+</table></div></div></div>
 <div class="sq-pair"><pre><code class="language-sql">SELECT * FROM freshman FULL OUTER JOIN dmember               -- ⚠️ MySQL 에는 이 문법이 없음 → ERROR 1064
 ON freshman.name = dmember.name;
 SELECT * FROM freshman LEFT OUTER JOIN dmember               -- ✍️ 내 필기 — 왼쪽 외부조인

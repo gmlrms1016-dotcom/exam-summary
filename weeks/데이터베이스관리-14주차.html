@@ -166,6 +166,24 @@ WHERE B =SOME ( SELECT D FROM S );    -- 괄호 안 먼저 → S 의 D = {1, 2, 
 <tr><td>4</td></tr>
 </table></div></div></div></div>
 <ul><li>괄호 안 → D = <b>{1, 2, 4}</b> → R 의 B 를 하나씩: a <b>2</b> ⭕ · b <b>4</b> ⭕ · c <b>2</b> ⭕ · c <b>4</b> ⭕ · c 6 ✕ → <b>4</b></li><li><code>=SOME</code> = <code>=ANY</code> = <code>IN</code> (하나라도 같으면 참)</li></ul>
+<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">R(A, B)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>A</th><th>B</th></tr>
+<tr><td>a</td><td>2</td></tr>
+<tr><td>b</td><td>4</td></tr>
+<tr><td>c</td><td>2</td></tr>
+<tr><td>c</td><td>4</td></tr>
+<tr><td>c</td><td>6</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">S(C, D)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>C</th><th>D</th></tr>
+<tr><td>a</td><td>1</td></tr>
+<tr><td>b</td><td>2</td></tr>
+<tr><td>c</td><td>4</td></tr>
+</table></div></div></div>
 <div class="sq-pair"><pre><code class="language-sql">-- 2) 실행결과는 무엇인가 (5쪽 아래 문제)
 SELECT D, AVG(B)                      -- 그룹마다 D 와 B 의 평균
 FROM R, S                             -- R × S
@@ -201,6 +219,19 @@ FROM 고객;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결�
 <tr><th>COUNT(*)</th><th>COUNT(적립금)</th><th>COUNT(DISTINCT 직업)</th></tr>
 <tr><td>7</td><td>6</td><td>5</td></tr>
 </table></div></div></div></div>
+<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">고객(<u>고객아이디</u>, <b>고객이름 NOT NULL</b>, 나이, 등급, 직업, 적립금)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>고객아이디</th><th>고객이름</th><th>나이</th><th>등급</th><th>직업</th><th>적립금</th></tr>
+<tr><td>apple</td><td>정소화</td><td>20</td><td>gold</td><td>학생</td><td>1000</td></tr>
+<tr><td>banana</td><td>김선우</td><td>25</td><td>vip</td><td>간호사</td><td>2500</td></tr>
+<tr><td>carrot</td><td>고명석</td><td>28</td><td>gold</td><td>교사</td><td>4500</td></tr>
+<tr><td>orange</td><td>김용축</td><td>22</td><td>silver</td><td>학생</td><td class="sq-null">NULL</td></tr>
+<tr><td>melon</td><td>성원용</td><td>35</td><td>gold</td><td>회사원</td><td>5000</td></tr>
+<tr><td>peach</td><td>오형준</td><td class="sq-null">NULL</td><td>silver</td><td>의사</td><td>300</td></tr>
+<tr><td>pear</td><td>채광주</td><td>31</td><td>silver</td><td>회사원</td><td>500</td></tr>
+</table></div></div></div>
 <div class="sq-pair"><pre><code class="language-sql">-- 뷰(view) = 가상의 테이블 · 학생 고객만 보여 주는 창
 CREATE VIEW 고객_학생 as
 SELECT 고객아이디, 등급, 직업, 적립금   -- 고객이름 · 나이는 뷰에 없음
@@ -244,12 +275,54 @@ WHERE title = (SELECT title FROM employee WHERE empname = '박영권');   -- 괄
 <tr><td>조민희</td><td>과장</td></tr>
 <tr><td>박영권</td><td>과장</td></tr>
 </table></div></div></div></div>
+<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">department(<u>deptno</u>, deptname, floor)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>deptno</th><th>deptname</th><th>floor</th></tr>
+<tr><td>1</td><td>영업</td><td>8</td></tr>
+<tr><td>2</td><td>기획</td><td>10</td></tr>
+<tr><td>3</td><td>개발</td><td>9</td></tr>
+<tr><td>4</td><td>총무</td><td>7</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">employee(<u>empno</u>, empname, title, manager, salary, dno)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empno</th><th>empname</th><th>title</th><th>manager</th><th>salary</th><th>dno</th></tr>
+<tr><td>1003</td><td>조민희</td><td>과장</td><td>4377</td><td>3000000</td><td>2</td></tr>
+<tr><td>1365</td><td>김상원</td><td>사원</td><td>3426</td><td>1500000</td><td>1</td></tr>
+<tr><td>2106</td><td>김창섭</td><td>대리</td><td>1003</td><td>2500000</td><td>2</td></tr>
+<tr><td>3011</td><td>이수민</td><td>부장</td><td>4377</td><td>4000000</td><td>3</td></tr>
+<tr><td>3426</td><td>박영권</td><td>과장</td><td>4377</td><td>3000000</td><td>1</td></tr>
+<tr><td>3427</td><td>최종철</td><td>사원</td><td>3011</td><td>1500000</td><td>3</td></tr>
+<tr><td>4377</td><td>이성래</td><td>이사</td><td class="sq-null">NULL</td><td>5000000</td><td>2</td></tr>
+</table></div></div></div>
 <div class="sq-pair"><pre><code class="language-sql">-- 21) 영업부나 개발부에 근무하는 사원들의 이름 (IN) · 21-02) 근무하지 않는 사원 (NOT IN)
 SELECT empname FROM employee
 WHERE dno IN (SELECT deptno FROM department WHERE deptname IN ('영업','개발'));       -- 괄호 안 → {1, 3}
 SELECT empname FROM employee
 WHERE dno NOT IN (SELECT deptno FROM department WHERE deptname IN ('영업','개발'));   -- {1, 3} 이 아닌 사원</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><pre class="io"><code class="language-text">21)    김상원 · 박영권 · 이수민 · 최종철
 21-02) 조민희 · 김창섭 · 이성래</code></pre></div></div>
+<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">department(<u>deptno</u>, deptname, floor)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>deptno</th><th>deptname</th><th>floor</th></tr>
+<tr><td>1</td><td>영업</td><td>8</td></tr>
+<tr><td>2</td><td>기획</td><td>10</td></tr>
+<tr><td>3</td><td>개발</td><td>9</td></tr>
+<tr><td>4</td><td>총무</td><td>7</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">employee(<u>empno</u>, empname, title, manager, salary, dno)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empno</th><th>empname</th><th>title</th><th>manager</th><th>salary</th><th>dno</th></tr>
+<tr><td>1003</td><td>조민희</td><td>과장</td><td>4377</td><td>3000000</td><td>2</td></tr>
+<tr><td>1365</td><td>김상원</td><td>사원</td><td>3426</td><td>1500000</td><td>1</td></tr>
+<tr><td>2106</td><td>김창섭</td><td>대리</td><td>1003</td><td>2500000</td><td>2</td></tr>
+<tr><td>3011</td><td>이수민</td><td>부장</td><td>4377</td><td>4000000</td><td>3</td></tr>
+<tr><td>3426</td><td>박영권</td><td>과장</td><td>4377</td><td>3000000</td><td>1</td></tr>
+<tr><td>3427</td><td>최종철</td><td>사원</td><td>3011</td><td>1500000</td><td>3</td></tr>
+<tr><td>4377</td><td>이성래</td><td>이사</td><td class="sq-null">NULL</td><td>5000000</td><td>2</td></tr>
+</table></div></div></div>
 <div class="sq-pair"><pre><code class="language-sql">-- 🔥 24) 사원들이 한 명도 소속되지 않은 부서명을 검색하라 (NOT EXISTS 사용) — 수업 2.sql
 select deptname
 from   department D                    -- 부서를 하나씩 D 로
@@ -261,6 +334,19 @@ where  NOT EXISTS (select *            -- 괄호 안 결과가 하나도 없으�
 <tr><td>총무</td></tr>
 </table></div></div></div></div>
 <ul><li><code>EXISTS</code> = 괄호 안 결과가 <b>있으면</b> 참 · <code>NOT EXISTS</code> = <b>없으면</b> 참 (✍️ “존재하면 참, 아니면 거짓”)</li><li>부서마다 괄호 안을 다시 실행 — 영업 · 기획 · 개발은 사원이 있음 → 거짓 · <b>총무(4)</b> 는 사원이 없음 → 참</li></ul>
+<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">employee(<u>empno</u>, empname, title, manager, salary, dno)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empno</th><th>empname</th><th>title</th><th>manager</th><th>salary</th><th>dno</th></tr>
+<tr><td>1003</td><td>조민희</td><td>과장</td><td>4377</td><td>3000000</td><td>2</td></tr>
+<tr><td>1365</td><td>김상원</td><td>사원</td><td>3426</td><td>1500000</td><td>1</td></tr>
+<tr><td>2106</td><td>김창섭</td><td>대리</td><td>1003</td><td>2500000</td><td>2</td></tr>
+<tr><td>3011</td><td>이수민</td><td>부장</td><td>4377</td><td>4000000</td><td>3</td></tr>
+<tr><td>3426</td><td>박영권</td><td>과장</td><td>4377</td><td>3000000</td><td>1</td></tr>
+<tr><td>3427</td><td>최종철</td><td>사원</td><td>3011</td><td>1500000</td><td>3</td></tr>
+<tr><td>4377</td><td>이성래</td><td>이사</td><td class="sq-null">NULL</td><td>5000000</td><td>2</td></tr>
+</table></div></div></div>
 <div class="sq-pair"><pre><code class="language-sql">-- 🔥 25) 자신이 속한 부서의 사원들의 평균급여보다 많은 급여를 받는 사원 (상관중첩질의) — 실습 txt 판
 select empname, dno, salary
 from   employee E                      -- 바깥 사원을 하나씩 E 로
@@ -331,6 +417,32 @@ WHERE 과목.이름 = '정보보호' AND 학생.학번 = 수강.학번 AND 수�
 <tr><td>이영애</td></tr>
 </table></div></div></div></div>
 <ul><li><b>맨 안쪽부터</b> — ① 과목 → c002 (1개라 <code>=</code>) → ② 수강 → s001 · s003 · s004 (여러 개라 <code>IN</code>) → ③ 학생 → 이름</li></ul>
+<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">학생(<u>학번</u>, 이름, 주소, 학년, 나이, 성별, 휴대폰번호, 소속학과)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>학번</th><th>이름</th><th>주소</th><th>학년</th><th>나이</th><th>성별</th><th>휴대폰번호</th><th>소속학과</th></tr>
+<tr><td>s001</td><td>김연아</td><td>서울 서초</td><td>4</td><td>23</td><td>여</td><td>010-1111-2222</td><td>컴퓨터</td></tr>
+<tr><td>s002</td><td>홍길동</td><td>미정</td><td>1</td><td>26</td><td>남</td><td class="sq-null">NULL</td><td>통계</td></tr>
+<tr><td>s003</td><td>이승엽</td><td class="sq-null">NULL</td><td>3</td><td>30</td><td>남</td><td class="sq-null">NULL</td><td>정보통신</td></tr>
+<tr><td>s004</td><td>이영애</td><td>경기 분당</td><td>2</td><td class="sq-null">NULL</td><td>여</td><td>010-4444-5555</td><td>정보통신</td></tr>
+<tr><td>s005</td><td>송윤아</td><td>경기 분당</td><td>4</td><td>23</td><td>여</td><td>010-6666-7777</td><td>컴퓨터</td></tr>
+<tr><td>s006</td><td>홍길동</td><td>서울 종로</td><td>2</td><td>26</td><td>남</td><td>010-8888-9999</td><td>컴퓨터</td></tr>
+<tr><td>s007</td><td>이은진</td><td>경기 과천</td><td>1</td><td>23</td><td>여</td><td>010-2222-3333</td><td>경영</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">수강(<u>학번, 과목번호</u>, 신청날짜, 중간성적, 기말성적, 평가학점)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>학번</th><th>과목번호</th><th>신청날짜</th><th>중간성적</th><th>기말성적</th><th>평가학점</th></tr>
+<tr><td>s001</td><td>c002</td><td>2019-09-03</td><td>93</td><td>98</td><td>A</td></tr>
+<tr><td>s004</td><td>c005</td><td>2019-03-03</td><td>72</td><td>78</td><td>C</td></tr>
+<tr><td>s003</td><td>c002</td><td>2017-09-06</td><td>85</td><td>82</td><td>B</td></tr>
+<tr><td>s002</td><td>c001</td><td>2018-03-10</td><td>31</td><td>50</td><td>F</td></tr>
+<tr><td>s001</td><td>c004</td><td>2019-03-05</td><td>82</td><td>89</td><td>B</td></tr>
+<tr><td>s004</td><td>c003</td><td>2020-09-03</td><td>91</td><td>94</td><td>A</td></tr>
+<tr><td>s001</td><td>c005</td><td>2020-09-03</td><td>74</td><td>79</td><td>C</td></tr>
+<tr><td>s003</td><td>c001</td><td>2019-03-03</td><td>81</td><td>82</td><td>B</td></tr>
+<tr><td>s004</td><td>c002</td><td>2018-03-05</td><td>92</td><td>95</td><td>A</td></tr>
+</table></div></div></div>
 <div class="sq-pair"><pre><code class="language-sql">-- 예제5-17d) 과목번호가 c002 인 과목을 수강한 학생의 이름 (EXISTS)
 SELECT 이름
 FROM 학생
@@ -343,6 +455,32 @@ WHERE EXISTS (SELECT *
 <tr><td>이승엽</td></tr>
 <tr><td>이영애</td></tr>
 </table></div></div></div></div>
+<div class="sq-lbl sq-again" style="margin:18px 0 -4px">↻ 같은 표 다시</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">학생(<u>학번</u>, 이름, 주소, 학년, 나이, 성별, 휴대폰번호, 소속학과)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>학번</th><th>이름</th><th>주소</th><th>학년</th><th>나이</th><th>성별</th><th>휴대폰번호</th><th>소속학과</th></tr>
+<tr><td>s001</td><td>김연아</td><td>서울 서초</td><td>4</td><td>23</td><td>여</td><td>010-1111-2222</td><td>컴퓨터</td></tr>
+<tr><td>s002</td><td>홍길동</td><td>미정</td><td>1</td><td>26</td><td>남</td><td class="sq-null">NULL</td><td>통계</td></tr>
+<tr><td>s003</td><td>이승엽</td><td class="sq-null">NULL</td><td>3</td><td>30</td><td>남</td><td class="sq-null">NULL</td><td>정보통신</td></tr>
+<tr><td>s004</td><td>이영애</td><td>경기 분당</td><td>2</td><td class="sq-null">NULL</td><td>여</td><td>010-4444-5555</td><td>정보통신</td></tr>
+<tr><td>s005</td><td>송윤아</td><td>경기 분당</td><td>4</td><td>23</td><td>여</td><td>010-6666-7777</td><td>컴퓨터</td></tr>
+<tr><td>s006</td><td>홍길동</td><td>서울 종로</td><td>2</td><td>26</td><td>남</td><td>010-8888-9999</td><td>컴퓨터</td></tr>
+<tr><td>s007</td><td>이은진</td><td>경기 과천</td><td>1</td><td>23</td><td>여</td><td>010-2222-3333</td><td>경영</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">수강(<u>학번, 과목번호</u>, 신청날짜, 중간성적, 기말성적, 평가학점)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>학번</th><th>과목번호</th><th>신청날짜</th><th>중간성적</th><th>기말성적</th><th>평가학점</th></tr>
+<tr><td>s001</td><td>c002</td><td>2019-09-03</td><td>93</td><td>98</td><td>A</td></tr>
+<tr><td>s004</td><td>c005</td><td>2019-03-03</td><td>72</td><td>78</td><td>C</td></tr>
+<tr><td>s003</td><td>c002</td><td>2017-09-06</td><td>85</td><td>82</td><td>B</td></tr>
+<tr><td>s002</td><td>c001</td><td>2018-03-10</td><td>31</td><td>50</td><td>F</td></tr>
+<tr><td>s001</td><td>c004</td><td>2019-03-05</td><td>82</td><td>89</td><td>B</td></tr>
+<tr><td>s004</td><td>c003</td><td>2020-09-03</td><td>91</td><td>94</td><td>A</td></tr>
+<tr><td>s001</td><td>c005</td><td>2020-09-03</td><td>74</td><td>79</td><td>C</td></tr>
+<tr><td>s003</td><td>c001</td><td>2019-03-03</td><td>81</td><td>82</td><td>B</td></tr>
+<tr><td>s004</td><td>c002</td><td>2018-03-05</td><td>92</td><td>95</td><td>A</td></tr>
+</table></div></div></div>
 <div class="sq-pair"><pre><code class="language-sql">-- 예제5-17e) 한 과목도 수강하지 않은 학생의 이름 (NOT EXISTS)
 SELECT 이름
 FROM 학생
