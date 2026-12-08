@@ -1515,17 +1515,1012 @@ WHERE NOT EXISTS (SELECT *
 </div>
 </div>
 <section class="card" id="s22">
+<h2>🗂️ 문법별 정리 — 테이블 · SQL · 실행결과</h2>
+<ul><li>위 🔥 빨간 상자(교수님이 찍어 준 것) + <b>SQL 작성 80점</b> 범위([자유과제1] department · employee · [자유과제2] univDB)를 <b>문법별로</b> 모음 — 표 → 문제 · SQL → ▶ 실행결과</li><li>실행결과 = 학교와 같은 <b>MySQL 8.0.46</b> 에서 직접 실행한 그대로 · [자유과제1] · [자유과제2] · [실습 2-1] 20 · 21 · 21-02 는 <b>학교 Workbench 캡처와 행 순서까지 같은지</b> 대조함</li><li>ORDER BY 가 없으면 행 순서는 MySQL 이 정함 (같은 SQL 도 컴퓨터마다 다를 수 있음) → 시험 답은 <b>행의 내용 · 개수</b></li><li>① SELECT · AS · DISTINCT · ② WHERE · LIKE · BETWEEN · IN · IS NULL · 계산 · ORDER BY · ③ 집계함수 · GROUP BY · HAVING · ④ 집계함수와 NULL · ⑤ UNION · ⑥ 조인 · ⑦ 하위질의 · ⑧ 중첩질의 · EXISTS · ⑨ SOME · ANY · ALL · ⑩ 프로젝션 · 뷰 · ⑪ 제약조건</li></ul>
+<h3>① SELECT · AS · DISTINCT — [자유과제1] 1) ~ 4)</h3>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">department(<u>deptno</u>, deptname, floor)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>deptno</th><th>deptname</th><th>floor</th></tr>
+<tr><td>1</td><td>영업</td><td>8</td></tr>
+<tr><td>2</td><td>기획</td><td>10</td></tr>
+<tr><td>3</td><td>개발</td><td>9</td></tr>
+<tr><td>4</td><td>총무</td><td>7</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">employee(<u>empno</u>, empname, title, manager, salary, dno)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empno</th><th>empname</th><th>title</th><th>manager</th><th>salary</th><th>dno</th></tr>
+<tr><td>1003</td><td>조민희</td><td>과장</td><td>4377</td><td>3000000</td><td>2</td></tr>
+<tr><td>1365</td><td>김상원</td><td>사원</td><td>3426</td><td>1500000</td><td>1</td></tr>
+<tr><td>2106</td><td>김창섭</td><td>대리</td><td>1003</td><td>2500000</td><td>2</td></tr>
+<tr><td>3011</td><td>이수민</td><td>부장</td><td>4377</td><td>4000000</td><td>3</td></tr>
+<tr><td>3426</td><td>박영권</td><td>과장</td><td>4377</td><td>3000000</td><td>1</td></tr>
+<tr><td>3427</td><td>최종철</td><td>사원</td><td>3011</td><td>1500000</td><td>3</td></tr>
+<tr><td>4377</td><td>이성래</td><td>이사</td><td class="sq-null">NULL</td><td>5000000</td><td>2</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 1) 부서의 모든 필드를 검색하라
+SELECT *                    -- * = 모든 열
+FROM department;
+-- 2) 부서의 부서번호와 부서이름을 검색하라
+--    (deptno는 부서번호, deptname은 부서이름 으로 검색)
+SELECT deptno AS 부서번호, deptname AS 부서이름
+FROM department;            -- AS = 결과 열 이름 바꾸기</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">1) — 4행</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>deptno</th><th>deptname</th><th>floor</th></tr>
+<tr><td>1</td><td>영업</td><td>8</td></tr>
+<tr><td>2</td><td>기획</td><td>10</td></tr>
+<tr><td>3</td><td>개발</td><td>9</td></tr>
+<tr><td>4</td><td>총무</td><td>7</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">2) AS</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>부서번호</th><th>부서이름</th></tr>
+<tr><td>1</td><td>영업</td></tr>
+<tr><td>2</td><td>기획</td></tr>
+<tr><td>3</td><td>개발</td></tr>
+<tr><td>4</td><td>총무</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 3) 사원의 직급을 검색하라
+SELECT title
+FROM employee;              -- 7명 → 7행
+-- 4) 사원의 직급을 한번씩만 검색하라
+--    (중복제거) (DISTINCT)
+SELECT DISTINCT title
+FROM employee;              -- 같은 값은 한 번만 → 5행</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">3) — 7행</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>title</th></tr>
+<tr><td>과장</td></tr>
+<tr><td>사원</td></tr>
+<tr><td>대리</td></tr>
+<tr><td>부장</td></tr>
+<tr><td>과장</td></tr>
+<tr><td>사원</td></tr>
+<tr><td>이사</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">4) DISTINCT — 5행</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>title</th></tr>
+<tr><td>과장</td></tr>
+<tr><td>사원</td></tr>
+<tr><td>대리</td></tr>
+<tr><td>부장</td></tr>
+<tr><td>이사</td></tr>
+</table></div></div></div></div>
+<ul><li><code>DISTINCT</code> 는 SELECT 바로 뒤 · 같은 값은 처음 나온 한 번만 남김</li></ul>
+<h3>② WHERE · LIKE · BETWEEN · IN · IS NULL · 계산 · ORDER BY — [자유과제1] 5) ~ 12)</h3>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">employee(<u>empno</u>, empname, title, manager, salary, dno)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empno</th><th>empname</th><th>title</th><th>manager</th><th>salary</th><th>dno</th></tr>
+<tr><td>1003</td><td>조민희</td><td>과장</td><td>4377</td><td>3000000</td><td>2</td></tr>
+<tr><td>1365</td><td>김상원</td><td>사원</td><td>3426</td><td>1500000</td><td>1</td></tr>
+<tr><td>2106</td><td>김창섭</td><td>대리</td><td>1003</td><td>2500000</td><td>2</td></tr>
+<tr><td>3011</td><td>이수민</td><td>부장</td><td>4377</td><td>4000000</td><td>3</td></tr>
+<tr><td>3426</td><td>박영권</td><td>과장</td><td>4377</td><td>3000000</td><td>1</td></tr>
+<tr><td>3427</td><td>최종철</td><td>사원</td><td>3011</td><td>1500000</td><td>3</td></tr>
+<tr><td>4377</td><td>이성래</td><td>이사</td><td class="sq-null">NULL</td><td>5000000</td><td>2</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 5) 2번 부서에 근무하는 사원들에 관한
+--    모든 정보를 검색하라
+SELECT *
+FROM employee
+WHERE dno = 2;                -- 행 조건</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">5)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empno</th><th>empname</th><th>title</th><th>manager</th><th>salary</th><th>dno</th></tr>
+<tr><td>1003</td><td>조민희</td><td>과장</td><td>4377</td><td>3000000</td><td>2</td></tr>
+<tr><td>2106</td><td>김창섭</td><td>대리</td><td>1003</td><td>2500000</td><td>2</td></tr>
+<tr><td>4377</td><td>이성래</td><td>이사</td><td class="sq-null">NULL</td><td>5000000</td><td>2</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 6) 이씨 성을 가진 사원들의 이름, 직급,
+--    부서번호를 검색하라
+SELECT empname, title, dno
+FROM employee
+WHERE empname LIKE '이%';     -- % = 아무 글자 0개 이상</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">6) LIKE '이%'</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empname</th><th>title</th><th>dno</th></tr>
+<tr><td>이성래</td><td>이사</td><td>2</td></tr>
+<tr><td>이수민</td><td>부장</td><td>3</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 7) 직급이 과장이면서 1번 부서에서 근무하는
+--    사원들의 이름과 급여를 검색하라
+SELECT empname, salary
+FROM employee
+WHERE title = '과장' AND dno = 1;   -- AND = 둘 다 참
+-- 8) 직급이 과장이면서 1번 부서에 속하지 않은
+--    사원들의 이름과 급여를 검색하라
+SELECT empname, salary
+FROM employee
+WHERE title = '과장' AND dno &lt;&gt; 1;  -- &lt;&gt; = 같지 않다</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">7)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empname</th><th>salary</th></tr>
+<tr><td>박영권</td><td>3000000</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">8)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empname</th><th>salary</th></tr>
+<tr><td>조민희</td><td>3000000</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 9) 급여가 3000000원 이상이고, 4500000원 이하인
+--    사원의 이름, 직급, 급여를 검색하라
+-- 9-1) BETWEEN … AND 사용 (양 끝 포함)
+SELECT empname, title, salary
+FROM employee
+WHERE salary BETWEEN 3000000 AND 4500000;
+-- 9-2) 부등호 사용
+SELECT empname, title, salary
+FROM employee
+WHERE salary &gt;= 3000000 AND salary &lt;= 4500000;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">9-1) · 9-2) 같음</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empname</th><th>title</th><th>salary</th></tr>
+<tr><td>조민희</td><td>과장</td><td>3000000</td></tr>
+<tr><td>이수민</td><td>부장</td><td>4000000</td></tr>
+<tr><td>박영권</td><td>과장</td><td>3000000</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 10) 1번 부서나 3번 부서에 소속된 사원들에 관한
+--     모든 정보를 검색하라 (IN 사용)
+SELECT *
+FROM employee
+WHERE dno IN (1, 3);   -- dno = 1 OR dno = 3</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">10) IN</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empno</th><th>empname</th><th>title</th><th>manager</th><th>salary</th><th>dno</th></tr>
+<tr><td>1365</td><td>김상원</td><td>사원</td><td>3426</td><td>1500000</td><td>1</td></tr>
+<tr><td>3426</td><td>박영권</td><td>과장</td><td>4377</td><td>3000000</td><td>1</td></tr>
+<tr><td>3011</td><td>이수민</td><td>부장</td><td>4377</td><td>4000000</td><td>3</td></tr>
+<tr><td>3427</td><td>최종철</td><td>사원</td><td>3011</td><td>1500000</td><td>3</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 🤖 더 보기) 직속상사(manager)가 없는 사원
+SELECT empname, title, manager
+FROM employee
+WHERE manager IS NULL;        -- = NULL 로 쓰면 0행</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">IS NULL</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empname</th><th>title</th><th>manager</th></tr>
+<tr><td>이성래</td><td>이사</td><td class="sq-null">NULL</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 11) 직급이 과장인 사원들에 대하여 이름, 현재급여,
+--     급여가 10% 인상됐을 때의 값을 검색하라
+SELECT empname, salary, salary * 1.1 AS 인상급여
+FROM employee
+WHERE title = '과장';         -- 3000000 × 1.1</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">11) 계산</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empname</th><th>salary</th><th>인상급여</th></tr>
+<tr><td>조민희</td><td>3000000</td><td>3300000.0</td></tr>
+<tr><td>박영권</td><td>3000000</td><td>3300000.0</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 12) 2번 부서에 근무하는 사원들의 급여, 직급, 이름을
+--     검색하여 급여의 오름차순으로 정렬하라
+SELECT salary, title, empname
+FROM employee
+WHERE dno = 2
+ORDER BY salary ASC;          -- ASC = 작은 값부터</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">12) ORDER BY</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>salary</th><th>title</th><th>empname</th></tr>
+<tr><td>2500000</td><td>대리</td><td>김창섭</td></tr>
+<tr><td>3000000</td><td>과장</td><td>조민희</td></tr>
+<tr><td>5000000</td><td>이사</td><td>이성래</td></tr>
+</table></div></div></div></div>
+<ul><li><code>LIKE</code> — <code>%</code> = 아무 글자 0개 이상 · <code>_</code> = 딱 한 글자 · <code>BETWEEN a AND b</code> = a 이상 b 이하 (양 끝 포함 → 9-1 = 9-2)</li><li>NULL 은 <code>= NULL</code> 로 비교하면 참이 안 돼서 <b>0행</b> → 꼭 <code>IS NULL</code> (반대 <code>IS NOT NULL</code> → 나머지 6명)</li><li><code>salary * 1.1</code> → MySQL 은 <b>3300000.0</b> 으로 보여 줌 (소수 한 자리) · <code>ORDER BY … DESC</code> = 큰 값부터</li></ul>
+<h3>③ 집계함수 · GROUP BY · HAVING — [자유과제1] 13) ~ 15) · 🔥 [Quiz 11-1] 직원 3) ~ 6)</h3>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">employee(<u>empno</u>, empname, title, manager, salary, dno)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empno</th><th>empname</th><th>title</th><th>manager</th><th>salary</th><th>dno</th></tr>
+<tr><td>1003</td><td>조민희</td><td>과장</td><td>4377</td><td>3000000</td><td>2</td></tr>
+<tr><td>1365</td><td>김상원</td><td>사원</td><td>3426</td><td>1500000</td><td>1</td></tr>
+<tr><td>2106</td><td>김창섭</td><td>대리</td><td>1003</td><td>2500000</td><td>2</td></tr>
+<tr><td>3011</td><td>이수민</td><td>부장</td><td>4377</td><td>4000000</td><td>3</td></tr>
+<tr><td>3426</td><td>박영권</td><td>과장</td><td>4377</td><td>3000000</td><td>1</td></tr>
+<tr><td>3427</td><td>최종철</td><td>사원</td><td>3011</td><td>1500000</td><td>3</td></tr>
+<tr><td>4377</td><td>이성래</td><td>이사</td><td class="sq-null">NULL</td><td>5000000</td><td>2</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 13) 사원들의 평균 급여와 최대급여를 검색하라
+SELECT AVG(salary) AS 평균급여, MAX(salary) AS 최대급여
+FROM employee;                -- 7명 전체 → 1행</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">13)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>평균급여</th><th>최대급여</th></tr>
+<tr><td>2928571.4286</td><td>5000000</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 14) 사원들이 속한 부서번호별로 그룹화하고
+--     부서번호, 평균급여, 최대급여를 검색하라
+SELECT dno, AVG(salary) AS 평균급여, MAX(salary) AS 최대급여
+FROM employee
+GROUP BY dno;                 -- dno 1 · 2 · 3 → 3묶음</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">14) GROUP BY</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>dno</th><th>평균급여</th><th>최대급여</th></tr>
+<tr><td>1</td><td>2250000.0000</td><td>3000000</td></tr>
+<tr><td>2</td><td>3500000.0000</td><td>5000000</td></tr>
+<tr><td>3</td><td>2750000.0000</td><td>4000000</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 15) 사원들이 속한 부서번호별로 그룹화하고,
+--     평균급여가 2500000원 이상인 부서에 대해서
+--     부서번호, 평균급여, 최대급여를 검색하라
+SELECT dno, AVG(salary) AS 평균급여, MAX(salary) AS 최대급여
+FROM employee
+GROUP BY dno
+HAVING AVG(salary) &gt;= 2500000;   -- 1번 부서(225만) 빠짐</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">15) HAVING</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>dno</th><th>평균급여</th><th>최대급여</th></tr>
+<tr><td>2</td><td>3500000.0000</td><td>5000000</td></tr>
+<tr><td>3</td><td>2750000.0000</td><td>4000000</td></tr>
+</table></div></div></div></div>
+<h4>🔥 [Quiz 11-1] 직원 — 11주차 강의자료 4쪽 · 3) ~ 6)</h4>
+<p><span class="wk-tag note">✍️ 필기</span> — “직원테이블 퀴즈 3번문제(직책의 개수를 중복없이 검색하시오)부터 시험문제”</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">직원(<u>직원코드</u>, 성명, 직책, 연봉)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>직원코드</th><th>성명</th><th>직책</th><th>연봉</th></tr>
+<tr><td>161353</td><td>김미나</td><td>대리</td><td>2300</td></tr>
+<tr><td>181323</td><td>최영락</td><td>사원</td><td>1900</td></tr>
+<tr><td>151453</td><td>홍진호</td><td>과장</td><td>2800</td></tr>
+<tr><td>135485</td><td>구준표</td><td>과장</td><td>3000</td></tr>
+<tr><td>104895</td><td>김나래</td><td>팀장</td><td>3600</td></tr>
+<tr><td>165484</td><td>김하늘</td><td>대리</td><td>2400</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 3) 직책의 개수를 중복없이 검색하시오
+SELECT COUNT(DISTINCT 직책)
+FROM 직원;              -- 대리 · 사원 · 과장 · 팀장 → 4</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">3)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>COUNT(DISTINCT 직책)</th></tr>
+<tr><td>4</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 4) 직책별 연봉의 평균
+SELECT 직책, AVG(연봉)
+FROM 직원
+GROUP BY 직책;          -- 같은 직책끼리 한 묶음
+-- 5) 직책별 사원수
+SELECT 직책, COUNT(*)
+FROM 직원
+GROUP BY 직책;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">4)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>직책</th><th>AVG(연봉)</th></tr>
+<tr><td>팀장</td><td>3600.0000</td></tr>
+<tr><td>과장</td><td>2900.0000</td></tr>
+<tr><td>대리</td><td>2350.0000</td></tr>
+<tr><td>사원</td><td>1900.0000</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">5)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>직책</th><th>COUNT(*)</th></tr>
+<tr><td>팀장</td><td>1</td></tr>
+<tr><td>과장</td><td>2</td></tr>
+<tr><td>대리</td><td>2</td></tr>
+<tr><td>사원</td><td>1</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 6) 연봉이 2500 이상인 사원이 2명 이상인
+--    직책의 사원수
+SELECT 직책, COUNT(*)
+FROM 직원
+WHERE 연봉&gt;=2500        -- ① 행 조건 → 3명 남음
+GROUP BY 직책           -- ② 과장 2명 · 팀장 1명
+HAVING COUNT(*)&gt;=2;     -- ③ 그룹 조건 → 과장만</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">6) WHERE + HAVING</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>직책</th><th>COUNT(*)</th></tr>
+<tr><td>과장</td><td>2</td></tr>
+</table></div></div></div></div>
+<ul><li>실행 순서 FROM → <b>WHERE (행 조건)</b> → GROUP BY → <b>HAVING (그룹 조건)</b> → SELECT → ORDER BY · 6) 에서 WHERE 를 빼면 대리(2300 · 2400)도 2명이라 → <b>과장 2 · 대리 2</b></li><li>집계함수와 보통 열을 같이 쓰면 그 열은 <b>GROUP BY</b> 에 — <code>SELECT title, COUNT(*) FROM employee;</code> → <b>ERROR 1140</b> (학교와 같은 기본 설정 ONLY_FULL_GROUP_BY)</li><li>AVG 는 소수 넷째 자리까지 (<code>3600.0000</code>) · 그룹의 행 순서는 MySQL 이 정함</li></ul>
+<h3>④ 집계함수와 NULL — COUNT · SUM</h3>
+<h4>🔥 [Quiz 3-01] 고객 — 14주차 강의자료 9쪽 (✍️ “9쪽 전체” 시험)</h4>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">고객(<u>고객아이디</u>, <b>고객이름 NOT NULL</b>, 나이, 등급, 직업, 적립금)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>고객아이디</th><th>고객이름</th><th>나이</th><th>등급</th><th>직업</th><th>적립금</th></tr>
+<tr><td>apple</td><td>정소화</td><td>20</td><td>gold</td><td>학생</td><td>1000</td></tr>
+<tr><td>banana</td><td>김선우</td><td>25</td><td>vip</td><td>간호사</td><td>2500</td></tr>
+<tr><td>carrot</td><td>고명석</td><td>28</td><td>gold</td><td>교사</td><td>4500</td></tr>
+<tr><td>orange</td><td>김용축</td><td>22</td><td>silver</td><td>학생</td><td class="sq-null">NULL</td></tr>
+<tr><td>melon</td><td>성원용</td><td>35</td><td>gold</td><td>회사원</td><td>5000</td></tr>
+<tr><td>peach</td><td>오형준</td><td class="sq-null">NULL</td><td>silver</td><td>의사</td><td>300</td></tr>
+<tr><td>pear</td><td>채광주</td><td>31</td><td>silver</td><td>회사원</td><td>500</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 1) 다음 실행결과는 무엇인가?
+SELECT COUNT(*),            -- 모든 행 → 7
+       COUNT(적립금),        -- NULL(orange) 빼고 → 6
+       COUNT(DISTINCT 직업)  -- 종류만 → 5
+FROM 고객;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>COUNT(*)</th><th>COUNT(적립금)</th><th>COUNT(DISTINCT 직업)</th></tr>
+<tr><td>7</td><td>6</td><td>5</td></tr>
+</table></div></div></div></div>
+<ul><li><code>COUNT(*)</code> = 모든 행 · <code>COUNT(열)</code> = 그 열이 <b>NULL 이 아닌</b> 행 · <code>DISTINCT</code> = 학생 · 회사원이 2명씩 → 학생 · 간호사 · 교사 · 회사원 · 의사 = <b>5</b></li></ul>
+<h4>🔥 예제5-8-2 — 학생 (11주차 · univDB)</h4>
+<p><span class="wk-tag note">✍️ 필기</span> — “예제5-8-2) 전체학생수, 주소를 입력한 학생수, 주소의 종류를 중복없이 검색한 개수를 검색하시오 <b>--시험에 나옴</b>”</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">학생(<u>학번</u>, 이름, 주소, 학년, 나이, 성별, 휴대폰번호, 소속학과)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>학번</th><th>이름</th><th>주소</th><th>학년</th><th>나이</th><th>성별</th><th>휴대폰번호</th><th>소속학과</th></tr>
+<tr><td>s001</td><td>김연아</td><td>서울 서초</td><td>4</td><td>23</td><td>여</td><td>010-1111-2222</td><td>컴퓨터</td></tr>
+<tr><td>s002</td><td>홍길동</td><td>미정</td><td>1</td><td>26</td><td>남</td><td class="sq-null">NULL</td><td>통계</td></tr>
+<tr><td>s003</td><td>이승엽</td><td class="sq-null">NULL</td><td>3</td><td>30</td><td>남</td><td class="sq-null">NULL</td><td>정보통신</td></tr>
+<tr><td>s004</td><td>이영애</td><td>경기 분당</td><td>2</td><td class="sq-null">NULL</td><td>여</td><td>010-4444-5555</td><td>정보통신</td></tr>
+<tr><td>s005</td><td>송윤아</td><td>경기 분당</td><td>4</td><td>23</td><td>여</td><td>010-6666-7777</td><td>컴퓨터</td></tr>
+<tr><td>s006</td><td>홍길동</td><td>서울 종로</td><td>2</td><td>26</td><td>남</td><td>010-8888-9999</td><td>컴퓨터</td></tr>
+<tr><td>s007</td><td>이은진</td><td>경기 과천</td><td>1</td><td>23</td><td>여</td><td>010-2222-3333</td><td>경영</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 예제5-8-2) 전체학생수, 주소를 입력한 학생수,
+--   주소의 종류를 중복없이 검색한 개수를 검색하시오
+SELECT COUNT(*), COUNT(주소), COUNT(DISTINCT 주소)
+FROM 학생;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>COUNT(*)</th><th>COUNT(주소)</th><th>COUNT(DISTINCT 주소)</th></tr>
+<tr><td>7</td><td>6</td><td>5</td></tr>
+</table></div></div></div></div>
+<ul><li><code>COUNT(주소)</code> = 이승엽(NULL)만 빠짐 · 홍길동의 <b>'미정' 은 값</b>이라 셈 · <code>DISTINCT</code> = 경기 분당 2명은 한 번 → 서울 서초 · 미정 · 경기 분당 · 서울 종로 · 경기 과천 = <b>5</b></li></ul>
+<h4>🔥 [Quiz 11-3] NULL 과 SUM — 11주차 강의자료 6쪽 (✍️ “기말고사 문제”)</h4>
+<div class="tip">다음 중 테이블 tab1 에 아래와 같은 데이터가 존재할 경우에 대한 설명으로 가장 적절한 것은? (각 칼럼의 타입은 number 이다.)</div>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">tab1(col1, col2, col3)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>col1</th><th>col2</th><th>col3</th></tr>
+<tr><td>10</td><td>20</td><td class="sq-null">NULL</td></tr>
+<tr><td>15</td><td class="sq-null">NULL</td><td class="sq-null">NULL</td></tr>
+<tr><td>50</td><td>70</td><td>20</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 칸끼리 먼저 더해 보기
+SELECT col1, col2, col3, col1+col2+col3, col2+col3
+FROM tab1;            -- NULL 이 섞인 행은 합도 NULL</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>col1</th><th>col2</th><th>col3</th><th>col1+col2+col3</th><th>col2+col3</th></tr>
+<tr><td>10</td><td>20</td><td class="sq-null">NULL</td><td class="sq-null">NULL</td><td class="sq-null">NULL</td></tr>
+<tr><td>15</td><td class="sq-null">NULL</td><td class="sq-null">NULL</td><td class="sq-null">NULL</td><td class="sq-null">NULL</td></tr>
+<tr><td>50</td><td>70</td><td>20</td><td>140</td><td>90</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 보기 ① ~ ④ 를 실제로 실행
+select sum(col2) from tab1;                -- ① NULL 이다
+select sum(col1 + col2 + col3) from tab1;  -- ② 185 이다</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">① ✕ — NULL 이 아님</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>sum(col2)</th></tr>
+<tr><td>90</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">② ✕ — 185 가 아님</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>sum(col1 + col2 + col3)</th></tr>
+<tr><td>140</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">select sum(col2 + col3) from tab1;         -- ③ 90 이다
+select sum(col2) + sum(col3) from tab1;    -- ④ 90 이다</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">③ ⭕ 정답</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>sum(col2 + col3)</th></tr>
+<tr><td>90</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">④ ✕ — 90 이 아님</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>sum(col2) + sum(col3)</th></tr>
+<tr><td>110</td></tr>
+</table></div></div></div></div>
+<ul><li>6쪽 정리 — 1. <b>컬럼 간 연산</b>할 때 NULL 이 포함되면 항상 <b>NULL</b> · 2. 집계함수(SUM · AVG · MIN · MAX · COUNT)는 <b>NULL 값을 연산 대상에서 제외</b> → 정답 <b>③</b></li><li>② 의 185 = 10 + 20 + 15 + 50 + 70 + 20 (NULL 을 0 처럼 보고 다 더한 값) 함정 · ④ = 열마다 따로 합 90 + 20 = 110</li></ul>
+<h3>⑤ 합집합 UNION · UNION ALL — 🔥 [실습 1-1] 정회원 · 준회원 · [자유과제1] 16)</h3>
+<p><span class="wk-tag note">✍️ 필기</span> — “시험에는 합집합 · 교집합 · 차집합 중에서 <b>합집합 하나만</b> 출제함” (12주차)</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">정회원(<u>번호</u>, 이름, …)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>번호</th><th>이름</th></tr>
+<tr><td>1</td><td>홍길동</td></tr>
+<tr><td>2</td><td>임꺽정</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">준회원(<u>번호</u>, 이름, …)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>번호</th><th>이름</th></tr>
+<tr><td>1</td><td>홍길동</td></tr>
+<tr><td>3</td><td>박찬호</td></tr>
+<tr><td>4</td><td>선동열</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 1) UNION 사용
+select 번호,이름 from 정회원
+UNION                       -- 중복(1 홍길동)은 한 번만
+select 번호,이름 from 준회원;
+-- 2) UNION ALL 사용
+select 번호,이름 from 정회원
+UNION ALL                   -- 중복도 그대로 → 2 + 3
+select 번호,이름 from 준회원;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">1) UNION — 4행</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>번호</th><th>이름</th></tr>
+<tr><td>1</td><td>홍길동</td></tr>
+<tr><td>2</td><td>임꺽정</td></tr>
+<tr><td>3</td><td>박찬호</td></tr>
+<tr><td>4</td><td>선동열</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">2) UNION ALL — 5행</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>번호</th><th>이름</th></tr>
+<tr><td>1</td><td>홍길동</td></tr>
+<tr><td>2</td><td>임꺽정</td></tr>
+<tr><td>1</td><td>홍길동</td></tr>
+<tr><td>3</td><td>박찬호</td></tr>
+<tr><td>4</td><td>선동열</td></tr>
+</table></div></div></div></div>
+<h4>[자유과제1] 16) — department · employee</h4>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">department(<u>deptno</u>, deptname, floor)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>deptno</th><th>deptname</th><th>floor</th></tr>
+<tr><td>1</td><td>영업</td><td>8</td></tr>
+<tr><td>2</td><td>기획</td><td>10</td></tr>
+<tr><td>3</td><td>개발</td><td>9</td></tr>
+<tr><td>4</td><td>총무</td><td>7</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">employee(<u>empno</u>, empname, title, manager, salary, dno)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empno</th><th>empname</th><th>title</th><th>manager</th><th>salary</th><th>dno</th></tr>
+<tr><td>1003</td><td>조민희</td><td>과장</td><td>4377</td><td>3000000</td><td>2</td></tr>
+<tr><td>1365</td><td>김상원</td><td>사원</td><td>3426</td><td>1500000</td><td>1</td></tr>
+<tr><td>2106</td><td>김창섭</td><td>대리</td><td>1003</td><td>2500000</td><td>2</td></tr>
+<tr><td>3011</td><td>이수민</td><td>부장</td><td>4377</td><td>4000000</td><td>3</td></tr>
+<tr><td>3426</td><td>박영권</td><td>과장</td><td>4377</td><td>3000000</td><td>1</td></tr>
+<tr><td>3427</td><td>최종철</td><td>사원</td><td>3011</td><td>1500000</td><td>3</td></tr>
+<tr><td>4377</td><td>이성래</td><td>이사</td><td class="sq-null">NULL</td><td>5000000</td><td>2</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 16-1) 김창섭이 속한 부서번호와 부서의 모든
+--       부서번호를 합집합으로 검색하라 (UNION)
+SELECT dno
+FROM employee
+WHERE empname = '김창섭'     -- → 2
+UNION
+SELECT deptno
+FROM department;             -- → 1 · 2 · 3 · 4
+-- 16-2) 김창섭이 속한 부서번호와 부서의 모든
+--       부서번호를 합집합으로 검색하라 (UNION ALL)
+SELECT dno
+FROM employee
+WHERE empname = '김창섭'
+UNION ALL
+SELECT deptno
+FROM department;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">16-1) UNION — 4행</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>dno</th></tr>
+<tr><td>2</td></tr>
+<tr><td>1</td></tr>
+<tr><td>3</td></tr>
+<tr><td>4</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">16-2) UNION ALL — 5행</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>dno</th></tr>
+<tr><td>2</td></tr>
+<tr><td>1</td></tr>
+<tr><td>2</td></tr>
+<tr><td>3</td></tr>
+<tr><td>4</td></tr>
+</table></div></div></div></div>
+<ul><li>결과의 열 이름 = <b>첫 번째 SELECT</b> 의 것 (deptno 가 아니라 dno) · 두 SELECT 의 <b>열 개수가 같아야</b> 함 (다르면 ERROR 1222)</li><li>교집합 · 차집합(INTERSECT · EXCEPT)은 ✍️ 시험 X — <b>합집합만</b></li></ul>
+<h3>⑥ 조인 — 🔥 동등 · 자연 · 왼쪽 · 오른쪽 · 완전 (13주차 Quiz 1-1 R · S) · [자유과제1] 17) ~ 19)</h3>
+<p>✍️ 기말 “2.왼쪽,오른쪽,완전조인 실행결과 작성하기” · 13주차 ✍️ 시험출제 ① 실습 엑셀 <b>Quiz1-1-join-stu</b> (R · S)</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">R(A, B)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>A</th><th>B</th></tr>
+<tr><td>a</td><td>2</td></tr>
+<tr><td>b</td><td>3</td></tr>
+<tr><td>c</td><td>3</td></tr>
+<tr><td>d</td><td>5</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">S(B, C)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>B</th><th>C</th></tr>
+<tr><td>1</td><td>x</td></tr>
+<tr><td>2</td><td>y</td></tr>
+<tr><td>3</td><td>z</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 동등조인 (내부조인) — B 가 같은 짝만
+SELECT *
+FROM R INNER JOIN S
+ON R.B = S.B;          -- = FROM R, S WHERE R.B = S.B
+-- 자연조인 — 같은 이름의 열 B 를 한 번만
+SELECT *
+FROM R NATURAL JOIN S;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">동등조인 — 3행</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>A</th><th>B</th><th>B</th><th>C</th></tr>
+<tr><td>a</td><td>2</td><td>2</td><td>y</td></tr>
+<tr><td>b</td><td>3</td><td>3</td><td>z</td></tr>
+<tr><td>c</td><td>3</td><td>3</td><td>z</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">자연조인 — 3행</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>B</th><th>A</th><th>C</th></tr>
+<tr><td>2</td><td>a</td><td>y</td></tr>
+<tr><td>3</td><td>b</td><td>z</td></tr>
+<tr><td>3</td><td>c</td><td>z</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 🔥 왼쪽 외부조인 — 왼쪽(R)은 짝이 없어도 모두
+SELECT *
+FROM R LEFT OUTER JOIN S
+ON R.B = S.B;          -- d 5 → 오른쪽 칸 NULL
+-- 🔥 오른쪽 외부조인 — 오른쪽(S)은 짝이 없어도 모두
+SELECT *
+FROM R RIGHT OUTER JOIN S
+ON R.B = S.B;          -- 1 x → 왼쪽 칸 NULL</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">왼쪽 외부조인 — 4행</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>A</th><th>B</th><th>B</th><th>C</th></tr>
+<tr><td>a</td><td>2</td><td>2</td><td>y</td></tr>
+<tr><td>b</td><td>3</td><td>3</td><td>z</td></tr>
+<tr><td>c</td><td>3</td><td>3</td><td>z</td></tr>
+<tr><td>d</td><td>5</td><td class="sq-null">NULL</td><td class="sq-null">NULL</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">오른쪽 외부조인 — 4행</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>A</th><th>B</th><th>B</th><th>C</th></tr>
+<tr><td class="sq-null">NULL</td><td class="sq-null">NULL</td><td>1</td><td>x</td></tr>
+<tr><td>a</td><td>2</td><td>2</td><td>y</td></tr>
+<tr><td>c</td><td>3</td><td>3</td><td>z</td></tr>
+<tr><td>b</td><td>3</td><td>3</td><td>z</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 🔥 완전 외부조인 — MySQL 은 FULL OUTER JOIN 이 없음
+SELECT *
+FROM R LEFT OUTER JOIN S
+ON R.B = S.B
+UNION                  -- 4 + 4 − 겹친 3 = 5행
+SELECT *
+FROM R RIGHT OUTER JOIN S
+ON R.B = S.B;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">완전 외부조인 — 5행</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>A</th><th>B</th><th>B</th><th>C</th></tr>
+<tr><td>a</td><td>2</td><td>2</td><td>y</td></tr>
+<tr><td>b</td><td>3</td><td>3</td><td>z</td></tr>
+<tr><td>c</td><td>3</td><td>3</td><td>z</td></tr>
+<tr><td>d</td><td>5</td><td class="sq-null">NULL</td><td class="sq-null">NULL</td></tr>
+<tr><td class="sq-null">NULL</td><td class="sq-null">NULL</td><td>1</td><td>x</td></tr>
+</table></div></div></div></div>
+<ul><li>카디널리티(행 수) — 카티션 프로덕트 R × S = 4 × 3 = <b>12</b> · 동등 · 자연 <b>3</b> · 왼쪽 <b>4</b> · 오른쪽 <b>4</b> · 완전 <b>5</b> (✍️ 엑셀 답 3 · 4 · 5)</li><li>자연조인 — MySQL 은 같은 열 B 를 맨 앞에 (B · A · C) · 엑셀 · 관계대수 표처럼 A · B · C 로 써도 같은 결과 (열 순서만 다름)</li><li>오른쪽 외부조인 — MySQL 은 c 를 b 보다 먼저 보여 줌 (ORDER BY 가 없어서) → 답은 <b>내용 · 개수</b></li><li>같은 문법 · 다른 표 (MySQL 행 수) — Quiz 6 omember · group_ex = 내부 3 · 왼쪽 4 · 오른쪽 6 · 완전 7 · Quiz 7 emp · project = 카티션 20 · 동등 4 · 왼쪽 5 · 오른쪽 5 · 완전 6 · EMP · DEPT = 카티션 9 · 동등 2 · 왼쪽 3 · 오른쪽 4 · 완전 5 → 아래 📗 엑셀 시험문제 2 ~ 4번에서 직접 풀기</li></ul>
+<h4>[자유과제1] 17) ~ 19) — department · employee</h4>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">department(<u>deptno</u>, deptname, floor)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>deptno</th><th>deptname</th><th>floor</th></tr>
+<tr><td>1</td><td>영업</td><td>8</td></tr>
+<tr><td>2</td><td>기획</td><td>10</td></tr>
+<tr><td>3</td><td>개발</td><td>9</td></tr>
+<tr><td>4</td><td>총무</td><td>7</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">employee(<u>empno</u>, empname, title, manager, salary, dno)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empno</th><th>empname</th><th>title</th><th>manager</th><th>salary</th><th>dno</th></tr>
+<tr><td>1003</td><td>조민희</td><td>과장</td><td>4377</td><td>3000000</td><td>2</td></tr>
+<tr><td>1365</td><td>김상원</td><td>사원</td><td>3426</td><td>1500000</td><td>1</td></tr>
+<tr><td>2106</td><td>김창섭</td><td>대리</td><td>1003</td><td>2500000</td><td>2</td></tr>
+<tr><td>3011</td><td>이수민</td><td>부장</td><td>4377</td><td>4000000</td><td>3</td></tr>
+<tr><td>3426</td><td>박영권</td><td>과장</td><td>4377</td><td>3000000</td><td>1</td></tr>
+<tr><td>3427</td><td>최종철</td><td>사원</td><td>3011</td><td>1500000</td><td>3</td></tr>
+<tr><td>4377</td><td>이성래</td><td>이사</td><td class="sq-null">NULL</td><td>5000000</td><td>2</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 17) 사원의 이름과 이 사원이 속한 부서이름을
+--     검색하라 (조인)
+SELECT E.empname, D.deptname
+FROM employee E, department D   -- 별칭 E · D
+WHERE E.dno = D.deptno;         -- 조인 조건
+-- 18) 사원에 대해서 사원이름과 직속상사의 이름을
+--     검색하라 (Self-Join)
+SELECT E.empname AS 사원이름, M.empname AS 직속상사이름
+FROM employee E, employee M     -- 같은 표를 두 번
+WHERE E.manager = M.empno;      -- 내 manager = 상사 empno</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">17) 조인 — 7행</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empname</th><th>deptname</th></tr>
+<tr><td>김상원</td><td>영업</td></tr>
+<tr><td>박영권</td><td>영업</td></tr>
+<tr><td>조민희</td><td>기획</td></tr>
+<tr><td>김창섭</td><td>기획</td></tr>
+<tr><td>이성래</td><td>기획</td></tr>
+<tr><td>이수민</td><td>개발</td></tr>
+<tr><td>최종철</td><td>개발</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">18) 셀프조인 — 6행</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>사원이름</th><th>직속상사이름</th></tr>
+<tr><td>조민희</td><td>이성래</td></tr>
+<tr><td>김상원</td><td>박영권</td></tr>
+<tr><td>김창섭</td><td>조민희</td></tr>
+<tr><td>이수민</td><td>이성래</td></tr>
+<tr><td>박영권</td><td>이성래</td></tr>
+<tr><td>최종철</td><td>이수민</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 19) 사원에 대해서 부서이름, 사원이름, 직급, 급여를
+--     검색하라. 부서이름에 대해서 오름차순, 부서이름이
+--     같을 경우에는 salary에 대해서 내림차순으로 정렬하라
+SELECT D.deptname, E.empname, E.title, E.salary
+FROM employee E, department D
+WHERE E.dno = D.deptno
+ORDER BY D.deptname ASC, E.salary DESC;   -- 1순위 · 2순위</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">19) ORDER BY 2개</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>deptname</th><th>empname</th><th>title</th><th>salary</th></tr>
+<tr><td>개발</td><td>이수민</td><td>부장</td><td>4000000</td></tr>
+<tr><td>개발</td><td>최종철</td><td>사원</td><td>1500000</td></tr>
+<tr><td>기획</td><td>이성래</td><td>이사</td><td>5000000</td></tr>
+<tr><td>기획</td><td>조민희</td><td>과장</td><td>3000000</td></tr>
+<tr><td>기획</td><td>김창섭</td><td>대리</td><td>2500000</td></tr>
+<tr><td>영업</td><td>박영권</td><td>과장</td><td>3000000</td></tr>
+<tr><td>영업</td><td>김상원</td><td>사원</td><td>1500000</td></tr>
+</table></div></div></div></div>
+<ul><li>18) 이성래는 manager 가 NULL → 짝이 없어 빠짐 → <b>6행</b> (7명 아님) · 자체조인은 13주차 ✍️ “시험 미출제” 지만 [자유과제1] 18번이라 같이 봐 두기</li><li>19) 한글 오름차순 = 가나다순 → 개발 · 기획 · 영업 · 같은 부서 안에서는 급여 큰 순</li></ul>
+<h3>⑦ 하위질의 — = · IN · NOT IN · EXISTS · 상관 — 🔥 [실습 2-1] 20) 21) 24) 25) (department · employee)</h3>
+<p><span class="wk-tag note">✍️ 필기</span> — “시험에는 스칼라 · 인라인 · 하위질의 중에서 <b>하위질의 하나만</b> 출제함” (12주차) · “강의자료 30,31페이지 다음주에 수업하고 시험에 출제함” (13주차 → 24) · 25))</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">department(<u>deptno</u>, deptname, floor)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>deptno</th><th>deptname</th><th>floor</th></tr>
+<tr><td>1</td><td>영업</td><td>8</td></tr>
+<tr><td>2</td><td>기획</td><td>10</td></tr>
+<tr><td>3</td><td>개발</td><td>9</td></tr>
+<tr><td>4</td><td>총무</td><td>7</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">employee(<u>empno</u>, empname, title, manager, salary, dno)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empno</th><th>empname</th><th>title</th><th>manager</th><th>salary</th><th>dno</th></tr>
+<tr><td>1003</td><td>조민희</td><td>과장</td><td>4377</td><td>3000000</td><td>2</td></tr>
+<tr><td>1365</td><td>김상원</td><td>사원</td><td>3426</td><td>1500000</td><td>1</td></tr>
+<tr><td>2106</td><td>김창섭</td><td>대리</td><td>1003</td><td>2500000</td><td>2</td></tr>
+<tr><td>3011</td><td>이수민</td><td>부장</td><td>4377</td><td>4000000</td><td>3</td></tr>
+<tr><td>3426</td><td>박영권</td><td>과장</td><td>4377</td><td>3000000</td><td>1</td></tr>
+<tr><td>3427</td><td>최종철</td><td>사원</td><td>3011</td><td>1500000</td><td>3</td></tr>
+<tr><td>4377</td><td>이성래</td><td>이사</td><td class="sq-null">NULL</td><td>5000000</td><td>2</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 20) 박영권과 같은 직급을 갖는 모든 사원들의
+--     이름과 직급을 검색하라
+SELECT empname,title
+FROM employee
+WHERE title=(SELECT title             -- ① 괄호 안 먼저
+             FROM employee            --    → '과장' (1행)
+             WHERE empname='박영권');
+-- 21) 영업부나 개발부에 근무하는 사원들의 이름을
+--     검색하라(IN 사용)
+SELECT empname
+FROM employee
+WHERE dno IN (SELECT deptno           -- → 1 · 3 (2행)
+              FROM department
+              WHERE deptname IN('영업','개발'));
+-- 21-02) 영업부나 개발부에 근무하지 않는 사원들의
+--        이름을 검색하라(NOT IN 사용)
+SELECT empname
+FROM employee
+WHERE dno NOT IN (SELECT deptno
+                  FROM department
+                  WHERE deptname IN('영업','개발'));</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">20) =</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empname</th><th>title</th></tr>
+<tr><td>조민희</td><td>과장</td></tr>
+<tr><td>박영권</td><td>과장</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">21) IN</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empname</th></tr>
+<tr><td>김상원</td></tr>
+<tr><td>박영권</td></tr>
+<tr><td>이수민</td></tr>
+<tr><td>최종철</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">21-02) NOT IN</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empname</th></tr>
+<tr><td>조민희</td></tr>
+<tr><td>김창섭</td></tr>
+<tr><td>이성래</td></tr>
+</table></div></div></div></div>
+<ul><li><b>괄호 안부터</b> 실행 · 괄호 안 결과가 1행이면 <code>=</code> · 여러 행이면 <code>IN</code> — 21) 에 <code>=</code> 를 쓰면 <b>ERROR 1242</b> (Subquery returns more than 1 row)</li><li>21) 행 순서 = 학교 Workbench 캡처 그대로 · 이 맥 8.0.46 에 새로 만든 DB 에서는 김상원 · 이수민 · 박영권 · 최종철 순서 (ORDER BY 가 없어서 컴퓨터마다 다를 수 있음)</li></ul>
+<div class="sq-pair"><pre><code class="language-sql">-- 🔥 24) 사원들이 한 명도 소속되지 않은 부서명을
+--        검색하라 (NOT EXISTS 사용)
+select deptname
+from   department D               -- 부서를 하나씩 D 로
+where  NOT EXISTS (select *       -- 결과가 없으면 참
+                   from   employee E
+                   where  D.deptno = E.dno);
+-- 🔥 25) 자신이 속한 부서의 사원들의 평균급여보다
+--        많은 급여를 받는 사원 (상관중첩질의)
+select empname, dno, salary
+from   employee E                 -- 바깥 사원 하나씩 E
+where  salary &gt; (select AVG(salary)
+                 from   employee  -- 안쪽은 별칭 없이
+                 where  E.dno = employee.dno);</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">24) NOT EXISTS</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>deptname</th></tr>
+<tr><td>총무</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">25) 상관중첩질의</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empname</th><th>dno</th><th>salary</th></tr>
+<tr><td>이수민</td><td>3</td><td>4000000</td></tr>
+<tr><td>박영권</td><td>1</td><td>3000000</td></tr>
+<tr><td>이성래</td><td>2</td><td>5000000</td></tr>
+</table></div></div></div></div>
+<ul><li><code>EXISTS</code> = 괄호 안 결과가 <b>있으면</b> 참 (→ 영업 · 기획 · 개발) · <code>NOT EXISTS</code> = <b>없으면</b> 참 → 사원이 없는 <b>4 총무</b></li><li>상관중첩질의 = 괄호 안이 바깥 행(E)을 써서 바깥 행마다 다시 실행 · 25) 부서 평균 1부 <b>225만</b> · 2부 <b>350만</b> · 3부 <b>275만</b> → 그보다 많은 박영권(300만) · 이성래(500만) · 이수민(400만)</li><li>⚠️ 강의자료처럼 안쪽도 <code>from employee E</code> 로 쓰면 <b>ERROR 1054</b> (Unknown column 'employee.dno') → 안쪽은 별칭 없이</li></ul>
+<h3>⑧ 중첩질의 · EXISTS — 🔥 [자유과제2] 예제5-17a ~ e (univDB · SQL 작성 80점)</h3>
+<p>✍️ 14주차 — “<b>중첩질의 SELECT FROM WHERE 3개 연결되어 있는거</b>” = 예제5-17c</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">학생(<u>학번</u>, 이름, 주소, 학년, 나이, 성별, 휴대폰번호, 소속학과)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>학번</th><th>이름</th><th>주소</th><th>학년</th><th>나이</th><th>성별</th><th>휴대폰번호</th><th>소속학과</th></tr>
+<tr><td>s001</td><td>김연아</td><td>서울 서초</td><td>4</td><td>23</td><td>여</td><td>010-1111-2222</td><td>컴퓨터</td></tr>
+<tr><td>s002</td><td>홍길동</td><td>미정</td><td>1</td><td>26</td><td>남</td><td class="sq-null">NULL</td><td>통계</td></tr>
+<tr><td>s003</td><td>이승엽</td><td class="sq-null">NULL</td><td>3</td><td>30</td><td>남</td><td class="sq-null">NULL</td><td>정보통신</td></tr>
+<tr><td>s004</td><td>이영애</td><td>경기 분당</td><td>2</td><td class="sq-null">NULL</td><td>여</td><td>010-4444-5555</td><td>정보통신</td></tr>
+<tr><td>s005</td><td>송윤아</td><td>경기 분당</td><td>4</td><td>23</td><td>여</td><td>010-6666-7777</td><td>컴퓨터</td></tr>
+<tr><td>s006</td><td>홍길동</td><td>서울 종로</td><td>2</td><td>26</td><td>남</td><td>010-8888-9999</td><td>컴퓨터</td></tr>
+<tr><td>s007</td><td>이은진</td><td>경기 과천</td><td>1</td><td>23</td><td>여</td><td>010-2222-3333</td><td>경영</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">과목(<u>과목번호</u>, 이름, 강의실, 개설학과, 시수)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>과목번호</th><th>이름</th><th>강의실</th><th>개설학과</th><th>시수</th></tr>
+<tr><td>c001</td><td>데이터베이스</td><td>126</td><td>컴퓨터</td><td>3</td></tr>
+<tr><td>c002</td><td>정보보호</td><td>137</td><td>정보통신</td><td>3</td></tr>
+<tr><td>c003</td><td>모바일웹</td><td>128</td><td>컴퓨터</td><td>3</td></tr>
+<tr><td>c004</td><td>철학개론</td><td>117</td><td>철학</td><td>2</td></tr>
+<tr><td>c005</td><td>전공글쓰기</td><td>120</td><td>교양학부</td><td>1</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">수강(<u>학번, 과목번호</u>, 신청날짜, 중간성적, 기말성적, 평가학점)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>학번</th><th>과목번호</th><th>신청날짜</th><th>중간성적</th><th>기말성적</th><th>평가학점</th></tr>
+<tr><td>s001</td><td>c002</td><td>2019-09-03</td><td>93</td><td>98</td><td>A</td></tr>
+<tr><td>s004</td><td>c005</td><td>2019-03-03</td><td>72</td><td>78</td><td>C</td></tr>
+<tr><td>s003</td><td>c002</td><td>2017-09-06</td><td>85</td><td>82</td><td>B</td></tr>
+<tr><td>s002</td><td>c001</td><td>2018-03-10</td><td>31</td><td>50</td><td>F</td></tr>
+<tr><td>s001</td><td>c004</td><td>2019-03-05</td><td>82</td><td>89</td><td>B</td></tr>
+<tr><td>s004</td><td>c003</td><td>2020-09-03</td><td>91</td><td>94</td><td>A</td></tr>
+<tr><td>s001</td><td>c005</td><td>2020-09-03</td><td>74</td><td>79</td><td>C</td></tr>
+<tr><td>s003</td><td>c001</td><td>2019-03-03</td><td>81</td><td>82</td><td>B</td></tr>
+<tr><td>s004</td><td>c002</td><td>2018-03-05</td><td>92</td><td>95</td><td>A</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 예제5-17a) 학번이 s001, s003, s004 인 학생의
+--   이름을 검색하시오 (IN 사용)
+SELECT 이름
+FROM 학생
+WHERE 학번 IN ('s001', 's003', 's004');
+-- 예제5-17b) 과목번호가 c002 인 과목을 수강한
+--   학생의 이름을 검색하시오 (서브질의 사용)
+SELECT 이름
+FROM 학생
+WHERE 학번 IN (SELECT 학번
+               FROM 수강
+               WHERE 과목번호 = 'c002');
+-- 🔥 예제5-17c) 정보보호 과목을 수강한 학생의
+--   이름을 검색하시오 (중첩서브질의 사용)
+SELECT 이름
+FROM 학생
+WHERE 학번 IN (SELECT 학번
+               FROM 수강
+               WHERE 과목번호 IN (SELECT 과목번호
+                                  FROM 과목
+                                  WHERE 이름 = '정보보호'));</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">5-17a) · b) · c) — 셋 다 같음</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>이름</th></tr>
+<tr><td>김연아</td></tr>
+<tr><td>이승엽</td></tr>
+<tr><td>이영애</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 예제5-17d) 과목번호가 c002 인 과목을 수강한
+--   학생의 이름을 검색하시오 (EXISTS 사용)
+SELECT 이름
+FROM 학생
+WHERE EXISTS (SELECT *
+              FROM 수강
+              WHERE 수강.학번 = 학생.학번 AND 과목번호 = 'c002');
+-- 예제5-17e) 학생 중에서 한 과목도 수강하지 않은
+--   학생의 이름을 검색하시오 (NOT EXISTS 사용)
+SELECT 이름
+FROM 학생
+WHERE NOT EXISTS (SELECT *
+                  FROM 수강
+                  WHERE 수강.학번 = 학생.학번);</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">5-17d) EXISTS</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>이름</th></tr>
+<tr><td>김연아</td></tr>
+<tr><td>이승엽</td></tr>
+<tr><td>이영애</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">5-17e) NOT EXISTS</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>이름</th></tr>
+<tr><td>송윤아</td></tr>
+<tr><td>홍길동</td></tr>
+<tr><td>이은진</td></tr>
+</table></div></div></div></div>
+<ul><li>5-17c 는 <b>맨 안쪽부터</b> — ① 과목 → c002 → ② 수강 → s001 · s003 · s004 → ③ 학생 → 이름 · 맨 안쪽은 1행이라 <code>과목번호 = (SELECT …)</code> 로 써도 같은 결과</li><li>같은 답을 조인으로 — <code>SELECT 학생.이름 FROM 학생, 수강, 과목 WHERE 과목.이름 = '정보보호' AND 학생.학번 = 수강.학번 AND 수강.과목번호 = 과목.과목번호;</code> → 김연아 · 이승엽 · 이영애</li><li>5-17e 의 홍길동은 <b>s006</b> (s002 홍길동은 c001 데이터베이스를 수강해서 빠짐)</li><li>⚠️ 자유과제2 주석의 학생(…) 에는 성별이 빠져 있지만 실제 univDB 에는 <b>성별</b> 열이 있음 (위 표)</li></ul>
+<h3>⑨ SOME · ANY · ALL · IN — 실행결과 문제</h3>
+<h4>🔥 [Quiz 3-01] R · S — 14주차 강의자료 5쪽 (✍️ 시험 = 실행결과 2개 중 위의 것)</h4>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">R(A, B)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>A</th><th>B</th></tr>
+<tr><td>a</td><td>2</td></tr>
+<tr><td>b</td><td>4</td></tr>
+<tr><td>c</td><td>2</td></tr>
+<tr><td>c</td><td>4</td></tr>
+<tr><td>c</td><td>6</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">S(C, D)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>C</th><th>D</th></tr>
+<tr><td>a</td><td>1</td></tr>
+<tr><td>b</td><td>2</td></tr>
+<tr><td>c</td><td>4</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 1) 실행결과는 무엇인가
+SELECT COUNT(*)
+FROM R
+WHERE B =SOME ( SELECT D FROM S );   -- D = {1, 2, 4}</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>COUNT(*)</th></tr>
+<tr><td>4</td></tr>
+</table></div></div></div></div>
+<ul><li><code>=SOME</code> = <code>=ANY</code> = <code>IN</code> — B 가 2 · 4 · 2 · 4 ⭕ · 6 ✕ → <b>4</b> (<code>IN</code> 으로 바꿔도 4)</li></ul>
+<h4>🔥 [Quiz 13-04] 서브질의 — 13주차 강의자료 10쪽 (✍️ “13주차 4번 실행결과 작성하기”)</h4>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">R1(A, B, C)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>A</th><th>B</th><th>C</th></tr>
+<tr><td>1</td><td>a</td><td>x</td></tr>
+<tr><td>2</td><td>b</td><td>x</td></tr>
+<tr><td>1</td><td>c</td><td>w</td></tr>
+<tr><td>3</td><td>d</td><td>w</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">R2(C, D, E)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>C</th><th>D</th><th>E</th></tr>
+<tr><td>x</td><td>k</td><td>3</td></tr>
+<tr><td>y</td><td>k</td><td>3</td></tr>
+<tr><td>z</td><td>s</td><td>2</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">SELECT B
+FROM R1
+WHERE C IN (SELECT C
+            FROM R2
+            WHERE D = 'k');   -- 괄호 안 → x · y</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>B</th></tr>
+<tr><td>a</td></tr>
+<tr><td>b</td></tr>
+</table></div></div></div></div>
+<ul><li>괄호 안 → C = x · y → R1 에서 C 가 x 인 1 a x · 2 b x → <b>a · b</b> (<code>NOT IN</code> 이면 c · d)</li></ul>
+<h4>🔥 [실습 3-1] 중첩질의 — stu · pro (13주차)</h4>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">stu(<u>sno</u>, sname, dept, sage)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>sno</th><th>sname</th><th>dept</th><th>sage</th></tr>
+<tr><td>s1</td><td>유준호</td><td>컴퓨터</td><td>23</td></tr>
+<tr><td>s2</td><td>오정민</td><td>컴퓨터</td><td>34</td></tr>
+<tr><td>s3</td><td>이태현</td><td>건축</td><td>22</td></tr>
+<tr><td>s4</td><td>신현주</td><td>건축</td><td>21</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">pro(<u>pno</u>, pname, dept, page)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>pno</th><th>pname</th><th>dept</th><th>page</th></tr>
+<tr><td>p1</td><td>이정무</td><td>컴퓨터</td><td>36</td></tr>
+<tr><td>p2</td><td>우태하</td><td>컴퓨터</td><td>32</td></tr>
+<tr><td>p3</td><td>이성민</td><td>건축</td><td>45</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 3-3) 학생 테이블과 교수 테이블에서 모든 학생들보다
+--      나이가 많은 교수의 교번, 이름, 나이를
+--      ALL 구문을 이용하여 검색하라
+SELECT pno, pname, page
+FROM pro
+WHERE page&gt;ALL (SELECT sage FROM stu);    -- &gt; 34
+-- 3-4) 학생 테이블과 교수 테이블에서 한 명 이상
+--      교수보다 나이가 많은 학생이 있을 경우
+--      학생의 학번, 이름, 나이를 SOME 구문으로 검색하라
+SELECT sno, sname, sage
+FROM stu
+WHERE sage &gt; SOME (SELECT page FROM pro); -- &gt; 32
+-- 위랑 아래랑 같음 (✍️)
+SELECT sno, sname, sage
+FROM stu
+WHERE sage &gt; ANY (SELECT page FROM pro);</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">3-3) &gt; ALL</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>pno</th><th>pname</th><th>page</th></tr>
+<tr><td>p1</td><td>이정무</td><td>36</td></tr>
+<tr><td>p3</td><td>이성민</td><td>45</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">3-4) &gt; SOME · &gt; ANY 같음</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>sno</th><th>sname</th><th>sage</th></tr>
+<tr><td>s2</td><td>오정민</td><td>34</td></tr>
+</table></div></div></div></div>
+<ul><li><code>&gt; ALL</code> = 괄호 안 <b>모두</b>보다 = 가장 큰 값(34)보다 · <code>&gt; SOME</code> = <code>&gt; ANY</code> = <b>하나라도</b>보다 = 가장 작은 값(32)보다 · <code>IN</code> = <code>= ANY</code> · <code>NOT IN</code> = <code>&lt;&gt; ALL</code></li></ul>
+<h3>⑩ 프로젝션 π · 뷰 VIEW — 🔥 고객 (10주차 28쪽 · 14주차 9쪽)</h3>
+<p><span class="wk-tag note">✍️ 필기</span> — 10주차 “(MySQL) 기말고사에 합집합만 나옴 + <b>강의자료 28페이지</b>” · 14주차 “<b>VIEW 를 교재 6장 시험범위를 퉁침</b>”</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">고객(<u>고객아이디</u>, <b>고객이름 NOT NULL</b>, 나이, 등급, 직업, 적립금)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>고객아이디</th><th>고객이름</th><th>나이</th><th>등급</th><th>직업</th><th>적립금</th></tr>
+<tr><td>apple</td><td>정소화</td><td>20</td><td>gold</td><td>학생</td><td>1000</td></tr>
+<tr><td>banana</td><td>김선우</td><td>25</td><td>vip</td><td>간호사</td><td>2500</td></tr>
+<tr><td>carrot</td><td>고명석</td><td>28</td><td>gold</td><td>교사</td><td>4500</td></tr>
+<tr><td>orange</td><td>김용축</td><td>22</td><td>silver</td><td>학생</td><td class="sq-null">NULL</td></tr>
+<tr><td>melon</td><td>성원용</td><td>35</td><td>gold</td><td>회사원</td><td>5000</td></tr>
+<tr><td>peach</td><td>오형준</td><td class="sq-null">NULL</td><td>silver</td><td>의사</td><td>300</td></tr>
+<tr><td>pear</td><td>채광주</td><td>31</td><td>silver</td><td>회사원</td><td>500</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 🔥 28쪽 프로젝션 π 고객이름,등급,적립금 (고객)
+SELECT 고객이름, 등급, 적립금   -- 원하는 열만
+FROM 고객;                      -- 행은 7개 그대로</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-cap">프로젝션 — 7행 3열</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>고객이름</th><th>등급</th><th>적립금</th></tr>
+<tr><td>정소화</td><td>gold</td><td>1000</td></tr>
+<tr><td>김선우</td><td>vip</td><td>2500</td></tr>
+<tr><td>고명석</td><td>gold</td><td>4500</td></tr>
+<tr><td>성원용</td><td>gold</td><td>5000</td></tr>
+<tr><td>김용축</td><td>silver</td><td class="sq-null">NULL</td></tr>
+<tr><td>오형준</td><td>silver</td><td>300</td></tr>
+<tr><td>채광주</td><td>silver</td><td>500</td></tr>
+</table></div></div></div></div>
+<ul><li>프로젝션 π = 원하는 <b>열</b> · 실렉션 σ = 원하는 <b>행</b> (<code>WHERE</code>) · MySQL 결과는 기본키(고객아이디) 순서 → apple · banana · carrot · melon · orange · peach · pear</li></ul>
+<div class="sq-pair"><pre><code class="language-sql">-- 🔥 뷰 = 가상의 테이블 (학생 고객만 보이는 창)
+CREATE VIEW 고객_학생 as
+SELECT 고객아이디, 등급, 직업, 적립금   -- 고객이름 없음
+FROM 고객
+WHERE 직업 = '학생';
+SELECT * FROM 고객_학생;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>고객아이디</th><th>등급</th><th>직업</th><th>적립금</th></tr>
+<tr><td>apple</td><td>gold</td><td>학생</td><td>1000</td></tr>
+<tr><td>orange</td><td>silver</td><td>학생</td><td class="sq-null">NULL</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 🔥 2) 다음 실행결과는 무엇인가?
+insert into 고객_학생 values('shinme','gold','학생',500);
+select * from 고객 where 고객아이디='shinme';</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><pre class="io"><code class="language-text">ERROR 1423 (HY000): Field of view '…고객_학생' underlying table doesn't have a default value
+(select 결과 → 0행 · 빈 결과)</code></pre></div></div>
+<ul><li>뷰에는 <b>고객이름 열이 없어서</b> 못 채움 → 고객 테이블의 고객이름은 <b>NOT NULL · 기본값 없음</b> → 오류 · 아무것도 안 들어감 → select <b>0행</b> (<code>…</code> = DB 이름 · 학교 Workbench 와 같은 STRICT 모드 기본 설정에서 확인)</li><li>✍️ 실습 txt — 뷰 = <b>가상의 테이블</b> · 장점 1) <b>보안성</b> (보여 줄 열 · 행만) 2) <b>사용의 편의성</b> (복잡한 SELECT 를 이름 하나로)</li></ul>
+<h3>⑪ 제약조건 — 🔥 키(UNIQUE) · 도메인(DEFAULT · CHECK) (6주차 ✍️ 범위 = 기말)</h3>
+<pre><code class="language-sql">-- [자유과제1] employee 를 만든 SQL (13주차 week13db)
+CREATE TABLE employee (
+    empno    int          NOT NULL,
+    empname  varchar(10)  UNIQUE,          -- 키 제약조건
+    title    varchar(10)  DEFAULT '사원',  -- 도메인
+    manager  int,
+    salary   int,
+    dno      int,
+    PRIMARY KEY(empno),                    -- 개체 무결성
+    FOREIGN KEY(dno) REFERENCES department(deptno)
+);</code></pre>
+<div class="sq-pair"><pre><code class="language-sql">-- 이미 있는 이름(김상원) → UNIQUE 위반
+INSERT INTO employee(empno, empname, salary, dno)
+VALUES(5000, '김상원', 2000000, 1);</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><pre class="io"><code class="language-text">ERROR 1062 (23000): Duplicate entry '김상원' for key 'employee.empname'</code></pre></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- title 을 안 넣으면 → DEFAULT '사원'
+INSERT INTO employee(empno, empname, salary, dno)
+VALUES(5001, '홍길동', 2000000, 1);
+SELECT * FROM employee WHERE empno = 5001;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empno</th><th>empname</th><th>title</th><th>manager</th><th>salary</th><th>dno</th></tr>
+<tr><td>5001</td><td>홍길동</td><td>사원</td><td class="sq-null">NULL</td><td>2000000</td><td>1</td></tr>
+</table></div></div></div></div>
+<ul><li><b>키 제약조건</b> = 키는 중복된 값을 갖지 않는다 (<code>UNIQUE</code>) · <b>도메인 제약조건</b> = 값의 범위 · 기본값 지정 (<code>CHECK</code> · <code>DEFAULT</code>) — 안 넣은 manager 는 기본값이 없어서 NULL</li><li>(중간고사 범위) <b>개체 무결성</b> = 기본키는 널 값을 가질 수 없다 (<code>PRIMARY KEY</code>) · <b>참조 무결성</b> = 참조하는 테이블의 외래키 값은 참조되는 테이블의 기본키 값에 반드시 있어야 → 없는 부서 dno 9 를 넣으면 <b>ERROR 1452</b> · 기본키도 중복 X → 같은 empno 1003 을 또 넣으면 <b>ERROR 1062</b> (for key 'employee.PRIMARY')</li></ul>
+</section>
+<section class="card" id="s23">
 <h2>🗄️ 조인 · 하위질의 실험실 — 버튼으로 눌러 보기</h2>
 <div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/데이터베이스관리-조인하위질의.html" title="🗄️ 조인 · 하위질의 실험실" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/데이터베이스관리-조인하위질의.html" target="_blank" rel="noopener">🎬 🗄️ 조인 · 하위질의 실험실 — 새 창으로 크게 보기</a></p></div>
 <script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,1400)+"px";});});</script>
 <ul><li>🔗 emp · project 조인 6가지(카티션 · 동등 · 자연 · 왼쪽 · 오른쪽 · 완전) · 🔗 R · S 카디널리티 · ➕ UNION · UNION ALL · 🔍 하위질의 IN · ALL · SOME(ANY) · MAX · 상관 · 🔥 EXISTS · 상관 (14주차 NOT EXISTS → 총무 · 부서 평균보다 많은 사원) — 행이 짝지어지는 모습 · 결과 행이 쌓이는 모습 · 카디널리티 · 차수</li></ul>
 </section>
-<section class="card" id="s23">
+<section class="card" id="s24">
 <h2>🎨 그림으로 정리</h2>
 <div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/데이터베이스관리-그림정리.html?weeks=9-15#order" title="그림 정리" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/데이터베이스관리-그림정리.html?weeks=9-15#order" target="_blank" rel="noopener">🎬 그림 정리 — 새 창으로 크게 보기</a></p></div>
 <ul><li>9주차 — ① SELECT 실행 순서 · ② GROUP BY · HAVING · ③ COUNT 와 NULL</li><li>10주차 — ④ 🔥 합집합 UNION · ⑤ 실렉션 σ · 프로젝션 π · ⑥ 조인 4가지</li><li>11주차 — ⑦ 🔥 직원 GROUP BY · ⑧ 🔥 NULL 과 SUM · ⑨ 집합 연산 R · S · ⑩ 내부 · 외부조인</li><li>12주차 — ⑪ 🔥 Quiz 6 외부조인 · ⑫ 🔥 Quiz 7 조인 6가지 · ⑬ 🔥 UNION · UNION ALL · ⑭ 3테이블 조인 · ⑮ 🔥 하위질의</li><li>13주차 — ⑯ 🔥 R · S 조인 카디널리티 · ⑰ 자체조인 E · M · ⑱ 🔥 ALL · SOME(ANY) · ⑲ 🔥 Quiz 13-04 서브질의</li><li>14주차 — ⑳ 🔥 NOT EXISTS (사원이 없는 부서 = 총무)</li></ul>
 </section>
-<section class="card" id="s24">
+<section class="card" id="s25">
 <h2>📗 엑셀 시험문제 — 직접 풀고 채점 (5문제)</h2>
 <div class="tip">교수님 실습 엑셀 중 <b>내가 푼 흔적이 있고 + 시험에 나온다고 한 것만</b> (2026-11-25 사용자) — 11주차 Quiz 11-3 “중요! 기말고사 시험문제” · 12주차 “엑셀에서 문제 푸는거 시험에 나옴” (Quiz 6 · 7 · EMP × DEPT) · 13주차 “시험출제 Quiz1-1-join-stu” · 기말 2번 = 왼쪽 · 오른쪽 · 완전조인 실행결과<br>빠진 것 — 관계대수(Quiz 5 · 10-5 · “공부하지 말 것”) · 13주차 Quiz 1-2 · 1-3 · 자체조인(시험 미출제) · 11주차 freshman · dmember 조인(시험 표시 없음) · 빈칸으로 남긴 실습 2-1 · 3-1</div>
 <ul><li>📗 엑셀처럼 — 결과 표가 <b>한 시트에 세로로</b> 있어 스크롤만 하면 다 보여요 · 주황 테두리 빈칸 = 답 쓰는 칸 (쓴 값은 파란 글씨) · 주황 머리글 = 조인 열쇠 열 · 💡 완전 외부조인 = 왼쪽 결과를 드래그 → ⌘/Ctrl+C → 완전 표 첫 칸 → ⌘/Ctrl+V → 오른쪽 결과도 그 아래에 → 겹친 행을 행 번호로 끌어 골라 Del (🗑 행 삭제 · 그 표의 아래 행이 올라옴) → ✔ 채점 (⌘/Ctrl+Enter) · 결과 표는 <b>행 순서와 상관없이</b> 채점 (ORDER BY 가 없으면 DB 마음대로) · 짝이 없는 칸은 <code>NULL</code> · 정답은 MySQL 로 실행한 값 · 👁 정답 보기 = 고른 표의 답</li></ul>
@@ -1540,7 +2535,7 @@ WHERE NOT EXISTS (SELECT *
 <h3>5. 🔥 [13주차] Quiz 1-1 — R · S 카디널리티</h3>
 <div class="xl xl-q"><div class="xl-title"><span class="xl-logo">X</span><span class="xl-name">dy262DB1-SQL실습04-w13 — 🔥 Quiz 1-1 조인 카디널리티 (교수님 엑셀) · ✏️ 직접 풀고 채점</span><span class="xl-app">- Excel</span></div><div class="xl-menu"><span>파일</span><span class="on">홈</span><span>삽입</span><span>페이지 레이아웃</span><span>수식</span><span>데이터</span><span>검토</span><span>보기</span></div><div class="xl-rib"><div class="xl-grp"><div class="xl-gb"><button type="button" class="xl-big" data-a="paste" title="붙여넣기 (⌘/Ctrl+V)"><i>📋</i>붙여넣기</button><div class="xl-col"><button type="button" data-a="cut" title="잘라내기 (⌘/Ctrl+X)">✂️ 잘라내기</button><button type="button" data-a="copy" title="복사 (⌘/Ctrl+C)">⧉ 복사</button></div></div><div class="xl-gl">클립보드</div></div><div class="xl-grp"><div class="xl-gb"><button type="button" class="xl-big" data-a="del" title="고른 행 삭제 — 아래 행이 올라옴 (행을 고르고 Del)"><i>🗑</i>행 삭제</button></div><div class="xl-gl">셀</div></div><div class="xl-grp"><div class="xl-gb"><div class="xl-col"><button type="button" data-a="clr" title="고른 칸 내용 지우기">🧽 지우기</button><button type="button" data-a="undo" title="실행 취소 (⌘/Ctrl+Z)">↶ 실행 취소</button><button type="button" data-a="redo" title="다시 실행 (⌘/Ctrl+Shift+Z)">↷ 다시 실행</button></div></div><div class="xl-gl">편집</div></div><div class="xl-grp"><div class="xl-gb"><button type="button" class="xl-big" data-a="rand" title="원본 표의 숫자 · 값을 새로 만들고 정답을 다시 계산 (2026-11-26)"><i>🎲</i>숫자 바꾸기</button><div class="xl-col"><button type="button" data-a="orig" title="처음 문제로">↩ 원래 문제</button></div></div><div class="xl-gl">변형</div></div><div class="xl-grp"><div class="xl-gb"><button type="button" class="xl-big xl-chk" data-a="chk" title="채점 (⌘/Ctrl+Enter)"><i>✔</i>채점</button><div class="xl-col"><button type="button" data-a="show" title="고른 표의 답 보기 (표 밖을 고르면 시트 전체)">👁 정답 보기</button><button type="button" data-a="rst" title="모두 지우기 (⌘/Ctrl+Z 로 되돌리기)">↺ 다시 풀기</button></div></div><div class="xl-gl">채점</div></div></div><div class="xl-bar"><span class="xl-ref">A1</span><span class="xl-dots">⋮</span><button type="button" class="xl-bx" data-a="esc" title="취소 (Esc)" disabled>✕</button><button type="button" class="xl-bx" data-a="ent" title="입력 (Enter)" disabled>✓</button><span class="xl-fx">fx</span><span class="xl-f"></span></div><div class="xl-wrap"><table class="xl-sheet" data-join='{&quot;L&quot;:&quot;A3:B6&quot;,&quot;R&quot;:&quot;D3:E5&quot;,&quot;key&quot;:[1,0]}'><thead><tr><th class="xl-corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th><th>L</th><th>M</th><th>N</th><th>O</th><th>P</th><th>Q</th><th>R</th></tr></thead><tbody><tr><th>1</th><td data-r="A1" colspan="2">R</td><td data-r="C1"></td><td data-r="D1" colspan="2">S</td><td data-r="F1"></td><td data-r="G1" class="xh ov" colspan="3" data-l="-- 카디날리티는 무엇인가?"><span class="ov-t">✏️ -- 카디날리티는 무엇인가?</span></td><td data-r="J1"></td><td data-r="K1"></td><td data-r="L1"></td><td data-r="M1"></td><td data-r="N1"></td><td data-r="O1"></td><td data-r="P1"></td><td data-r="Q1"></td><td data-r="R1"></td></tr><tr><th>2</th><td data-r="A2" class="c">A</td><td data-r="B2" class="k">B</td><td data-r="C2"></td><td data-r="D2" class="k">B</td><td data-r="E2" class="c">C</td><td data-r="F2"></td><td data-r="G2">1) 자연조인</td><td data-r="H2" class="in"><input type="text" class="xl-in" size="1" data-ans="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="H2 칸"></td><td data-r="I2">개</td><td data-r="J2"></td><td data-r="K2"></td><td data-r="L2"></td><td data-r="M2"></td><td data-r="N2"></td><td data-r="O2"></td><td data-r="P2"></td><td data-r="Q2"></td><td data-r="R2"></td></tr><tr><th>3</th><td data-r="A3">a</td><td data-r="B3" class="num">2</td><td data-r="C3"></td><td data-r="D3" class="num">1</td><td data-r="E3">x</td><td data-r="F3"></td><td data-r="G3">2) 왼쪽외부조인</td><td data-r="H3" class="in"><input type="text" class="xl-in" size="1" data-ans="4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="H3 칸"></td><td data-r="I3">개</td><td data-r="J3"></td><td data-r="K3"></td><td data-r="L3"></td><td data-r="M3"></td><td data-r="N3"></td><td data-r="O3"></td><td data-r="P3"></td><td data-r="Q3"></td><td data-r="R3"></td></tr><tr><th>4</th><td data-r="A4">b</td><td data-r="B4" class="num">3</td><td data-r="C4"></td><td data-r="D4" class="num">2</td><td data-r="E4">y</td><td data-r="F4"></td><td data-r="G4">3) 완전외부조인</td><td data-r="H4" class="in"><input type="text" class="xl-in" size="1" data-ans="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="H4 칸"></td><td data-r="I4">개</td><td data-r="J4"></td><td data-r="K4"></td><td data-r="L4"></td><td data-r="M4"></td><td data-r="N4"></td><td data-r="O4"></td><td data-r="P4"></td><td data-r="Q4"></td><td data-r="R4"></td></tr><tr><th>5</th><td data-r="A5">c</td><td data-r="B5" class="num">3</td><td data-r="C5"></td><td data-r="D5" class="num">3</td><td data-r="E5">z</td><td data-r="F5"></td><td data-r="G5"></td><td data-r="H5"></td><td data-r="I5"></td><td data-r="J5"></td><td data-r="K5"></td><td data-r="L5"></td><td data-r="M5"></td><td data-r="N5"></td><td data-r="O5"></td><td data-r="P5"></td><td data-r="Q5"></td><td data-r="R5"></td></tr><tr><th>6</th><td data-r="A6">d</td><td data-r="B6" class="num">5</td><td data-r="C6"></td><td data-r="D6"></td><td data-r="E6"></td><td data-r="F6"></td><td data-r="G6"></td><td data-r="H6"></td><td data-r="I6"></td><td data-r="J6"></td><td data-r="K6"></td><td data-r="L6"></td><td data-r="M6"></td><td data-r="N6"></td><td data-r="O6"></td><td data-r="P6"></td><td data-r="Q6"></td><td data-r="R6"></td></tr><tr><th>7</th><td data-r="A7"></td><td data-r="B7"></td><td data-r="C7"></td><td data-r="D7"></td><td data-r="E7"></td><td data-r="F7"></td><td data-r="G7"></td><td data-r="H7"></td><td data-r="I7"></td><td data-r="J7"></td><td data-r="K7"></td><td data-r="L7"></td><td data-r="M7"></td><td data-r="N7"></td><td data-r="O7"></td><td data-r="P7"></td><td data-r="Q7"></td><td data-r="R7"></td></tr><tr><th>8</th><td data-r="A8" class="r ov"><span class="ov-t">R 을 왼쪽 · S 를 오른쪽 · 속성 B 로 조인 — 카디널리티(행 수)를 쓰고, 아래 결과 표도 채워서 ✔ 채점 (⌘/Ctrl+Enter)</span></td><td data-r="B8"></td><td data-r="C8"></td><td data-r="D8"></td><td data-r="E8"></td><td data-r="F8"></td><td data-r="G8"></td><td data-r="H8"></td><td data-r="I8"></td><td data-r="J8"></td><td data-r="K8"></td><td data-r="L8"></td><td data-r="M8"></td><td data-r="N8"></td><td data-r="O8"></td><td data-r="P8"></td><td data-r="Q8"></td><td data-r="R8"></td></tr><tr><th>9</th><td data-r="A9"></td><td data-r="B9"></td><td data-r="C9"></td><td data-r="D9"></td><td data-r="E9"></td><td data-r="F9"></td><td data-r="G9"></td><td data-r="H9"></td><td data-r="I9"></td><td data-r="J9"></td><td data-r="K9"></td><td data-r="L9"></td><td data-r="M9"></td><td data-r="N9"></td><td data-r="O9"></td><td data-r="P9"></td><td data-r="Q9"></td><td data-r="R9"></td></tr><tr><th>10</th><td data-r="A10" class="xh ov" data-l="1) 자연조인 실행결과"><span class="ov-t">✏️ 1) 자연조인 실행결과</span></td><td data-r="B10"></td><td data-r="C10"></td><td data-r="D10"></td><td data-r="E10"></td><td data-r="F10"></td><td data-r="G10"></td><td data-r="H10"></td><td data-r="I10"></td><td data-r="J10"></td><td data-r="K10"></td><td data-r="L10"></td><td data-r="M10"></td><td data-r="N10"></td><td data-r="O10"></td><td data-r="P10"></td><td data-r="Q10"></td><td data-r="R10"></td></tr><tr><th>11</th><td data-r="A11" class="g ov"><span class="ov-t">SELECT * FROM R NATURAL JOIN S; (B 는 한 번만)</span></td><td data-r="B11"></td><td data-r="C11"></td><td data-r="D11"></td><td data-r="E11"></td><td data-r="F11"></td><td data-r="G11"></td><td data-r="H11"></td><td data-r="I11"></td><td data-r="J11"></td><td data-r="K11"></td><td data-r="L11"></td><td data-r="M11"></td><td data-r="N11"></td><td data-r="O11"></td><td data-r="P11"></td><td data-r="Q11"></td><td data-r="R11"></td></tr><tr><th>12</th><td data-r="A12" class="c">A</td><td data-r="B12" class="k">B</td><td data-r="C12" class="c">C</td><td data-r="D12"></td><td data-r="E12"></td><td data-r="F12"></td><td data-r="G12"></td><td data-r="H12"></td><td data-r="I12"></td><td data-r="J12"></td><td data-r="K12"></td><td data-r="L12"></td><td data-r="M12"></td><td data-r="N12"></td><td data-r="O12"></td><td data-r="P12"></td><td data-r="Q12"></td><td data-r="R12"></td></tr><tr><th>13</th><td data-r="A13" class="in"><input type="text" class="xl-in" size="1" data-ans="a" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A13 칸"></td><td data-r="B13" class="in"><input type="text" class="xl-in" size="1" data-ans="2" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B13 칸"></td><td data-r="C13" class="in"><input type="text" class="xl-in" size="1" data-ans="y" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C13 칸"></td><td data-r="D13"></td><td data-r="E13"></td><td data-r="F13"></td><td data-r="G13"></td><td data-r="H13"></td><td data-r="I13"></td><td data-r="J13"></td><td data-r="K13"></td><td data-r="L13"></td><td data-r="M13"></td><td data-r="N13"></td><td data-r="O13"></td><td data-r="P13"></td><td data-r="Q13"></td><td data-r="R13"></td></tr><tr><th>14</th><td data-r="A14" class="in"><input type="text" class="xl-in" size="1" data-ans="b" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A14 칸"></td><td data-r="B14" class="in"><input type="text" class="xl-in" size="1" data-ans="3" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B14 칸"></td><td data-r="C14" class="in"><input type="text" class="xl-in" size="1" data-ans="z" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C14 칸"></td><td data-r="D14"></td><td data-r="E14"></td><td data-r="F14"></td><td data-r="G14"></td><td data-r="H14"></td><td data-r="I14"></td><td data-r="J14"></td><td data-r="K14"></td><td data-r="L14"></td><td data-r="M14"></td><td data-r="N14"></td><td data-r="O14"></td><td data-r="P14"></td><td data-r="Q14"></td><td data-r="R14"></td></tr><tr><th>15</th><td data-r="A15" class="in"><input type="text" class="xl-in" size="1" data-ans="c" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A15 칸"></td><td data-r="B15" class="in"><input type="text" class="xl-in" size="1" data-ans="3" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B15 칸"></td><td data-r="C15" class="in"><input type="text" class="xl-in" size="1" data-ans="z" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C15 칸"></td><td data-r="D15"></td><td data-r="E15"></td><td data-r="F15"></td><td data-r="G15"></td><td data-r="H15"></td><td data-r="I15"></td><td data-r="J15"></td><td data-r="K15"></td><td data-r="L15"></td><td data-r="M15"></td><td data-r="N15"></td><td data-r="O15"></td><td data-r="P15"></td><td data-r="Q15"></td><td data-r="R15"></td></tr><tr><th>16</th><td data-r="A16" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A16 칸"></td><td data-r="B16" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B16 칸"></td><td data-r="C16" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C16 칸"></td><td data-r="D16"></td><td data-r="E16"></td><td data-r="F16"></td><td data-r="G16"></td><td data-r="H16"></td><td data-r="I16"></td><td data-r="J16"></td><td data-r="K16"></td><td data-r="L16"></td><td data-r="M16"></td><td data-r="N16"></td><td data-r="O16"></td><td data-r="P16"></td><td data-r="Q16"></td><td data-r="R16"></td></tr><tr><th>17</th><td data-r="A17" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A17 칸"></td><td data-r="B17" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B17 칸"></td><td data-r="C17" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C17 칸"></td><td data-r="D17"></td><td data-r="E17"></td><td data-r="F17"></td><td data-r="G17"></td><td data-r="H17"></td><td data-r="I17"></td><td data-r="J17"></td><td data-r="K17"></td><td data-r="L17"></td><td data-r="M17"></td><td data-r="N17"></td><td data-r="O17"></td><td data-r="P17"></td><td data-r="Q17"></td><td data-r="R17"></td></tr><tr><th>18</th><td data-r="A18" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A18 칸"></td><td data-r="B18" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B18 칸"></td><td data-r="C18" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C18 칸"></td><td data-r="D18"></td><td data-r="E18"></td><td data-r="F18"></td><td data-r="G18"></td><td data-r="H18"></td><td data-r="I18"></td><td data-r="J18"></td><td data-r="K18"></td><td data-r="L18"></td><td data-r="M18"></td><td data-r="N18"></td><td data-r="O18"></td><td data-r="P18"></td><td data-r="Q18"></td><td data-r="R18"></td></tr><tr><th>19</th><td data-r="A19"></td><td data-r="B19"></td><td data-r="C19"></td><td data-r="D19"></td><td data-r="E19"></td><td data-r="F19"></td><td data-r="G19"></td><td data-r="H19"></td><td data-r="I19"></td><td data-r="J19"></td><td data-r="K19"></td><td data-r="L19"></td><td data-r="M19"></td><td data-r="N19"></td><td data-r="O19"></td><td data-r="P19"></td><td data-r="Q19"></td><td data-r="R19"></td></tr><tr><th>20</th><td data-r="A20" class="xh ov" data-l="2) 왼쪽 외부조인 실행결과"><span class="ov-t">✏️ 2) 왼쪽 외부조인 실행결과</span></td><td data-r="B20"></td><td data-r="C20"></td><td data-r="D20"></td><td data-r="E20"></td><td data-r="F20"></td><td data-r="G20"></td><td data-r="H20"></td><td data-r="I20"></td><td data-r="J20"></td><td data-r="K20"></td><td data-r="L20"></td><td data-r="M20"></td><td data-r="N20"></td><td data-r="O20"></td><td data-r="P20"></td><td data-r="Q20"></td><td data-r="R20"></td></tr><tr><th>21</th><td data-r="A21" class="g ov"><span class="ov-t">SELECT * FROM R LEFT OUTER JOIN S ON R.B = S.B;</span></td><td data-r="B21"></td><td data-r="C21"></td><td data-r="D21"></td><td data-r="E21"></td><td data-r="F21"></td><td data-r="G21"></td><td data-r="H21"></td><td data-r="I21"></td><td data-r="J21"></td><td data-r="K21"></td><td data-r="L21"></td><td data-r="M21"></td><td data-r="N21"></td><td data-r="O21"></td><td data-r="P21"></td><td data-r="Q21"></td><td data-r="R21"></td></tr><tr><th>22</th><td data-r="A22" class="c">A</td><td data-r="B22" class="k">B</td><td data-r="C22" class="k">B</td><td data-r="D22" class="c">C</td><td data-r="E22"></td><td data-r="F22"></td><td data-r="G22"></td><td data-r="H22"></td><td data-r="I22"></td><td data-r="J22"></td><td data-r="K22"></td><td data-r="L22"></td><td data-r="M22"></td><td data-r="N22"></td><td data-r="O22"></td><td data-r="P22"></td><td data-r="Q22"></td><td data-r="R22"></td></tr><tr><th>23</th><td data-r="A23" class="in"><input type="text" class="xl-in" size="1" data-ans="a" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A23 칸"></td><td data-r="B23" class="in"><input type="text" class="xl-in" size="1" data-ans="2" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B23 칸"></td><td data-r="C23" class="in"><input type="text" class="xl-in" size="1" data-ans="2" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C23 칸"></td><td data-r="D23" class="in"><input type="text" class="xl-in" size="1" data-ans="y" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D23 칸"></td><td data-r="E23"></td><td data-r="F23"></td><td data-r="G23"></td><td data-r="H23"></td><td data-r="I23"></td><td data-r="J23"></td><td data-r="K23"></td><td data-r="L23"></td><td data-r="M23"></td><td data-r="N23"></td><td data-r="O23"></td><td data-r="P23"></td><td data-r="Q23"></td><td data-r="R23"></td></tr><tr><th>24</th><td data-r="A24" class="in"><input type="text" class="xl-in" size="1" data-ans="b" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A24 칸"></td><td data-r="B24" class="in"><input type="text" class="xl-in" size="1" data-ans="3" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B24 칸"></td><td data-r="C24" class="in"><input type="text" class="xl-in" size="1" data-ans="3" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C24 칸"></td><td data-r="D24" class="in"><input type="text" class="xl-in" size="1" data-ans="z" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D24 칸"></td><td data-r="E24"></td><td data-r="F24"></td><td data-r="G24"></td><td data-r="H24"></td><td data-r="I24"></td><td data-r="J24"></td><td data-r="K24"></td><td data-r="L24"></td><td data-r="M24"></td><td data-r="N24"></td><td data-r="O24"></td><td data-r="P24"></td><td data-r="Q24"></td><td data-r="R24"></td></tr><tr><th>25</th><td data-r="A25" class="in"><input type="text" class="xl-in" size="1" data-ans="c" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A25 칸"></td><td data-r="B25" class="in"><input type="text" class="xl-in" size="1" data-ans="3" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B25 칸"></td><td data-r="C25" class="in"><input type="text" class="xl-in" size="1" data-ans="3" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C25 칸"></td><td data-r="D25" class="in"><input type="text" class="xl-in" size="1" data-ans="z" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D25 칸"></td><td data-r="E25"></td><td data-r="F25"></td><td data-r="G25"></td><td data-r="H25"></td><td data-r="I25"></td><td data-r="J25"></td><td data-r="K25"></td><td data-r="L25"></td><td data-r="M25"></td><td data-r="N25"></td><td data-r="O25"></td><td data-r="P25"></td><td data-r="Q25"></td><td data-r="R25"></td></tr><tr><th>26</th><td data-r="A26" class="in"><input type="text" class="xl-in" size="1" data-ans="d" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A26 칸"></td><td data-r="B26" class="in"><input type="text" class="xl-in" size="1" data-ans="5" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B26 칸"></td><td data-r="C26" class="in"><input type="text" class="xl-in" size="1" data-ans="NULL" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C26 칸"></td><td data-r="D26" class="in"><input type="text" class="xl-in" size="1" data-ans="NULL" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D26 칸"></td><td data-r="E26"></td><td data-r="F26"></td><td data-r="G26"></td><td data-r="H26"></td><td data-r="I26"></td><td data-r="J26"></td><td data-r="K26"></td><td data-r="L26"></td><td data-r="M26"></td><td data-r="N26"></td><td data-r="O26"></td><td data-r="P26"></td><td data-r="Q26"></td><td data-r="R26"></td></tr><tr><th>27</th><td data-r="A27" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A27 칸"></td><td data-r="B27" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B27 칸"></td><td data-r="C27" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C27 칸"></td><td data-r="D27" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D27 칸"></td><td data-r="E27"></td><td data-r="F27"></td><td data-r="G27"></td><td data-r="H27"></td><td data-r="I27"></td><td data-r="J27"></td><td data-r="K27"></td><td data-r="L27"></td><td data-r="M27"></td><td data-r="N27"></td><td data-r="O27"></td><td data-r="P27"></td><td data-r="Q27"></td><td data-r="R27"></td></tr><tr><th>28</th><td data-r="A28" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A28 칸"></td><td data-r="B28" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B28 칸"></td><td data-r="C28" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C28 칸"></td><td data-r="D28" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D28 칸"></td><td data-r="E28"></td><td data-r="F28"></td><td data-r="G28"></td><td data-r="H28"></td><td data-r="I28"></td><td data-r="J28"></td><td data-r="K28"></td><td data-r="L28"></td><td data-r="M28"></td><td data-r="N28"></td><td data-r="O28"></td><td data-r="P28"></td><td data-r="Q28"></td><td data-r="R28"></td></tr><tr><th>29</th><td data-r="A29"></td><td data-r="B29"></td><td data-r="C29"></td><td data-r="D29"></td><td data-r="E29"></td><td data-r="F29"></td><td data-r="G29"></td><td data-r="H29"></td><td data-r="I29"></td><td data-r="J29"></td><td data-r="K29"></td><td data-r="L29"></td><td data-r="M29"></td><td data-r="N29"></td><td data-r="O29"></td><td data-r="P29"></td><td data-r="Q29"></td><td data-r="R29"></td></tr><tr><th>30</th><td data-r="A30" class="xh ov" data-l="오른쪽 외부조인 실행결과"><span class="ov-t">✏️ 오른쪽 외부조인 실행결과</span></td><td data-r="B30"></td><td data-r="C30"></td><td data-r="D30"></td><td data-r="E30"></td><td data-r="F30"></td><td data-r="G30"></td><td data-r="H30"></td><td data-r="I30"></td><td data-r="J30"></td><td data-r="K30"></td><td data-r="L30"></td><td data-r="M30"></td><td data-r="N30"></td><td data-r="O30"></td><td data-r="P30"></td><td data-r="Q30"></td><td data-r="R30"></td></tr><tr><th>31</th><td data-r="A31" class="g ov"><span class="ov-t">SELECT * FROM R RIGHT OUTER JOIN S ON R.B = S.B;</span></td><td data-r="B31"></td><td data-r="C31"></td><td data-r="D31"></td><td data-r="E31"></td><td data-r="F31"></td><td data-r="G31"></td><td data-r="H31"></td><td data-r="I31"></td><td data-r="J31"></td><td data-r="K31"></td><td data-r="L31"></td><td data-r="M31"></td><td data-r="N31"></td><td data-r="O31"></td><td data-r="P31"></td><td data-r="Q31"></td><td data-r="R31"></td></tr><tr><th>32</th><td data-r="A32" class="c">A</td><td data-r="B32" class="k">B</td><td data-r="C32" class="k">B</td><td data-r="D32" class="c">C</td><td data-r="E32"></td><td data-r="F32"></td><td data-r="G32"></td><td data-r="H32"></td><td data-r="I32"></td><td data-r="J32"></td><td data-r="K32"></td><td data-r="L32"></td><td data-r="M32"></td><td data-r="N32"></td><td data-r="O32"></td><td data-r="P32"></td><td data-r="Q32"></td><td data-r="R32"></td></tr><tr><th>33</th><td data-r="A33" class="in"><input type="text" class="xl-in" size="1" data-ans="NULL" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A33 칸"></td><td data-r="B33" class="in"><input type="text" class="xl-in" size="1" data-ans="NULL" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B33 칸"></td><td data-r="C33" class="in"><input type="text" class="xl-in" size="1" data-ans="1" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C33 칸"></td><td data-r="D33" class="in"><input type="text" class="xl-in" size="1" data-ans="x" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D33 칸"></td><td data-r="E33"></td><td data-r="F33"></td><td data-r="G33"></td><td data-r="H33"></td><td data-r="I33"></td><td data-r="J33"></td><td data-r="K33"></td><td data-r="L33"></td><td data-r="M33"></td><td data-r="N33"></td><td data-r="O33"></td><td data-r="P33"></td><td data-r="Q33"></td><td data-r="R33"></td></tr><tr><th>34</th><td data-r="A34" class="in"><input type="text" class="xl-in" size="1" data-ans="a" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A34 칸"></td><td data-r="B34" class="in"><input type="text" class="xl-in" size="1" data-ans="2" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B34 칸"></td><td data-r="C34" class="in"><input type="text" class="xl-in" size="1" data-ans="2" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C34 칸"></td><td data-r="D34" class="in"><input type="text" class="xl-in" size="1" data-ans="y" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D34 칸"></td><td data-r="E34"></td><td data-r="F34"></td><td data-r="G34"></td><td data-r="H34"></td><td data-r="I34"></td><td data-r="J34"></td><td data-r="K34"></td><td data-r="L34"></td><td data-r="M34"></td><td data-r="N34"></td><td data-r="O34"></td><td data-r="P34"></td><td data-r="Q34"></td><td data-r="R34"></td></tr><tr><th>35</th><td data-r="A35" class="in"><input type="text" class="xl-in" size="1" data-ans="b" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A35 칸"></td><td data-r="B35" class="in"><input type="text" class="xl-in" size="1" data-ans="3" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B35 칸"></td><td data-r="C35" class="in"><input type="text" class="xl-in" size="1" data-ans="3" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C35 칸"></td><td data-r="D35" class="in"><input type="text" class="xl-in" size="1" data-ans="z" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D35 칸"></td><td data-r="E35"></td><td data-r="F35"></td><td data-r="G35"></td><td data-r="H35"></td><td data-r="I35"></td><td data-r="J35"></td><td data-r="K35"></td><td data-r="L35"></td><td data-r="M35"></td><td data-r="N35"></td><td data-r="O35"></td><td data-r="P35"></td><td data-r="Q35"></td><td data-r="R35"></td></tr><tr><th>36</th><td data-r="A36" class="in"><input type="text" class="xl-in" size="1" data-ans="c" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A36 칸"></td><td data-r="B36" class="in"><input type="text" class="xl-in" size="1" data-ans="3" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B36 칸"></td><td data-r="C36" class="in"><input type="text" class="xl-in" size="1" data-ans="3" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C36 칸"></td><td data-r="D36" class="in"><input type="text" class="xl-in" size="1" data-ans="z" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D36 칸"></td><td data-r="E36"></td><td data-r="F36"></td><td data-r="G36"></td><td data-r="H36"></td><td data-r="I36"></td><td data-r="J36"></td><td data-r="K36"></td><td data-r="L36"></td><td data-r="M36"></td><td data-r="N36"></td><td data-r="O36"></td><td data-r="P36"></td><td data-r="Q36"></td><td data-r="R36"></td></tr><tr><th>37</th><td data-r="A37" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A37 칸"></td><td data-r="B37" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B37 칸"></td><td data-r="C37" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C37 칸"></td><td data-r="D37" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D37 칸"></td><td data-r="E37"></td><td data-r="F37"></td><td data-r="G37"></td><td data-r="H37"></td><td data-r="I37"></td><td data-r="J37"></td><td data-r="K37"></td><td data-r="L37"></td><td data-r="M37"></td><td data-r="N37"></td><td data-r="O37"></td><td data-r="P37"></td><td data-r="Q37"></td><td data-r="R37"></td></tr><tr><th>38</th><td data-r="A38" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A38 칸"></td><td data-r="B38" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B38 칸"></td><td data-r="C38" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C38 칸"></td><td data-r="D38" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D38 칸"></td><td data-r="E38"></td><td data-r="F38"></td><td data-r="G38"></td><td data-r="H38"></td><td data-r="I38"></td><td data-r="J38"></td><td data-r="K38"></td><td data-r="L38"></td><td data-r="M38"></td><td data-r="N38"></td><td data-r="O38"></td><td data-r="P38"></td><td data-r="Q38"></td><td data-r="R38"></td></tr><tr><th>39</th><td data-r="A39"></td><td data-r="B39"></td><td data-r="C39"></td><td data-r="D39"></td><td data-r="E39"></td><td data-r="F39"></td><td data-r="G39"></td><td data-r="H39"></td><td data-r="I39"></td><td data-r="J39"></td><td data-r="K39"></td><td data-r="L39"></td><td data-r="M39"></td><td data-r="N39"></td><td data-r="O39"></td><td data-r="P39"></td><td data-r="Q39"></td><td data-r="R39"></td></tr><tr><th>40</th><td data-r="A40" class="xh ov" data-l="3) 완전 외부조인 실행결과"><span class="ov-t">✏️ 3) 완전 외부조인 실행결과</span></td><td data-r="B40"></td><td data-r="C40"></td><td data-r="D40"></td><td data-r="E40"></td><td data-r="F40"></td><td data-r="G40"></td><td data-r="H40"></td><td data-r="I40"></td><td data-r="J40"></td><td data-r="K40"></td><td data-r="L40"></td><td data-r="M40"></td><td data-r="N40"></td><td data-r="O40"></td><td data-r="P40"></td><td data-r="Q40"></td><td data-r="R40"></td></tr><tr><th>41</th><td data-r="A41" class="g ov"><span class="ov-t">왼쪽 외부조인 UNION 오른쪽 외부조인 (MySQL 은 FULL OUTER JOIN 이 없음)</span></td><td data-r="B41"></td><td data-r="C41"></td><td data-r="D41"></td><td data-r="E41"></td><td data-r="F41"></td><td data-r="G41"></td><td data-r="H41"></td><td data-r="I41"></td><td data-r="J41"></td><td data-r="K41"></td><td data-r="L41"></td><td data-r="M41"></td><td data-r="N41"></td><td data-r="O41"></td><td data-r="P41"></td><td data-r="Q41"></td><td data-r="R41"></td></tr><tr><th>42</th><td data-r="A42" class="g ov"><span class="ov-t">💡 왼쪽 · 오른쪽 결과를 복사해 붙여 넣고 → 겹친 행을 행 번호로 골라 Del (아래 행이 올라옴)</span></td><td data-r="B42"></td><td data-r="C42"></td><td data-r="D42"></td><td data-r="E42"></td><td data-r="F42"></td><td data-r="G42"></td><td data-r="H42"></td><td data-r="I42"></td><td data-r="J42"></td><td data-r="K42"></td><td data-r="L42"></td><td data-r="M42"></td><td data-r="N42"></td><td data-r="O42"></td><td data-r="P42"></td><td data-r="Q42"></td><td data-r="R42"></td></tr><tr><th>43</th><td data-r="A43" class="c">A</td><td data-r="B43" class="k">B</td><td data-r="C43" class="k">B</td><td data-r="D43" class="c">C</td><td data-r="E43"></td><td data-r="F43"></td><td data-r="G43"></td><td data-r="H43"></td><td data-r="I43"></td><td data-r="J43"></td><td data-r="K43"></td><td data-r="L43"></td><td data-r="M43"></td><td data-r="N43"></td><td data-r="O43"></td><td data-r="P43"></td><td data-r="Q43"></td><td data-r="R43"></td></tr><tr><th>44</th><td data-r="A44" class="in"><input type="text" class="xl-in" size="1" data-ans="a" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A44 칸"></td><td data-r="B44" class="in"><input type="text" class="xl-in" size="1" data-ans="2" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B44 칸"></td><td data-r="C44" class="in"><input type="text" class="xl-in" size="1" data-ans="2" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C44 칸"></td><td data-r="D44" class="in"><input type="text" class="xl-in" size="1" data-ans="y" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D44 칸"></td><td data-r="E44"></td><td data-r="F44"></td><td data-r="G44"></td><td data-r="H44"></td><td data-r="I44"></td><td data-r="J44"></td><td data-r="K44"></td><td data-r="L44"></td><td data-r="M44"></td><td data-r="N44"></td><td data-r="O44"></td><td data-r="P44"></td><td data-r="Q44"></td><td data-r="R44"></td></tr><tr><th>45</th><td data-r="A45" class="in"><input type="text" class="xl-in" size="1" data-ans="b" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A45 칸"></td><td data-r="B45" class="in"><input type="text" class="xl-in" size="1" data-ans="3" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B45 칸"></td><td data-r="C45" class="in"><input type="text" class="xl-in" size="1" data-ans="3" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C45 칸"></td><td data-r="D45" class="in"><input type="text" class="xl-in" size="1" data-ans="z" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D45 칸"></td><td data-r="E45"></td><td data-r="F45"></td><td data-r="G45"></td><td data-r="H45"></td><td data-r="I45"></td><td data-r="J45"></td><td data-r="K45"></td><td data-r="L45"></td><td data-r="M45"></td><td data-r="N45"></td><td data-r="O45"></td><td data-r="P45"></td><td data-r="Q45"></td><td data-r="R45"></td></tr><tr><th>46</th><td data-r="A46" class="in"><input type="text" class="xl-in" size="1" data-ans="c" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A46 칸"></td><td data-r="B46" class="in"><input type="text" class="xl-in" size="1" data-ans="3" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B46 칸"></td><td data-r="C46" class="in"><input type="text" class="xl-in" size="1" data-ans="3" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C46 칸"></td><td data-r="D46" class="in"><input type="text" class="xl-in" size="1" data-ans="z" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D46 칸"></td><td data-r="E46"></td><td data-r="F46"></td><td data-r="G46"></td><td data-r="H46"></td><td data-r="I46"></td><td data-r="J46"></td><td data-r="K46"></td><td data-r="L46"></td><td data-r="M46"></td><td data-r="N46"></td><td data-r="O46"></td><td data-r="P46"></td><td data-r="Q46"></td><td data-r="R46"></td></tr><tr><th>47</th><td data-r="A47" class="in"><input type="text" class="xl-in" size="1" data-ans="d" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A47 칸"></td><td data-r="B47" class="in"><input type="text" class="xl-in" size="1" data-ans="5" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B47 칸"></td><td data-r="C47" class="in"><input type="text" class="xl-in" size="1" data-ans="NULL" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C47 칸"></td><td data-r="D47" class="in"><input type="text" class="xl-in" size="1" data-ans="NULL" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D47 칸"></td><td data-r="E47"></td><td data-r="F47"></td><td data-r="G47"></td><td data-r="H47"></td><td data-r="I47"></td><td data-r="J47"></td><td data-r="K47"></td><td data-r="L47"></td><td data-r="M47"></td><td data-r="N47"></td><td data-r="O47"></td><td data-r="P47"></td><td data-r="Q47"></td><td data-r="R47"></td></tr><tr><th>48</th><td data-r="A48" class="in"><input type="text" class="xl-in" size="1" data-ans="NULL" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A48 칸"></td><td data-r="B48" class="in"><input type="text" class="xl-in" size="1" data-ans="NULL" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B48 칸"></td><td data-r="C48" class="in"><input type="text" class="xl-in" size="1" data-ans="1" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C48 칸"></td><td data-r="D48" class="in"><input type="text" class="xl-in" size="1" data-ans="x" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D48 칸"></td><td data-r="E48"></td><td data-r="F48"></td><td data-r="G48"></td><td data-r="H48"></td><td data-r="I48"></td><td data-r="J48"></td><td data-r="K48"></td><td data-r="L48"></td><td data-r="M48"></td><td data-r="N48"></td><td data-r="O48"></td><td data-r="P48"></td><td data-r="Q48"></td><td data-r="R48"></td></tr><tr><th>49</th><td data-r="A49" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A49 칸"></td><td data-r="B49" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B49 칸"></td><td data-r="C49" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C49 칸"></td><td data-r="D49" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D49 칸"></td><td data-r="E49"></td><td data-r="F49"></td><td data-r="G49"></td><td data-r="H49"></td><td data-r="I49"></td><td data-r="J49"></td><td data-r="K49"></td><td data-r="L49"></td><td data-r="M49"></td><td data-r="N49"></td><td data-r="O49"></td><td data-r="P49"></td><td data-r="Q49"></td><td data-r="R49"></td></tr><tr><th>50</th><td data-r="A50" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A50 칸"></td><td data-r="B50" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B50 칸"></td><td data-r="C50" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C50 칸"></td><td data-r="D50" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D50 칸"></td><td data-r="E50"></td><td data-r="F50"></td><td data-r="G50"></td><td data-r="H50"></td><td data-r="I50"></td><td data-r="J50"></td><td data-r="K50"></td><td data-r="L50"></td><td data-r="M50"></td><td data-r="N50"></td><td data-r="O50"></td><td data-r="P50"></td><td data-r="Q50"></td><td data-r="R50"></td></tr><tr><th>51</th><td data-r="A51" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A51 칸"></td><td data-r="B51" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B51 칸"></td><td data-r="C51" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C51 칸"></td><td data-r="D51" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D51 칸"></td><td data-r="E51"></td><td data-r="F51"></td><td data-r="G51"></td><td data-r="H51"></td><td data-r="I51"></td><td data-r="J51"></td><td data-r="K51"></td><td data-r="L51"></td><td data-r="M51"></td><td data-r="N51"></td><td data-r="O51"></td><td data-r="P51"></td><td data-r="Q51"></td><td data-r="R51"></td></tr><tr><th>52</th><td data-r="A52" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="A52 칸"></td><td data-r="B52" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="B52 칸"></td><td data-r="C52" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="C52 칸"></td><td data-r="D52" class="in"><input type="text" class="xl-in" size="1" data-ans="" data-free="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="D52 칸"></td><td data-r="E52"></td><td data-r="F52"></td><td data-r="G52"></td><td data-r="H52"></td><td data-r="I52"></td><td data-r="J52"></td><td data-r="K52"></td><td data-r="L52"></td><td data-r="M52"></td><td data-r="N52"></td><td data-r="O52"></td><td data-r="P52"></td><td data-r="Q52"></td><td data-r="R52"></td></tr></tbody></table></div><div class="xl-tabs"><span class="xl-nav"><button type="button" data-nav="-1" title="이전 시트">◀</button><button type="button" data-nav="1" title="다음 시트">▶</button></span><button type="button" class="xl-tab on">✏️ Quiz 1-1</button><span class="xl-plus" title="시트">⊕</span></div><div class="xl-status"><span class="xl-mode">준비</span><span class="xl-msg">✏️ 주황 테두리 칸(입력)에 답 · 드래그 · Shift+방향키로 여러 칸 · ⌘/Ctrl + C · V · X · 행 번호를 누르거나 행을 끌어 고르고 Del = 행 삭제 · ⌘/Ctrl+Z · ⌘/Ctrl+Enter = 채점 · 결과 표는 행 순서 상관없이 채점 · 빈 값은 NULL</span><span class="xl-stat"></span><span class="xl-zoom">－ ━━━●━━━ ＋ 100%</span></div></div>
 </section>
-<section class="card" id="s25">
+<section class="card" id="s26">
 <h2>14주차 · 🔥 기말 SQL 작성 80점 · =SOME 실행결과 · 9쪽 COUNT · 뷰 / NOT EXISTS · 상관중첩질의</h2>
 <table class="ref">
 <tbody>
@@ -1553,7 +2548,7 @@ WHERE NOT EXISTS (SELECT *
 </tbody></table>
 <div class="tip">자세한 코드 · 실행 결과는 <a href="데이터베이스관리-14주차.html">14주차</a>.</div>
 </section>
-<section class="card" id="s26">
+<section class="card" id="s27">
 <h2>13주차 · 🔥 조인 카디널리티 · 하위질의 ALL · SOME · ANY / 기말 120점 구성</h2>
 <table class="ref">
 <tbody>
@@ -1567,7 +2562,7 @@ WHERE NOT EXISTS (SELECT *
 </tbody></table>
 <div class="tip">자세한 SQL · 실행 결과는 <a href="데이터베이스관리-13주차.html">13주차</a> · 문제는 🔒 실제시험.</div>
 </section>
-<section class="card" id="s27">
+<section class="card" id="s28">
 <h2>12주차 · 🔥 엑셀 실행결과 · 합집합 UNION · 하위질의 / 3테이블 조인</h2>
 <table class="ref">
 <tbody>
@@ -1581,7 +2576,7 @@ WHERE NOT EXISTS (SELECT *
 </tbody></table>
 <div class="tip">자세한 SQL · 실행 결과는 <a href="데이터베이스관리-12주차.html">12주차</a> · 문제는 🔒 실제시험.</div>
 </section>
-<section class="card" id="s28">
+<section class="card" id="s29">
 <h2>11주차 · 🔥 직원 집계 · NULL 과 SUM / 집합 연산 · 내부조인 · 외부조인</h2>
 <table class="ref">
 <tbody>
@@ -1595,7 +2590,7 @@ WHERE NOT EXISTS (SELECT *
 </tbody></table>
 <div class="tip">자세한 SQL · 실행 결과는 <a href="데이터베이스관리-11주차.html">11주차</a> · 문제는 🔒 실제시험.</div>
 </section>
-<section class="card" id="s29">
+<section class="card" id="s30">
 <h2>10주차 · 🔥 관계대수 — 합집합 · 프로젝션 · 조인 / 널 값과 집계함수</h2>
 <table class="ref">
 <tbody>
@@ -1609,7 +2604,7 @@ WHERE NOT EXISTS (SELECT *
 </tbody></table>
 <div class="tip">자세한 SQL · 실행 결과는 <a href="데이터베이스관리-10주차.html">10주차</a> · 문제는 🔒 실제시험.</div>
 </section>
-<section class="card" id="s30">
+<section class="card" id="s31">
 <h2>9주차 · SELECT 문법 — LIKE · NULL · ORDER BY · 집계함수 · GROUP BY · HAVING</h2>
 <table class="ref">
 <tbody>
