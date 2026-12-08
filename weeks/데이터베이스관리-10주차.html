@@ -125,7 +125,96 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 <div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/데이터베이스관리-그림정리.html?week=10" title="10주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/데이터베이스관리-그림정리.html?week=10" target="_blank" rel="noopener">🎬 10주차 그림 — 새 창으로 크게 보기</a></p></div>
 <script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,1400)+"px";});});</script>
 </section>
-<section class="card" id="s2">
+<div class="wk-hot"><div class="wk-hot-h">🔥 기말고사 — 교수님이 찍어 준 문제</div>
+<section class="card wk-hot-sec" id="s2">
+<h2>2. 🔥 관계대수 — 일반 집합 연산 (강의자료 18 ~ 24쪽) · ✍️ 기말고사 = 합집합만</h2>
+<p><span class="wk-tag note">✍️ 필기</span> — 관계대수: <b>집합</b> · (MySQL) 1. <b>합집합 UNION</b> · (문법 지원하지 않음) 2. 교집합 INTERSECT · 3. 차집합 MINUS (Oracle) · EXCEPT (MS SQL)</p>
+<table class="ref">
+<tbody style="min-width:738px;">
+<tr><th>연산자 (18쪽)</th><th>기호</th><th>표현</th><th>뜻</th></tr>
+<tr><td>🔥 <b>합집합</b></td><td>∪</td><td>R ∪ S</td><td>R 과 S 의 합집합 → SQL <b><code>UNION</code></b></td></tr>
+<tr><td>교집합</td><td>∩</td><td>R ∩ S</td><td>R 과 S 의 교집합 → <code>INTERSECT</code></td></tr>
+<tr><td>차집합</td><td>−</td><td>R − S</td><td>R 과 S 의 차집합 → <code>MINUS</code>(Oracle) · <code>EXCEPT</code>(MS SQL)</td></tr>
+<tr><td>카티션 프로덕트</td><td>×</td><td>R × S</td><td>R 의 각 투플과 S 의 각 투플을 모두 연결 (4번 조인)</td></tr>
+</tbody></table>
+<div class="tip">19쪽 예제 — A = {1, 3, 6} · B = {2, 3, 7} → <b>A ∪ B = {1, 2, 3, 6, 7}</b> · A ∩ B = {3} · A − B = {1, 6}</div>
+<pre><code class="language-sql">CREATE TABLE 사원 (사번 int, 이름 varchar(20), PRIMARY KEY(사번));   -- 24쪽 실습 — 사원 테이블
+CREATE TABLE 직원 (사번 int, 이름 varchar(20), PRIMARY KEY(사번));   -- 직원 테이블 (열 구성이 사원과 같음)
+insert into 사원 values(1, '고길동');                                -- 사원: 고길동
+insert into 사원 values(2, '이순신');                                -- 사원: 이순신
+insert into 직원 values(2, '이순신');                                -- 직원: 이순신 (사원과 겹침)
+insert into 직원 values(3, '둘리');                                  -- 직원: 둘리
+select * from 사원                                                    -- 🔥 합집합 — 사원 행
+UNION                                                                 -- UNION = 두 결과를 합치고 중복은 한 번만
+select * from 직원;                                                   -- + 직원 행 → 이순신은 한 번만
+select * from 사원                                                    -- 20쪽 [Quiz] UNION ALL
+UNION ALL                                                             -- UNION ALL = 중복도 그대로 (합치기만)
+select * from 직원;                                                   -- → 이순신이 두 번</code></pre>
+<p>🔥 <code>UNION</code> (중복 제거) · <code>UNION ALL</code> (중복 포함)</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>사번</th><th>이름</th></tr>
+<tr><td>1</td><td>고길동</td></tr>
+<tr><td>2</td><td>이순신</td></tr>
+<tr><td>3</td><td>둘리</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>사번</th><th>이름</th></tr>
+<tr><td>1</td><td>고길동</td></tr>
+<tr><td>2</td><td>이순신</td></tr>
+<tr><td>2</td><td>이순신</td></tr>
+<tr><td>3</td><td>둘리</td></tr>
+</table></div></div></div>
+<table class="ref">
+<tbody>
+<tr><th>20쪽 [Quiz] UNION vs UNION ALL</th><th>결과</th></tr>
+<tr><td><code>UNION</code></td><td>두 SELECT 결과를 합치고 <b>중복 행은 한 번만</b> → 3행</td></tr>
+<tr><td><code>UNION ALL</code></td><td><b>중복까지 모두</b> → 4행 (이순신 2번)</td></tr>
+</tbody></table>
+<div class="tip">🔥 <b>합병 가능 (union-compatible)</b> — 합집합 · 교집합 · 차집합은 두 릴레이션의 <b>속성 개수가 같고 대응하는 속성의 도메인(자료형)이 같아야</b> 해요 (21쪽 — 고객(…, 나이 INT) 와 직원(…, 직위 CHAR) 은 불가능 ✕ · 나이 INT 끼리는 가능 ○). 🤖 열 개수가 다르면 MySQL 은 <b>ERROR 1222 The used SELECT statements have a different number of columns</b> (<code>select 사번, 이름 from 사원 UNION select 사번 from 직원;</code> — MySQL 로 확인).</div>
+<div class="tip">⚠️ <b>팩트체크</b> — 필기 “교집합 · 차집합은 (MySQL) 문법 지원하지 않음” → <b>MySQL 8.0.31 부터는 <code>INTERSECT</code> · <code>EXCEPT</code> 를 지원</b>해요 (이 맥 MySQL 8.4 에서 <code>INTERSECT</code> → 2 이순신 · <code>EXCEPT</code> → 1 고길동 확인 · 학교 MySQL 이 그보다 낮은 버전이면 오류). <code>MINUS</code> 는 MySQL 에 없어서 <b>ERROR 1064</b> (문법 오류). 시험은 필기대로 <b>합집합만</b>.</div>
+</section>
+<section class="card wk-hot-sec" id="s3">
+<h2>3. 🔥 순수 관계 연산 — 실렉션 σ · 프로젝션 π (강의자료 26 ~ 28쪽 · ✍️ 28쪽 = 기말고사)</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>연산 (26쪽)</th><th>기호</th><th>뜻</th><th>SQL</th></tr>
+<tr><td>✍️ <b>실렉션</b> (selection) = 시그마</td><td><b>σ</b></td><td>원하는 <b>행</b>(투플)을 검색 — 조건을 만족하는 투플</td><td><code>SELECT * FROM 테이블 WHERE 조건;</code></td></tr>
+<tr><td>✍️ 🔥 <b>프로젝션</b> (projection) = 파이</td><td><b>π</b></td><td>원하는 <b>열</b>(속성)을 검색</td><td><code>SELECT 원하는 필드 FROM 테이블;</code></td></tr>
+<tr><td>조인</td><td>⋈</td><td>공통 속성으로 두 릴레이션의 투플을 연결</td><td>4번</td></tr>
+<tr><td>디비전</td><td>÷</td><td>S 의 모든 투플과 관련 있는 R 의 투플</td><td>(수업에서 다루지 않음)</td></tr>
+</tbody></table>
+<div class="tip">⚠️ 필기의 <code>프로젝션(PRODUCTION)</code> → <b>PROJECTION</b> 이에요 (production = 생산). 필기의 <code>S · F · W</code> 는 SELECT · FROM · WHERE 를 줄여 쓴 것.</div>
+<pre><code class="language-sql">-- 고객(고객아이디, 고객이름, 나이, 등급, 직업, 적립금) — 아래 6번 Quiz 10-2 의 고객 테이블로 실행
+SELECT 고객이름, 등급, 적립금                          -- 🔥 28쪽 프로젝션 π 고객이름,등급,적립금 (고객) — 열 3개만
+FROM 고객;                                             -- 고객의 모든 행 (조건 없음)
+SELECT *                                               -- 27쪽 실렉션 σ 등급='gold' (고객) — 모든 열
+FROM 고객                                              -- 고객에서
+WHERE 등급='gold';                                     -- 등급이 gold 인 행만</code></pre>
+<p>🔥 28쪽 프로젝션 <code>π 고객이름,등급,적립금 (고객)</code> 의 실행 결과</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>고객이름</th><th>등급</th><th>적립금</th></tr>
+<tr><td>정소화</td><td>gold</td><td>1000</td></tr>
+<tr><td>김선우</td><td>vip</td><td>2500</td></tr>
+<tr><td>고명석</td><td>gold</td><td>4500</td></tr>
+<tr><td>성원용</td><td>gold</td><td>5000</td></tr>
+<tr><td>김용축</td><td>silver</td><td class="sq-null">NULL</td></tr>
+<tr><td>오형준</td><td>silver</td><td>300</td></tr>
+<tr><td>채광주</td><td>silver</td><td>500</td></tr>
+</table></div></div></div>
+<p>27쪽 실렉션 <code>σ 등급='gold' (고객)</code> 의 실행 결과</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>고객아이디</th><th>고객이름</th><th>나이</th><th>등급</th><th>직업</th><th>적립금</th></tr>
+<tr><td>apple</td><td>정소화</td><td>20</td><td>gold</td><td>학생</td><td>1000</td></tr>
+<tr><td>carrot</td><td>고명석</td><td>28</td><td>gold</td><td>교사</td><td>4500</td></tr>
+<tr><td>melon</td><td>성원용</td><td>35</td><td>gold</td><td>회사원</td><td>5000</td></tr>
+</table></div></div></div>
+<div class="tip">⚠️ 28쪽 슬라이드는 위쪽 고객 표(김현준 · 정소화 · 원유선 · 정지영)와 아래 결과 표(정소화 · 김선우 · 고명석 · 김용욱)의 이름이 서로 달라요 (그림 출처가 다름) — 원리는 같아요: <b>프로젝션 = 열만 고르기 (행 수는 그대로)</b> · <b>실렉션 = 행만 고르기 (열은 그대로)</b>. 위 결과는 수업 Quiz 10-2 고객 표로 실행한 값이에요.</div>
+</section>
+</div>
+<section class="card" id="s4">
 <h2>1. ✍️ 널 값과 집계함수 — Quiz 10-3 · 10-4 (강의자료 6 · 7쪽)</h2>
 <p><span class="wk-tag note">✍️ 필기</span></p>
 <ul><li>널 값(NULL) 과 <b>산술연산</b>(+ − × ÷)의 결과는 <b>NULL</b> 이다</li><li><code>AVG(필드)</code> : NULL 값 <b>제외</b> · <code>COUNT(필드)</code> : NULL 값 <b>제외</b> · <code>COUNT(*)</code> : NULL 값 <b>포함</b></li></ul>
@@ -175,93 +264,6 @@ WHERE col2 IS NOT NULL;                               -- ② col2 가 NULL 인 2
 <tr><td>10</td><td>20</td></tr>
 </table></div></div></div></div>
 <div class="tip"><span class="wk-tag fix">⚠️ 정정</span> — 내 풀이는 <code>SUM(col1) = 10 + 20 = 30</code> 이었는데, WHERE 가 <b>먼저</b> (20, NULL) 행을 빼서 col1 에는 <b>10 과 NULL</b> 만 남아요 → SUM(col1) = <b>10</b> · SUM(col2) = 5 + 15 = <b>20</b> (MySQL 로 확인). WHERE 가 없으면 30 · 20 이 나와요 — 실행 순서 FROM → <b>WHERE</b> → SELECT (<a href="데이터베이스관리-9주차.html">9주차</a>).</div>
-</section>
-<section class="card" id="s3">
-<h2>2. 🔥 관계대수 — 일반 집합 연산 (강의자료 18 ~ 24쪽) · 기말 = 합집합</h2>
-<p><span class="wk-tag note">✍️ 필기</span> — 관계대수: <b>집합</b> · (MySQL) 1. <b>합집합 UNION</b> · (문법 지원하지 않음) 2. 교집합 INTERSECT · 3. 차집합 MINUS (Oracle) · EXCEPT (MS SQL)</p>
-<table class="ref">
-<tbody style="min-width:738px;">
-<tr><th>연산자 (18쪽)</th><th>기호</th><th>표현</th><th>뜻</th></tr>
-<tr><td>🔥 <b>합집합</b></td><td>∪</td><td>R ∪ S</td><td>R 과 S 의 합집합 → SQL <b><code>UNION</code></b></td></tr>
-<tr><td>교집합</td><td>∩</td><td>R ∩ S</td><td>R 과 S 의 교집합 → <code>INTERSECT</code></td></tr>
-<tr><td>차집합</td><td>−</td><td>R − S</td><td>R 과 S 의 차집합 → <code>MINUS</code>(Oracle) · <code>EXCEPT</code>(MS SQL)</td></tr>
-<tr><td>카티션 프로덕트</td><td>×</td><td>R × S</td><td>R 의 각 투플과 S 의 각 투플을 모두 연결 (4번 조인)</td></tr>
-</tbody></table>
-<div class="tip">19쪽 예제 — A = {1, 3, 6} · B = {2, 3, 7} → <b>A ∪ B = {1, 2, 3, 6, 7}</b> · A ∩ B = {3} · A − B = {1, 6}</div>
-<pre><code class="language-sql">CREATE TABLE 사원 (사번 int, 이름 varchar(20), PRIMARY KEY(사번));   -- 24쪽 실습 — 사원 테이블
-CREATE TABLE 직원 (사번 int, 이름 varchar(20), PRIMARY KEY(사번));   -- 직원 테이블 (열 구성이 사원과 같음)
-insert into 사원 values(1, '고길동');                                -- 사원: 고길동
-insert into 사원 values(2, '이순신');                                -- 사원: 이순신
-insert into 직원 values(2, '이순신');                                -- 직원: 이순신 (사원과 겹침)
-insert into 직원 values(3, '둘리');                                  -- 직원: 둘리
-select * from 사원                                                    -- 🔥 합집합 — 사원 행
-UNION                                                                 -- UNION = 두 결과를 합치고 중복은 한 번만
-select * from 직원;                                                   -- + 직원 행 → 이순신은 한 번만
-select * from 사원                                                    -- 20쪽 [Quiz] UNION ALL
-UNION ALL                                                             -- UNION ALL = 중복도 그대로 (합치기만)
-select * from 직원;                                                   -- → 이순신이 두 번</code></pre>
-<p>🔥 <code>UNION</code> (중복 제거) · <code>UNION ALL</code> (중복 포함)</p>
-<div class="sq-row"><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
-<tr><th>사번</th><th>이름</th></tr>
-<tr><td>1</td><td>고길동</td></tr>
-<tr><td>2</td><td>이순신</td></tr>
-<tr><td>3</td><td>둘리</td></tr>
-</table></div></div><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
-<tr><th>사번</th><th>이름</th></tr>
-<tr><td>1</td><td>고길동</td></tr>
-<tr><td>2</td><td>이순신</td></tr>
-<tr><td>2</td><td>이순신</td></tr>
-<tr><td>3</td><td>둘리</td></tr>
-</table></div></div></div>
-<table class="ref">
-<tbody>
-<tr><th>20쪽 [Quiz] UNION vs UNION ALL</th><th>결과</th></tr>
-<tr><td><code>UNION</code></td><td>두 SELECT 결과를 합치고 <b>중복 행은 한 번만</b> → 3행</td></tr>
-<tr><td><code>UNION ALL</code></td><td><b>중복까지 모두</b> → 4행 (이순신 2번)</td></tr>
-</tbody></table>
-<div class="tip">🔥 <b>합병 가능 (union-compatible)</b> — 합집합 · 교집합 · 차집합은 두 릴레이션의 <b>속성 개수가 같고 대응하는 속성의 도메인(자료형)이 같아야</b> 해요 (21쪽 — 고객(…, 나이 INT) 와 직원(…, 직위 CHAR) 은 불가능 ✕ · 나이 INT 끼리는 가능 ○). 🤖 열 개수가 다르면 MySQL 은 <b>ERROR 1222 The used SELECT statements have a different number of columns</b> (<code>select 사번, 이름 from 사원 UNION select 사번 from 직원;</code> — MySQL 로 확인).</div>
-<div class="tip">⚠️ <b>팩트체크</b> — 필기 “교집합 · 차집합은 (MySQL) 문법 지원하지 않음” → <b>MySQL 8.0.31 부터는 <code>INTERSECT</code> · <code>EXCEPT</code> 를 지원</b>해요 (이 맥 MySQL 8.4 에서 <code>INTERSECT</code> → 2 이순신 · <code>EXCEPT</code> → 1 고길동 확인 · 학교 MySQL 이 그보다 낮은 버전이면 오류). <code>MINUS</code> 는 MySQL 에 없어서 <b>ERROR 1064</b> (문법 오류). 시험은 필기대로 <b>합집합만</b>.</div>
-</section>
-<section class="card" id="s4">
-<h2>3. 🔥 순수 관계 연산 — 실렉션 σ · 프로젝션 π (강의자료 26 ~ 28쪽 · 28쪽 = 기말)</h2>
-<table class="ref">
-<tbody style="min-width:760px;">
-<tr><th>연산 (26쪽)</th><th>기호</th><th>뜻</th><th>SQL</th></tr>
-<tr><td>✍️ <b>실렉션</b> (selection) = 시그마</td><td><b>σ</b></td><td>원하는 <b>행</b>(투플)을 검색 — 조건을 만족하는 투플</td><td><code>SELECT * FROM 테이블 WHERE 조건;</code></td></tr>
-<tr><td>✍️ 🔥 <b>프로젝션</b> (projection) = 파이</td><td><b>π</b></td><td>원하는 <b>열</b>(속성)을 검색</td><td><code>SELECT 원하는 필드 FROM 테이블;</code></td></tr>
-<tr><td>조인</td><td>⋈</td><td>공통 속성으로 두 릴레이션의 투플을 연결</td><td>4번</td></tr>
-<tr><td>디비전</td><td>÷</td><td>S 의 모든 투플과 관련 있는 R 의 투플</td><td>(수업에서 다루지 않음)</td></tr>
-</tbody></table>
-<div class="tip">⚠️ 필기의 <code>프로젝션(PRODUCTION)</code> → <b>PROJECTION</b> 이에요 (production = 생산). 필기의 <code>S · F · W</code> 는 SELECT · FROM · WHERE 를 줄여 쓴 것.</div>
-<pre><code class="language-sql">-- 고객(고객아이디, 고객이름, 나이, 등급, 직업, 적립금) — 아래 6번 Quiz 10-2 의 고객 테이블로 실행
-SELECT 고객이름, 등급, 적립금                          -- 🔥 28쪽 프로젝션 π 고객이름,등급,적립금 (고객) — 열 3개만
-FROM 고객;                                             -- 고객의 모든 행 (조건 없음)
-SELECT *                                               -- 27쪽 실렉션 σ 등급='gold' (고객) — 모든 열
-FROM 고객                                              -- 고객에서
-WHERE 등급='gold';                                     -- 등급이 gold 인 행만</code></pre>
-<p>🔥 28쪽 프로젝션 <code>π 고객이름,등급,적립금 (고객)</code> 의 실행 결과</p>
-<div class="sq-row"><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
-<tr><th>고객이름</th><th>등급</th><th>적립금</th></tr>
-<tr><td>정소화</td><td>gold</td><td>1000</td></tr>
-<tr><td>김선우</td><td>vip</td><td>2500</td></tr>
-<tr><td>고명석</td><td>gold</td><td>4500</td></tr>
-<tr><td>성원용</td><td>gold</td><td>5000</td></tr>
-<tr><td>김용축</td><td>silver</td><td class="sq-null">NULL</td></tr>
-<tr><td>오형준</td><td>silver</td><td>300</td></tr>
-<tr><td>채광주</td><td>silver</td><td>500</td></tr>
-</table></div></div></div>
-<p>27쪽 실렉션 <code>σ 등급='gold' (고객)</code> 의 실행 결과</p>
-<div class="sq-row"><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
-<tr><th>고객아이디</th><th>고객이름</th><th>나이</th><th>등급</th><th>직업</th><th>적립금</th></tr>
-<tr><td>apple</td><td>정소화</td><td>20</td><td>gold</td><td>학생</td><td>1000</td></tr>
-<tr><td>carrot</td><td>고명석</td><td>28</td><td>gold</td><td>교사</td><td>4500</td></tr>
-<tr><td>melon</td><td>성원용</td><td>35</td><td>gold</td><td>회사원</td><td>5000</td></tr>
-</table></div></div></div>
-<div class="tip">⚠️ 28쪽 슬라이드는 위쪽 고객 표(김현준 · 정소화 · 원유선 · 정지영)와 아래 결과 표(정소화 · 김선우 · 고명석 · 김용욱)의 이름이 서로 달라요 (그림 출처가 다름) — 원리는 같아요: <b>프로젝션 = 열만 고르기 (행 수는 그대로)</b> · <b>실렉션 = 행만 고르기 (열은 그대로)</b>. 위 결과는 수업 Quiz 10-2 고객 표로 실행한 값이에요.</div>
 </section>
 <section class="card" id="s5">
 <h2>4. 조인 — [Quiz 10-5] R1 · S1 (강의자료 9 · 36 ~ 39쪽)</h2>

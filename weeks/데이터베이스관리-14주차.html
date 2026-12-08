@@ -213,72 +213,8 @@ select * from 고객 where 고객아이디='shinme';               -- 들어갔�
 (select 결과 → 0행 · 빈 결과)</code></pre></div></div>
 <ul><li>뷰에는 <b>고객이름 열이 없어서</b> 고객이름을 채울 수 없어요 → 고객 테이블의 고객이름은 <b>NOT NULL · 기본값 없음</b> → MySQL 이 <b>오류</b>를 내고 아무것도 안 넣어요 → 그래서 select 는 <b>0행</b></li><li>🤖 학교 Workbench 와 같은 <b>STRICT 모드</b>(기본 설정)에서 확인한 결과 · 엄격 모드를 끈 MySQL 에서 어떻게 되는지는 안 해 봤어요</li><li>✍️ 실습 txt — 뷰 = <b>가상의 테이블</b> · 장점 1) <b>보안성</b> (보여 줄 열 · 행만) 2) <b>사용의 편의성</b> (복잡한 SELECT 를 이름 하나로)</li></ul>
 </section>
-</div>
-<section class="card" id="s5">
-<h2>3. 하위질의 [실습 2-1] (department · employee) — 20 · 21 · 24 NOT EXISTS · 25 상관중첩질의</h2>
-<div class="sq-row"><div class="sq-t">
-<div class="sq-cap">department(<u>deptno</u>, deptname, floor)</div>
-<div class="sq-scroll"><table class="sq" data-theme-skip>
-<tr><th>deptno</th><th>deptname</th><th>floor</th></tr>
-<tr><td>1</td><td>영업</td><td>8</td></tr>
-<tr><td>2</td><td>기획</td><td>10</td></tr>
-<tr><td>3</td><td>개발</td><td>9</td></tr>
-<tr><td>4</td><td>총무</td><td>7</td></tr>
-</table></div></div><div class="sq-t">
-<div class="sq-cap">employee(<u>empno</u>, empname, title, manager, salary, dno)</div>
-<div class="sq-scroll"><table class="sq" data-theme-skip>
-<tr><th>empno</th><th>empname</th><th>title</th><th>manager</th><th>salary</th><th>dno</th></tr>
-<tr><td>1003</td><td>조민희</td><td>과장</td><td>4377</td><td>3000000</td><td>2</td></tr>
-<tr><td>1365</td><td>김상원</td><td>사원</td><td>3426</td><td>1500000</td><td>1</td></tr>
-<tr><td>2106</td><td>김창섭</td><td>대리</td><td>1003</td><td>2500000</td><td>2</td></tr>
-<tr><td>3011</td><td>이수민</td><td>부장</td><td>4377</td><td>4000000</td><td>3</td></tr>
-<tr><td>3426</td><td>박영권</td><td>과장</td><td>4377</td><td>3000000</td><td>1</td></tr>
-<tr><td>3427</td><td>최종철</td><td>사원</td><td>3011</td><td>1500000</td><td>3</td></tr>
-<tr><td>4377</td><td>이성래</td><td>이사</td><td class="sq-null">NULL</td><td>5000000</td><td>2</td></tr>
-</table></div></div></div>
-<div class="sq-pair"><pre><code class="language-sql">-- 20) 박영권과 같은 직급을 갖는 모든 사원들의 이름과 직급을 검색하라
-SELECT empname, title
-FROM employee
-WHERE title = (SELECT title FROM employee WHERE empname = '박영권');   -- 괄호 안 → '과장' 한 개 → = 로 비교</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
-<tr><th>empname</th><th>title</th></tr>
-<tr><td>조민희</td><td>과장</td></tr>
-<tr><td>박영권</td><td>과장</td></tr>
-</table></div></div></div></div>
-<div class="sq-pair"><pre><code class="language-sql">-- 21) 영업부나 개발부에 근무하는 사원들의 이름 (IN) · 21-02) 근무하지 않는 사원 (NOT IN)
-SELECT empname FROM employee
-WHERE dno IN (SELECT deptno FROM department WHERE deptname IN ('영업','개발'));       -- 괄호 안 → {1, 3}
-SELECT empname FROM employee
-WHERE dno NOT IN (SELECT deptno FROM department WHERE deptname IN ('영업','개발'));   -- {1, 3} 이 아닌 사원</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><pre class="io"><code class="language-text">21)    김상원 · 박영권 · 이수민 · 최종철
-21-02) 조민희 · 김창섭 · 이성래</code></pre></div></div>
-<div class="sq-pair"><pre><code class="language-sql">-- 🔥 24) 사원들이 한 명도 소속되지 않은 부서명을 검색하라 (NOT EXISTS 사용) — 수업 2.sql
-select deptname
-from   department D                    -- 부서를 하나씩 D 로
-where  NOT EXISTS (select *            -- 괄호 안 결과가 하나도 없으면 참
-                   from   employee E
-                   where  D.deptno = E.dno);   -- 지금 부서 D 에 속한 사원</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
-<tr><th>deptname</th></tr>
-<tr><td>총무</td></tr>
-</table></div></div></div></div>
-<ul><li><code>EXISTS</code> = 괄호 안 결과가 <b>있으면</b> 참 · <code>NOT EXISTS</code> = <b>없으면</b> 참 (✍️ “존재하면 참, 아니면 거짓”)</li><li>부서마다 괄호 안을 다시 실행 — 영업 · 기획 · 개발은 사원이 있음 → 거짓 · <b>총무(4)</b> 는 사원이 없음 → 참</li></ul>
-<div class="sq-pair"><pre><code class="language-sql">-- 🔥 25) 자신이 속한 부서의 사원들의 평균급여보다 많은 급여를 받는 사원 (상관중첩질의) — 실습 txt 판
-select empname, dno, salary
-from   employee E                      -- 바깥 사원을 하나씩 E 로
-where  salary &gt; (select AVG(salary)
-                 from   employee       -- 안쪽은 별칭 없이
-                 where  E.dno = employee.dno);   -- 바깥 사원 E 와 같은 부서 사원들의 평균</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
-<tr><th>empname</th><th>dno</th><th>salary</th></tr>
-<tr><td>이수민</td><td>3</td><td>4000000</td></tr>
-<tr><td>박영권</td><td>1</td><td>3000000</td></tr>
-<tr><td>이성래</td><td>2</td><td>5000000</td></tr>
-</table></div></div></div></div>
-<ul><li>부서 평균 — 1부 <b>225만</b> · 2부 <b>350만</b> · 3부 <b>275만</b> → 그보다 많은 사원 = 박영권(1부 300) · 이성래(2부 500) · 이수민(3부 400)</li><li><b>상관중첩질의</b> = 괄호 안이 바깥 행(E)을 써서 바깥 행마다 다시 실행되는 하위질의</li><li>⚠️ <b>강의자료 22쪽(· 3쪽)은 안쪽도 <code>from employee E</code></b> 로 적혀 있어서 그대로 치면 <code>ERROR 1054: Unknown column 'employee.dno'</code> (맥 MySQL 확인) → 안쪽에 별칭 E 를 붙이면 바깥 E 가 가려지고 employee 라는 이름도 못 씀 → <b>실습 txt 처럼 안쪽은 별칭 없이</b></li></ul>
-<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/데이터베이스관리-조인하위질의.html#ex" title="🗄️ 하위질의 실험실 — 🔥 NOT EXISTS · EXISTS · 상관중첩질의 직접 눌러 보기 (20 · 21 · 24 · 25)" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/데이터베이스관리-조인하위질의.html#ex" target="_blank" rel="noopener">🎬 🗄️ 하위질의 실험실 — 🔥 NOT EXISTS · EXISTS · 상관중첩질의 직접 눌러 보기 (20 · 21 · 24 · 25) — 새 창으로 크게 보기</a></p></div>
-</section>
-<section class="card" id="s6">
-<h2>4. 🔥 univdb [자유과제2] 예제 5-17c · d · e — 중첩 3개 연결 · EXISTS · NOT EXISTS (수업 3.sql)</h2>
+<section class="card wk-hot-sec" id="s5">
+<h2>4. 🔥 univdb [자유과제2] 예제 5-17c · d · e — 중첩 3개 연결 (기말고사 SQL 80점) · EXISTS · NOT EXISTS (수업 3.sql)</h2>
 <div class="sq-row"><div class="sq-t">
 <div class="sq-cap">학생(<u>학번</u>, 이름, 주소, 학년, 나이, 성별, 휴대폰번호, 소속학과)</div>
 <div class="sq-scroll"><table class="sq" data-theme-skip>
@@ -357,6 +293,70 @@ WHERE NOT EXISTS (SELECT *
 <tr><td>이은진</td></tr>
 </table></div></div></div></div>
 <ul><li>5-17e 의 홍길동은 <b>s006</b> (s002 홍길동은 데이터베이스를 수강해서 빠짐) · 반대로 <code>EXISTS</code> 만 쓰면 수강한 학생 김연아 · 홍길동(s002) · 이승엽 · 이영애</li><li>수업 3.sql 의 <code>SELECT DISTINCT 이름 FROM 학생, 수강 WHERE 학생.학번 = 수강.학번;</code> = 수강 신청한 학생 (조인 · 중복 제거) → EXISTS 와 같은 4명</li></ul>
+</section>
+</div>
+<section class="card" id="s6">
+<h2>3. 하위질의 [실습 2-1] (department · employee) — 20 · 21 · 24 NOT EXISTS · 25 상관중첩질의</h2>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">department(<u>deptno</u>, deptname, floor)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>deptno</th><th>deptname</th><th>floor</th></tr>
+<tr><td>1</td><td>영업</td><td>8</td></tr>
+<tr><td>2</td><td>기획</td><td>10</td></tr>
+<tr><td>3</td><td>개발</td><td>9</td></tr>
+<tr><td>4</td><td>총무</td><td>7</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">employee(<u>empno</u>, empname, title, manager, salary, dno)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empno</th><th>empname</th><th>title</th><th>manager</th><th>salary</th><th>dno</th></tr>
+<tr><td>1003</td><td>조민희</td><td>과장</td><td>4377</td><td>3000000</td><td>2</td></tr>
+<tr><td>1365</td><td>김상원</td><td>사원</td><td>3426</td><td>1500000</td><td>1</td></tr>
+<tr><td>2106</td><td>김창섭</td><td>대리</td><td>1003</td><td>2500000</td><td>2</td></tr>
+<tr><td>3011</td><td>이수민</td><td>부장</td><td>4377</td><td>4000000</td><td>3</td></tr>
+<tr><td>3426</td><td>박영권</td><td>과장</td><td>4377</td><td>3000000</td><td>1</td></tr>
+<tr><td>3427</td><td>최종철</td><td>사원</td><td>3011</td><td>1500000</td><td>3</td></tr>
+<tr><td>4377</td><td>이성래</td><td>이사</td><td class="sq-null">NULL</td><td>5000000</td><td>2</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 20) 박영권과 같은 직급을 갖는 모든 사원들의 이름과 직급을 검색하라
+SELECT empname, title
+FROM employee
+WHERE title = (SELECT title FROM employee WHERE empname = '박영권');   -- 괄호 안 → '과장' 한 개 → = 로 비교</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empname</th><th>title</th></tr>
+<tr><td>조민희</td><td>과장</td></tr>
+<tr><td>박영권</td><td>과장</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 21) 영업부나 개발부에 근무하는 사원들의 이름 (IN) · 21-02) 근무하지 않는 사원 (NOT IN)
+SELECT empname FROM employee
+WHERE dno IN (SELECT deptno FROM department WHERE deptname IN ('영업','개발'));       -- 괄호 안 → {1, 3}
+SELECT empname FROM employee
+WHERE dno NOT IN (SELECT deptno FROM department WHERE deptname IN ('영업','개발'));   -- {1, 3} 이 아닌 사원</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><pre class="io"><code class="language-text">21)    김상원 · 박영권 · 이수민 · 최종철
+21-02) 조민희 · 김창섭 · 이성래</code></pre></div></div>
+<div class="sq-pair"><pre><code class="language-sql">-- 🔥 24) 사원들이 한 명도 소속되지 않은 부서명을 검색하라 (NOT EXISTS 사용) — 수업 2.sql
+select deptname
+from   department D                    -- 부서를 하나씩 D 로
+where  NOT EXISTS (select *            -- 괄호 안 결과가 하나도 없으면 참
+                   from   employee E
+                   where  D.deptno = E.dno);   -- 지금 부서 D 에 속한 사원</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>deptname</th></tr>
+<tr><td>총무</td></tr>
+</table></div></div></div></div>
+<ul><li><code>EXISTS</code> = 괄호 안 결과가 <b>있으면</b> 참 · <code>NOT EXISTS</code> = <b>없으면</b> 참 (✍️ “존재하면 참, 아니면 거짓”)</li><li>부서마다 괄호 안을 다시 실행 — 영업 · 기획 · 개발은 사원이 있음 → 거짓 · <b>총무(4)</b> 는 사원이 없음 → 참</li></ul>
+<div class="sq-pair"><pre><code class="language-sql">-- 🔥 25) 자신이 속한 부서의 사원들의 평균급여보다 많은 급여를 받는 사원 (상관중첩질의) — 실습 txt 판
+select empname, dno, salary
+from   employee E                      -- 바깥 사원을 하나씩 E 로
+where  salary &gt; (select AVG(salary)
+                 from   employee       -- 안쪽은 별칭 없이
+                 where  E.dno = employee.dno);   -- 바깥 사원 E 와 같은 부서 사원들의 평균</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>empname</th><th>dno</th><th>salary</th></tr>
+<tr><td>이수민</td><td>3</td><td>4000000</td></tr>
+<tr><td>박영권</td><td>1</td><td>3000000</td></tr>
+<tr><td>이성래</td><td>2</td><td>5000000</td></tr>
+</table></div></div></div></div>
+<ul><li>부서 평균 — 1부 <b>225만</b> · 2부 <b>350만</b> · 3부 <b>275만</b> → 그보다 많은 사원 = 박영권(1부 300) · 이성래(2부 500) · 이수민(3부 400)</li><li><b>상관중첩질의</b> = 괄호 안이 바깥 행(E)을 써서 바깥 행마다 다시 실행되는 하위질의</li><li>⚠️ <b>강의자료 22쪽(· 3쪽)은 안쪽도 <code>from employee E</code></b> 로 적혀 있어서 그대로 치면 <code>ERROR 1054: Unknown column 'employee.dno'</code> (맥 MySQL 확인) → 안쪽에 별칭 E 를 붙이면 바깥 E 가 가려지고 employee 라는 이름도 못 씀 → <b>실습 txt 처럼 안쪽은 별칭 없이</b></li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/데이터베이스관리-조인하위질의.html#ex" title="🗄️ 하위질의 실험실 — 🔥 NOT EXISTS · EXISTS · 상관중첩질의 직접 눌러 보기 (20 · 21 · 24 · 25)" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/데이터베이스관리-조인하위질의.html#ex" target="_blank" rel="noopener">🎬 🗄️ 하위질의 실험실 — 🔥 NOT EXISTS · EXISTS · 상관중첩질의 직접 눌러 보기 (20 · 21 · 24 · 25) — 새 창으로 크게 보기</a></p></div>
 </section>
 <section class="card" id="s7">
 <h2>5. ALL · ANY · SOME · IN 요약 (19쪽) · [예제 62] 과일</h2>

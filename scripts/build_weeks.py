@@ -1183,6 +1183,17 @@ def exam_picks(md):
 HOT_H = re.compile(r"🔥.*(기말고사|중간고사|시험)|(기말고사|중간고사|시험).*🔥")
 
 
+def hot_exam(head, week):
+    """## 제목이 교수님이 찍어 준 🔥 시험 절이면 그 시험 이름 · 아니면 None
+    — 제목에 🔥 + 기말고사 · 중간고사 · 시험 (‘핵심 요약’ 은 빼고) · 9주차부터 = 기말고사 · 1 ~ 7주차 = 중간고사
+    · 단 1 ~ 7주차 절인데 제목에 ‘기말고사’ 를 적었으면 기말고사 (2026-12-08 데이터베이스관리 6주차 키 · 도메인 제약조건 = 기말고사)"""
+    if not HOT_H.search(head) or "핵심 요약" in head:
+        return None
+    if week >= 9:
+        return "기말고사"
+    return "기말고사" if "기말고사" in head else "중간고사"
+
+
 def lift_top(md, subject, week, src_dir, picks=()):
     """주차 페이지(시험 주차 말고) — 교수님이 찍어 준 🔥 시험 절(제목에 🔥 + 기말고사 · 중간고사 · 시험 · ‘핵심 요약’ 은 빼고)을
     🎨 그림 절 바로 밑으로 모아 올리고 통째로 두꺼운 빨간 테두리 · 절마다 얇은 빨간 테두리 (:::hot … :::endhot) · 나머지(실습 예제)는 그 밑에 원래 순서대로.
@@ -1200,47 +1211,60 @@ def lift_top(md, subject, week, src_dir, picks=()):
             head.append(ln)
         else:
             cur.append(ln)
-    hot_of = lambda sec: bool(HOT_H.search(sec[0])) and "핵심 요약" not in sec[0]
+    exam = "기말고사" if week >= 9 else "중간고사"
+    hot_of = lambda sec: hot_exam(sec[0], week) == exam     # 다른 시험 것(1 ~ 7주차의 🔥 기말고사 절)은 제자리에
     hot = [x for x in secs if hot_of(x)]
     if not hot:
         return md
     fig = [x for x in secs if not hot_of(x) and x[0].startswith("## 🎨")]
     rest = [x for x in secs if not hot_of(x) and not x[0].startswith("## 🎨")]
-    exam = "기말고사" if week >= 9 else "중간고사"
     out = head + sum(fig, []) + ["", ":::hot " + exam, ""] + sum(hot, []) + ["", ":::endhot", ""] + sum(rest, [])
     return "\n".join(out)
 
 
-def hot_sections(md):
-    """주차 원고에서 lift_top 과 같은 🔥 시험 절(제목에 🔥 + 기말고사 · 중간고사 · 시험 · ‘핵심 요약’ 빼고)만 [줄들] 로 · 🎬 iframe 줄은 뺌"""
-    secs, cur, fence = [], None, False
+def hot_sections(md, week, exam):
+    """주차 원고에서 lift_top 과 같은 🔥 시험 절 중 그 시험(exam) 것만 [줄들] 로 · 🎬 iframe 줄은 뺌
+    · 1 ~ 7주차 절을 기말고사로 가져올 땐 절 맨 앞(첫 ### 소제목 전)까지만 — 그 아래는 중간고사 때 공부한 내용 (6주차 참조 무결성 등)"""
+    cut = exam == "기말고사" and week < 9
+    secs, cur, fence, stop = [], None, False, False
     for ln in md.split("\n"):
         if ln.startswith("```"):
             fence = not fence
         if ln.startswith("## ") and not fence:
-            cur = [ln] if (HOT_H.search(ln) and "핵심 요약" not in ln) else None
+            cur = [ln] if hot_exam(ln, week) == exam else None
+            stop = False
             if cur is not None:
                 secs.append(cur)
-        elif cur is not None and not ln.strip().startswith("🎬 ["):
-            cur.append(ln)
+        elif cur is not None and not stop:
+            if cut and ln.startswith("### ") and not fence:
+                stop = True
+            elif not ln.strip().startswith("🎬 ["):
+                cur.append(ln)
     return secs
 
 
 def inject_hot(md, subject, week, src_dir):
     """중간고사(8주차) 정리 = 1 ~ 7주차 · 기말고사(15주차) 정리 = 9 ~ 14주차 의 🔥 시험 절을 주차가 낮은 순으로 모아
-    주차마다 얇은 빨간 테두리 · 전체를 두꺼운 빨간 테두리로 — 시험 안내 카드(:::exam) 바로 다음에 (2026-11-27 사용자)"""
-    rng = range(1, 8) if week == 8 else range(9, 15)
-    blk = []
+    주차마다 얇은 빨간 테두리 · 전체를 두꺼운 빨간 테두리로 — 시험 안내 카드(:::exam) 바로 다음에 (2026-11-27 사용자)
+    · 기말고사는 1 ~ 7주차 절 중 제목에 🔥 + ‘기말고사’ 를 적은 것도 맨 앞에 (hot_exam · 2026-12-08 사용자:
+      “15주차에 빨간색 테두리에 정말 찝어준거 다 있는거 맞아?” — 6주차 키 · 도메인 제약조건)"""
+    exam = EXAMS[week]
+    rng = range(1, 8) if week == 8 else range(1, 15)
+    blk, got = [], []
     for w in rng:
+        if w in EXAMS:
+            continue
         src = os.path.join(src_dir, page_name(subject, w) + ".md")
         if not os.path.exists(src):
             continue
-        hs = hot_sections(open(src, encoding="utf-8").read())
+        hs = hot_sections(open(src, encoding="utf-8").read(), w, exam)
         if hs:
+            got.append(w)
             blk += [":::hotweek %d|%s.html" % (w, page_name(subject, w)), ""] + sum(hs, []) + ["", ":::endhotweek", ""]
     if not blk:
         return md
-    blk = ["", ":::hotall %s|%s" % (EXAMS[week], "1 ~ 7주차" if week == 8 else "9 ~ 14주차"), ""] + blk + [":::endhotall", ""]
+    rg = "1 ~ 7주차" if week == 8 else " · ".join(["%d" % w for w in got if w < 9] + ["9 ~ 14주차"])   # 예) 6 · 9 ~ 14주차
+    blk = ["", ":::hotall %s|%s" % (exam, rg), ""] + blk + [":::endhotall", ""]
     lines = md.split("\n")
     at = next((i + 1 for i, l in enumerate(lines) if l.strip() == ":::" and any(x.strip() == ":::exam" for x in lines[:i])), None)
     if at is None:
