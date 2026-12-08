@@ -24,13 +24,18 @@
    - 칸 안 글자 크기는 px 말고 em 으로 쓸 것 (px 이면 표 글자를 키워도 그 글자만 그대로 작게 남음)
    [테두리]  사용자: “엑셀에서 모든 테두리 한 거처럼 모든 테두리를 조금 더 두껍고 진한 색으로”
    - 모든 칸에 1.5px 진한 선 (라이트 #5b655f · 다크 #737c85 · --tb-line) · 엑셀 모양 시트는 원래 엑셀 눈금 그대로
+   [🗄️ SQL 표 · table.sq]  사용자 (2026-12-08): “sql 에서는 사이트에서 정한 table ui 말고 sql 전용 · 테이블만 화이트모드 + 크기 너무 키우지 말기”
+                           · “강의자료처럼 한 화면에 문제, 실행결과 등등이 다 나오게”
+   - build_weeks.py 가 데이터베이스관리 페이지의 표에 붙임 → 위 줄무늬 · 가운데 · 글자 키우기 · 굵은 테두리를 모두 안 함
+   - 모양 = Workbench 결과 창 · 강의자료 캡처처럼: 다크 모드에서도 흰 바탕 · 13.5px · 왼쪽 정렬 · 연한 회색 머리 · NULL 은 노란 칸(td.sq-null)
+   - 나란히: .sq-row = 표끼리 옆으로 (자리가 모자라면 아래로) · .sq-pair = SQL 코드 + 오른쪽 ‘▶ 실행결과’(.sq-out) · .sq-cap = 표 이름표 (기본키 = 밑줄 u)
    ===================================================================== */
 (function () {
     "use strict";
     if (window.__tableBand) return;
     window.__tableBand = true;
 
-    var SKIP = ".xl-sheet,[data-noband]";
+    var SKIP = ".xl-sheet,[data-noband],.sq";
 
     // ---- 색 · 정렬 · 테두리 (theme.js 의 다크 색 변환이 건드리지 않게 data-theme-skip) ----
     var css = document.createElement("style");
@@ -42,9 +47,32 @@
         ":where(tr[data-band=a]){background-color:var(--tb-a)}" +
         ":where(tr[data-band=b]){background-color:var(--tb-b)}" +
         ".oq-gtbl tr[data-band]>td:not(.h){background:transparent}" +             // 결과 입력 칸 표(outquiz)는 칸이 카드 색으로 덮여 있어서 비움
-        "table:not(.xl-sheet){border-collapse:collapse}" +                        // 칸 테두리가 겹치지 않고 한 줄로
-        "table:not(.xl-sheet) :is(th,td){text-align:center!important;border:1.5px solid var(--tb-line)!important}" +   // 가운데 · 모든 테두리
-        "table:not(.xl-sheet) :is(th,td) pre{text-align:left}";                    // 칸 안 코드 블록은 줄 왼쪽 맞춤 (들여쓰기 보이게)
+        "table:not(.xl-sheet):not(.sq){border-collapse:collapse}" +                        // 칸 테두리가 겹치지 않고 한 줄로
+        "table:not(.xl-sheet):not(.sq) :is(th,td){text-align:center!important;border:1.5px solid var(--tb-line)!important}" +   // 가운데 · 모든 테두리
+        "table:not(.xl-sheet):not(.sq) :is(th,td) pre{text-align:left}" +                    // 칸 안 코드 블록은 줄 왼쪽 맞춤 (들여쓰기 보이게)
+        // ---- 🗄️ SQL 표 · 강의자료처럼 나란히 (위 [🗄️ SQL 표] · 색은 다크 모드에서도 그대로 흰 표) ----
+        ".sq-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 22px;margin:12px 0}" +
+        ".sq-t{flex:0 1 auto;min-width:0;max-width:100%}" +
+        ".sq-cap{margin:0 0 5px;font-weight:800;font-size:14px;line-height:1.4}" +
+        ".sq-cap u{text-decoration-thickness:1.5px;text-underline-offset:3px}" +       // 이름표의 기본키 밑줄 (스키마 표기법)
+        ".sq-scroll{overflow-x:auto;max-width:100%;padding:0 4px 5px 0}" +            // 폰에서 넓은 표는 표만 가로로 밀림 (페이지 X)
+        "table.sq{border-collapse:collapse;width:auto;min-width:0;margin:0;background:#fff;color:#1b1f1c;" +
+        "font:13.5px/1.45 'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,sans-serif;word-break:keep-all;box-shadow:0 1px 4px rgba(0,0,0,.22)}" +
+        "html table.sq :is(th,td){border:1px solid #cdd2cd;padding:3px 10px;text-align:left;vertical-align:middle;background:#fff;color:#1b1f1c}" +
+        "html table.sq th{background:#eceeec;font-weight:700;white-space:nowrap}" +
+        "html table.sq td.sq-null{background:#fdf3b5;color:#55595a;font-size:.93em}" +   // NULL = 강의자료 캡처처럼 노란 칸
+        "html table.sq tr:hover>td:not(.sq-null){background:#eef4fb}" +
+        "html table.sq code{background:#eef0ee;color:#1b1f1c;border:0;padding:0 4px;border-radius:3px;font-size:.95em}" +
+        "html table.sq a{color:#0b5fbf!important}" +
+        "html table.sq b,html table.sq strong{color:inherit}" +
+        ".sq-pair{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 18px;margin:12px 0}" +   // SQL + 오른쪽 실행결과 (자리가 모자라면 아래로)
+        ".sq-pair>:is(pre,.codecopy){flex:0 1 auto;min-width:min(100%,360px);max-width:100%;margin:0}" +
+        ".sq-pair>.codecopy>pre{margin:0}" +
+        ".sq-out{flex:0 1 auto;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:10px}" +
+        ".sq-out pre.io{margin:0}.sq-out pre.io::before{display:none}" +              // ‘▶ 실행결과’ 이름표가 이미 있음
+        ".sq-lbl{font-size:12.5px;font-weight:800;line-height:1.3;color:#2d6a4f;margin-bottom:-4px}" +
+        "html[data-theme=dark] .sq-lbl{color:#7fd49a}" +
+        "@media (max-width:600px){table.sq{font-size:13px}html table.sq :is(th,td){padding:3px 8px}.sq-row{gap:10px 14px}}";
     (document.head || document.documentElement).appendChild(css);
 
     function text(cell) { return cell ? (cell.textContent || "").replace(/\s+/g, " ").trim() : ""; }
@@ -104,7 +132,7 @@
     }
 
     // ---- 글자 크기 맞춤 ----
-    var FIT_SKIP = ".xl-sheet,.oq-gtbl,[data-nofit]", FIT_MAX = 2;
+    var FIT_SKIP = ".xl-sheet,.oq-gtbl,[data-nofit],.sq", FIT_MAX = 2;
     var fitQ = [], fitRaf = 0;
 
     function px(v) { return parseFloat(v) || 0; }

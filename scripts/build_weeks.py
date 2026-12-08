@@ -98,9 +98,88 @@ def split_row(line):
     return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line)]
 
 
-def render_table(rows):
+# 🗄️ SQL 과목 화면 (2026-12-08 사용자: “sql 에서는 사이트에서 정한 table ui 말고 sql 전용 · 테이블만 화이트모드 + 크기 너무 키우지 말기”
+#    · “강의자료처럼 한 화면에 문제, 실행결과 등등이 다 나오게”) — 이 과목 페이지는
+#    ① 표 = Workbench 결과 창 · 강의자료처럼 흰 바탕 · 작은 글자 · 왼쪽 정렬 · NULL 노란 칸 (모양 = tableband.js 의 table.sq)
+#    ② 표 바로 위 한 줄(빈 줄 없이) = 표 이름표 (예: `department(deptno, deptname, floor)`)
+#    ③ 빈 줄로만 떨어진 표끼리 = 옆으로 나란히 (.sq-row · 자리가 모자라면 아래로)
+#    ④ ```sql 바로 다음 결과 표 · ```output = 코드 오른쪽 ‘▶ 실행결과’ 칸 (.sq-pair · 자리가 모자라면 아래로)
+#    ⑤ 이름표 안 `__기본키__` = 밑줄 (스키마 표기법 · 예: `수강(__학번, 과목번호__, 신청날짜)`)
+SQL_SUBJECTS = {"데이터베이스관리"}
+SQL_PAGE = False        # 지금 만드는 페이지가 SQL 과목인지 (main 이 과목마다 정함)
+
+
+def render_sql_table(head, body, caption=None, raw=False):
+    """🗄️ SQL 표 한 개 (이름표 + 흰 표) — raw=True 면 칸 글자를 마크다운으로 바꾸지 않음 (```output 결과)"""
+    cols = len(head)
+    fmt = (lambda c: html.escape(c, quote=False)) if raw else inline
+
+    def td(c):
+        s = c.strip()
+        if s == "{빈칸}":
+            return '<td class="wk-blank"></td>'          # 손으로 써 보는 빈 칸
+        if s == "NULL":
+            return '<td class="sq-null">NULL</td>'        # 널 = 강의자료 · Workbench 처럼 노란 칸
+        return "<td>%s</td>" % fmt(c)
+    out = ['<div class="sq-t">']
+    if caption:
+        cap = re.sub(r"__([^_`]+?)__", "\x02\\1\x03", caption)          # __기본키__ → 밑줄 (inline 이 건드리지 않는 표시로 잠깐)
+        cap = inline(cap).replace("\x02", "<u>").replace("\x03", "</u>")
+        out.append('<div class="sq-cap">%s</div>' % cap)
+    out.append('<div class="sq-scroll"><table class="sq" data-theme-skip>')   # data-theme-skip = 다크 모드에서도 칸 안 글자색 그대로 (흰 표)
+    out.append("<tr>" + "".join("<th>%s</th>" % fmt(c) for c in head) + "</tr>")
+    for r in body:
+        r = (r + [""] * cols)[:cols]
+        out.append("<tr>" + "".join(td(c) for c in r) + "</tr>")
+    out.append("</table></div></div>")
+    return "\n".join(out)
+
+
+def render_sql_output(code):
+    """🗄️ SQL 과목의 ```output — 모든 줄이 `열1 | 열2` 이면 결과 표(첫 줄 = 열 이름) · 아니면 원래 출력 상자"""
+    rows = [l for l in code if l.strip()]
+    if len(rows) >= 2 and all("|" in r for r in rows):
+        cells = [split_row(r) for r in rows]
+        if len(cells[0]) >= 2 and all(len(c) == len(cells[0]) for c in cells):
+            return render_sql_table(cells[0], cells[1:], raw=True)
+    return '<pre class="io"><code class="language-text">%s</code></pre>' % html.escape("\n".join(code), quote=False)
+
+
+def sql_layout(parts):
+    """🗄️ 표시(\\x01T 표 · \\x01S SQL · \\x01O 출력)를 보고 나란히 묶음 — 표끼리 .sq-row · SQL + 바로 다음 결과 .sq-pair"""
+    def kind(x):
+        return x[1] if isinstance(x, str) and x[:1] == "\x01" else ""
+    out, i = [], 0
+    while i < len(parts):
+        k = kind(parts[i])
+        if k == "S":
+            j, res = i + 1, []
+            while j < len(parts) and kind(parts[j]) in ("T", "O"):
+                res.append(parts[j][2:])
+                j += 1
+            if res:
+                out.append('<div class="sq-pair">%s<div class="sq-out"><div class="sq-lbl">▶ 실행결과</div>%s</div></div>' % (parts[i][2:], "".join(res)))
+            else:
+                out.append(parts[i][2:])
+            i = j
+        elif k == "T":
+            j, ts = i, []
+            while j < len(parts) and kind(parts[j]) == "T":
+                ts.append(parts[j][2:])
+                j += 1
+            out.append('<div class="sq-row">%s</div>' % "".join(ts))
+            i = j
+        else:
+            out.append(parts[i][2:] if k else parts[i])
+            i += 1
+    return out
+
+
+def render_table(rows, caption=None):
     head = split_row(rows[0])
     body = [split_row(r) for r in rows[2:]] if len(rows) > 1 and re.match(r"^\|?\s*:?-{2,}", rows[1].strip()) else [split_row(r) for r in rows[1:]]
+    if SQL_PAGE:
+        return render_sql_table(head, body, caption)
     cols = len(head)
     widths = [0] * cols
     for r in [head] + body:
@@ -775,11 +854,13 @@ def render_md(md):
                 prompt = lang[4:].strip() or "$"
                 raw = "\n".join(code).replace("</", "<\\/")      # <script> 안이라 </ 만 막아 둠 (termclick.js 가 되돌림)
                 parts.append('<div class="tclick" data-prompt="%s"><script type="text/plain" class="tc-src">\n%s\n</script></div>' % (html.escape(prompt, quote=True), raw))
+            elif lang == "output" and SQL_PAGE:   # 🗄️ SQL 과목 실행 결과 → `열 | 열` 줄이면 결과 표 (sql_layout 이 SQL 옆에 붙임)
+                parts.append("\x01O" + render_sql_output(code))
             elif lang in ("output", "bits"):   # 실행 결과 · 2진수 풀이 상자 (코드 색칠 안 함)
                 parts.append('<pre class="io%s"><code class="language-text">%s</code></pre>' % (" bits" if lang == "bits" else "", body))
             else:
                 cls = ' class="language-%s"' % lang if lang else ""
-                parts.append("<pre><code%s>%s</code></pre>" % (cls, body))
+                parts.append(("\x01S" if SQL_PAGE and lang == "sql" else "") + "<pre><code%s>%s</code></pre>" % (cls, body))
         elif line.strip() == ":::exam":                  # 📋 교수님 시험 안내 카드
             flush()
             blk = []
@@ -846,12 +927,15 @@ def render_md(md):
             flush()
             parts.append("<h3>%s</h3>" % inline(line[4:].strip()))
         elif line.startswith("|"):
+            cap = None
+            if SQL_PAGE and len(para) == 1 and not tip and not items and lines[i - 1].strip() == para[0].strip():
+                cap = para.pop()                         # 🗄️ 표 바로 위 한 줄(빈 줄 없이) = 표 이름표
             flush()
             rows = []
             while i < len(lines) and lines[i].startswith("|"):
                 rows.append(lines[i])
                 i += 1
-            parts.append(render_table(rows))
+            parts.append(("\x01T" if SQL_PAGE else "") + render_table(rows, cap))
             continue
         elif line.startswith("> "):
             if para or items:
@@ -896,6 +980,8 @@ def render_md(md):
     flush()
     if in_card:
         parts.append("</section>")
+    if SQL_PAGE:
+        parts = sql_layout(parts)                       # 🗄️ 표끼리 나란히 · SQL 옆에 실행결과
     out = "\n".join(parts)
     if "\x00TOC\x00" in out:
         chips = "".join('<a href="#%s">%s</a>' % (sid, inline(re.sub(r"\s*\(\[[^\]]*\]\([^)]*\)\)", "", s))) for sid, s in secs)
@@ -997,7 +1083,7 @@ PAGE = """<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <script src="{asset}theme.js?v=202612071726"></script>
+    <script src="{asset}theme.js?v=202612082012"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{subject} {week_label} · {title}</title>
     <meta name="description" content="{subject} {week_label} 정리 — {title}">
@@ -1007,7 +1093,7 @@ PAGE = """<!DOCTYPE html>
     <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
     <link rel="icon" href="{asset}favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{asset}icon-180.png">
-    <link rel="stylesheet" href="{asset}style.css?v=202612071726">
+    <link rel="stylesheet" href="{asset}style.css?v=202612082012">
     <style>{css}</style>
 </head>
 <body>
@@ -1035,7 +1121,7 @@ PAGE = """<!DOCTYPE html>
         <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
     </footer>
 </div>
-<script src="{asset}ink.js?v=202612071726"></script>
+<script src="{asset}ink.js?v=202612082012"></script>
 </body>
 </html>
 """
@@ -1149,7 +1235,9 @@ def main(site_key=""):
     SUBJECTS = site["subjects"]
     data = {}
     written = []
+    global SQL_PAGE
     for subject, emoji in SUBJECTS:
+        SQL_PAGE = subject in SQL_SUBJECTS             # 🗄️ SQL 과목이면 표 · SQL 을 강의자료처럼 (render_md 가 봄)
         weeks = {}
         picks = {}                                     # 주차 → [(시험, 찍어 준 것)] — 중간 · 기말 정리 카드의 [N주차] 항목
         for ew in (8, 15):
