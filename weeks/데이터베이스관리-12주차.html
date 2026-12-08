@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <script src="../theme.js?v=202612082012"></script>
+    <script src="../theme.js?v=202612082029"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>데이터베이스관리 12주차 · 🔥 엑셀 실행결과 (Quiz 6 · 7 외부조인) · 🔥 합집합 UNION · 3테이블 조인 · 🔥 하위질의</title>
     <meta name="description" content="데이터베이스관리 12주차 정리 — 🔥 엑셀 실행결과 (Quiz 6 · 7 외부조인) · 🔥 합집합 UNION · 3테이블 조인 · 🔥 하위질의">
@@ -12,7 +12,7 @@
     <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../icon-180.png">
-    <link rel="stylesheet" href="../style.css?v=202612082012">
+    <link rel="stylesheet" href="../style.css?v=202612082029">
     <style>
 .wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
 .wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
@@ -127,8 +127,8 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 </section>
 <section class="card" id="s2">
 <h2>📢 공지 · 수업 순서</h2>
-<div class="sq-row"><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
+<table class="ref">
+<tbody>
 <tr><th>✍️ 필기</th><th>내용</th></tr>
 <tr><td>[공지]</td><td><b>기말고사 범위 = 교재 4장 · 5장 · 6장</b></td></tr>
 <tr><td>[과제2]</td><td>교재 5장 — 학생 · 수강 · 과목 (univDB · <a href="데이터베이스관리-11주차.html">11주차 9번</a>)</td></tr>
@@ -137,7 +137,7 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 <tr><td>3교시</td><td>[이론] 하위질의 — 서브질의 · 서브쿼리 · 부질의 · subquery</td></tr>
 <tr><td>다음 주</td><td>“강의자료 3페이지는 다음주에 실습함” — 3쪽 = (복습) [Quiz11-5] 관계대수 (MySQL) → 이번 정리에서는 뺐어요</td></tr>
 <tr><td>직접 풀기</td><td>수업요약 “[Quiz 1] EMP, DEPT =&gt; 직접 풀어 보세요” (강의자료 27 · 28쪽 · department · employee)</td></tr>
-</table></div></div></div>
+</tbody></table>
 <ul><li>✍️ <b>조인의 정의</b> : 2개 이상의 테이블에서 원하는 결과를 검색 — 내부조인(세타 · 동등 · 자연) · 외부조인(왼쪽 · 오른쪽 · 완전) 종류는 <a href="데이터베이스관리-11주차.html">11주차 5번</a></li></ul>
 </section>
 <section class="card" id="s3">
@@ -511,8 +511,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <tr><td>102</td><td>특공대</td></tr>
 <tr><td>103</td><td>유레카</td></tr>
 <tr><td>104</td><td>다모여</td></tr>
-</table></div></div><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
+</table></div></div></div>
+<table class="ref">
+<tbody style="min-width:760px;">
 <tr><th>✍️ 번호</th><th>조인</th><th>✍️ 관계대수</th><th>SQL (내 답)</th><th>결과</th></tr>
 <tr><td>1)</td><td>카티션 프로덕트</td><td>emp × project</td><td><code>SELECT * FROM emp, project;</code></td><td>5 × 4 = <b>20행</b></td></tr>
 <tr><td>2)</td><td>동등조인</td><td>emp ⋈ emp.pno=project.pno project</td><td>방법1 <code>FROM emp, project WHERE emp.pno = project.pno</code> · 방법2 <code>FROM emp INNER JOIN project ON emp.pno = project.pno</code></td><td><b>4행</b></td></tr>
@@ -520,7 +521,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <tr><td>4)</td><td>왼쪽 외부조인</td><td>emp ⟕ project</td><td><code>FROM emp LEFT OUTER JOIN project ON emp.pno = project.pno</code></td><td><b>5행</b></td></tr>
 <tr><td>5)</td><td>오른쪽 외부조인</td><td>emp ⟖ project</td><td><code>FROM emp RIGHT OUTER JOIN project ON emp.pno = project.pno</code></td><td><b>5행</b></td></tr>
 <tr><td>6)</td><td>완전 외부조인</td><td>emp ⟗ project</td><td>4) <code>UNION</code> 5)</td><td><b>6행</b></td></tr>
-</table></div></div></div>
+</tbody></table>
 <div class="sq-pair"><pre><code class="language-sql">-- 2) 동등조인 방법1                                          ✍️ 내 답
 SELECT *
 FROM emp, project                                            -- ① 20개 짝 (카티션 프로덕트) 중에서
@@ -681,13 +682,14 @@ select 번호,이름 from 준회원;</code></pre><div class="sq-out"><div class=
 <tr><td>1</td><td>홍길동</td></tr>
 <tr><td>3</td><td>박찬호</td></tr>
 <tr><td>4</td><td>선동열</td></tr>
-</table></div></div><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
+</table></div></div></div></div>
+<table class="ref">
+<tbody>
 <tr><th></th><th>UNION</th><th>UNION ALL</th></tr>
 <tr><td>중복 행</td><td><b>한 번만</b> (제거)</td><td><b>그대로</b> (포함)</td></tr>
 <tr><td>정회원 2행 + 준회원 3행</td><td><b>4행</b></td><td><b>5행</b></td></tr>
 <tr><td>관계대수</td><td>합집합 <b>∪</b></td><td>🤖 (릴레이션은 같은 투플이 없어서 ∪ 는 UNION 쪽)</td></tr>
-</table></div></div></div></div>
+</tbody></table>
 <div class="tip">✍️ 내 답 ✅ — 학교 Workbench 캡처와 같아요 · 🤖 교집합 <code>INTERSECT</code> → 1 홍길동 · 차집합 (정회원 − 준회원) <code>EXCEPT</code> → 2 임꺽정 (강의자료 8쪽: 차집합 = MINUS (Oracle) · EXCEPT (MS SQL)) — <b>학교와 같은 MySQL 8.0.46 에서도 둘 다 돼요</b> (이 맥으로 확인) · 하지만 시험은 <b>합집합만</b>.</div>
 <div class="tip">🤖 UNION 은 두 SELECT 의 <b>열 개수</b>가 같아야 해요 (다르면 ERROR 1222) · 결과 열 이름은 <b>첫 번째 SELECT</b> 것 · MySQL 은 자료형이 달라도 합쳐 버려요 (<code>select 이름 from 정회원 UNION select 번호 from 준회원</code> → 홍길동 · 임꺽정 · 1 · 3 · 4 — 실행해 봄) → 관계대수에서는 속성 개수 · 도메인이 같아야 <b>합병 가능</b>.</div>
 <div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/데이터베이스관리-조인하위질의.html#un" title="🗄️ 조인 실험실 — UNION · UNION ALL 직접 눌러 보기" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/데이터베이스관리-조인하위질의.html#un" target="_blank" rel="noopener">🎬 🗄️ 조인 실험실 — UNION · UNION ALL 직접 눌러 보기 — 새 창으로 크게 보기</a></p></div>
@@ -854,24 +856,26 @@ WHERE department.deptno=employee.dno;                        -- ② 부서번호
 <section class="card" id="s9">
 <h2>6. 🔥 [이론] 하위질의 — 서브질의 · 서브쿼리 · 부질의 (3교시)</h2>
 <p><span class="wk-tag note">✍️ 필기</span> — “[이론] 하위질의 : 서브질의, 서브쿼리, 부질의, subqury” · “시험에는 스칼라 · 인라인 · 하위질의 중에서 <b>하위질의 하나만</b> 출제함”</p>
-<div class="sq-pair"><pre><code class="language-sql">SELECT                                                       -- 바깥 질의
+<pre><code class="language-sql">SELECT                                                       -- 바깥 질의
 FROM
 WHERE        (SELECT                                         -- 괄호 안 = 하위질의 (부질의)
               FROM
-              WHERE              );                          -- ✍️ 수업 시간에 적은 틀</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
+              WHERE              );                          -- ✍️ 수업 시간에 적은 틀</code></pre>
+<table class="ref">
+<tbody style="min-width:760px;">
 <tr><th>강의자료 20쪽 [요약] 중첩질의</th><th>괄호 위치</th><th>모양</th><th>시험</th></tr>
 <tr><td>1. 스칼라 질의</td><td><b>SELECT</b> 절 안</td><td><code>SELECT ( SELECT … FROM … WHERE … ) FROM … WHERE …</code></td><td>✕</td></tr>
 <tr><td>2. 인라인 뷰 (inline view)</td><td><b>FROM</b> 절 안</td><td><code>SELECT … FROM ( SELECT … FROM … WHERE … ) as T WHERE …</code></td><td>✕</td></tr>
 <tr><td>3. <b>하위 질의</b></td><td><b>WHERE</b> 절 안</td><td><code>SELECT … FROM … WHERE … ( SELECT … FROM … WHERE … )</code></td><td>🔥 <b>이것만</b></td></tr>
-</table></div></div><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
+</tbody></table>
+<table class="ref">
+<tbody>
 <tr><th>수업요약 [이론]</th><th>뜻</th></tr>
 <tr><td><code>IN</code></td><td>하위질의 결과 <b>목록 중 하나</b>와 같으면 참 (21번)</td></tr>
 <tr><td><code>ALL</code> · <code>ANY</code> · <code>SOME</code></td><td>결과 <b>모두</b>보다 · <b>하나라도</b>보다 — <code>&gt;</code> 같은 비교 연산자와 함께 (실습 3-1 · 다음 수업)</td></tr>
 <tr><td><code>EXISTS</code></td><td>하위질의 결과가 <b>존재하면 참</b>, 아니면 거짓</td></tr>
 <tr><td><code>NOT EXISTS</code></td><td>하위질의 결과가 <b>존재하지 않으면 참</b> (24번)</td></tr>
-</table></div></div></div></div>
+</tbody></table>
 <div class="tip">🤖 하위질의는 <b>괄호 안부터</b> 실행 → 나온 값을 바깥 WHERE 에 넣어요 (20 · 21번) · 결과가 <b>1행</b>이면 <code>=</code> · <b>여러 행</b>이면 <code>IN</code> — 여러 행인데 <code>=</code> 를 쓰면 <b>ERROR 1242</b> (Subquery returns more than 1 row · MySQL 8.0.46 로 확인) · 24번처럼 바깥 테이블(D)을 괄호 안에서 쓰면 바깥 <b>행마다</b> 하위질의를 다시 실행해요 = <b>상관 중첩 질의</b> (강의자료 20 · 25쪽).</div>
 </section>
 <section class="card" id="s10">
@@ -923,14 +927,15 @@ where NOT EXISTS (select *                                   -- ② 그 부서(D
 <div class="sq-scroll"><table class="sq" data-theme-skip>
 <tr><th>deptname</th></tr>
 <tr><td>총무</td></tr>
-</table></div></div><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
+</table></div></div></div></div>
+<table class="ref">
+<tbody>
 <tr><th>바깥 행 (department D)</th><th>괄호 안 <code>E.dno = D.deptno</code> 인 사원</th><th>NOT EXISTS</th></tr>
 <tr><td>1 영업</td><td>김상원 · 박영권 (있음)</td><td>거짓 ✕</td></tr>
 <tr><td>2 기획</td><td>조민희 · 김창섭 · 이성래 (있음)</td><td>거짓 ✕</td></tr>
 <tr><td>3 개발</td><td>이수민 · 최종철 (있음)</td><td>거짓 ✕</td></tr>
 <tr><td>4 총무</td><td>없음</td><td><b>참 ⭕</b> → 총무</td></tr>
-</table></div></div></div></div>
+</tbody></table>
 <div class="tip">🤖 <code>EXISTS</code> 로 바꾸면 반대로 영업 · 기획 · 개발 (실행해 봄) · 노션 틀처럼 <code>WHERE (SELECT …)</code> 만 쓰면 안 되고 <b><code>WHERE NOT EXISTS (</code></b> 로 시작해요.</div>
 <div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/데이터베이스관리-조인하위질의.html#sq" title="🗄️ 하위질의 실험실 — 괄호 안 먼저 → 바깥 WHERE" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/데이터베이스관리-조인하위질의.html#sq" target="_blank" rel="noopener">🎬 🗄️ 하위질의 실험실 — 괄호 안 먼저 → 바깥 WHERE — 새 창으로 크게 보기</a></p></div>
 </section>
@@ -1174,6 +1179,6 @@ WHERE    (SELECT
         <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
     </footer>
 </div>
-<script src="../ink.js?v=202612082012"></script>
+<script src="../ink.js?v=202612082029"></script>
 </body>
 </html>

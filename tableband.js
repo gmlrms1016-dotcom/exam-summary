@@ -68,9 +68,9 @@
         ".sq-pair{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 18px;margin:12px 0}" +   // SQL + 오른쪽 실행결과 (자리가 모자라면 아래로)
         ".sq-pair>:is(pre,.codecopy){flex:0 1 auto;min-width:min(100%,360px);max-width:100%;margin:0}" +
         ".sq-pair>.codecopy>pre{margin:0}" +
-        ".sq-out{flex:0 1 auto;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:10px}" +
+        ".sq-out{flex:0 1 auto;min-width:0;max-width:100%;display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px}" +   // 결과 여러 개 = 옆으로 나란히 (자리가 모자라면 아래로)
         ".sq-out pre.io{margin:0}.sq-out pre.io::before{display:none}" +              // ‘▶ 실행결과’ 이름표가 이미 있음
-        ".sq-lbl{font-size:12.5px;font-weight:800;line-height:1.3;color:#2d6a4f;margin-bottom:-4px}" +
+        ".sq-lbl{flex:0 0 100%;font-size:12.5px;font-weight:800;line-height:1.3;color:#2d6a4f;margin-bottom:-4px}" +
         "html[data-theme=dark] .sq-lbl{color:#7fd49a}" +
         "@media (max-width:600px){table.sq{font-size:13px}html table.sq :is(th,td){padding:3px 8px}.sq-row{gap:10px 14px}}";
     (document.head || document.documentElement).appendChild(css);

@@ -105,8 +105,33 @@ def split_row(line):
 #    ③ 빈 줄로만 떨어진 표끼리 = 옆으로 나란히 (.sq-row · 자리가 모자라면 아래로)
 #    ④ ```sql 바로 다음 결과 표 · ```output = 코드 오른쪽 ‘▶ 실행결과’ 칸 (.sq-pair · 자리가 모자라면 아래로)
 #    ⑤ 이름표 안 `__기본키__` = 밑줄 (스키마 표기법 · 예: `수강(__학번, 과목번호__, 신청날짜)`)
+#    ⑥ **SQL 표만** (2026-12-08 사용자: “이건 왜 바꾼거임? SQL문제만 바꿔야지..” — 배점표 같은 일반 표까지 바뀌었음)
+#       SQL 표 = 표 바로 위 한 줄이 스키마 표기 `이름(열, 열 …)` 이거나, 머리 칸이 모두 열 이름 · 함수 · 식 (cno · 고객아이디 · COUNT(*) · R.B · col1+col2)
+#       머리에 설명 낱말(뜻 · 내용 · 결과 · 배점 …) · 띄어 쓴 말 · ✍️ · `코드` · 빈 칸이 하나라도 있으면 일반 표 → 사이트 표 모양 그대로 (이름표 · 나란히 X)
 SQL_SUBJECTS = {"데이터베이스관리"}
 SQL_PAGE = False        # 지금 만드는 페이지가 SQL 과목인지 (main 이 과목마다 정함)
+SQL_HEAD_WORDS = {      # 열 이름처럼 한 낱말이지만 설명 표의 머리인 것 (이게 하나라도 있으면 일반 표)
+    "뜻", "내용", "설명", "방법", "문제", "결과", "이유", "판단", "항목", "용어", "특성", "페이지", "포인트", "시험",
+    "예", "예시", "모양", "답", "정답", "풀이", "까닭", "빈칸", "구분", "종류", "명령", "사용자", "배점", "무엇",
+    "연산", "연산자", "기호", "표현", "조인", "계산", "키", "왜", "문법", "단위", "그림", "보기", "질문", "순서",
+    "의미", "차이", "특징", "비고", "참고", "출처", "SQL", "MySQL"}
+SQL_SCHEMA = re.compile(r"[^\W\d]\w*\s*\(.+\)")                    # 이름표: 고객(고객아이디, …)
+SQL_COL = re.compile(r"[^\W\d]\w*(?:\.[^\W\d]\w*)?")                # 열 이름 (R.B 처럼 표 이름이 붙은 것도)
+SQL_FUNC = re.compile(r"[A-Za-z_]\w*\s*\(.*\)")                       # COUNT(*) · AVG(연봉) · ROUND(AVG(점수),1)
+SQL_EXPR = re.compile(r"[\w.'()*]+(?:\s*[-+*/%]\s*[\w.'()*]+)+")      # 10 + NULL · col1+col2+col3
+
+
+def is_sql_table(head, caption=None):
+    """🗄️ DB 표(테이블 데이터 · 실행 결과)인지 — 위 ⑥"""
+    if caption and SQL_SCHEMA.fullmatch(caption.strip()):
+        return True
+
+    def col(c):
+        c = c.strip()
+        if not c or c in SQL_HEAD_WORDS:
+            return False
+        return bool(SQL_COL.fullmatch(c) or SQL_FUNC.fullmatch(c) or SQL_EXPR.fullmatch(c))
+    return all(col(c) for c in head)
 
 
 def render_sql_table(head, body, caption=None, raw=False):
@@ -175,10 +200,10 @@ def sql_layout(parts):
     return out
 
 
-def render_table(rows, caption=None):
+def render_table(rows, caption=None, sql=False):
     head = split_row(rows[0])
     body = [split_row(r) for r in rows[2:]] if len(rows) > 1 and re.match(r"^\|?\s*:?-{2,}", rows[1].strip()) else [split_row(r) for r in rows[1:]]
-    if SQL_PAGE:
+    if sql:
         return render_sql_table(head, body, caption)
     cols = len(head)
     widths = [0] * cols
@@ -927,15 +952,18 @@ def render_md(md):
             flush()
             parts.append("<h3>%s</h3>" % inline(line[4:].strip()))
         elif line.startswith("|"):
-            cap = None
-            if SQL_PAGE and len(para) == 1 and not tip and not items and lines[i - 1].strip() == para[0].strip():
-                cap = para.pop()                         # 🗄️ 표 바로 위 한 줄(빈 줄 없이) = 표 이름표
+            sql, cap = False, None
+            if SQL_PAGE:                                 # 🗄️ SQL 표만 따로 (위 ⑥ · 일반 표는 사이트 표 그대로)
+                above = para[0] if len(para) == 1 and not tip and not items and lines[i - 1].strip() == para[0].strip() else None
+                sql = is_sql_table(split_row(line), above)
+                if sql and above is not None:
+                    cap = para.pop()                     # 표 바로 위 한 줄(빈 줄 없이) = 표 이름표
             flush()
             rows = []
             while i < len(lines) and lines[i].startswith("|"):
                 rows.append(lines[i])
                 i += 1
-            parts.append(("\x01T" if SQL_PAGE else "") + render_table(rows, cap))
+            parts.append(("\x01T" if sql else "") + render_table(rows, cap, sql))
             continue
         elif line.startswith("> "):
             if para or items:
@@ -1083,7 +1111,7 @@ PAGE = """<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <script src="{asset}theme.js?v=202612082012"></script>
+    <script src="{asset}theme.js?v=202612082029"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{subject} {week_label} · {title}</title>
     <meta name="description" content="{subject} {week_label} 정리 — {title}">
@@ -1093,7 +1121,7 @@ PAGE = """<!DOCTYPE html>
     <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
     <link rel="icon" href="{asset}favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{asset}icon-180.png">
-    <link rel="stylesheet" href="{asset}style.css?v=202612082012">
+    <link rel="stylesheet" href="{asset}style.css?v=202612082029">
     <style>{css}</style>
 </head>
 <body>
@@ -1121,7 +1149,7 @@ PAGE = """<!DOCTYPE html>
         <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
     </footer>
 </div>
-<script src="{asset}ink.js?v=202612082012"></script>
+<script src="{asset}ink.js?v=202612082029"></script>
 </body>
 </html>
 """

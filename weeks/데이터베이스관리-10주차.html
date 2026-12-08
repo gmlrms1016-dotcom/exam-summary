@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <script src="../theme.js?v=202612082012"></script>
+    <script src="../theme.js?v=202612082029"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>데이터베이스관리 10주차 · 🔥 관계대수 — 합집합(UNION)만 기말 · 실렉션 σ · 프로젝션 π · 조인 4가지 / 널 값과 집계함수</title>
     <meta name="description" content="데이터베이스관리 10주차 정리 — 🔥 관계대수 — 합집합(UNION)만 기말 · 실렉션 σ · 프로젝션 π · 조인 4가지 / 널 값과 집계함수">
@@ -12,7 +12,7 @@
     <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../icon-180.png">
-    <link rel="stylesheet" href="../style.css?v=202612082012">
+    <link rel="stylesheet" href="../style.css?v=202612082029">
     <style>
 .wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
 .wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
@@ -179,14 +179,14 @@ WHERE col2 IS NOT NULL;                               -- ② col2 가 NULL 인 2
 <section class="card" id="s3">
 <h2>2. 🔥 관계대수 — 일반 집합 연산 (강의자료 18 ~ 24쪽) · 기말 = 합집합</h2>
 <p><span class="wk-tag note">✍️ 필기</span> — 관계대수: <b>집합</b> · (MySQL) 1. <b>합집합 UNION</b> · (문법 지원하지 않음) 2. 교집합 INTERSECT · 3. 차집합 MINUS (Oracle) · EXCEPT (MS SQL)</p>
-<div class="sq-row"><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
+<table class="ref">
+<tbody style="min-width:738px;">
 <tr><th>연산자 (18쪽)</th><th>기호</th><th>표현</th><th>뜻</th></tr>
 <tr><td>🔥 <b>합집합</b></td><td>∪</td><td>R ∪ S</td><td>R 과 S 의 합집합 → SQL <b><code>UNION</code></b></td></tr>
 <tr><td>교집합</td><td>∩</td><td>R ∩ S</td><td>R 과 S 의 교집합 → <code>INTERSECT</code></td></tr>
 <tr><td>차집합</td><td>−</td><td>R − S</td><td>R 과 S 의 차집합 → <code>MINUS</code>(Oracle) · <code>EXCEPT</code>(MS SQL)</td></tr>
 <tr><td>카티션 프로덕트</td><td>×</td><td>R × S</td><td>R 의 각 투플과 S 의 각 투플을 모두 연결 (4번 조인)</td></tr>
-</table></div></div></div>
+</tbody></table>
 <div class="tip">19쪽 예제 — A = {1, 3, 6} · B = {2, 3, 7} → <b>A ∪ B = {1, 2, 3, 6, 7}</b> · A ∩ B = {3} · A − B = {1, 6}</div>
 <pre><code class="language-sql">CREATE TABLE 사원 (사번 int, 이름 varchar(20), PRIMARY KEY(사번));   -- 24쪽 실습 — 사원 테이블
 CREATE TABLE 직원 (사번 int, 이름 varchar(20), PRIMARY KEY(사번));   -- 직원 테이블 (열 구성이 사원과 같음)
@@ -214,25 +214,26 @@ select * from 직원;                                                   -- → �
 <tr><td>2</td><td>이순신</td></tr>
 <tr><td>2</td><td>이순신</td></tr>
 <tr><td>3</td><td>둘리</td></tr>
-</table></div></div><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
+</table></div></div></div>
+<table class="ref">
+<tbody>
 <tr><th>20쪽 [Quiz] UNION vs UNION ALL</th><th>결과</th></tr>
 <tr><td><code>UNION</code></td><td>두 SELECT 결과를 합치고 <b>중복 행은 한 번만</b> → 3행</td></tr>
 <tr><td><code>UNION ALL</code></td><td><b>중복까지 모두</b> → 4행 (이순신 2번)</td></tr>
-</table></div></div></div>
+</tbody></table>
 <div class="tip">🔥 <b>합병 가능 (union-compatible)</b> — 합집합 · 교집합 · 차집합은 두 릴레이션의 <b>속성 개수가 같고 대응하는 속성의 도메인(자료형)이 같아야</b> 해요 (21쪽 — 고객(…, 나이 INT) 와 직원(…, 직위 CHAR) 은 불가능 ✕ · 나이 INT 끼리는 가능 ○). 🤖 열 개수가 다르면 MySQL 은 <b>ERROR 1222 The used SELECT statements have a different number of columns</b> (<code>select 사번, 이름 from 사원 UNION select 사번 from 직원;</code> — MySQL 로 확인).</div>
 <div class="tip">⚠️ <b>팩트체크</b> — 필기 “교집합 · 차집합은 (MySQL) 문법 지원하지 않음” → <b>MySQL 8.0.31 부터는 <code>INTERSECT</code> · <code>EXCEPT</code> 를 지원</b>해요 (이 맥 MySQL 8.4 에서 <code>INTERSECT</code> → 2 이순신 · <code>EXCEPT</code> → 1 고길동 확인 · 학교 MySQL 이 그보다 낮은 버전이면 오류). <code>MINUS</code> 는 MySQL 에 없어서 <b>ERROR 1064</b> (문법 오류). 시험은 필기대로 <b>합집합만</b>.</div>
 </section>
 <section class="card" id="s4">
 <h2>3. 🔥 순수 관계 연산 — 실렉션 σ · 프로젝션 π (강의자료 26 ~ 28쪽 · 28쪽 = 기말)</h2>
-<div class="sq-row"><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
+<table class="ref">
+<tbody style="min-width:760px;">
 <tr><th>연산 (26쪽)</th><th>기호</th><th>뜻</th><th>SQL</th></tr>
 <tr><td>✍️ <b>실렉션</b> (selection) = 시그마</td><td><b>σ</b></td><td>원하는 <b>행</b>(투플)을 검색 — 조건을 만족하는 투플</td><td><code>SELECT * FROM 테이블 WHERE 조건;</code></td></tr>
 <tr><td>✍️ 🔥 <b>프로젝션</b> (projection) = 파이</td><td><b>π</b></td><td>원하는 <b>열</b>(속성)을 검색</td><td><code>SELECT 원하는 필드 FROM 테이블;</code></td></tr>
 <tr><td>조인</td><td>⋈</td><td>공통 속성으로 두 릴레이션의 투플을 연결</td><td>4번</td></tr>
 <tr><td>디비전</td><td>÷</td><td>S 의 모든 투플과 관련 있는 R 의 투플</td><td>(수업에서 다루지 않음)</td></tr>
-</table></div></div></div>
+</tbody></table>
 <div class="tip">⚠️ 필기의 <code>프로젝션(PRODUCTION)</code> → <b>PROJECTION</b> 이에요 (production = 생산). 필기의 <code>S · F · W</code> 는 SELECT · FROM · WHERE 를 줄여 쓴 것.</div>
 <pre><code class="language-sql">-- 고객(고객아이디, 고객이름, 나이, 등급, 직업, 적립금) — 아래 6번 Quiz 10-2 의 고객 테이블로 실행
 SELECT 고객이름, 등급, 적립금                          -- 🔥 28쪽 프로젝션 π 고객이름,등급,적립금 (고객) — 열 3개만
@@ -488,6 +489,6 @@ S 원하는 필드 F TABLE;
         <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
     </footer>
 </div>
-<script src="../ink.js?v=202612082012"></script>
+<script src="../ink.js?v=202612082029"></script>
 </body>
 </html>

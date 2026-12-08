@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <script src="../theme.js?v=202612082012"></script>
+    <script src="../theme.js?v=202612082029"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>데이터베이스관리 9주차 · SELECT 문법 — 연산자 · LIKE · NULL · ORDER BY · 집계함수 · GROUP BY · HAVING · 실행 순서</title>
     <meta name="description" content="데이터베이스관리 9주차 정리 — SELECT 문법 — 연산자 · LIKE · NULL · ORDER BY · 집계함수 · GROUP BY · HAVING · 실행 순서">
@@ -12,7 +12,7 @@
     <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../icon-180.png">
-    <link rel="stylesheet" href="../style.css?v=202612082012">
+    <link rel="stylesheet" href="../style.css?v=202612082029">
     <style>
 .wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
 .wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
@@ -126,22 +126,22 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 </section>
 <section class="card" id="s2">
 <h2>1. ✍️ SELECT 문법 요약 — 연산자 · LIKE · ORDER BY</h2>
-<div class="sq-row"><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
+<table class="ref">
+<tbody>
 <tr><th>구분</th><th>기호 · 낱말</th><th>뜻</th></tr>
 <tr><td>관계 연산자</td><td><code>&gt;</code> <code>&gt;=</code> <code>=</code> <code>&lt;&gt;</code> <code>!=</code> <code>&lt;=</code> <code>&lt;</code></td><td>초과 · 이상 · 같다 · 같지 않다 · 같지 않다 · 이하 · 미만 (<a href="데이터베이스관리-6주차.html">6주차</a>)</td></tr>
 <tr><td>논리 연산자</td><td><code>NOT</code> · <code>AND</code> · <code>OR</code></td><td>아니다 · <b>이고</b> · <b>이거나</b></td></tr>
 <tr><td>✍️ 패턴 <code>LIKE</code></td><td><code>%</code> · <code>_</code></td><td><code>%</code> = <b>0개 이상</b>의 문자열 · <code>_</code> = <b>1개</b> 문자 · ✍️ LIKE = “~와 같은 · ~와 유사한”</td></tr>
 <tr><td>✍️ 정렬 <code>ORDER BY</code></td><td><code>ASC</code> · <code>DESC</code></td><td>오름차순 <b>asc = 기본값</b>(안 써도 오름차순) · 내림차순 desc</td></tr>
 <tr><td>널 값 검사</td><td><code>IS NULL</code> · <code>IS NOT NULL</code></td><td>널 값은 <code>=</code> 로 비교하지 않음 (아래 3-5)</td></tr>
-</table></div></div></div>
+</tbody></table>
 <div class="tip">✍️ <b>필기 — 드 모르간 법칙</b> <code>~(A ∧ B)</code> · <code>~(A ∨ B)</code> → 🤖 <b>~(A ∧ B) = ~A ∨ ~B</b> · <b>~(A ∨ B) = ~A ∧ ~B</b> (∧ = AND · ∨ = OR · ~ = NOT). 실습 2-7 “서울이거나 안양인 것이 <b>아닌</b>” = <code>NOT (서울 OR 안양)</code> = <code>서울이 아니고 AND 안양이 아닌</code> = <b><code>NOT IN ('서울','안양')</code></b> 이에요.</div>
 </section>
 <section class="card" id="s3">
 <h2>2. ✍️ SELECT 문법 순서 = 실행 순서 ⭐</h2>
 <p><span class="wk-tag note">✍️ 필기</span> — 쓰는 순서는 위에서부터지만 <b>실행되는 순서</b>는 숫자 순서:</p>
-<div class="sq-row"><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
+<table class="ref">
+<tbody>
 <tr><th>쓰는 순서</th><th>실행 순서 (✍️)</th><th>하는 일</th></tr>
 <tr><td><code>SELECT</code></td><td><b>5</b></td><td>보여 줄 열 고르기 (집계함수 · 별칭 AS)</td></tr>
 <tr><td><code>FROM</code></td><td><b>1</b></td><td>어느 테이블에서</td></tr>
@@ -149,7 +149,7 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 <tr><td><code>GROUP BY</code></td><td><b>3</b></td><td>같은 값끼리 <b>그룹</b>으로 묶기</td></tr>
 <tr><td><code>HAVING</code></td><td><b>4</b></td><td><b>그룹</b>에 조건 (집계함수 조건)</td></tr>
 <tr><td><code>ORDER BY</code></td><td><b>6</b></td><td>마지막에 정렬</td></tr>
-</table></div></div></div>
+</tbody></table>
 <div class="tip">🤖 WHERE(2)는 그룹(3)을 만들기 <b>전</b>에 실행돼서 <code>AVG(점수)</code> 같은 집계함수를 못 써요 → <code>WHERE AVG(점수)&gt;=75</code> 는 <b>ERROR 1111 Invalid use of group function</b> (MySQL 로 확인) → 그룹 조건은 <b>HAVING</b>. 6주차에 배운 <code>FROM → WHERE → SELECT</code> 에 GROUP BY · HAVING · ORDER BY 가 더해진 것이에요.</div>
 </section>
 <section class="card" id="s4">
@@ -298,7 +298,7 @@ SELECT cno, cname, city, point FROM customer ORDER BY 3;       -- 4-5) ORDER BY 
 <section class="card" id="s5">
 <h2>4. [실습2] 집계함수 · GROUP BY · HAVING — 성적 · 성적2 (강의자료 45 ~ 52쪽)</h2>
 <p><span class="wk-tag note">✍️ 필기</span> — <code>COUNT(*)</code> : <b>NULL 을 포함</b>하여 계산 · <code>COUNT(필드)</code> : <b>NULL 을 제외</b>하여 계산 (45쪽 “널값포함 · 널값제외”) · 집계함수 = 여러 개 행의 값들을 계산하여 <b>하나의 결과</b>를 산출하는 함수 (aggregate function)</p>
-<div class="sq-pair"><pre><code class="language-sql">CREATE TABLE 성적(                                   -- 성적(이름, 점수)
+<pre><code class="language-sql">CREATE TABLE 성적(                                   -- 성적(이름, 점수)
      이름 varchar(9) NOT NULL primary key,           -- 이름 — 기본키
      점수 int                                        -- 점수 — 비워도 됨(NULL)
 );                                                   -- CREATE TABLE 끝
@@ -343,8 +343,9 @@ FROM 성적2                                           -- ① 성적2 에서
 WHERE 점수&gt;=70                                       -- ② 70점 이상인 행만 남기고
 GROUP BY 과목                                        -- ③ 과목별로 묶어
 HAVING AVG(점수)&gt;=75                                 -- ④ 평균 75 이상인 그룹만
-ORDER BY AVG(점수) DESC;                             -- ⑥ 평균이 높은 순</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
+ORDER BY AVG(점수) DESC;                             -- ⑥ 평균이 높은 순</code></pre>
+<table class="ref">
+<tbody>
 <tr><th>문제</th><th>SQL</th><th>결과 (MySQL)</th></tr>
 <tr><td>1-1 최고</td><td><code>MAX(점수)</code></td><td><b>90</b></td></tr>
 <tr><td>1-2 최저</td><td><code>MIN(점수)</code></td><td><b>60</b></td></tr>
@@ -353,7 +354,7 @@ ORDER BY AVG(점수) DESC;                             -- ⑥ 평균이 높은 �
 <tr><td>1-5 학생 수</td><td><code>COUNT(*)</code></td><td><b>8</b> (NULL 행 포함)</td></tr>
 <tr><td>1-6 응시자 수</td><td><code>COUNT(점수)</code></td><td><b>7</b> (NULL 제외)</td></tr>
 <tr><td>2-1 과목 수</td><td><code>COUNT(DISTINCT 과목)</code></td><td><b>3</b> (영어 · 수학 · 국어)</td></tr>
-</table></div></div></div></div>
+</tbody></table>
 <p>2-2) 과목별 수강생 — 내 답 <code>COUNT(*)</code> · 교수님 답 <code>COUNT(점수)</code> (51쪽)</p>
 <div class="sq-row"><div class="sq-t">
 <div class="sq-scroll"><table class="sq" data-theme-skip>
@@ -466,6 +467,6 @@ LIKE:~와 같은,~와 유사한
         <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
     </footer>
 </div>
-<script src="../ink.js?v=202612082012"></script>
+<script src="../ink.js?v=202612082029"></script>
 </body>
 </html>
