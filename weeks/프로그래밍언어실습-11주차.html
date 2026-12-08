@@ -458,8 +458,37 @@ document.addEventListener("keydown",function(e){var t=e.target;if(!t.classList||
 })();</script>
 <div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/프로그래밍언어실습-포인터문자열.html#p03" title="🧭 포인터 실험실 — pointer-03 숫자만 바꿔서 한 줄씩 실행" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/프로그래밍언어실습-포인터문자열.html#p03" target="_blank" rel="noopener">🎬 🧭 포인터 실험실 — pointer-03 숫자만 바꿔서 한 줄씩 실행 — 새 창으로 크게 보기</a></p></div>
 </section>
+<section class="card wk-hot-sec" id="s6">
+<h2>3. 🔥 [실습 1-04] 함수가 배열을 돌려줄 때 — <code>static</code> (13쪽)</h2>
+<p>📄 8쪽 “함수 안에서 배열의 주소값을 반환하면, 함수를 호출한 쪽에서 배열 사용할 수 있다” — 단, <b>지역 배열</b>이면 함수가 끝날 때 사라져요.</p>
+<p>✅ <code>static</code> 을 붙인 코드 (✍️ 수업 파일 <code>w11-ex01_04-pointer-static.c</code>)</p>
+<pre><code class="language-c">// w11-ex01_04-pointer-static.c
+#include &lt;stdio.h&gt;                                  // printf 를 쓰기 위한 표준 입출력 헤더
+
+int* test2() {                                      // 반환형 int* = int 칸의 주소를 돌려줌 (함수 반환타입으로 배열을 넘긴 경우)
+    static int array2[3] = {1,2,3};                 // static → 함수가 끝나도 사라지지 않는 배열 (프로그램 끝까지 유지)
+    return array2;                                  // 배열 이름 = 시작 주소를 돌려줌
+}                                                   // test2 끝 — array2 는 그대로 남아 있음
+
+int main() {   // 원본 그대로 int main() — 괄호를 비워 둔 옛 방식 · int main(void) = '매개변수 없음'을 확실히 적음 — 실행 결과는 같음
+    int *array3 = test2();                          // 돌려받은 주소를 포인터 array3 에
+    for(int i = 0; i &lt; 3; i++)                      // i = 0 → 2
+        printf("*(array3 + %d): %d\n",              // 서식 — 칸 번호와 값
+                      i, *(array3 + i));            // array2 의 i번 칸 → 1, 2, 3
+    return 0;                                       // 0(정상 종료)을 운영체제에 돌려주고 끝냄
+}                                                   // main 끝</code></pre>
+<pre class="io"><code class="language-text">*(array3 + 0): 1
+*(array3 + 1): 2
+*(array3 + 2): 3</code></pre>
+<p>❌ <code>static</code> 이 없는 코드 (13쪽 왼쪽 · ✍️ <code>w11-ex01_04-pointer.c</code>) — <code>int array2[3] = {1,2,3};</code> 만 다름</p>
+<p>▶ 수업 PC 실행 결과 (Visual Studio · Debug x64 캡처)</p>
+<pre class="io"><code class="language-text">*(array3 + 0): 1
+*(array3 + 1): -858993460
+*(array3 + 2): -858993460</code></pre>
+<ul><li>지역 배열 <code>array2</code> 는 <b>test2 가 끝나면 사라진 공간</b> → 그 주소로 읽으면 <b>쓰레기값</b> (🤖 정의되지 않은 동작 — 컴퓨터 · 실행마다 다름 · <code>-858993460</code> = Visual Studio 디버그 모드가 빈 스택에 채우는 값 <code>0xCCCCCCCC</code>)</li><li>🤖 컴파일러도 경고해요 — VS <b>C4172</b> (지역 변수의 주소를 반환) · clang “address of stack memory … returned”</li><li>🔥 해결 = <b><code>static</code></b> — 지역 배열이 함수가 끝나도 남아 있어서 1 · 2 · 3 이 그대로</li></ul>
+</section>
 </div>
-<section class="card" id="s6">
+<section class="card" id="s7">
 <h2>1. ✍️ [이론] 배열 · 포인터 (노션 + 4 · 8 · 10 · 14쪽 · 교수님 엑셀)</h2>
 <ul><li>✍️ <b>배열 변수 = 주소 값을 가지고 있다</b> · <b>배열명 == 배열의 시작 주소</b> · <code>[]</code> 를 사용</li><li>✍️ <code>int count[5];</code> → <code>count == &amp;count[0]</code> · ⚠️ 필기 “<code>count ==&amp;count[0],&amp;count[1],&amp;count[2],&amp;count[3],&amp;count[4]</code>” 는 칸마다 주소가 있다는 뜻 — 정확히는 <code>count == &amp;count[0]</code> 이고 <b><code>count + i == &amp;count[i]</code></b></li><li>📄 4쪽 — 배열 = 같은 자료형의 기억장소가 <b>연속적</b>으로 나열 · 1차원 <code>int student1[5];</code> (한 학생 국 · 영 · 수 · 총점 · 평균) · 2차원 <code>int student2[50][5];</code> (한 반 50명) · 3차원 <code>int student2[3][50][5];</code> (3개 반)</li><li>📄 10쪽 — 배열의 주소값 = 포인터 변수 · 배열은 <code>[ ]</code> 로도, <b>포인터 변수로도</b> 관리 가능 · 배열 주소를 가진 포인터는 <b>첫 번째 칸</b>을 가리킴 (+0 · +1 · +2 …)</li></ul>
 <p>🖥️ 교수님 엑셀 (사진) — <code>int array1[5] = {10,20,30,40,50};</code></p>
@@ -749,7 +778,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();</script>
 <ul><li>int 1칸 = 4바이트 → 주소가 100 · 104 · 108 … 로 4씩 · <code>+1</code> 은 <b>한 칸</b>(4바이트) 뒤 · 주소 100 은 설명용 숫자 (실제 주소는 실행마다 다름)</li><li>함수에 배열을 넘기면 <b>시작 주소만</b> 감 → v1 과 array1 은 같은 칸을 봄 (그래서 함수에서 바꾸면 main 의 배열도 바뀜)</li></ul>
 </section>
-<section class="card" id="s7">
+<section class="card" id="s8">
 <h2>2. [실습 1-02] 포인터로 배열 읽기 (11쪽)</h2>
 <pre><code class="language-c">// w11-ex01_02-pointer.c
 #include &lt;stdio.h&gt;                                  // printf 를 쓰기 위한 표준 입출력 헤더
@@ -792,35 +821,6 @@ array1[4]: 50
 *(array1 + 3): 40
 *(array1 + 4): 50</code></pre>
 <div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/프로그래밍언어실습-포인터문자열.html#arr" title="🧭 포인터 실험실 — 포인터로 배열 읽기" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/프로그래밍언어실습-포인터문자열.html#arr" target="_blank" rel="noopener">🎬 🧭 포인터 실험실 — 포인터로 배열 읽기 — 새 창으로 크게 보기</a></p></div>
-</section>
-<section class="card" id="s8">
-<h2>3. 🔥 [실습 1-04] 함수가 배열을 돌려줄 때 — <code>static</code> (13쪽)</h2>
-<p>📄 8쪽 “함수 안에서 배열의 주소값을 반환하면, 함수를 호출한 쪽에서 배열 사용할 수 있다” — 단, <b>지역 배열</b>이면 함수가 끝날 때 사라져요.</p>
-<p>✅ <code>static</code> 을 붙인 코드 (✍️ 수업 파일 <code>w11-ex01_04-pointer-static.c</code>)</p>
-<pre><code class="language-c">// w11-ex01_04-pointer-static.c
-#include &lt;stdio.h&gt;                                  // printf 를 쓰기 위한 표준 입출력 헤더
-
-int* test2() {                                      // 반환형 int* = int 칸의 주소를 돌려줌 (함수 반환타입으로 배열을 넘긴 경우)
-    static int array2[3] = {1,2,3};                 // static → 함수가 끝나도 사라지지 않는 배열 (프로그램 끝까지 유지)
-    return array2;                                  // 배열 이름 = 시작 주소를 돌려줌
-}                                                   // test2 끝 — array2 는 그대로 남아 있음
-
-int main() {   // 원본 그대로 int main() — 괄호를 비워 둔 옛 방식 · int main(void) = '매개변수 없음'을 확실히 적음 — 실행 결과는 같음
-    int *array3 = test2();                          // 돌려받은 주소를 포인터 array3 에
-    for(int i = 0; i &lt; 3; i++)                      // i = 0 → 2
-        printf("*(array3 + %d): %d\n",              // 서식 — 칸 번호와 값
-                      i, *(array3 + i));            // array2 의 i번 칸 → 1, 2, 3
-    return 0;                                       // 0(정상 종료)을 운영체제에 돌려주고 끝냄
-}                                                   // main 끝</code></pre>
-<pre class="io"><code class="language-text">*(array3 + 0): 1
-*(array3 + 1): 2
-*(array3 + 2): 3</code></pre>
-<p>❌ <code>static</code> 이 없는 코드 (13쪽 왼쪽 · ✍️ <code>w11-ex01_04-pointer.c</code>) — <code>int array2[3] = {1,2,3};</code> 만 다름</p>
-<p>▶ 수업 PC 실행 결과 (Visual Studio · Debug x64 캡처)</p>
-<pre class="io"><code class="language-text">*(array3 + 0): 1
-*(array3 + 1): -858993460
-*(array3 + 2): -858993460</code></pre>
-<ul><li>지역 배열 <code>array2</code> 는 <b>test2 가 끝나면 사라진 공간</b> → 그 주소로 읽으면 <b>쓰레기값</b> (🤖 정의되지 않은 동작 — 컴퓨터 · 실행마다 다름 · <code>-858993460</code> = Visual Studio 디버그 모드가 빈 스택에 채우는 값 <code>0xCCCCCCCC</code>)</li><li>🤖 컴파일러도 경고해요 — VS <b>C4172</b> (지역 변수의 주소를 반환) · clang “address of stack memory … returned”</li><li>🔥 해결 = <b><code>static</code></b> — 지역 배열이 함수가 끝나도 남아 있어서 1 · 2 · 3 이 그대로</li></ul>
 </section>
 <section class="card" id="s9">
 <h2>4. [실습 2-01] 포인터 변수 <code>&amp;</code> · <code>*</code> (16쪽)</h2>

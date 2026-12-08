@@ -124,69 +124,10 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 <div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/리눅스-그림정리.html?week=13" title="13주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/리눅스-그림정리.html?week=13" target="_blank" rel="noopener">🎬 13주차 그림 — 새 창으로 크게 보기</a></p></div>
 <script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,1400)+"px";});});</script>
 <ul><li>㉚ 🔥 APM 웹 서버 (Apache · PHP · MariaDB 가 이어지는 모습) · ㉛ 🔥 ownCloud 설치 순서 → 올린 파일이 서버 어디에 저장되나</li></ul>
-<nav class="wk-toc"><span class="wk-toc-t">바로 가기</span><a href="#s1">🎨 13주차 그림으로 보기</a><a href="#s2">0. 배경</a><a href="#s3">1. 수업 필기 — ✍️ 원문 그대로</a><a href="#s4">2. 🔥 APM 설치 (VITAMIN QUIZ 12-1)</a><a href="#s5">3. 🔥 MariaDB — ownCloud 가 쓸 DB · 사용자</a><a href="#s6">4. 🔥 ownCloud 설치 (VITAMIN QUIZ 12-3)</a><a href="#s7">5. 트러블슈팅 (수업 로그 · 학교 PC 기록)</a><a href="#s8">6. 📖 웹 서버 설정 파일 httpd.conf (12.3 · 747 ~ 748쪽)</a><a href="#s9">7. 명령어 한 줄 사전</a><a href="#s10">8. 🔥 시험 대비 핵심 요약</a></nav>
+<nav class="wk-toc"><span class="wk-toc-t">바로 가기</span><a href="#s1">🎨 13주차 그림으로 보기</a><a href="#s2">2. 🔥 APM 설치 (VITAMIN QUIZ 12-1)</a><a href="#s3">3. 🔥 MariaDB — ownCloud 가 쓸 DB · 사용자</a><a href="#s4">4. 🔥 ownCloud 설치 (VITAMIN QUIZ 12-3)</a><a href="#s5">0. 배경</a><a href="#s6">1. 수업 필기 — ✍️ 원문 그대로</a><a href="#s7">5. 트러블슈팅 (수업 로그 · 학교 PC 기록)</a><a href="#s8">6. 📖 웹 서버 설정 파일 httpd.conf (12.3 · 747 ~ 748쪽)</a><a href="#s9">7. 명령어 한 줄 사전</a><a href="#s10">8. 🔥 시험 대비 핵심 요약</a></nav>
 </section>
-<section class="card" id="s2">
-<h2>0. 배경</h2>
-<table class="ref">
-<tbody>
-<tr><th>항목</th><th>내용</th></tr>
-<tr><td>환경</td><td>Windows PC 의 VMware · Rocky Linux 10 · <b>Server</b> 192.168.111.100 (수업) · <b>Server(B)</b> 192.168.111.200 (과제 · 글자 화면)</td></tr>
-<tr><td>APM</td><td>📖 711쪽 — Rocky Linux 에는 가장 안정적이고 유명한 <b>아파치(Apache)</b> 웹 서버 · 웹 프로그래밍 언어 <b>PHP</b> · <b>MariaDB</b> 데이터베이스가 있음 → 이 3가지 = <b>APM</b>(Apache, PHP, MariaDB) · 리눅스 환경에서는 <b>LAPM</b>(Linux, Apache, PHP, MariaDB) · 원래는 따로 설치해야 하지만 Rocky 는 <b>dnf 로 한 번에</b> (아파치의 꾸러미 이름 = <code>httpd</code>)</td></tr>
-<tr><td>📖 교재 차례</td><td>12.1 APM 설치와 웹사이트 구축 (실습 1 = dnf 로 APM · 실습 2 = 워드프레스 · VITAMIN QUIZ 12-2 는 과제 X) → 12.2 웹 서버의 응용 서비스: <b>클라우드 저장소</b> 구축 (실습 3 = ownCloud) → 12.3 <b>웹 서버 설정 파일</b> (6절)</td></tr>
-<tr><td>과제 1</td><td>📖 <b>VITAMIN QUIZ 12-1</b> “Server(B) 가상머신에서 dnf 명령을 실행해 APM을 설치하자. 결과는 다음 비타민 퀴즈에서 사용된다.”</td></tr>
-<tr><td>과제 2</td><td>📖 <b>VITAMIN QUIZ 12-3</b> “Server(B) 가상머신에 클라우드 저장소를 설치하자.” → ownCloud 10.15.3</td></tr>
-<tr><td>교수님</td><td>📖 “비타민 1에서 3 할 때 <b>꼭 초기화</b>” → Server(B) 스냅샷 <b>‘설정 완료’</b> 로 되돌리고 메모리 2GB</td></tr>
-<tr><td>제출</td><td>워드 <code>20232629_윤희근.docx</code> — 12-1 → 12-3 (새 쪽) · 🖼️ 캡처 21장 (학교 PC 16:26 제출)</td></tr>
-</tbody></table>
-<p>---</p>
-</section>
-<section class="card" id="s3">
-<h2>1. 수업 필기 — ✍️ 원문 그대로</h2>
-<ul><li>✍️ “리눅스 시험은 필기시험으로 시행함”</li><li>📄 <code>ch12실습.txt</code> (수업 때 받은 명령 모음) — 원본 그대로:</li></ul>
-<pre><code class="language-text">dnf -y install dnf-utils https://rpms.remirepo.net/enterprise/10/remi/x86_64/remi-release-10.0-3.el10.remi.noarch.rpm
-
-dnf -y module reset php
-dnf -y module enable php:remi-7.4
-
-dnf -y install httpd mariadb-server php php-mysqlnd php-gd php-mbstring php-pecl-zip php-xml php-json php-intl
-
-systemctl restart mariadb
-systemctl enable mariadb
-systemctl status mariadb
-systemctl restart httpd
-systemctl enable httpd
-systemctl status httpd
-===================================
-mysql
-
-create database webDB;
-create user root
-@localhost identified by '1234';
-grant all on webDB.* to webuser@localhost;
-exit
-
-systemctl restart httpd
-systemctl enable httpd
-
-firewall-config(http, https)
-
-cd /var/www/html
-ls -l
-
-wget https://download.owncloud.com/server/stable/owncloud-10.15.3.zipls -l
-unzip -q owncloud-10.15.3.zip
-ls -l
-mkdir owncloud/data
-ls -l
-chown -R apache:apache owncloud
-chmod -R 755 owncloud
-systemctl restart httpd
-
-크롬:  http://192.168.111.100/owncloud/</code></pre>
-<ul><li>⚠️ 📄 원본 오타 3곳 — ① <code>create user root</code> / <code>@localhost …</code> 는 줄이 잘못 나뉨 → 실제로 친 명령 = <b><code>create user webuser@localhost identified by '비밀번호';</code></b> (다음 줄 grant 가 webuser 라서 · 수업 로그) ② <code>wget …owncloud-10.15.3.zipls -l</code> = wget 줄과 <code>ls -l</code> 이 붙음 → 따로 치기 ③ <code>firewall-config(http, https)</code> 는 명령이 아니라 “firewall-config 창에서 http · https 체크” 라는 메모 → 그대로 치면 <code>bash: 예기치 않은 토큰 \</code>http,' 근처에서 문법 오류` (수업 로그)</li></ul>
-</section>
-<section class="card" id="s4">
+<div class="wk-hot"><div class="wk-hot-h">🔥 기말고사 — 교수님이 찍어 준 문제</div>
+<section class="card wk-hot-sec" id="s2">
 <h2>2. 🔥 APM 설치 (VITAMIN QUIZ 12-1)</h2>
 <h3>2-1. 처음 — 기본 저장소로 설치 (수업 로그)</h3>
 <div class="tclick" data-prompt="root@localhost:~#"><script type="text/plain" class="tc-src">
@@ -221,7 +162,7 @@ echo '&lt;?php phpinfo(); ?&gt;' &gt; /var/www/html/phpinfo.php    # PHP 정보 
 ip addr                                         # ens160 의 inet = 서버 주소 (Server 192.168.111.100 · Server(B) .200)</code></pre>
 <ul><li>수업(Server · GNOME) = 그래픽 <b><code>firewall-config</code></b> 창 → 설정 <b>런타임 → 영구적</b> · 영역 public · 서비스 탭에서 <b>http · https 체크</b> → 옵션 → Firewalld 다시 불러오기 · 창은 <b>파일 → 끝내기</b>로 닫기 (학교 PC 기록)</li><li>수업은 <code>gedit index.html</code> 로 첫 화면을 만들고(Rocky 10 은 <code>alias gedit="gnome-text-editor"</code>) Windows 크롬 <b><code>http://192.168.111.100</code></b> · <b><code>/phpinfo.php</code></b> 로 확인 · 📖 phpinfo.php = 교재 714쪽</li><li>🤖 웹 문서 폴더 = <b>/var/www/html</b> — 주소창 <code>http://IP/파일이름</code> 이 이 폴더의 파일</li></ul>
 </section>
-<section class="card" id="s5">
+<section class="card wk-hot-sec" id="s3">
 <h2>3. 🔥 MariaDB — ownCloud 가 쓸 DB · 사용자</h2>
 <pre><code class="language-text">MariaDB [(none)]&gt; create database webDB;
 Query OK, 1 row affected (0.001 sec)
@@ -236,7 +177,7 @@ MariaDB [(none)]&gt; exit
 Bye</code></pre>
 <ul><li><code>mysql</code> = MariaDB 접속 (root · 서버 안) · <b>webDB</b> = ownCloud 가 표를 만들 DB · <b>webuser@localhost</b> = 서버 안(localhost)에서만 접속하는 사용자 · <code>webDB.*</code> = webDB 의 모든 표 (12주차 <code>*.*</code> = 모든 DB)</li></ul>
 </section>
-<section class="card" id="s6">
+<section class="card wk-hot-sec" id="s4">
 <h2>4. 🔥 ownCloud 설치 (VITAMIN QUIZ 12-3)</h2>
 <p><code>cd /var/www/html</code> 로 웹 문서 폴더에 들어간 뒤:</p>
 <div class="tclick" data-prompt="root@localhost:/var/www/html#"><script type="text/plain" class="tc-src">
@@ -280,6 +221,67 @@ drwxr-xr-x 2 apache apache   75 11월 26일 15:33  Photos
 ownCloud 업로드 테스트
 2026-11-26 운영체제실습 13주차</code></pre>
 <ul><li>🔥 웹에서 올린 파일의 <b>실제 위치 = <code>/var/www/html/owncloud/data/사용자이름/files/</code></b> · 주인은 apache</li><li>과제 12-3 더 — Windows <b>ownCloud 클라이언트</b> → 서버 주소 <code>http://192.168.111.200/owncloud</code> → thisuser → <code>C:\Users\USER\ownCloud</code> 폴더와 동기화 → Windows 에서 넣은 <code>windows_test.txt</code> 가 서버 <code>files</code> 에 생김</li></ul>
+</section>
+</div>
+<section class="card" id="s5">
+<h2>0. 배경</h2>
+<table class="ref">
+<tbody>
+<tr><th>항목</th><th>내용</th></tr>
+<tr><td>환경</td><td>Windows PC 의 VMware · Rocky Linux 10 · <b>Server</b> 192.168.111.100 (수업) · <b>Server(B)</b> 192.168.111.200 (과제 · 글자 화면)</td></tr>
+<tr><td>APM</td><td>📖 711쪽 — Rocky Linux 에는 가장 안정적이고 유명한 <b>아파치(Apache)</b> 웹 서버 · 웹 프로그래밍 언어 <b>PHP</b> · <b>MariaDB</b> 데이터베이스가 있음 → 이 3가지 = <b>APM</b>(Apache, PHP, MariaDB) · 리눅스 환경에서는 <b>LAPM</b>(Linux, Apache, PHP, MariaDB) · 원래는 따로 설치해야 하지만 Rocky 는 <b>dnf 로 한 번에</b> (아파치의 꾸러미 이름 = <code>httpd</code>)</td></tr>
+<tr><td>📖 교재 차례</td><td>12.1 APM 설치와 웹사이트 구축 (실습 1 = dnf 로 APM · 실습 2 = 워드프레스 · VITAMIN QUIZ 12-2 는 과제 X) → 12.2 웹 서버의 응용 서비스: <b>클라우드 저장소</b> 구축 (실습 3 = ownCloud) → 12.3 <b>웹 서버 설정 파일</b> (6절)</td></tr>
+<tr><td>과제 1</td><td>📖 <b>VITAMIN QUIZ 12-1</b> “Server(B) 가상머신에서 dnf 명령을 실행해 APM을 설치하자. 결과는 다음 비타민 퀴즈에서 사용된다.”</td></tr>
+<tr><td>과제 2</td><td>📖 <b>VITAMIN QUIZ 12-3</b> “Server(B) 가상머신에 클라우드 저장소를 설치하자.” → ownCloud 10.15.3</td></tr>
+<tr><td>교수님</td><td>📖 “비타민 1에서 3 할 때 <b>꼭 초기화</b>” → Server(B) 스냅샷 <b>‘설정 완료’</b> 로 되돌리고 메모리 2GB</td></tr>
+<tr><td>제출</td><td>워드 <code>20232629_윤희근.docx</code> — 12-1 → 12-3 (새 쪽) · 🖼️ 캡처 21장 (학교 PC 16:26 제출)</td></tr>
+</tbody></table>
+<p>---</p>
+</section>
+<section class="card" id="s6">
+<h2>1. 수업 필기 — ✍️ 원문 그대로</h2>
+<ul><li>✍️ “리눅스 시험은 필기시험으로 시행함”</li><li>📄 <code>ch12실습.txt</code> (수업 때 받은 명령 모음) — 원본 그대로:</li></ul>
+<pre><code class="language-text">dnf -y install dnf-utils https://rpms.remirepo.net/enterprise/10/remi/x86_64/remi-release-10.0-3.el10.remi.noarch.rpm
+
+dnf -y module reset php
+dnf -y module enable php:remi-7.4
+
+dnf -y install httpd mariadb-server php php-mysqlnd php-gd php-mbstring php-pecl-zip php-xml php-json php-intl
+
+systemctl restart mariadb
+systemctl enable mariadb
+systemctl status mariadb
+systemctl restart httpd
+systemctl enable httpd
+systemctl status httpd
+===================================
+mysql
+
+create database webDB;
+create user root
+@localhost identified by '1234';
+grant all on webDB.* to webuser@localhost;
+exit
+
+systemctl restart httpd
+systemctl enable httpd
+
+firewall-config(http, https)
+
+cd /var/www/html
+ls -l
+
+wget https://download.owncloud.com/server/stable/owncloud-10.15.3.zipls -l
+unzip -q owncloud-10.15.3.zip
+ls -l
+mkdir owncloud/data
+ls -l
+chown -R apache:apache owncloud
+chmod -R 755 owncloud
+systemctl restart httpd
+
+크롬:  http://192.168.111.100/owncloud/</code></pre>
+<ul><li>⚠️ 📄 원본 오타 3곳 — ① <code>create user root</code> / <code>@localhost …</code> 는 줄이 잘못 나뉨 → 실제로 친 명령 = <b><code>create user webuser@localhost identified by '비밀번호';</code></b> (다음 줄 grant 가 webuser 라서 · 수업 로그) ② <code>wget …owncloud-10.15.3.zipls -l</code> = wget 줄과 <code>ls -l</code> 이 붙음 → 따로 치기 ③ <code>firewall-config(http, https)</code> 는 명령이 아니라 “firewall-config 창에서 http · https 체크” 라는 메모 → 그대로 치면 <code>bash: 예기치 않은 토큰 \</code>http,' 근처에서 문법 오류` (수업 로그)</li></ul>
 </section>
 <section class="card" id="s7">
 <h2>5. 트러블슈팅 (수업 로그 · 학교 PC 기록)</h2>

@@ -134,6 +134,74 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 <div class="tip">📌 DDL = 테이블 <b>구조(틀)</b> 를 만들고 · 바꾸고 · 없앰 / DML = 테이블 안의 <b>데이터(행)</b> 를 조회 · 입력 · 수정 · 삭제 / DCL = 사용자 <b>권한</b>을 주고 · 뺏음</div>
 </section>
 <section class="card wk-hot-sec" id="s2">
+<h2>3. 🔥 [실습 7-2] ALTER — 필드 추가 · 수정 · 삭제 (6쪽)</h2>
+<div class="tip"><b>ALTER</b> = 테이블의 <b>구조를 변경</b> (필드 추가 / 수정 / 삭제) — 강의자료 6쪽 · 문제: 1) budget 필드를 추가하라(int) 2) projname 필드의 데이터형식을 수정하라(varchar) 3) budget 필드를 삭제하라</div>
+<h3>① 🔥 필드 추가 — ADD (✍️ “추가하는 게 시험문제임”)</h3>
+<pre><code class="language-sql">-- [실습 7-2] project 테이블 만들기 (수업 코드)
+CREATE TABLE project (                          -- project 테이블 만들기 시작
+     projno           int	      NOT NULL ,     -- 프로젝트 번호 — 정수 · 필수
+     projname       char(20) ,                  -- 프로젝트 이름 — 고정 20자 문자
+     period           int                       -- 기간 — 정수
+);                                              -- CREATE TABLE 끝 (기본키 없음)
+INSERT INTO project VALUES(111,'작전중',2);      -- 111 · 작전중 · 2
+INSERT INTO project VALUES(222,'특공대',3);      -- 222 · 특공대 · 3
+INSERT INTO project VALUES(444,'다모여',1);      -- 444 · 다모여 · 1
+INSERT INTO project VALUES(333,'유레카',2);      -- 333 · 유레카 · 2
+
+-- 1) budget 필드를 추가하라 : 데이터형식 int   ← ✍️ "추가하는 게 시험문제임"
+ALTER TABLE project                             -- project 테이블의 구조를 바꾼다
+ADD budget int;                                 -- budget(int) 열을 맨 끝에 추가 → 기존 4행의 budget 은 값이 없어서 NULL
+DESC project;                                   -- 구조 확인 (MySQL) → projno · projname · period · budget 4개 필드
+SELECT * FROM project;                          -- 4행 × 4열 — budget 칸은 전부 NULL</code></pre>
+<p><code>SELECT * FROM project;</code> 의 결과 — budget 은 값을 넣은 적이 없어서 <b>NULL</b></p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>projno</th><th>projname</th><th>period</th><th>budget</th></tr>
+<tr><td>111</td><td>작전중</td><td>2</td><td class="sq-null">NULL</td></tr>
+<tr><td>222</td><td>특공대</td><td>3</td><td class="sq-null">NULL</td></tr>
+<tr><td>444</td><td>다모여</td><td>1</td><td class="sq-null">NULL</td></tr>
+<tr><td>333</td><td>유레카</td><td>2</td><td class="sq-null">NULL</td></tr>
+</table></div></div></div>
+<h3>② 필드 수정 — MODIFY (MySQL · Oracle)</h3>
+<pre><code class="language-sql">-- 2) projname 필드의 데이터형식을 수정하라 : varchar
+ALTER TABLE project                             -- project 테이블의 구조를 바꾼다
+MODIFY projname varchar(20);                    -- projname 의 자료형 char(20) → varchar(20) (데이터는 그대로)
+DESC project;                                   -- projname 의 Type 이 varchar(20) 으로 바뀐 것 확인</code></pre>
+<div class="tip"><span class="wk-tag note">✍️ 필기</span> — “이건 <b>MySQL · Oracle</b> 에서 돌아가고 <b>MS-SQL 은 다른 문법</b>이다” (🤖 MS-SQL 은 <code>ALTER TABLE project ALTER COLUMN projname varchar(20);</code>) · 사이트 채점기(SQLite)는 MODIFY 를 지원하지 않아서 결과 표 없이 문법만 실었어요.</div>
+<h3>③ 필드 삭제 — DROP COLUMN</h3>
+<pre><code class="language-sql">-- 3) budget 필드를 삭제하라 (위에 이어서)
+CREATE TABLE project (                          -- 같은 project 테이블
+     projno           int	      NOT NULL ,     -- 프로젝트 번호
+     projname       char(20) ,                  -- 프로젝트 이름
+     period           int                       -- 기간
+);                                              -- CREATE TABLE 끝
+INSERT INTO project VALUES(111,'작전중',2);      -- 데이터 4행
+INSERT INTO project VALUES(222,'특공대',3);      -- 〃
+INSERT INTO project VALUES(444,'다모여',1);      -- 〃
+INSERT INTO project VALUES(333,'유레카',2);      -- 〃
+ALTER TABLE project ADD budget int;             -- 1) budget 추가 → 열 4개
+ALTER TABLE project                             -- 구조를 다시 바꾼다
+DROP COLUMN budget;                             -- budget 열을 통째로 삭제 → 그 열의 값도 같이 사라짐
+SELECT * FROM project;                          -- 처음처럼 projno · projname · period 3열</code></pre>
+<p><code>SELECT * FROM project;</code> 의 결과 — budget 열이 없어짐</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>projno</th><th>projname</th><th>period</th></tr>
+<tr><td>111</td><td>작전중</td><td>2</td></tr>
+<tr><td>222</td><td>특공대</td><td>3</td></tr>
+<tr><td>444</td><td>다모여</td><td>1</td></tr>
+<tr><td>333</td><td>유레카</td><td>2</td></tr>
+</table></div></div></div>
+<table class="ref">
+<tbody>
+<tr><th>할 일</th><th>문법</th><th>예</th></tr>
+<tr><td>필드 <b>추가</b></td><td><code>ALTER TABLE 테이블 ADD 필드 자료형;</code></td><td><code>ALTER TABLE project ADD budget int;</code></td></tr>
+<tr><td>필드 <b>수정</b></td><td><code>ALTER TABLE 테이블 MODIFY 필드 자료형;</code></td><td><code>ALTER TABLE project MODIFY projname varchar(20);</code></td></tr>
+<tr><td>필드 <b>삭제</b></td><td><code>ALTER TABLE 테이블 DROP COLUMN 필드;</code></td><td><code>ALTER TABLE project DROP COLUMN budget;</code></td></tr>
+</tbody></table>
+<div class="tip">⚠️ <b>정정 (내 필기)</b> — 첫 필기의 <code>ADD budget char(20)</code> → 문제는 <b>int</b> · <code>MODIFY budget int</code> / 실습 코드의 <code>MODIFY budget varchar(20)</code> → 문제 2번은 <b>projname</b> 을 varchar 로 · 첫 필기의 <code>DROP COLUMN budget;</code> 앞에 <b><code>ALTER TABLE project</code></b> 가 빠졌어요 (ALTER 는 세 가지 모두 <code>ALTER TABLE 테이블명</code> 으로 시작). ALTER(DDL)는 <b>구조</b>를, UPDATE(DML)는 <b>값</b>을 바꿔요.</div>
+</section>
+<section class="card wk-hot-sec" id="s3">
 <h2>4. 🔥 [Quiz 7-3] 테이블 2개 — dept · dmember (8 · 9쪽 = 시험에 나오는 페이지)</h2>
 <h3>8쪽 — 기본키 · 외래키 주의사항 · 테이블명세서</h3>
 <table class="ref">
@@ -222,7 +290,7 @@ COMMIT;                                         -- 확정 (MySQL)</code></pre>
 </tbody></table>
 </section>
 </div>
-<section class="card" id="s3">
+<section class="card" id="s4">
 <h2>2. 데이터베이스 사용자 ✍️</h2>
 <table class="ref">
 <tbody>
@@ -231,74 +299,6 @@ COMMIT;                                         -- 확정 (MySQL)</code></pre>
 <tr><td>2. <b>응용 프로그래머</b></td><td>데이터베이스를 쓰는 프로그램(앱)을 만드는 사람</td></tr>
 <tr><td>3. <b>일반 사용자 (최종 사용자)</b></td><td>만들어진 프로그램으로 데이터를 조회 · 입력하는 사람</td></tr>
 </tbody></table>
-</section>
-<section class="card" id="s4">
-<h2>3. 🔥 [실습 7-2] ALTER — 필드 추가 · 수정 · 삭제 (6쪽)</h2>
-<div class="tip"><b>ALTER</b> = 테이블의 <b>구조를 변경</b> (필드 추가 / 수정 / 삭제) — 강의자료 6쪽 · 문제: 1) budget 필드를 추가하라(int) 2) projname 필드의 데이터형식을 수정하라(varchar) 3) budget 필드를 삭제하라</div>
-<h3>① 🔥 필드 추가 — ADD (✍️ “추가하는 게 시험문제임”)</h3>
-<pre><code class="language-sql">-- [실습 7-2] project 테이블 만들기 (수업 코드)
-CREATE TABLE project (                          -- project 테이블 만들기 시작
-     projno           int	      NOT NULL ,     -- 프로젝트 번호 — 정수 · 필수
-     projname       char(20) ,                  -- 프로젝트 이름 — 고정 20자 문자
-     period           int                       -- 기간 — 정수
-);                                              -- CREATE TABLE 끝 (기본키 없음)
-INSERT INTO project VALUES(111,'작전중',2);      -- 111 · 작전중 · 2
-INSERT INTO project VALUES(222,'특공대',3);      -- 222 · 특공대 · 3
-INSERT INTO project VALUES(444,'다모여',1);      -- 444 · 다모여 · 1
-INSERT INTO project VALUES(333,'유레카',2);      -- 333 · 유레카 · 2
-
--- 1) budget 필드를 추가하라 : 데이터형식 int   ← ✍️ "추가하는 게 시험문제임"
-ALTER TABLE project                             -- project 테이블의 구조를 바꾼다
-ADD budget int;                                 -- budget(int) 열을 맨 끝에 추가 → 기존 4행의 budget 은 값이 없어서 NULL
-DESC project;                                   -- 구조 확인 (MySQL) → projno · projname · period · budget 4개 필드
-SELECT * FROM project;                          -- 4행 × 4열 — budget 칸은 전부 NULL</code></pre>
-<p><code>SELECT * FROM project;</code> 의 결과 — budget 은 값을 넣은 적이 없어서 <b>NULL</b></p>
-<div class="sq-row"><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
-<tr><th>projno</th><th>projname</th><th>period</th><th>budget</th></tr>
-<tr><td>111</td><td>작전중</td><td>2</td><td class="sq-null">NULL</td></tr>
-<tr><td>222</td><td>특공대</td><td>3</td><td class="sq-null">NULL</td></tr>
-<tr><td>444</td><td>다모여</td><td>1</td><td class="sq-null">NULL</td></tr>
-<tr><td>333</td><td>유레카</td><td>2</td><td class="sq-null">NULL</td></tr>
-</table></div></div></div>
-<h3>② 필드 수정 — MODIFY (MySQL · Oracle)</h3>
-<pre><code class="language-sql">-- 2) projname 필드의 데이터형식을 수정하라 : varchar
-ALTER TABLE project                             -- project 테이블의 구조를 바꾼다
-MODIFY projname varchar(20);                    -- projname 의 자료형 char(20) → varchar(20) (데이터는 그대로)
-DESC project;                                   -- projname 의 Type 이 varchar(20) 으로 바뀐 것 확인</code></pre>
-<div class="tip"><span class="wk-tag note">✍️ 필기</span> — “이건 <b>MySQL · Oracle</b> 에서 돌아가고 <b>MS-SQL 은 다른 문법</b>이다” (🤖 MS-SQL 은 <code>ALTER TABLE project ALTER COLUMN projname varchar(20);</code>) · 사이트 채점기(SQLite)는 MODIFY 를 지원하지 않아서 결과 표 없이 문법만 실었어요.</div>
-<h3>③ 필드 삭제 — DROP COLUMN</h3>
-<pre><code class="language-sql">-- 3) budget 필드를 삭제하라 (위에 이어서)
-CREATE TABLE project (                          -- 같은 project 테이블
-     projno           int	      NOT NULL ,     -- 프로젝트 번호
-     projname       char(20) ,                  -- 프로젝트 이름
-     period           int                       -- 기간
-);                                              -- CREATE TABLE 끝
-INSERT INTO project VALUES(111,'작전중',2);      -- 데이터 4행
-INSERT INTO project VALUES(222,'특공대',3);      -- 〃
-INSERT INTO project VALUES(444,'다모여',1);      -- 〃
-INSERT INTO project VALUES(333,'유레카',2);      -- 〃
-ALTER TABLE project ADD budget int;             -- 1) budget 추가 → 열 4개
-ALTER TABLE project                             -- 구조를 다시 바꾼다
-DROP COLUMN budget;                             -- budget 열을 통째로 삭제 → 그 열의 값도 같이 사라짐
-SELECT * FROM project;                          -- 처음처럼 projno · projname · period 3열</code></pre>
-<p><code>SELECT * FROM project;</code> 의 결과 — budget 열이 없어짐</p>
-<div class="sq-row"><div class="sq-t">
-<div class="sq-scroll"><table class="sq" data-theme-skip>
-<tr><th>projno</th><th>projname</th><th>period</th></tr>
-<tr><td>111</td><td>작전중</td><td>2</td></tr>
-<tr><td>222</td><td>특공대</td><td>3</td></tr>
-<tr><td>444</td><td>다모여</td><td>1</td></tr>
-<tr><td>333</td><td>유레카</td><td>2</td></tr>
-</table></div></div></div>
-<table class="ref">
-<tbody>
-<tr><th>할 일</th><th>문법</th><th>예</th></tr>
-<tr><td>필드 <b>추가</b></td><td><code>ALTER TABLE 테이블 ADD 필드 자료형;</code></td><td><code>ALTER TABLE project ADD budget int;</code></td></tr>
-<tr><td>필드 <b>수정</b></td><td><code>ALTER TABLE 테이블 MODIFY 필드 자료형;</code></td><td><code>ALTER TABLE project MODIFY projname varchar(20);</code></td></tr>
-<tr><td>필드 <b>삭제</b></td><td><code>ALTER TABLE 테이블 DROP COLUMN 필드;</code></td><td><code>ALTER TABLE project DROP COLUMN budget;</code></td></tr>
-</tbody></table>
-<div class="tip">⚠️ <b>정정 (내 필기)</b> — 첫 필기의 <code>ADD budget char(20)</code> → 문제는 <b>int</b> · <code>MODIFY budget int</code> / 실습 코드의 <code>MODIFY budget varchar(20)</code> → 문제 2번은 <b>projname</b> 을 varchar 로 · 첫 필기의 <code>DROP COLUMN budget;</code> 앞에 <b><code>ALTER TABLE project</code></b> 가 빠졌어요 (ALTER 는 세 가지 모두 <code>ALTER TABLE 테이블명</code> 으로 시작). ALTER(DDL)는 <b>구조</b>를, UPDATE(DML)는 <b>값</b>을 바꿔요.</div>
 </section>
 <section class="card" id="s5">
 <h2>5. [실습 7-1] GRANT · REVOKE — 사용자 권한 관리 (✍️ 중간고사엔 안 나옴)</h2>

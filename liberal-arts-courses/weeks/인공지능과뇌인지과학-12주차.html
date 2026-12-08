@@ -125,7 +125,39 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 <script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,1400)+"px";});});</script>
 <ul><li>㉛ 생물학적 뉴런 → 인공 뉴런 · ㉜ 🔥 뉴런 논리 연산 (C = A · A ∧ B · A ∨ B · A ∧ ¬B) · ㉝ 🔥 TLU — 가중치 합 → 계단함수 · ㉞ 퍼셉트론 → 다층 퍼셉트론 · 역전파</li></ul>
 </section>
-<section class="card" id="s2">
+<div class="wk-hot"><div class="wk-hot-h">🔥 기말고사 — 교수님이 찍어 준 문제</div>
+<section class="card wk-hot-sec" id="s2">
+<h2>3. 🔥 뉴런을 사용한 논리 연산 (6쪽 · ✍️ ★ 4개)</h2>
+<ul><li>📄 <b>인공 뉴런</b> (매컬러와 피트) — 하나 이상의 <b>이진(on/off) 입력</b>과 <b>이진 출력 하나</b> · 입력이 <b>일정 개수만큼 활성화</b>되었을 때 출력을 내보냄 · 예: <b>입력이 둘은 준비되어야</b> 뉴런이 활성화된다고 가정</li><li>✍️ <b>¬ = NOT · ∧ = AND · ∨ = OR</b> (📄 그림 속 ∧ = 논리곱 · ∨ = 논리합 · ¬ = 논리부정)</li></ul>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>📄 그림</th><th>🤖 연결 (그림의 화살표)</th><th>뜻</th><th>C 가 켜지는 때</th></tr>
+<tr><td><b>C = A</b></td><td>A → C 연결 <b>2개</b></td><td>그대로</td><td>A 가 켜지면 (A 하나로 신호 2개)</td></tr>
+<tr><td><b>C = A ∧ B</b></td><td>A → C <b>1개</b> · B → C <b>1개</b></td><td>AND (논리곱)</td><td>A · B <b>둘 다</b> 켜질 때</td></tr>
+<tr><td><b>C = A ∨ B</b></td><td>A → C <b>2개</b> · B → C <b>2개</b></td><td>OR (논리합)</td><td>A · B 중 <b>하나라도</b> 켜질 때</td></tr>
+<tr><td><b>C = A ∧ ¬B</b></td><td>A → C <b>2개</b> · B → C 는 <b>억제(−)</b> 연결</td><td>A AND NOT B</td><td>A 가 켜지고 <b>B 는 꺼져 있을 때</b></td></tr>
+</tbody></table>
+<ul><li>🤖 기준 = “신호 <b>2개</b>가 들어와야 켜짐” — 연결 개수만 세어 보면 표가 이해돼요 (그림 ㉜)</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s3">
+<h2>4. 🔥 퍼셉트론 — TLU · 계단함수 (7 · 8쪽 · ✍️ ★)</h2>
+<ul><li>📄 <b>TLU</b>(threshold logic unit · ✍️ 동그라미 ☆) 또는 LTU(linear threshold unit)라 불리는 인공 뉴런을 활용 · ✍️ LTU 에는 줄 → 🤖 이름은 <b>TLU</b> 로 기억</li><li>📄 입력 / 출력 = <b>숫자</b> · 모든 입력은 <b>가중치</b>와 연결됨</li><li>📄 TLU = 입력값과 가중치를 곱한 값들의 <b>합</b>에 <b>계단함수(step function)</b> 적용 · n = 특성 수<ul><li>📄 <code>z = xᵀw = x₁w₁ + x₂w₂ + … + xₙwₙ</code> → 출력 <code>h_w(x) = step(z)</code></li></ul></li><li>📄 8쪽 예제 — <b>3개의 특성</b>을 갖는 샘플 하나가 입력되면 가중치와 곱한 후 <b>합</b>을 계산 → 계단함수를 통과시킨 결과를 출력 · 보통은 <b>편향</b>에 대한 가중치도 함께 고려</li><li>📄 가장 많이 사용되는 계단함수 — <b>Heaviside 계단함수</b>와 <b>sign 함수</b></li></ul>
+<table class="ref">
+<tbody style="min-width:439px;">
+<tr><th>📄 계단함수</th><th>z &lt; 0</th><th>z = 0</th><th>z &gt; 0</th></tr>
+<tr><td><b>heaviside(z)</b></td><td>0</td><td><b>1</b></td><td>1</td></tr>
+<tr><td><b>sgn(z)</b></td><td>−1</td><td><b>0</b></td><td>1</td></tr>
+</tbody></table>
+<table class="ref">
+<tbody>
+<tr><th>✍️ 손 계산 (★)</th><th>x₁ = −1 · x₂ = 0 · x₃ = 1 / w₁ = 1 · w₂ = 2 · w₃ = 2</th></tr>
+<tr><td>① 곱해서 더하기</td><td>z = (−1)×1 + 0×2 + 1×2 = −1 + 0 + 2 = <b>1</b></td></tr>
+<tr><td>② 계단함수</td><td>heaviside(1) = <b>1</b> (z ≥ 0) · sgn(1) = <b>1</b> (z &gt; 0)</td></tr>
+</tbody></table>
+<ul><li>⚠️ 팩트체크 — ✍️ “∴ step = z = 1” 은 이번 값이 <b>우연히 같은 것</b> · 계단함수는 z 를 그대로 내보내지 않고 <b>0 과 비교</b>해서 heaviside 는 0 · 1, sgn 은 −1 · 0 · 1 만 내보냄 → 예) z = 5 여도 heaviside = <b>1</b> · z = −3 이면 heaviside = 0 · sgn = −1 (🤖)</li><li>🤖 헷갈리는 곳 — <b>z = 0</b> 일 때 heaviside = <b>1</b> (z ≥ 0) · sgn = <b>0</b></li></ul>
+</section>
+</div>
+<section class="card" id="s4">
 <h2>✍️ 내 필기 (PDF 펜)</h2>
 <table class="ref">
 <tbody>
@@ -142,7 +174,7 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 </tbody></table>
 <ul><li>2 · 11 · 17쪽 펜 표시는 내용이 없는 빈 표시예요</li></ul>
 </section>
-<section class="card" id="s3">
+<section class="card" id="s5">
 <h2>1. 인공 신경망 (2 ~ 4쪽)</h2>
 <ul><li>📄 <b>ANN</b>(Artificial Neural Network) = 뇌에 있는 <b>생물학적 뉴런의 네트워크에서 영감</b>을 받은 머신러닝 모델</li><li>📄 하늘을 나는 비행기 → 새로부터 영감 · 지능적인 기계 → 뇌 구조로부터 영감 — 그러나 비행기가 새처럼 날개를 펄럭일 필요는 없다 → 인공 신경망도 <b>뉴런에서 점점 멀어짐</b></li><li>📄 인공 신경망 → <b>딥러닝의 핵심</b> — 다재다능 · 강력 · 확장성이 좋음 · 수백만 개의 이미지 분류(구글 이미지) · 음성 인식(애플 Siri) · 비디오 추천(유투브) · <b>대규모</b> 머신러닝 문제에 적합</li></ul>
 <table class="ref">
@@ -156,39 +188,9 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 </tbody></table>
 <ul><li>⚠️ 팩트체크 — 슬라이드 철자 McCulloh → 정확한 이름은 <b>Warren McCulloch</b> (🤖)</li><li>🤖 9주차 연결 — 연결주의(1980년대 · 인공신경망 · 데이터로 학습) → 딥러닝(2010~ · GPU)</li></ul>
 </section>
-<section class="card" id="s4">
+<section class="card" id="s6">
 <h2>2. 생물학적 뉴런 (5쪽)</h2>
 <ul><li>📄 뉴런의 구조 — <b>수상돌기 · 축색 · 축색종말 · 시냅스 · 활동 전위 · 신호 · 신경전달 물질</b></li><li>✍️ <b>수상돌기 = “정보 받기”</b> · ✍️ <b>축색 = “다른 뉴런께 정보 전달”</b></li><li>📄 그림 — Dendrites(수상돌기) → Cell body(세포체 · Nucleus 핵) → Axon hillock → Axon(축색 · Myelin sheath 수초) → Synaptic terminals(축색종말) → <b>Synapse</b>(시냅스) → 다음 뉴런 (Presynaptic cell → Postsynaptic cell · Signal direction)</li><li>🤖 5주차 연결 — 활동 전위가 축색을 따라 → 축색종말에서 신경전달물질 → 시냅스를 건너 다음 뉴런의 수상돌기로 · 인공 뉴런은 이 흐름을 <b>입력(받기) → 계산 → 출력(전달)</b> 으로 단순화</li></ul>
-</section>
-<section class="card" id="s5">
-<h2>3. 🔥 뉴런을 사용한 논리 연산 (6쪽 · ✍️ ★ 4개)</h2>
-<ul><li>📄 <b>인공 뉴런</b> (매컬러와 피트) — 하나 이상의 <b>이진(on/off) 입력</b>과 <b>이진 출력 하나</b> · 입력이 <b>일정 개수만큼 활성화</b>되었을 때 출력을 내보냄 · 예: <b>입력이 둘은 준비되어야</b> 뉴런이 활성화된다고 가정</li><li>✍️ <b>¬ = NOT · ∧ = AND · ∨ = OR</b> (📄 그림 속 ∧ = 논리곱 · ∨ = 논리합 · ¬ = 논리부정)</li></ul>
-<table class="ref">
-<tbody style="min-width:760px;">
-<tr><th>📄 그림</th><th>🤖 연결 (그림의 화살표)</th><th>뜻</th><th>C 가 켜지는 때</th></tr>
-<tr><td><b>C = A</b></td><td>A → C 연결 <b>2개</b></td><td>그대로</td><td>A 가 켜지면 (A 하나로 신호 2개)</td></tr>
-<tr><td><b>C = A ∧ B</b></td><td>A → C <b>1개</b> · B → C <b>1개</b></td><td>AND (논리곱)</td><td>A · B <b>둘 다</b> 켜질 때</td></tr>
-<tr><td><b>C = A ∨ B</b></td><td>A → C <b>2개</b> · B → C <b>2개</b></td><td>OR (논리합)</td><td>A · B 중 <b>하나라도</b> 켜질 때</td></tr>
-<tr><td><b>C = A ∧ ¬B</b></td><td>A → C <b>2개</b> · B → C 는 <b>억제(−)</b> 연결</td><td>A AND NOT B</td><td>A 가 켜지고 <b>B 는 꺼져 있을 때</b></td></tr>
-</tbody></table>
-<ul><li>🤖 기준 = “신호 <b>2개</b>가 들어와야 켜짐” — 연결 개수만 세어 보면 표가 이해돼요 (그림 ㉜)</li></ul>
-</section>
-<section class="card" id="s6">
-<h2>4. 🔥 퍼셉트론 — TLU · 계단함수 (7 · 8쪽 · ✍️ ★)</h2>
-<ul><li>📄 <b>TLU</b>(threshold logic unit · ✍️ 동그라미 ☆) 또는 LTU(linear threshold unit)라 불리는 인공 뉴런을 활용 · ✍️ LTU 에는 줄 → 🤖 이름은 <b>TLU</b> 로 기억</li><li>📄 입력 / 출력 = <b>숫자</b> · 모든 입력은 <b>가중치</b>와 연결됨</li><li>📄 TLU = 입력값과 가중치를 곱한 값들의 <b>합</b>에 <b>계단함수(step function)</b> 적용 · n = 특성 수<ul><li>📄 <code>z = xᵀw = x₁w₁ + x₂w₂ + … + xₙwₙ</code> → 출력 <code>h_w(x) = step(z)</code></li></ul></li><li>📄 8쪽 예제 — <b>3개의 특성</b>을 갖는 샘플 하나가 입력되면 가중치와 곱한 후 <b>합</b>을 계산 → 계단함수를 통과시킨 결과를 출력 · 보통은 <b>편향</b>에 대한 가중치도 함께 고려</li><li>📄 가장 많이 사용되는 계단함수 — <b>Heaviside 계단함수</b>와 <b>sign 함수</b></li></ul>
-<table class="ref">
-<tbody style="min-width:439px;">
-<tr><th>📄 계단함수</th><th>z &lt; 0</th><th>z = 0</th><th>z &gt; 0</th></tr>
-<tr><td><b>heaviside(z)</b></td><td>0</td><td><b>1</b></td><td>1</td></tr>
-<tr><td><b>sgn(z)</b></td><td>−1</td><td><b>0</b></td><td>1</td></tr>
-</tbody></table>
-<table class="ref">
-<tbody>
-<tr><th>✍️ 손 계산 (★)</th><th>x₁ = −1 · x₂ = 0 · x₃ = 1 / w₁ = 1 · w₂ = 2 · w₃ = 2</th></tr>
-<tr><td>① 곱해서 더하기</td><td>z = (−1)×1 + 0×2 + 1×2 = −1 + 0 + 2 = <b>1</b></td></tr>
-<tr><td>② 계단함수</td><td>heaviside(1) = <b>1</b> (z ≥ 0) · sgn(1) = <b>1</b> (z &gt; 0)</td></tr>
-</tbody></table>
-<ul><li>⚠️ 팩트체크 — ✍️ “∴ step = z = 1” 은 이번 값이 <b>우연히 같은 것</b> · 계단함수는 z 를 그대로 내보내지 않고 <b>0 과 비교</b>해서 heaviside 는 0 · 1, sgn 은 −1 · 0 · 1 만 내보냄 → 예) z = 5 여도 heaviside = <b>1</b> · z = −3 이면 heaviside = 0 · sgn = −1 (🤖)</li><li>🤖 헷갈리는 곳 — <b>z = 0</b> 일 때 heaviside = <b>1</b> (z ≥ 0) · sgn = <b>0</b></li></ul>
 </section>
 <section class="card" id="s7">
 <h2>5. 퍼셉트론 정의 · 학습 (9 ~ 11쪽)</h2>
