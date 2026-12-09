@@ -115,6 +115,9 @@ def main():
     # ⑤ (숨김) 카운트다운 일→시간→분→초 이스터에그: 교양에서는 전공 첫 화면으로
     s = sub(s, 'var SWITCH_TO = "liberal-arts-courses/";', 'var SWITCH_TO = "../";')
 
+    # ⑥ 🛡️ 실제시험 중앙제어(관리자 기기에서만 보임 · 페이지는 루트 하나) — 교양에서 들어가면 '← 교양 사이트 홈' 으로 돌아오게 (2026-12-09)
+    s = sub(s, 'href="실제시험-중앙제어.html"', 'href="../실제시험-중앙제어.html?from=liberal"')
+
     # 전공 과목 · 오답노트가 화면(주석 빼고)에 남지 않았는지
     body = re.sub(r"<!--.*?-->", "", s.split("<script>")[0], flags=re.S)
     for word in ("프로그래밍언어실습.html", "운영체제실습.html", "웹프로그래밍.html", "데이터베이스관리.html", "자바프로그래밍.html", "오답노트.html"):

@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="theme.js?v=202612082029"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>🛡️ 실제시험 중앙제어</title>
+    <link rel="stylesheet" href="style.css?v=202612082029">
+    <style>
+        /* 🛡️ 실제시험 중앙제어 (2026-12-09) — 전공 5과목 · 교양 3과목 실제시험을 한 화면에서 (관리자만)
+           시험 페이지(*-실제시험.html)의 관리자 화면과 같은 서버 칸 · 같은 동작 · 같은 모양 (아래 ex-* 모양은 시험 페이지에서 그대로 가져옴) */
+        [hidden] { display:none !important; }
+        .ex-links { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+        .ex-link { display:inline-flex; align-items:center; padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--main); font-weight:800; font-size:14px; text-decoration:none; }
+        .ex-link:hover { border-color:var(--main); }
+        .ex-lock { max-width:440px; margin:26px auto; text-align:center; }
+        .ex-lock form { display:flex; gap:8px; justify-content:center; margin:14px 0 6px; }
+        .ex-lock input { flex:1 1 auto; min-width:0; max-width:240px; font-size:18px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); text-align:center; }
+        /* 코드 칸을 type=password 로 두면 브라우저가 저장 → 자동으로 채워 넣어서 뒤에 친 숫자가 이어 붙음 (시험 페이지와 같은 이유) → text 칸 + 점 가리기 */
+        #cc-pin, #cc-pass-in { -webkit-text-security:disc; text-security:disc; }
+        #cc-pin.show { -webkit-text-security:none; text-security:none; }
+        .ex-lock .ex-eye { padding:10px 12px; background:var(--card); color:var(--ink); border:1px solid var(--line); font-size:16px; }
+        .ex-lock .ex-eye.on { background:var(--main); color:#fff; border-color:var(--main); }
+        .ex-btn, .ex-lock button { font-size:15px; font-weight:800; padding:10px 18px; border:0; border-radius:12px; background:var(--main); color:#fff; cursor:pointer; }
+        .ex-btn:disabled, .ex-lock button:disabled { opacity:.55; cursor:default; }
+        .ex-btn.ghost { background:var(--line); color:var(--ink); }
+        .ex-danger { background:#d9534f !important; }
+        .ex-msg { min-height:22px; font-weight:800; margin:6px 0 0; }
+        .ex-msg.no { color:#d9534f; }
+        .ex-msg.info { color:var(--ink-2); font-weight:600; }
+        .ex-note { font-size:13px; color:var(--ink-2); margin:6px 0 0; }
+        .ex-admin-head { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; }
+        .ex-admin-head .ex-go-btns { margin-left:auto; display:flex; flex-wrap:wrap; gap:8px; }
+        .ex-phase { font-size:13px; }
+        .ex-timed { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:12px 0 4px; padding:12px; border:1px dashed var(--line); border-radius:12px; }
+        .ex-timed label { display:inline-flex; align-items:center; gap:5px; font-weight:800; font-size:14px; }
+        .ex-timed input { width:66px; font-size:16px; padding:7px 8px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); text-align:center; }
+        .ex-timed .ex-btn { padding:8px 14px; font-size:14px; }
+        .ex-qtoggle { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px; margin:8px 0 4px; }
+        .ex-qtoggle .ex-btn { background:var(--card); color:var(--ink); border:1px solid var(--line); transition:background-color .25s, color .25s, box-shadow .25s; }
+        .ex-qtoggle .ex-btn.on { background:var(--main); color:#fff; border-color:var(--main); box-shadow:0 0 0 3px rgba(45,106,79,.22); }
+        .ex-admin-qm { justify-content:flex-start; margin:12px 0 0; }
+        .ex-admin-qm .ex-btn { padding:7px 14px; font-size:14px; }
+        .ex-qm-lbl { font-weight:800; font-size:14px; }
+        .ex-hintn { display:block; font-size:11.5px; font-weight:700; color:#8a5a00; }
+        .ex-pill { display:inline-block; font-size:12px; font-weight:800; padding:1px 8px; border-radius:999px; background:var(--line); color:var(--ink-2); }
+        .ex-pill.done { background:#2d6a4f; color:#fff; }
+        .ex-pill.auto { background:#8a5a00; color:#fff; }
+        .ex-pill.wait { background:#1f5aa6; color:#fff; }
+        .ex-pill.solo { background:#8a5a00; color:#fff; }
+        .ex-call { margin-left:6px; padding:3px 10px; font-size:12px; font-weight:800; border:0; border-radius:999px; background:var(--main); color:#fff; cursor:pointer; }
+        .ex-call:disabled { opacity:.55; cursor:default; }
+        .ex-solo-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:0 0 8px; font-weight:800; }
+        .ex-board { width:100%; border-collapse:collapse; margin:12px 0 0; font-size:14px; }
+        .ex-board th, .ex-board td { border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; }
+        .ex-board th { font-size:12.5px; color:var(--ink-2); }
+        .ex-board td.num { font-variant-numeric:tabular-nums; font-weight:800; }
+        .ex-board .bad { color:#d9534f; font-weight:700; }
+        .ex-board td.c-q, .ex-board td.c-time { white-space:nowrap; }
+        .ex-meter { display:inline-block; width:90px; height:8px; border-radius:99px; background:var(--line); vertical-align:middle; margin-left:8px; overflow:hidden; }
+        .ex-meter i { display:block; height:100%; background:var(--main); }
+        .ex-rank { font-size:16px; font-weight:900; }
+        .ex-dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--main); margin-right:8px; vertical-align:1px; animation:exPulse 1.4s ease-in-out infinite; }
+        @keyframes exPulse { 0%,100% { opacity:.25; transform:scale(.8); } 50% { opacity:1; transform:scale(1.1); } }
+        @media (prefers-reduced-motion: reduce) { .ex-dot { animation:none; } }
+        /* 👥 스터디원 명단 */
+        .ex-roster { margin:14px 0 6px; padding:12px; border:1px solid var(--line); border-radius:12px; }
+        .ex-roster-head { margin:0 0 8px; font-weight:900; }
+        .ex-roster-head small { font-weight:600; color:var(--ink-2); }
+        .ex-roster-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+        .ex-chip { display:inline-flex; align-items:center; gap:2px; padding:4px 4px 4px 12px; border-radius:999px; background:var(--line); color:var(--ink); font-weight:800; font-size:14px; }
+        .ex-chip.admin { background:#1f5aa6; color:#fff; padding-right:12px; }
+        .ex-chip button { border:0; background:transparent; color:inherit; font-size:13px; cursor:pointer; padding:2px 8px; border-radius:999px; }
+        .ex-chip button:hover { background:rgba(0,0,0,.12); }
+        .ex-roster form { display:flex; gap:8px; flex-wrap:wrap; margin:0; }
+        .ex-roster input { flex:1 1 200px; max-width:320px; font-size:15px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); }
+        .ex-roster .ex-btn { padding:8px 14px; font-size:14px; }
+        /* 📱 점수판 — 폰(640px 이하)에서는 사람마다 카드 한 장 (시험 페이지와 같음) */
+        .ex-board .m-lbl { display:none; }
+        @media (max-width:640px) {
+            .ex-board th, .ex-board td { word-break:keep-all; }
+            .ex-board td b { white-space:nowrap; }
+            .ex-board.ex-cards, .ex-board.ex-cards tbody { display:block; }
+            .ex-board.ex-cards tr.ex-hrow { display:none; }
+            .ex-board.ex-cards tr { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px 12px; margin:0 0 10px; padding:13px 14px; border:1px solid var(--line); border-radius:14px; background:var(--card); }
+            .ex-board.ex-cards td { display:block; min-width:0; padding:0; border:0; text-align:left; }
+            .ex-board.ex-cards .m-lbl { display:inline; }
+            .ex-board.ex-cards .c-name { font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+            .ex-board.ex-cards .c-st, .ex-board.ex-cards .c-conn { justify-self:end; text-align:right; }
+            .ex-board.ex-cards .c-score { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; }
+            .ex-board.ex-cards .c-pt { font-size:19px; white-space:nowrap; }
+            .ex-board.ex-cards .ex-meter { flex:1 1 110px; width:auto; height:10px; margin:0; }
+            .ex-board.ex-cards .ex-hintn { display:inline; font-size:13px; white-space:nowrap; }
+            .ex-board.ex-cards .c-ago, .ex-board.ex-cards .c-conn, .ex-board.ex-cards .c-time { font-size:13px; color:var(--ink-2); white-space:nowrap; }
+            .ex-board.ex-cards .c-conn .bad { white-space:normal; }
+            .ex-board.ex-cards .c-conn.none { display:none; }
+            .ex-board.ex-cards .c-watch { grid-column:1 / -1; }
+            .ex-board.ex-cards .c-watch .ex-call { display:block; width:100%; margin:2px 0 0; padding:10px; font-size:14.5px; }
+            .ex-board.ex-cards tr.ex-wide { display:block; }
+            .ex-board.ex-cards tr.ex-wide td { line-height:1.5; }
+            .ex-board.ex-c-live .c-name { grid-row:1; grid-column:1; }
+            .ex-board.ex-c-live .c-st { grid-row:1; grid-column:2; }
+            .ex-board.ex-c-live .c-q { grid-row:2; grid-column:1 / -1; font-size:14px; }
+            .ex-board.ex-c-live .c-score { grid-row:3; }
+            .ex-board.ex-c-live .c-time { grid-row:4; grid-column:1; }
+            .ex-board.ex-c-live .c-ago { grid-row:4; grid-column:2; justify-self:end; text-align:right; }
+            .ex-board.ex-c-live .c-conn { grid-row:5; grid-column:1 / -1; justify-self:start; text-align:left; white-space:normal; }
+            .ex-board.ex-c-lobby .c-st { grid-column:1 / -1; grid-row:2; justify-self:start; text-align:left; display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+            .ex-board.ex-c-lobby .c-st .ex-call { margin:0; padding:7px 12px; font-size:13px; }
+            .ex-board.ex-c-lobby .c-conn { grid-row:1; grid-column:2; }
+            .ex-board.ex-c-rank tr { grid-template-columns:auto minmax(0,1fr) auto; }
+            .ex-board.ex-c-rank .c-rank { grid-row:1 / span 2; font-size:26px; min-width:38px; text-align:center; }
+            .ex-board.ex-c-rank .c-score { grid-column:2; grid-row:2; }
+            .ex-board.ex-c-rank .c-time { grid-column:3; grid-row:2; justify-self:end; }
+            .ex-board.ex-c-rank .c-st { grid-column:3; grid-row:1; }
+        }
+        /* 🏁 결과 창 (여러 과목이 한꺼번에 끝나도 과목마다 한 칸씩) */
+        .ex-modal { position:fixed; inset:0; z-index:10010; display:flex; align-items:center; justify-content:center; padding:16px; background:rgba(0,0,0,.5); }
+        .ex-modal-box { display:flex; flex-direction:column; width:100%; max-width:480px; max-height:85vh; overflow:hidden; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:18px; padding:20px 18px 16px; box-shadow:0 18px 50px rgba(0,0,0,.3); }
+        .ex-modal-box h2 { margin:0 0 4px; text-align:center; }
+        #ex-modal-body { overflow:auto; min-height:0; }
+        .ex-modal-box .ex-board td, .ex-modal-box .ex-board th { text-align:center; }
+        .ex-modal-box .ex-board td:nth-child(2) { text-align:left; }
+        .ex-modal-box #ex-modal-close { display:block; flex:none; width:100%; margin-top:14px; padding:11px; font-size:15px; }
+        .ex-stats { margin-top:12px; }
+        .ex-stats summary { cursor:pointer; font-weight:900; margin-bottom:6px; }
+        .ex-modal-box .ex-stat td:nth-child(2) { text-align:left; font-size:13px; }
+        .ex-stat tr.low td { color:#d9534f; font-weight:800; }
+        .ex-stat small { font-weight:700; color:var(--ink-2); margin-right:4px; }
+        .ex-copy { margin-top:10px; width:100%; }
+        .cc-res h3 { margin:6px 0 2px; text-align:center; font-size:17px; }
+        .cc-res + .cc-res { border-top:2px solid var(--line); margin-top:16px; padding-top:10px; }
+        /* 👁 스터디원 화면 보기 (시험 페이지와 같음 · 화면을 꽉 채우고 왼쪽 번호판 · 오른쪽 문제) */
+        .ex-nav { display:flex; flex-wrap:wrap; gap:6px; }
+        .ex-nav button { width:38px; height:34px; padding:0; border-radius:9px; border:1px solid var(--line); background:var(--card); color:var(--ink-2); font-weight:800; font-size:13px; cursor:pointer; }
+        .ex-nav button.wr { border-color:var(--main); color:var(--main); border-width:2px; }
+        .ex-nav button.ok { background:#2e9d5b; border-color:#2e9d5b; color:#fff; }
+        .ex-nav button.no { border:2px solid #d9534f; color:#d9534f; }
+        .ex-lv { position:fixed; inset:0; z-index:10010; display:flex; align-items:center; justify-content:center; padding:0; background:rgba(0,0,0,.55); }
+        .ex-lv-box { width:100%; height:100vh; height:100dvh; background:var(--card); color:var(--ink); overflow:hidden; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto auto minmax(0,1fr); }
+        .ex-lv-head { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; padding:14px 16px 8px; border-bottom:1px solid var(--line); }
+        .ex-lv-head b { font-size:17px; }
+        .ex-lv-head .ex-lv-meta { font-size:13px; font-weight:700; color:var(--ink-2); }
+        .ex-lv-head label { margin-left:auto; display:inline-flex; gap:4px; align-items:center; font-size:13px; font-weight:700; }
+        .ex-lv-head .ex-btn { padding:6px 12px; font-size:13px; }
+        .ex-lv-status { grid-column:1 / -1; padding:8px 16px; font-weight:800; font-size:14px; }
+        .ex-lv-status.away { color:#fff; background:#d9534f; }
+        .ex-lv-nav { grid-column:1; grid-row:3; min-height:0; overflow:auto; display:grid; grid-template-columns:repeat(auto-fill, minmax(48px, 1fr)); gap:6px; align-content:start; padding:12px 14px; border-right:1px solid var(--line); }
+        .ex-lv-nav button { width:auto; height:40px; }
+        .ex-lv-nav button.cur { outline:3px solid #f0ad4e; outline-offset:1px; }
+        .ex-lv-body { grid-column:2; grid-row:3; min-height:0; overflow:auto; padding:12px 16px 24px; }
+        @media (max-width:640px) {
+            .ex-lv-box { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto minmax(0,38%) minmax(0,1fr); }
+            .ex-lv-nav { grid-column:1; grid-row:3; border-right:0; border-bottom:1px solid var(--line); }
+            .ex-lv-body { grid-column:1; grid-row:4; }
+        }
+        .ex-lv-q { border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin:0 0 12px; scroll-margin-top:8px; }
+        .ex-lv-q.cur { border:3px solid #f0ad4e; box-shadow:0 0 0 4px rgba(240,173,78,.2); }
+        .ex-lv-qh { margin:0 0 6px; font-weight:800; }
+        .ex-lv-qh small { color:var(--ink-2); margin:0 4px; }
+        .ex-lv-st { float:right; font-size:12px; font-weight:800; }
+        .ex-lv-q pre { max-height:240px; overflow:auto; font-size:12.5px; margin:6px 0; }
+        .ex-lv-ans .lbl { font-size:12px; font-weight:800; color:var(--ink-2); }
+        .ex-lv-ans .ex-lv-text { margin:4px 0 0; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:rgba(31,90,166,.08); color:var(--ink); font-family:Consolas, "D2Coding", Menlo, monospace; font-size:13.5px; line-height:1.6; white-space:pre-wrap; word-break:break-all; max-height:240px; overflow:auto; }
+        .ex-lv-ans .none { font-size:13px; color:var(--ink-2); }
+        .ex-tblwrap { overflow-x:auto; max-width:100%; margin:4px 0 8px; }
+        .ex-tbl { border-collapse:collapse; font-size:13.5px; background:var(--card); }
+        .ex-tbl th, .ex-tbl td { border:1px solid var(--line); padding:5px 10px; text-align:left; white-space:nowrap; color:var(--ink); }
+        .ex-tbl th { background:rgba(127,127,127,.14); }
+        .ex-null { opacity:.6; font-style:italic; font-size:12px; }
+
+        /* ---- 중앙제어 화면 ---- */
+        .cc-bar { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; padding:12px 16px; }
+        .cc-conn { font-weight:800; font-size:13.5px; }
+        .cc-conn.bad { color:#d9534f; }
+        .cc-bar .cc-right { margin-left:auto; font-size:13px; color:var(--ink-2); }
+        .cc-bar a { color:var(--main); font-weight:800; }
+        .cc-group h2 { font-size:18px; margin:22px 0 10px; }
+        .cc-tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
+        .cc-tile { text-align:left; color:var(--ink); border:1px solid var(--line); border-radius:16px; background:var(--card); padding:14px 14px 12px; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.06); transition:border-color .15s, box-shadow .15s; }
+        .cc-tile:hover { border-color:var(--main); }
+        .cc-tile:focus-visible { outline:2.5px solid var(--main); outline-offset:2px; }
+        .cc-tile.live { box-shadow:inset 5px 0 0 #2d6a4f, 0 1px 3px rgba(0,0,0,.06); }
+        .cc-tile.ended { box-shadow:inset 5px 0 0 #8a5a00, 0 1px 3px rgba(0,0,0,.06); }
+        .cc-tile.sel { border-color:var(--main); box-shadow:0 0 0 3px rgba(45,106,79,.28); }
+        .cc-tile.live.sel { box-shadow:inset 5px 0 0 #2d6a4f, 0 0 0 3px rgba(45,106,79,.28); }
+        .cc-t-head { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+        .cc-t-name { font-weight:900; font-size:16px; margin-right:auto; }
+        .cc-t-meta, .cc-t-count { font-size:13px; font-weight:700; color:var(--ink-2); margin:6px 0 0; }
+        .cc-t-meta b, .cc-t-count b { color:var(--ink); font-variant-numeric:tabular-nums; }
+        .cc-on { color:#2d6a4f; font-weight:900; }
+        .cc-dim { opacity:.75; }
+        .cc-t-people { list-style:none; margin:8px 0 0; padding:8px 0 0; border-top:1px dashed var(--line); font-size:13px; }
+        .cc-t-people li { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 9px; padding:3px 0; }
+        .cc-t-people li > b { min-width:3.2em; }
+        .cc-t-people .bad, .cc-t-count .bad { color:#d9534f; font-weight:800; }
+        .cc-t-people span { font-variant-numeric:tabular-nums; }
+        .cc-panel { margin-top:14px; scroll-margin-top:10px; }
+        .cc-tbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; margin:12px 0 0; padding:10px 12px; border-radius:12px; background:rgba(45,106,79,.09); }
+        .cc-tbar.low { background:rgba(217,83,79,.13); }
+        .cc-tbar-left { font-weight:900; font-size:15px; }
+        .cc-tbar-left b { font-size:22px; font-variant-numeric:tabular-nums; margin-left:4px; color:var(--main); }
+        .cc-tbar.low .cc-tbar-left b { color:#d9534f; }
+        .cc-tbar-btns { display:flex; flex-wrap:wrap; gap:6px; }
+        .cc-tbar-btns .ex-btn { padding:7px 12px; font-size:13.5px; }
+        #cc-host.on { background:#2d6a4f; color:#fff; }
+        .cc-actions { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; }
+        .cc-actions .ex-btn { padding:8px 14px; font-size:14px; text-decoration:none; display:inline-flex; align-items:center; }
+        .cc-pass { margin:12px 0 0; padding:12px; border:1px dashed var(--line); border-radius:12px; }
+        .cc-pass form { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 0; }
+        .cc-pass input { flex:1 1 160px; max-width:240px; font-size:16px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); }
+        .cc-pass .ex-btn { padding:8px 14px; font-size:14px; }
+    </style>
+    <style data-theme-skip>
+        .cc-live-dot { color:#2d6a4f; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+
+    <nav class="ex-links" aria-label="바로가기">
+        <a class="back-link ex-link" id="cc-back" href="index.html#home">← 전공 사이트 홈</a>
+    </nav>
+    <script>
+        // 교양 사이트에서 들어오면(?from=liberal) 돌아가는 곳도 교양 홈 (전공 사이트에는 교양으로 가는 링크를 만들지 않음)
+        (function () { if (!/(^|[?&])from=liberal(&|$)/.test(location.search)) return; var a = document.getElementById("cc-back"); a.href = "liberal-arts-courses/index.html#home"; a.textContent = "← 교양 사이트 홈"; })();
+    </script>
+
+    <header class="page-head">
+        <h1>🛡️ 실제시험 중앙제어</h1>
+        <p>전공 5과목 · 교양 3과목 실제시험을 한 화면에서 · 관리자만</p>
+    </header>
+
+    <p class="ex-note" id="cc-wait" style="text-align:center">관리자 로그인 확인 중…</p>
+
+    <section class="card ex-lock" id="cc-lock" hidden>
+        <h2>🔐 관리자만</h2>
+        <p>이 페이지는 관리자만 쓸 수 있어요.<br>관리자 코드를 입력하세요.</p>
+        <form id="cc-pin-form" autocomplete="off">
+            <input id="cc-pin" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="관리자 코드" aria-label="관리자 코드">
+            <button class="ex-eye" type="button" id="cc-eye" aria-label="입력한 코드 보기" title="입력한 코드 보기">👁</button>
+            <button type="submit">열기</button>
+        </form>
+        <p class="ex-msg" id="cc-pin-msg"></p>
+    </section>
+
+    <div id="cc-main" hidden>
+        <div class="card cc-bar">
+            <span class="cc-conn" id="cc-conn">🟢 서버 연결됨</span>
+            <span class="ex-note" style="margin:0" id="cc-hosting"></span>
+            <span class="cc-right">로그인: <span id="cc-who"></span> · <a href="#" id="cc-logout">로그아웃</a></span>
+        </div>
+        <div id="cc-groups"></div>
+        <section class="card cc-panel" id="cc-panel" hidden></section>
+        <p class="ex-note" style="text-align:center;margin-top:18px">과목 칸을 누르면 그 시험의 관리자 화면(시작 · 종료 · 시간 · 명단 · 👁 화면 보기)이 열려요 · 학교 컴퓨터라면 쓰고 나서 맨 위 <b>로그아웃</b></p>
+    </div>
+</div>
+
+<div class="ex-modal" id="ex-modal" hidden>
+    <div class="ex-modal-box" role="dialog" aria-modal="true" aria-labelledby="ex-modal-title">
+        <h2 id="ex-modal-title">🏁 시험 결과</h2>
+        <div id="ex-modal-body"></div>
+        <button class="ex-btn" type="button" id="ex-modal-close">닫기</button>
+    </div>
+</div>
+<div class="ex-lv" id="ex-lv" hidden></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, getDocFromServer, getDocsFromServer, setDoc, updateDoc, onSnapshot, collection, query, where, getDocs, writeBatch, serverTimestamp, deleteField } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// Firebase 웹 설정 = 시험 페이지에 이미 공개돼 있는 값 그대로 (비밀 아님 · 관리자 코드 · 시험 비밀번호는 이 파일에 없음 — 서버 규칙이 지킴)
+const FB = {"config": {"apiKey": "AIzaSyBs4rZVZ1T92sr4f3uL0d2QtoosKoxqfFk", "authDomain": "study-exam-96e17.firebaseapp.com", "projectId": "study-exam-96e17", "storageBucket": "study-exam-96e17.firebasestorage.app", "messagingSenderId": "377874646560", "appId": "1:377874646560:web:70e71c9e79f91bd9e75e45"}, "adminEmail": "exam-admin@study-exam-96e17.firebaseapp.com"};
+// @manifest-start — 시험 목록 (시험 페이지의 examId · 명단 묶음과 같아야 함 · 과목 페이지 카드 순서)
+const GROUPS = [
+    { key: "major", title: "🎓 전공 5과목", label: "전공 5과목 공통" },
+    { key: "liberal", title: "📚 교양 3과목", label: "교양 3과목 공통" },
+];
+const EXAMS = [
+    { id: "c-mid-2026-1", file: "프로그래밍언어실습-실제시험.html", name: "프로그래밍언어실습", emoji: "🖥️", group: "major", result: "🖥️ 프로그래밍언어실습 실제시험" },
+    { id: "os-mid-2026-1", file: "운영체제실습-실제시험.html", name: "운영체제실습", emoji: "🐧", group: "major", result: "🐧 운영체제실습 실제시험" },
+    { id: "web-mid-2026-1", file: "웹프로그래밍-실제시험.html", name: "웹프로그래밍", emoji: "🌐", group: "major", result: "🌐 웹프로그래밍 실제시험" },
+    { id: "db-mid-2026-1", file: "데이터베이스관리-실제시험.html", name: "데이터베이스관리", emoji: "🗄️", group: "major", result: "🗄️ 데이터베이스관리 실제시험" },
+    { id: "java-mid-2026-1", file: "자바프로그래밍-실제시험.html", name: "자바프로그래밍", emoji: "☕", group: "major", result: "☕ 자바 실제시험" },
+    { id: "community-mid-2026-1", file: "liberal-arts-courses/공동체와배려의실천-실제시험.html", name: "공동체와배려의실천", emoji: "🤝", group: "liberal", result: "🤝 공동체와배려의실천 실제시험" },
+    { id: "venture-mid-2026-1", file: "liberal-arts-courses/기업가정신과창업-실제시험.html", name: "기업가정신과창업", emoji: "🚀", group: "liberal", result: "🚀 기업가정신과창업 실제시험" },
+    { id: "aibrain-mid-2026-1", file: "liberal-arts-courses/인공지능과뇌인지과학-실제시험.html", name: "인공지능과뇌인지과학", emoji: "🧠", group: "liberal", result: "🧠 인공지능과뇌인지과학 실제시험" },
+];
+const NAME_SOURCE = "java-mid-2026-1";   // 처음에 스터디원 · 관리자 이름을 알아낼 시험 (페이지가 가장 작음 · 모든 과목이 같은 명단)
+// @manifest-end
+
+const $ = (id) => document.getElementById(id);
+const VER = ((document.querySelector('script[src*="theme.js"]') || { getAttribute: () => "" }).getAttribute("src") || "").split("v=")[1] || "";
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+function mmss(sec) { sec = Math.max(0, Math.floor(sec)); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return (h ? h + ":" + String(m).padStart(2, "0") : String(m).padStart(2, "0")) + ":" + String(s).padStart(2, "0"); }
+function hmsText(sec) { sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), x = sec % 60; return ((h ? h + "시간 " : "") + (m ? m + "분 " : "") + (x ? x + "초" : "")).trim() || "0초"; }
+function b64(s) { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+const tsMs = (t) => (t && t.toMillis ? t.toMillis() : 0);
+const newSeed = () => Math.floor(Math.random() * 2147483646) + 1;
+const multiNorm = (x) => [...new Set(String(x || "").toUpperCase().replace(/[^A-Z]/g, "").split(""))].sort().join("");
+const medal = (p) => p === 1 ? "🥇" : p === 2 ? "🥈" : p === 3 ? "🥉" : p + "위";
+const hintN = (r) => Object.values((r && r.hints) || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+const revN = (r) => Object.values((r && r.revealed) || {}).filter(Boolean).length;
+const hintTag = (r) => (r.hint || hintN(r) || revN(r) ? '<small class="ex-hintn">💡' + hintN(r) + (revN(r) ? " · 🔓" + revN(r) : "") + "</small>" : "");
+function rankOf(rows) {                            // 점수 높은 순 → 같으면 빨리 푼 순 · 점수가 같으면 같은 등수 (시험 페이지와 같음)
+    let prev = null, place = 0;
+    return rows.slice().sort((a, b) => b.score - a.score || (a.elapsed || 0) - (b.elapsed || 0)).map((r, i) => {
+        if (!prev || prev.score !== r.score) place = i + 1;
+        prev = r;
+        return { place, name: r.name, score: r.score, total: r.total, elapsed: r.elapsed || 0, submitted: !!r.submitted, auto: !!r.auto, hint: !!r.hint, hints: r.hints || {}, revealed: r.revealed || {} };
+    });
+}
+const tblRows = (v) => String(v || "").replace(/\r/g, "").split("\n").filter((l) => !/^[\s+\-=|:]*$/.test(l))
+    .map((l) => { if (/^\|.*\|$/.test(l)) l = l.slice(1, -1); return /[|\t]/.test(l) ? l.split(/[|\t]/).map((c) => c.trim()) : l.trim().split(/\s+/); });
+const tblHtml = (v) => { const R = tblRows(v); return R.length ? '<div class="ex-tblwrap"><table class="ex-tbl">' + R.map((r, i) => "<tr>" + r.map((c) => (i ? "<td>" : "<th>") + (i && c === "NULL" ? '<span class="ex-null">NULL</span>' : esc(c)) + (i ? "</td>" : "</th>")).join("") + "</tr>").join("") + "</table></div>" : ""; };
+// 뽑은 문제만 남기고 번호를 1번부터 다시 (시험 페이지와 같음 — 그 사람 화면과 같은 번호)
+function keepDrawn(rootEl, ids) {
+    if (!Array.isArray(ids)) return;
+    const keep = new Set(ids);
+    rootEl.querySelectorAll(".ex-q").forEach((q) => { if (!keep.has(q.id)) q.remove(); });
+    let no = 0;
+    rootEl.querySelectorAll(".ex-q").forEach((q) => { no++; const n = q.querySelector(".oq-no, .ct-no, .quiz-cat"); if (n) n.textContent = String(no); });
+    rootEl.querySelectorAll("section.ex-week").forEach((sec) => { const k = sec.querySelectorAll(".ex-q").length; if (!k) { sec.remove(); return; } const w = sec.querySelector("h2 .week"); if (w) w.textContent = k + "문제"; });
+}
+function copyText(text) {
+    const old = () => { try { const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); const ok = document.execCommand("copy"); t.remove(); return ok; } catch (e) { return false; } };
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true, () => old());
+    return Promise.resolve(old());
+}
+const QDESC = ["📝 <b>실제시험</b> — 시험처럼 풀어요 (힌트 · 정답 보기 없음 · 맞았는지만 알려 줘요)", "💡 <b>힌트 모드</b> — 문제마다 💡 힌트를 여러 단계로 · 바로 채점 · 맞히면 풀이 · 막히면 🔓 정답 보기 (공부하면서 풀기 · 정답을 본 문제는 점수에서 빠져요)"];
+const ST = { wait: "대기", exam: "시험 화면", done: "결과 보는 중", ended: "대기", left: "나감", solo: "혼자 풀기", check: "입장 중", offer: "도전 화면" };
+const KIND_LONG = { out: "출력결과", type: "코드 작성", blank: "빈칸", err: "오류 찾기", mcq: "객관식", short: "주관식", ox: "OX", essay: "서술형" };
+const KIND_SHORT = { out: "출력", type: "작성", blank: "빈칸", err: "오류", mcq: "객관식", short: "주관식", ox: "OX", essay: "서술형" };
+const HELP = {
+    ready: "<b>🚪 대기실 열기</b>를 누르면 친구들이 혼자 풀기 대신 이 시험 대기실로 들어와요 (👥 명단에 있는 친구만 · 이 화면을 닫으면 대기실도 닫혀요). <b>▶️ 시간 제한 없이 시작</b> 또는 <b>⏱ 시간 정해서 시작</b>을 누르면 모두의 화면에 문제가 한꺼번에 나와요 (시작하면 대기실도 자동으로 열려요). 나도 같이 풀려면 아래 <b>📝 시험 페이지 열기</b> → 그 창에서 🛡️ 관리자 화면 열기.",
+    live: "이름 · 보는 문제(그 문제를 몇 분째 보는지) · 점수 · 푼 시간이 실시간으로 보여요 (관리자 화면에만). <b>🏁 시험 종료</b>를 누르면 푸는 중인 사람은 지금 답으로 자동 제출되고, 결과 창(순위 · 이름 · 점수 · 문제별 정답률)이 뜬 뒤 기록이 정리돼서 바로 다시 시작할 수 있어요.",
+    ended: "시험을 끝내고 결과를 정리하는 중이에요…"
+};
+
+// ---- Firebase ----
+const app = initializeApp(FB.config), auth = getAuth(app), db = getFirestore(app);
+const examRef = (id) => doc(db, "exams", id);
+const lobbyCol = (id) => collection(db, "exams", id, "lobby");
+const attCol = (id) => collection(db, "exams", id, "attempts");
+const rosterRef = (g) => doc(db, "exams", "_roster_" + g);                       // 같이 쓰는 명단 (전공 5과목 · 교양 3과목 따로 하나씩)
+const keyRef = (id) => doc(db, "exams", id, "results", "key");                    // 시험 비밀번호 (규칙상 관리자만 읽고 씀)
+const sharedKeyRef = () => doc(db, "exams", "_shared", "results", "key");
+const rosterOf = (s) => (s && s.exists() && Array.isArray(s.data().roster) ? s.data().roster : null);
+const ADMIN_SEEN = "ex-admin-seen";               // 이 기기에서 관리자로 로그인한 적 있음 (시험 페이지와 같은 칸 · 메인 화면 🛡️ 버튼도 이걸 봄)
+const seen = (v) => { try { if (v === undefined) return localStorage.getItem(ADMIN_SEEN); if (v) localStorage.setItem(ADMIN_SEEN, v); else localStorage.removeItem(ADMIN_SEEN); } catch (e) { } };
+const isAdminUser = (u) => !!u && !u.isAnonymous && u.email === FB.adminEmail;
+function authReady() { return new Promise((res) => { const off = onAuthStateChanged(auth, (u) => { off(); res(u); }); }); }
+async function decrypt(D, pass) {                 // 시험 비밀번호로 문제 풀기 (PBKDF2 → AES-GCM · 시험 페이지와 같음)
+    const box = D.exam;
+    const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(box.s), iterations: D.iter, hash: "SHA-256" }, km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(box.i) }, key, b64(box.c));
+    return JSON.parse(new TextDecoder().decode(pt));
+}
+
+// ---- 이 화면(탭)의 관리자 기기 번호 · 대기실을 열어 둔 시험 (새로고침해도 이어서 · 탭을 닫으면 사라짐) ----
+const DEV = (() => { try { let d = sessionStorage.getItem("ex-central-dev"); if (!d) { d = "c" + Math.random().toString(36).slice(2, 10); sessionStorage.setItem("ex-central-dev", d); } return d; } catch (e) { return "c" + Math.random().toString(36).slice(2, 10); } })();
+const HOST = new Set((() => { try { return JSON.parse(sessionStorage.getItem("cc-host") || "[]"); } catch (e) { return []; } })());
+const saveHost = () => { try { sessionStorage.setItem("cc-host", JSON.stringify([...HOST])); } catch (e) { } };
+
+// ---- 서버 시계 차이 · 연결 상태 ----
+let SKEW = 0, lastOk = Date.now();
+const nowS = () => Date.now() + SKEW;
+const ok = () => { lastOk = Date.now(); };
+function connDraw() {
+    const el = $("cc-conn"); if (!el) return;
+    const bad = !document.hidden && Date.now() - lastOk > 45000;
+    el.classList.toggle("bad", bad);
+    el.textContent = bad ? "🔴 서버 연결 끊김 — 다시 연결하는 중" : "🟢 서버 연결됨";
+    const h = $("cc-hosting");
+    if (h) { const n = [...HOST].filter((id) => X[id]); h.textContent = n.length ? "🚪 대기실 열어 둔 시험: " + n.map((id) => X[id].m.name).join(" · ") : ""; }
+}
+async function measureSkew() {                    // 서버 시각을 한 번 찍어서 이 기기 시계와의 차이를 잼 (남은 시간 · 시간 제한 시작에 씀)
+    try {
+        const ref = doc(db, "exams", "_central"), t0 = Date.now();
+        await setDoc(ref, { round: 0, seenAt: serverTimestamp() }, { merge: true });   // round: 0 = 서버 규칙상 필요 (명단 칸과 같은 방식)
+        const t1 = Date.now(), s = await getDocFromServer(ref), t = s.exists() && s.data().seenAt;
+        if (t && t.toMillis) SKEW = t.toMillis() - (t0 + t1) / 2;
+        ok();
+    } catch (e) { }
+}
+
+// ---- 시험마다 상태 ----
+const X = {};
+EXAMS.forEach((m) => {
+    X[m.id] = { m, d: {}, loaded: false, exists: false, stage: -1, round: 1, phase: "ready", endsAt: 0, examStart: 0, hintNow: false, qsel: false, plannedSec: 0, pageVer: "",
+        rows: [], rowsRound: 0, unsubRows: null, rowsErr: "", lobby: [], lobbyErr: "", keepRows: null, keepRound: 0, qSince: {}, callingAt: {},
+        finishing: false, last: null, lastNote: "", D: null, Dp: null, P: null, Pp: null, passAsk: false, endedSeen: 0, resumeStage: -1, deepAt: 0, msg: "", planTimer: null };
+});
+const roster = {};                                // 묶음 → 명단 (undefined = 아직 모름 · null = 서버에 없음 → 기본 명단)
+let NAMES = null, ADMIN_NAME = "", PASS = "", KEYSTATE = "";   // KEYSTATE: "" 모름 · "saved" 서버에 있음 · "none" 아직 저장 안 함
+let sel = "";
+const groupOf = (k) => GROUPS.find((g) => g.key === k) || { key: k, title: k, label: "" };
+const age = (t) => { const ms = t && t.toMillis ? t.toMillis() : NaN; return (nowS() - ms) / 1000; };
+function ago(t) { const s = age(t); return isNaN(s) ? "-" : s < 60 ? Math.max(0, Math.round(s)) + "초 전" : Math.round(s / 60) + "분 전"; }
+function othersOnline(x) {                        // 이 화면 말고 접속해 있는 관리자 (시험 페이지 관리자 화면 · 다른 기기의 중앙제어)
+    const d = x.d || {}, now = nowS(), m = d.admins;
+    let n = 0;
+    if (m && typeof m === "object") for (const k in m) { if (k === DEV) continue; const e = m[k], t = tsMs(e && e.at); if (t && now - t < (Number(e.ttl) || 30) * 1000) n++; }
+    const t = tsMs(d.adminAt); if (t && now - t < 50000) n++;
+    return n;
+}
+const buildOf = (x) => { const a = (x.D && x.D.build) || "", b = x.pageVer || ""; return a > b ? a : b; };
+function conn(x, name) {                          // 접속 신호(15초마다)로 본 연결 상태 — 50초 넘게 소식이 없으면 🔴 · 옛 페이지면 ⚠️ (시험 페이지와 같음)
+    const y = x.lobby.find((z) => z.name === name);
+    if (!y) return '<span class="bad">🔴 신호 없음</span>';
+    const s = age(y.at), B = buildOf(x), old = B && y.ver && y.ver < B ? ' <span class="bad">⚠️ 옛 페이지 — 새로고침 필요</span>' : "";
+    if (y.st === "left" || isNaN(s)) return '<span class="bad">🔴 창 닫음</span>' + old;
+    return (s < 50 ? "🟢 " + ago(y.at) : '<span class="bad">🔴 ' + ago(y.at) + "부터 끊김</span>") + old;
+}
+const connDot = (x, name) => { const y = x.lobby.find((z) => z.name === name); return y && y.st !== "left" && age(y.at) < 50 ? "🟢" : '<span class="bad">🔴</span>'; };
+const defaults = () => (NAMES ? NAMES.filter((n) => n !== ADMIN_NAME) : null);
+function allowed(g) {                             // 입장 표에는 지금 명단에 있는 사람 + 관리자만 (시험 페이지와 같음)
+    const base = roster[g] || defaults();
+    if (!base) return null;
+    return ADMIN_NAME ? base.concat(ADMIN_NAME) : base;
+}
+const inRoster = (x, n) => { const a = allowed(x.m.group); return !a || a.indexOf(n) >= 0; };
+const here = (x) => x.lobby.filter((y) => y.st !== "left" && age(y.at) < 600 && inRoster(x, y.name));
+const waiting = (x) => here(x).filter((y) => (y.st === "wait" || y.st === "ended" || y.st === "check") && y.name !== ADMIN_NAME && age(y.at) < 50).map((y) => y.name);   // 대기실에서 기다리는 사람 (대기실을 닫으면 3초 뒤 혼자 풀기로 바뀜 · 결과 보는 사람은 그대로)
+const missing = (x) => x.lobby.filter((y) => y.st !== "left" && age(y.at) < 50 && inRoster(x, y.name) && !x.rows.some((r) => r.name === y.name)).map((y) => y.name);
+const sortRows = (rows) => rows.slice().sort((a, b) => String(a.startedAt).localeCompare(String(b.startedAt)));
+const qNo = (r, q) => { const i = Array.isArray(r.drawn) ? r.drawn.indexOf(q) : -1; return i >= 0 ? String(i + 1) : (String(q).match(/\d+/) || ["?"])[0]; };   // 그 사람 화면의 번호 (뽑힌 문제 순서 = 문제지 순서)
+const leftSec = (x) => (x.endsAt ? Math.max(0, (x.endsAt - nowS()) / 1000) : 0);
+const startMs = (x, r) => { const t = Date.parse(r.startedAt); return isNaN(t) ? x.examStart : (x.examStart ? Math.max(t, x.examStart) : t); };
+function pill(r) { return r.submitted ? (r.auto ? '<span class="ex-pill auto">자동 제출</span>' : '<span class="ex-pill done">제출</span>') : '<span class="ex-pill">푸는 중</span>'; }
+const since = (t) => '<span data-since="' + Math.round(t) + '">' + mmss(Math.max(0, (nowS() - t) / 1000)) + "</span>";   // 1초마다 늘어나는 시간
+function qText(x, r) {                            // 👀 지금 보는 문제 · 그 문제를 본 지 얼마나 · 🙈 다른 화면
+    if (r.submitted) return r.auto ? "⏹ 자동 제출" : "✅ 제출";
+    const v = r.view || {};
+    if (v.hidden) return '<span class="bad">🙈 다른 화면 ' + since(v.since || nowS()) + "째</span>";
+    if (!v.q) return '<span class="cc-dim">👀 시험 화면</span>';
+    const s = x.qSince[r.name];
+    return "👀 <b>" + qNo(r, v.q) + "번</b>" + (s && s.q === v.q && s.t ? " · " + since(s.t) + "째" : "");
+}
+const timeText = (x, r) => (r.submitted ? mmss(r.elapsed || 0) : startMs(x, r) ? since(startMs(x, r)) : "-");
+function trackView(x, rows) {                     // 보는 문제가 바뀐 시각을 기억 (같은 문제면 그대로 → '몇 분째')
+    rows.forEach((r) => {
+        const v = r.view || {}, q = v.q || "", t = tsMs(v.at), cur = x.qSince[r.name];
+        if (!cur || cur.q !== q) x.qSince[r.name] = { q, t: t || nowS() };
+    });
+}
+
+// ---- 시험 페이지 데이터(암호화된 문제 · 버전) · 시험 비밀번호로 푼 문제 — 필요할 때만 불러옴 ----
+function loadD(x) {
+    if (x.D) return Promise.resolve(x.D);
+    if (!x.Dp) x.Dp = fetch(x.m.file + "?v=" + Date.now(), { cache: "no-store" })
+        .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+        .then((t) => { const mt = t.match(/window\.EX_DATA = (\{.*?\}); window\.EX_FB = /); if (!mt) throw new Error("시험 데이터를 못 찾음"); x.D = JSON.parse(mt[1]); return x.D; })
+        .catch((e) => { x.Dp = null; throw e; });
+    return x.Dp;
+}
+async function loadP(x) {                         // 서버에 저장된 시험 비밀번호(관리자 전용 칸)로 문제를 엶 — 없으면 🔑 칸에 한 번 입력
+    if (x.P) return x.P;
+    if (x.Pp) return x.Pp;
+    x.Pp = (async () => {
+        const D = await loadD(x);
+        const tryPass = async (p) => { if (!p) return null; try { return await decrypt(D, p); } catch (e) { return null; } };
+        let P = await tryPass(PASS), saved = false;
+        if (!P) {
+            const k = await getDoc(keyRef(x.m.id)).catch(() => null), p = k && k.exists() && k.data().pass;
+            if (p) { saved = true; P = await tryPass(p); if (P) { PASS = p; setDoc(sharedKeyRef(), { pass: p, savedAt: serverTimestamp() }).catch(() => { }); } }
+        }
+        if (!P) {                                 // 다른 과목에서 저장한 비밀번호 (모든 과목이 같은 비밀번호) → 이 시험에도 저장
+            const k = await getDoc(sharedKeyRef()).catch(() => null), p = k && k.exists() && k.data().pass;
+            if (p) { saved = true; P = await tryPass(p); if (P) { PASS = p; setDoc(keyRef(x.m.id), { pass: p, savedAt: serverTimestamp() }).catch(() => { }); } }
+        }
+        if (!P) { if (!saved) KEYSTATE = "none"; x.passAsk = true; throw new Error("no-key"); }
+        KEYSTATE = "saved"; x.P = P; x.passAsk = false; takeNames(P);
+        return P;
+    })();
+    try { return await x.Pp; } finally { x.Pp = null; }
+}
+function takeNames(P) {
+    let ch = false;
+    if (!NAMES && Array.isArray(P.names)) { NAMES = P.names.slice(); ch = true; }
+    if (!ADMIN_NAME && P.adminName) { ADMIN_NAME = P.adminName; ch = true; }
+    if (ch) drawAll();
+}
+async function bootNames() {                      // 관리자 이름 · 기본 명단 (같이 쓰는 명단이 없을 때) — 시험 비밀번호가 저장돼 있으면 조용히
+    if (ADMIN_NAME) return;
+    const x = X[NAME_SOURCE] || X[EXAMS[0].id];
+    try { await loadP(x); } catch (e) { }
+    drawAll();
+}
+
+// ---- 관리자 확인 → 화면 열기 ----
+const clearPin = () => { const i = $("cc-pin"); if (i) i.value = ""; };
+window.addEventListener("pageshow", clearPin);
+$("cc-eye").addEventListener("click", () => { const on = $("cc-pin").classList.toggle("show"); $("cc-eye").classList.toggle("on", on); $("cc-pin").focus(); });
+function showLock(note) {
+    $("cc-wait").hidden = true; $("cc-lock").hidden = false;
+    const m = $("cc-pin-msg");
+    if (note) { m.className = "ex-msg no"; m.innerHTML = note; }
+    clearPin(); setTimeout(clearPin, 300); $("cc-pin").focus();
+}
+$("cc-pin-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pin = $("cc-pin").value.trim(), msg = $("cc-pin-msg"), btn = e.target.querySelector("button[type=submit]");
+    if (!pin) return;
+    btn.disabled = true; msg.className = "ex-msg info"; msg.textContent = "확인 중…";
+    try {
+        if (pin.length < 6) { const er = new Error("short"); er.code = "auth/invalid-credential"; throw er; }
+        const u = (await signInWithEmailAndPassword(auth, FB.adminEmail, pin)).user;
+        seen(new Date().toLocaleString("ko-KR"));
+        btn.disabled = false; msg.textContent = ""; clearPin();
+        start(u);
+    } catch (err) {
+        const c = err.code || "";
+        btn.disabled = false; msg.className = "ex-msg no";
+        msg.textContent = c === "auth/too-many-requests" ? "너무 여러 번 틀려서 잠시 막혔어요. 몇 분 뒤 다시 해 주세요."
+            : c === "auth/network-request-failed" ? "서버에 연결하지 못했어요 — 인터넷 연결을 확인해 주세요."
+            : /invalid-credential|wrong-password|user-not-found|invalid-login-credentials|invalid-password/.test(c) ? "관리자 코드가 아니에요. (👁 를 눌러 입력한 숫자를 확인해 보세요)"
+            : "관리자 로그인 실패 (" + (c || err.message) + ")";
+        $("cc-pin").select();
+    }
+});
+authReady().then(async (u) => {
+    if (isAdminUser(u)) {
+        try { await u.getIdToken(true); start(u); }          // 서버에 아직 유효한지 확인 (관리자 계정이 바뀌었으면 여기서 실패)
+        catch (err) { await signOut(auth).catch(() => { }); showLock("⚠️ 이 기기에 저장돼 있던 관리자 로그인이 풀렸어요 (" + esc(err.code || err.message) + ") — 관리자 코드를 다시 쳐 주세요."); }
+        return;
+    }
+    showLock(seen() ? "⚠️ 이 기기에 저장돼 있던 관리자 로그인이 없어요 — 관리자 코드를 다시 쳐 주세요." : "");
+});
+
+let STARTED = false;
+function start(u) {
+    if (STARTED) return;
+    STARTED = true;
+    $("cc-wait").hidden = true; $("cc-lock").hidden = true; $("cc-main").hidden = false;
+    $("cc-who").textContent = u.email;
+    buildGroups();
+    measureSkew();
+    listenAll();
+    [...HOST].forEach((id) => { const x = X[id]; if (!x) { HOST.delete(id); saveHost(); return; } openPatch(x).catch(() => { }); });   // 새로고침 전에 열어 둔 대기실 이어서
+    let want = new URLSearchParams(location.search).get("exam") || "";
+    if (!X[want]) { try { want = sessionStorage.getItem("cc-sel") || ""; } catch (e) { } }
+    if (X[want]) select(want, true);
+    setTimeout(bootNames, 1500);
+    setInterval(tick1, 1000);
+    setInterval(drawAll, 10000);                  // '…초 전' · 연결 상태
+    setInterval(beat, 10000);
+    setInterval(poll, 20000);
+    document.addEventListener("visibilitychange", () => { beat(); if (!document.hidden) { ok(); poll(); } connDraw(); });
+    window.addEventListener("pagehide", () => { HOST.forEach((id) => { updateDoc(examRef(id), { ["admins." + DEV]: deleteField() }).catch(() => { }); }); });   // 창을 닫으면 내 칸만 지움 (대기실 닫힘)
+    connDraw();
+}
+$("cc-logout").addEventListener("click", async (e) => {
+    e.preventDefault();
+    const open = [...HOST].map((id) => X[id]).filter((x) => x && x.phase === "ready" && waiting(x).length && !othersOnline(x));
+    if (open.length && !confirm("대기실에 친구가 있는 시험이 있어요 (" + open.map((x) => x.m.name).join(", ") + ").\n로그아웃하면 대기실이 닫혀서 '혼자 풀기' 화면으로 바뀌어요. 로그아웃할까요?")) return;
+    await Promise.all([...HOST].map((id) => updateDoc(examRef(id), { ["admins." + DEV]: deleteField() }).catch(() => { })));
+    HOST.clear(); saveHost(); seen(null);
+    try { sessionStorage.removeItem("cc-sel"); } catch (er) { }
+    await signOut(auth).catch(() => { });
+    location.reload();
+});
+
+// ---- 실시간 받기 (시험 문서 · 대기실 · 명단 · 시험 중이면 응시 기록) ----
+function listenAll() {
+    EXAMS.forEach((m) => {
+        const x = X[m.id];
+        onSnapshot(examRef(m.id), (s) => applyExam(x, s), (err) => { x.rowsErr = err.code || err.message; redraw(x); });
+        onSnapshot(lobbyCol(m.id), (qs) => {
+            ok();
+            x.lobby = qs.docs.map((d) => d.data()).sort((a, b) => String(a.name).localeCompare(String(b.name), "ko"));
+            x.lobbyErr = ""; redraw(x);
+        }, (err) => { x.lobbyErr = err.code || err.message; redraw(x); });
+    });
+    GROUPS.forEach((g) => onSnapshot(rosterRef(g.key), (s) => {
+        ok();
+        const nr = rosterOf(s);
+        if (JSON.stringify(nr) !== JSON.stringify(roster[g.key])) { roster[g.key] = nr; drawAll(); }
+    }, () => { }));
+}
+// 단계 번호(시험 번호 × 3 + 대기 0 · 시험 중 1 · 종료 2)는 늘기만 함 → 늦게 도착한 예전 상태는 버림 (시험 페이지와 같음)
+function applyExam(x, s) {
+    ok();
+    const d = (s.exists() ? s.data({ serverTimestamps: "estimate" }) : null) || {};
+    const k = (d.round || 1) * 3 + ({ ready: 0, live: 1, ended: 2 }[d.phase || "ready"] || 0);
+    if (k < x.stage) return;
+    const prevRound = x.round, prevPhase = x.phase, first = x.stage < 0;
+    x.stage = k; x.d = d; x.exists = s.exists(); x.loaded = true;
+    x.round = d.round || 1; x.phase = d.phase || "ready";
+    x.pageVer = d.pageVer || "";
+    x.endsAt = x.phase === "live" && typeof d.endsAt === "number" ? d.endsAt : 0;
+    x.hintNow = !!d.hintMode; x.qsel = x.hintNow;
+    x.plannedSec = typeof d.plannedSec === "number" && d.plannedSec > 0 ? d.plannedSec : 0;
+    if (x.phase === "ready") x.examStart = 0; else if (tsMs(d.startedAt)) x.examStart = tsMs(d.startedAt); else if (x.round !== prevRound) x.examStart = 0;
+    if (x.phase === "ended") { if (!x.endedSeen) x.endedSeen = nowS(); } else x.endedSeen = 0;
+    // 다른 창(기기)에서 시험을 끝내고 정리함 → 마지막으로 받은 기록으로 결과를 남겨 둠 (📋 지난 결과 다시 보기)
+    if (!first && x.round !== prevRound && !x.finishing && (prevPhase === "live" || prevPhase === "ended") && x.keepRows && x.keepRows.length && x.keepRound === prevRound) {
+        x.last = makeResult(x, x.keepRows, true); x.lastNote = "다른 창(기기)에서 종료한 시험 — 마지막으로 받은 기록";
+    }
+    if (x.round !== prevRound) x.qSince = {};
+    if (x.phase === "ready") { if (x.unsubRows) { x.unsubRows(); x.unsubRows = null; } x.rows = []; x.rowsRound = 0; x.keepRows = null; }
+    else if (!x.unsubRows || x.rowsRound !== x.round) subscribeRows(x);
+    redraw(x);
+}
+function subscribeRows(x) {                       // 응시 기록 = 시험 중 · 종료 정리 중에만 받음 (읽기 아끼기)
+    if (x.unsubRows) x.unsubRows();
+    const r = x.round;
+    x.rowsRound = r; x.rows = []; x.rowsErr = "";
+    x.unsubRows = onSnapshot(query(attCol(x.m.id), where("round", "==", r)), (qs) => {
+        if (x.rowsRound !== r) return;
+        ok();
+        const rows = qs.docs.map((d) => d.data());
+        trackView(x, rows);
+        x.rows = rows; x.rowsErr = "";
+        if (x.phase === "live" || !x.keepRows || rows.length >= x.keepRows.length) { x.keepRows = rows; x.keepRound = r; }   // 기록 정리(지우기) 중에 줄어든 건 결과로 안 씀
+        redraw(x);
+    }, (err) => { x.rowsErr = err.code || err.message; redraw(x); });
+}
+
+// ---- 과목 칸 (한눈에 보기) ----
+function buildGroups() {
+    $("cc-groups").innerHTML = GROUPS.map((g) => '<section class="cc-group" data-g="' + esc(g.key) + '"><h2>' + esc(g.title) + '</h2><div class="cc-tiles">'
+        + EXAMS.filter((m) => m.group === g.key).map((m) => '<div class="cc-tile" role="button" tabindex="0" data-sel="' + esc(m.id) + '" id="cc-t-' + esc(m.id) + '" aria-label="' + esc(m.name) + ' 관리"></div>').join("")
+        + "</div></section>").join("");
+    $("cc-groups").addEventListener("click", (e) => { const t = e.target.closest("[data-sel]"); if (t) select(t.dataset.sel); });
+    $("cc-groups").addEventListener("keydown", (e) => { const t = e.target.closest && e.target.closest("[data-sel]"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); select(t.dataset.sel); } });
+    EXAMS.forEach((m) => drawTile(X[m.id]));
+}
+function tileHtml(x) {
+    const m = x.m, ph = x.phase, mine = HOST.has(m.id), oth = othersOnline(x);
+    const head = '<div class="cc-t-head"><span class="cc-t-name">' + esc(m.emoji + " " + m.name) + "</span>";
+    if (!x.loaded) return head + '</div><p class="cc-t-meta">불러오는 중…</p>';
+    const pillH = x.finishing ? '<span class="ex-pill auto">⏳ 정리 중</span>' : !x.exists ? '<span class="ex-pill">아직 안 연 시험</span>'
+        : ph === "live" ? '<span class="ex-pill done">● 시험 중</span>' : ph === "ended" ? '<span class="ex-pill auto">⏹ 종료 정리 중</span>' : '<span class="ex-pill wait">⏳ 대기</span>';
+    const meta = [x.hintNow ? "💡 힌트 모드" : "📝 실제시험"];
+    if (ph === "live") meta.push(x.endsAt ? '⏳ 남은 <b data-left="' + esc(m.id) + '">' + mmss(leftSec(x)) + "</b>" : x.examStart ? "⏱ <b>" + since(x.examStart) + "</b> 지남 · 시간 제한 없음" : "⏱ 시간 제한 없음");
+    else if (ph === "ready" && x.plannedSec) meta.push("⏱ " + hmsText(x.plannedSec) + " 예정");
+    if (mine) meta.push('<span class="cc-on">🛡️ 여기서 대기실 엶</span>' + (oth ? " · 다른 창 관리자 " + oth : ""));
+    else if (oth) meta.push("🛡️ 다른 창(기기)에서 관리 중");
+    else if (ph === "ready") meta.push('<span class="cc-dim">대기실 닫힘 → 친구는 혼자 풀기</span>');
+    let count = "", people = "";
+    if (ph === "ready") {
+        const h = here(x), solo = h.filter((y) => y.st === "solo").length, offer = h.filter((y) => y.st === "offer").length, wt = h.length - solo - offer;
+        count = "🚪 대기실 <b>" + wt + "</b>명 · 📝 혼자 풀기 <b>" + solo + "</b>명" + (offer ? " · 도전 화면 <b>" + offer + "</b>명" : "");
+        people = h.map((y) => "<li><b>" + esc(y.name) + "</b><span>" + esc(ST[y.st] || "입장") + "</span><span>" + connDot(x, y.name) + "</span></li>").join("");
+    } else {
+        const rows = sortRows(x.rows), sub = rows.filter((r) => r.submitted).length, miss = ph === "live" ? missing(x) : [];
+        count = "✍️ 푸는 중 <b>" + (rows.length - sub) + "</b>명 · ✅ 제출 <b>" + sub + " / " + rows.length + "</b>명" + (miss.length ? ' · <span class="bad">⚠️ 문제 못 받음 ' + miss.length + "</span>" : "");
+        people = rows.map((r) => "<li><b>" + esc(r.name) + "</b><span>" + qText(x, r) + "</span><span>✅ " + r.score + "/" + r.total + "</span><span>⏱ " + timeText(x, r) + "</span>" + (r.submitted ? "" : "<span>" + connDot(x, r.name) + "</span>") + "</li>").join("");
+    }
+    return head + pillH + '</div><p class="cc-t-meta">' + meta.join(" · ") + '</p><p class="cc-t-count">' + count + "</p>" + (people ? '<ul class="cc-t-people">' + people + "</ul>" : "");
+}
+function drawTile(x) {
+    const el = $("cc-t-" + x.m.id); if (!el) return;
+    el.classList.toggle("sel", sel === x.m.id);
+    el.classList.toggle("live", x.phase === "live");
+    el.classList.toggle("ended", x.phase === "ended");
+    const h = tileHtml(x);
+    if (el.dataset.v !== h) { el.dataset.v = h; el.innerHTML = h; }
+}
+function redraw(x) { drawTile(x); if (sel === x.m.id) drawPanel(); if (lvX === x) lvUpdate(); connDraw(); }
+function drawAll() { EXAMS.forEach((m) => drawTile(X[m.id])); drawPanel(); if (lvX) lvUpdate(); connDraw(); }
+
+// ---- 1초마다: 남은 · 지난 시간 · 시간이 다 되면 자동 종료 · 끊긴 정리 이어서 ----
+function tick1() {
+    document.querySelectorAll("[data-left]").forEach((el) => { const x = X[el.dataset.left]; if (x) el.textContent = mmss(leftSec(x)); });
+    document.querySelectorAll("[data-since]").forEach((el) => { const t = Number(el.dataset.since); if (t) el.textContent = mmss(Math.max(0, (nowS() - t) / 1000)); });
+    if (X[sel]) tbarDraw(X[sel]);
+    EXAMS.forEach((m) => autoRun(X[m.id]));
+    if (lvX) lvStatus();
+    connDraw();
+}
+// 자동 종료 · 정리 이어서는 한 곳에서만: 여기서 대기실을 열었으면 바로(다른 관리자 창도 있으면 8초 양보) · 안 열었으면 다른 관리자가 없을 때만 20초 뒤
+function autoRun(x) {
+    if (!x.loaded || x.finishing || !x.exists) return;
+    const mine = HOST.has(x.m.id), oth = othersOnline(x);
+    if (x.phase === "live" && x.endsAt) {
+        const over = nowS() - x.endsAt;
+        if (over >= 0 && (mine ? (!oth || over >= 8000) : (!oth && over >= 20000))) finishExam(x, true);
+    } else if (x.phase === "ended" && mine && !oth && x.resumeStage !== x.stage) {
+        const t = tsMs(x.d.endedAt) || x.endedSeen;
+        if (t && nowS() - t >= 20000) { x.resumeStage = x.stage; finishExam(x, false); }   // 정리하던 창이 닫혀서 멈춤 → 이어서
+    }
+}
+// ---- 대기실 열기 = 관리자 접속 신호 (10초마다 · 창을 닫으면 지움) → 친구들: 접속해 있으면 시험 대기실, 없으면 혼자 풀기 (시험 페이지와 같은 칸) ----
+function beat() { HOST.forEach((id) => { updateDoc(examRef(id), { ["admins." + DEV]: { at: serverTimestamp(), ttl: document.hidden ? 180 : 30 } }).then(ok, () => { }); }); }
+async function ensureDoc(x) {                     // 한 번도 안 연 시험이면 문서를 만듦 (처음엔 대기)
+    if (x.exists) return;
+    const ref = examRef(x.m.id), s = await getDoc(ref);
+    if (!s.exists()) await setDoc(ref, { round: 1, phase: "ready", createdAt: serverTimestamp() });
+}
+async function openPatch(x) {                     // 시험 페이지 관리자 화면을 열 때와 같은 기록 (접속 신호 · 10분 넘은 기기 칸 정리 · 페이지 버전)
+    const ref = examRef(x.m.id);
+    let first = await getDocFromServer(ref).catch(() => null);
+    if (!first) first = await getDoc(ref);
+    if (!first.exists()) await setDoc(ref, { round: 1, phase: "ready", createdAt: serverTimestamp() });
+    const d = first.exists() ? first.data() : {};
+    const patch = { adminSeenAt: serverTimestamp(), adminAt: null, ["admins." + DEV]: { at: serverTimestamp(), ttl: document.hidden ? 180 : 30 } };
+    const old = d.admins || {};
+    Object.keys(old).forEach((k) => { const t = tsMs(old[k] && old[k].at); if (k !== DEV && (!t || nowS() - t > 600000)) patch["admins." + k] = deleteField(); });
+    const D = x.D || await Promise.race([loadD(x).catch(() => null), wait(4000).then(() => null)]);
+    if (D && D.build && D.build > (d.pageVer || "")) patch.pageVer = D.build;   // 옛 페이지를 연 친구에게 새로고침 안내 (버전은 올리기만)
+    await updateDoc(ref, patch);
+    ok();
+}
+async function host(x, on) {
+    const id = x.m.id;
+    if (on) {
+        HOST.add(id); saveHost(); redraw(x);
+        try { await openPatch(x); } catch (err) { HOST.delete(id); saveHost(); redraw(x); throw err; }
+    } else {
+        HOST.delete(id); saveHost(); redraw(x);
+        await updateDoc(examRef(id), { ["admins." + DEV]: deleteField() }).catch(() => { });
+    }
+}
+async function toggleHost(x) {
+    if (HOST.has(x.m.id)) {
+        const w = x.phase === "ready" ? waiting(x) : [];
+        if (w.length && !othersOnline(x) && !confirm(x.m.name + " 대기실을 닫을까요?\n대기실에 있는 " + w.length + "명(" + w.join(", ") + ")은 3초 뒤 '혼자 풀기' 화면으로 바뀌어요.")) return;
+        await host(x, false);
+        setMsg(x, "🚪 대기실을 닫았어요" + (othersOnline(x) ? " (다른 창 관리자가 있어서 친구들은 그대로 대기실)" : ""));
+    } else {
+        try { await host(x, true); setMsg(x, "🚪 대기실을 열었어요 — 친구들이 시험 페이지에 들어오면 대기실로 와요 (이 화면을 닫으면 대기실도 닫혀요)"); }
+        catch (err) { setMsg(x, "⚠️ 대기실을 열지 못했어요 (" + (err.code || err.message) + ") — 인터넷을 확인하고 다시 눌러 주세요."); }
+    }
+}
+// 실시간 연결이 멈춰도 놓치지 않게: 20초마다 서버에 직접 (대기실을 열었거나 시험 중인 과목만 · 화면이 가려져 있으면 쉼)
+let polling = false;
+async function poll() {
+    if (document.hidden || polling || !STARTED) return;
+    polling = true;
+    try {
+        const list = EXAMS.map((m) => X[m.id]).filter((x) => HOST.has(x.m.id) || x.phase !== "ready");
+        if (!list.length) { await getDocFromServer(doc(db, "exams", "_central")); ok(); }
+        for (const x of list) {
+            applyExam(x, await getDocFromServer(examRef(x.m.id)));
+            if (x.phase !== "ready" && Date.now() - x.deepAt > 60000) {   // 응시 기록 · 대기실은 1분마다만
+                x.deepAt = Date.now();
+                const r = x.round, qs = await getDocsFromServer(query(attCol(x.m.id), where("round", "==", r)));
+                if (x.rowsRound === r) { const rows = qs.docs.map((d) => d.data()); trackView(x, rows); x.rows = rows; }
+                try { x.lobby = (await getDocsFromServer(lobbyCol(x.m.id))).docs.map((d) => d.data()).sort((a, b) => String(a.name).localeCompare(String(b.name), "ko")); x.lobbyErr = ""; }
+                catch (e) { x.lobbyErr = e.code || e.message; }
+                redraw(x);
+            }
+        }
+    } catch (e) { } finally { polling = false; connDraw(); }
+}
+
+// ---- 과목 하나의 관리자 화면 (시험 페이지 관리자 화면과 같은 기능) ----
+function select(id, quiet) {
+    if (!X[id]) return;
+    sel = id;
+    try { sessionStorage.setItem("cc-sel", id); } catch (e) { }
+    EXAMS.forEach((m) => drawTile(X[m.id]));
+    buildPanel();
+    if (!quiet) $("cc-panel").scrollIntoView({ block: "start", behavior: "smooth" });
+}
+function setMsg(x, text) { x.msg = text || ""; if (sel === x.m.id && $("cc-msg")) $("cc-msg").textContent = x.msg; }
+function planSec() { const n = (id, max) => Math.min(Math.max(Math.floor(Number($(id).value || 0)) || 0, 0), max); return n("cc-th", 23) * 3600 + n("cc-tm", 59) * 60 + n("cc-ts", 59); }
+function setPlanInputs(v) { $("cc-th").value = Math.floor(v / 3600); $("cc-tm").value = Math.floor(v % 3600 / 60); $("cc-ts").value = v % 60; }
+function savePlan(x, sec) {                       // 정해 둔 시험 시간을 친구들 대기실에 미리 보여 줌 (시험 문서 plannedSec)
+    clearTimeout(x.planTimer);
+    x.planTimer = setTimeout(() => { ensureDoc(x).then(() => updateDoc(examRef(x.m.id), { plannedSec: sec >= 10 ? sec : null })).catch(() => { }); }, 500);
+}
+const LIMIT_KEY = "ex-limit";                     // 지난번에 쓴 시험 시간 (시험 페이지와 같은 칸)
+function buildPanel() {
+    const p = $("cc-panel"), x = X[sel];
+    if (!x) { p.hidden = true; p.innerHTML = ""; return; }
+    const m = x.m, g = groupOf(m.group);
+    const sec = document.querySelector('.cc-group[data-g="' + m.group + '"]');
+    if (sec && sec.nextElementSibling !== p) sec.after(p);   // 고른 과목 묶음 바로 아래
+    p.hidden = false;
+    p.innerHTML = '<div class="ex-admin-head"><h2 style="margin:0">' + esc(m.emoji + " " + m.name) + '</h2><span class="ex-pill ex-phase" id="cc-phase"></span>'
+        + '<span class="ex-go-btns"><button class="ex-btn ghost" type="button" id="cc-host"></button><button class="ex-btn" type="button" id="cc-go-timed" hidden>⏱ 시간 정해서 시작</button><button class="ex-btn" type="button" id="cc-go" disabled>…</button></span></div>'
+        + '<p class="ex-note" id="cc-admins"></p>'
+        + '<div class="ex-qtoggle ex-admin-qm" id="cc-qmode" role="radiogroup" aria-label="문제 방식"><span class="ex-qm-lbl">문제 방식</span><button class="ex-btn" type="button" data-qm="0" role="radio">📝 실제시험</button><button class="ex-btn" type="button" data-qm="1" role="radio">💡 힌트 모드</button><span class="ex-note" id="cc-qm-desc" style="flex-basis:100%;margin:0"></span></div>'
+        + '<div class="ex-timed" id="cc-timed" hidden>'
+        + '<label><input type="number" id="cc-th" min="0" max="23" inputmode="numeric" aria-label="시간">시간</label>'
+        + '<label><input type="number" id="cc-tm" min="0" max="59" inputmode="numeric" aria-label="분">분</label>'
+        + '<label><input type="number" id="cc-ts" min="0" max="59" inputmode="numeric" aria-label="초">초</label>'
+        + '<button class="ex-btn" type="button" id="cc-go-limit">▶️ 이 시간으로 시작</button><button class="ex-btn ghost" type="button" id="cc-timed-cancel">취소</button>'
+        + '<span class="ex-note" style="flex-basis:100%;margin:0">시간이 지나면 <b>자동으로 종료</b>돼요 · 시험 중에 위 막대에서 늘리기 · 줄이기 · 지금 종료</span></div>'
+        + '<div class="cc-tbar" id="cc-tbar" hidden><span class="cc-tbar-left">⏳ 남은 시간 <b id="cc-tbar-time">00:00</b></span><span class="cc-tbar-btns">'
+        + '<button class="ex-btn ghost" type="button" data-d="-300">−5분</button><button class="ex-btn ghost" type="button" data-d="-60">−1분</button>'
+        + '<button class="ex-btn" type="button" data-d="60">+1분</button><button class="ex-btn" type="button" data-d="300">+5분</button>'
+        + '<button class="ex-btn ex-danger" type="button" id="cc-tbar-end">⏹ 지금 종료</button></span></div>'
+        + '<p class="ex-note" id="cc-status">불러오는 중…</p><div id="cc-board"></div>'
+        + '<p class="ex-note" id="cc-help"></p><p class="ex-msg info" id="cc-msg"></p>'
+        + '<div class="ex-roster"><p class="ex-roster-head">👥 스터디원 명단' + (g.label ? " <small>· " + esc(g.label) + "</small>" : "") + ' <small>— 여기 있는 이름만 비밀번호 · 이름으로 들어올 수 있어요</small></p>'
+        + '<div class="ex-roster-chips" id="cc-roster-chips"></div>'
+        + '<form id="cc-roster-form" autocomplete="off"><input id="cc-roster-in" type="text" placeholder="이름 (여러 명은 쉼표로)" aria-label="추가할 이름" autocapitalize="off"><button class="ex-btn" type="submit">추가</button></form>'
+        + '<p class="ex-note" id="cc-roster-msg" style="margin:6px 0 0"></p></div>'
+        + '<div class="cc-pass" id="cc-pass" hidden><p class="ex-roster-head" style="margin:0">🔑 시험 비밀번호 <small>— 👁 화면 보기 · 📊 문제별 정답률에 필요해요 (처음 한 번만 · 관리자만 읽는 서버 칸에 저장)</small></p>'
+        + '<form id="cc-pass-form" autocomplete="off"><input id="cc-pass-in" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="시험 비밀번호" aria-label="시험 비밀번호"><button class="ex-btn" type="submit">확인</button></form><p class="ex-msg" id="cc-pass-msg"></p></div>'
+        + '<div class="cc-actions"><a class="ex-btn ghost" href="' + esc(m.file) + '" target="_blank" rel="noopener">📝 시험 페이지 열기 (같이 풀기)</a>'
+        + '<button class="ex-btn ghost" type="button" id="cc-last" hidden>📋 지난 결과 다시 보기</button><button class="ex-btn ghost" type="button" id="cc-resume" hidden>⏹ 종료 정리 이어서</button>'
+        + '<button class="ex-btn ghost" type="button" id="cc-close">✕ 닫기</button></div>';
+
+    $("cc-host").addEventListener("click", () => toggleHost(x));
+    $("cc-go").addEventListener("click", () => {
+        if (x.finishing) return;
+        if (x.phase === "live") {
+            const doing = x.rows.filter((r) => !r.submitted).map((r) => r.name);
+            if (!confirm(m.name + " 시험을 종료할까요?\n" + (doing.length ? "푸는 중인 " + doing.length + "명(" + doing.join(", ") + ")은 지금 점수로 자동 제출돼요." : "모두 제출했어요.") + "\n결과 창이 뜬 뒤 기록이 정리돼요 (되돌릴 수 없음).")) return;
+            finishExam(x, true);
+            return;
+        }
+        if (x.phase === "ready") startLive(x, 0);
+    });
+    $("cc-go-timed").addEventListener("click", () => {   // ⏱ 시간 정해서 시작 → 시간 · 분 · 초 (지난번에 쓴 시간을 기억)
+        const box = $("cc-timed");
+        box.hidden = !box.hidden;
+        if (box.hidden) { savePlan(x, 0); return; }
+        let v = [0, 30, 0];
+        try { const y = JSON.parse(localStorage.getItem(LIMIT_KEY) || "null"); if (Array.isArray(y) && y.length === 3) v = y; } catch (e) { }
+        $("cc-th").value = v[0]; $("cc-tm").value = v[1]; $("cc-ts").value = v[2];
+        $("cc-tm").focus();
+        savePlan(x, planSec());
+    });
+    $("cc-timed-cancel").addEventListener("click", () => { $("cc-timed").hidden = true; savePlan(x, 0); });
+    ["cc-th", "cc-tm", "cc-ts"].forEach((id) => $(id).addEventListener("input", () => savePlan(x, planSec())));
+    $("cc-go-limit").addEventListener("click", () => {
+        const num = (id, max) => { const n = Math.floor(Number($(id).value || 0)); return isNaN(n) || n < 0 ? -1 : Math.min(n, max); };
+        const h = num("cc-th", 23), mi = num("cc-tm", 59), s = num("cc-ts", 59);
+        if (h < 0 || mi < 0 || s < 0) { alert("시간 · 분 · 초는 0 이상의 숫자로 입력해 주세요."); return; }
+        const total = h * 3600 + mi * 60 + s;
+        if (total < 10) { alert("시험 시간은 10초 이상으로 정해 주세요."); return; }
+        try { localStorage.setItem(LIMIT_KEY, JSON.stringify([h, mi, s])); } catch (e) { }
+        startLive(x, total);
+    });
+    $("cc-qmode").addEventListener("click", async (e) => {   // 📝 ↔ 💡 — 고르면 바로 시험 문서 hintMode (대기실 · 푸는 중인 화면에 바로)
+        const b = e.target.closest("[data-qm]");
+        if (!b || x.finishing || x.phase === "ended") return;
+        const next = b.dataset.qm === "1";
+        if (next === x.qsel) return;
+        if (x.phase === "live" && !confirm("시험 중에 문제 방식을 " + (next ? "💡 힌트 모드로" : "📝 실제시험으로") + " 바꿀까요?\n푸는 중인 모두의 화면에 바로 반영돼요 (쓴 답 · 점수는 그대로).")) return;
+        x.qsel = next; qmDraw(x);
+        try { await ensureDoc(x); await updateDoc(examRef(m.id), { hintMode: next }); }
+        catch (err) { setMsg(x, "⚠️ 문제 방식을 저장하지 못했어요 (" + (err.code || err.message) + ")"); }
+    });
+    $("cc-tbar").querySelectorAll("[data-d]").forEach((btn) => btn.addEventListener("click", async () => {
+        if (x.phase !== "live" || !x.endsAt || x.finishing) return;
+        const d = Number(btn.dataset.d), next = x.endsAt + d * 1000, left = next - nowS();
+        if (left <= 5000) {                       // 줄였더니 남은 시간이 없어짐 → 지금 종료할지 묻기
+            if (confirm("남은 시간이 5초도 안 돼요.\n지금 " + m.name + " 시험을 종료할까요? (푸는 중인 사람은 지금 답으로 자동 제출)")) finishExam(x, true);
+            return;
+        }
+        btn.disabled = true;
+        try { await updateDoc(examRef(m.id), { endsAt: next }); x.endsAt = next; tbarDraw(x); drawTile(x); setMsg(x, "⏱ " + (d > 0 ? "+" : "−") + Math.abs(d / 60) + "분 → 남은 시간 " + mmss(left / 1000)); }
+        catch (err) { alert("시간을 바꾸지 못했어요 (" + (err.code || err.message) + ") — 인터넷을 확인하고 다시 눌러 주세요."); }
+        finally { btn.disabled = false; }
+    }));
+    $("cc-tbar-end").addEventListener("click", () => { if (x.phase === "live" && !x.finishing) $("cc-go").click(); });
+    $("cc-board").addEventListener("click", (e) => {
+        const w = e.target.closest("[data-watch]");
+        if (w) { lvOpen(x, w.dataset.watch); return; }
+        const b = e.target.closest("[data-call], [data-call-all]");
+        if (b) callSolo(x, b.dataset.callAll ? "*" : [b.dataset.call]);
+    });
+    $("cc-roster-chips").addEventListener("click", (e) => {
+        const o = e.target.closest("[data-out]");
+        if (o) {
+            const n = o.dataset.out;
+            if (!confirm(n + " 님을 스터디 명단(" + g.label + ")에서 뺄까요?\n빼면 비밀번호 · 이름으로 들어올 수 없어요 (이미 시험을 풀고 있으면 그대로 계속).")) return;
+            saveRoster(x, (roster[m.group] || defaults() || []).filter((y) => y !== n), n + " 님을 뺐어요");
+            return;
+        }
+        if (e.target.closest("#cc-roster-prev")) saveRoster(x, defaults() || [], "기본 명단으로 되돌렸어요");
+    });
+    $("cc-roster-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const msg = $("cc-roster-msg"), inp = $("cc-roster-in");
+        const names = inp.value.split(/[,，、\s]+/).map((n) => n.trim()).filter(Boolean);
+        if (!names.length) return;
+        const bad = names.filter((n) => n.length > 20);
+        if (bad.length) { msg.textContent = "⚠️ 이름은 20글자까지예요: " + bad.join(", "); return; }
+        // 기본 명단(스터디원 이름)을 모르는 채로 추가하면 그 이름만 남는 명단이 돼서 다른 친구가 다 막힘 → 먼저 알아야 함
+        if (roster[m.group] === undefined) { msg.textContent = "명단을 불러오는 중이에요 — 잠깐 뒤 다시 눌러 주세요."; return; }
+        if (!roster[m.group] && !defaults()) { msg.textContent = "⚠️ 먼저 아래 🔑 칸에 시험 비밀번호를 넣어 주세요 — 기본 명단(스터디원 이름)을 알아야 명단을 고칠 수 있어요."; x.passAsk = true; redraw(x); return; }
+        const base = roster[m.group] || defaults() || [];
+        const add = names.filter((n) => n !== ADMIN_NAME && base.indexOf(n) < 0);
+        const skipped = names.filter((n) => add.indexOf(n) < 0);
+        if (!add.length) { msg.textContent = ADMIN_NAME && names.indexOf(ADMIN_NAME) >= 0 ? "관리자는 관리자 코드로 들어와요 — 명단에 넣지 않아도 돼요." : "이미 명단에 있어요."; inp.value = ""; return; }
+        inp.value = "";
+        saveRoster(x, base.concat(add), add.join(", ") + " 추가" + (skipped.length ? " (" + skipped.join(", ") + " 은 이미 있거나 관리자)" : ""));
+    });
+    $("cc-pass-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const pass = $("cc-pass-in").value.trim(), msg = $("cc-pass-msg"), btn = e.target.querySelector("button");
+        if (!pass) return;
+        btn.disabled = true; msg.className = "ex-msg info"; msg.textContent = "확인 중…";
+        let P = null;
+        try { P = await decrypt(await loadD(x), pass); } catch (err) { P = null; }
+        btn.disabled = false;
+        if (!P) { msg.className = "ex-msg no"; msg.textContent = "시험 비밀번호가 아니에요 (또는 시험 페이지를 못 불러옴). 다시 입력해 주세요."; $("cc-pass-in").select(); return; }
+        $("cc-pass-in").value = ""; msg.textContent = ""; $("cc-roster-msg").textContent = "";
+        PASS = pass; KEYSTATE = "saved"; x.P = P; x.passAsk = false; takeNames(P);
+        try { await setDoc(keyRef(m.id), { pass, savedAt: serverTimestamp() }); await setDoc(sharedKeyRef(), { pass, savedAt: serverTimestamp() }); setMsg(x, "🔑 시험 비밀번호를 저장했어요 — 다음부터는 묻지 않아요 (👁 화면 보기 · 문제별 정답률)"); }
+        catch (err) { setMsg(x, "⚠️ 서버에 저장하지 못했어요 (" + (err.code || err.message) + ") — 이번에는 이 화면에서만 써요."); }
+        redraw(x);
+    });
+    $("cc-last").addEventListener("click", () => { if (x.last) showResult(x, x.last, x.lastNote ? esc(x.lastNote) : ""); });
+    $("cc-resume").addEventListener("click", () => {
+        if (x.phase !== "ended" || x.finishing) return;
+        if (othersOnline(x) && !confirm("다른 창(기기) 관리자가 접속해 있어요 — 그 창에서 정리하는 중일 수 있어요.\n여기서 이어서 정리할까요?")) return;
+        finishExam(x, false);
+    });
+    $("cc-close").addEventListener("click", () => {
+        sel = ""; try { sessionStorage.removeItem("cc-sel"); } catch (er) { }
+        p.hidden = true; p.innerHTML = ""; EXAMS.forEach((mm) => drawTile(X[mm.id]));
+    });
+    if (x.phase === "ready" && x.plannedSec) { setPlanInputs(x.plannedSec); $("cc-timed").hidden = false; }   // 정해 둔 시간이 있으면 펼쳐 둠
+    drawPanel();
+}
+function qmDraw(x) {
+    const box = $("cc-qmode"); if (!box) return;
+    box.querySelectorAll("[data-qm]").forEach((b) => { const on = (b.dataset.qm === "1") === x.qsel; b.classList.toggle("on", on); b.setAttribute("aria-checked", on ? "true" : "false"); });
+    $("cc-qm-desc").innerHTML = QDESC[x.qsel ? 1 : 0] + (x.phase === "live" ? "<br>⚡ <b>시험 중에 바꾸면 푸는 중인 모두의 화면에 바로 반영</b>돼요 (쓴 답 · 점수는 그대로)" : "");
+}
+function tbarDraw(x) {
+    const bar = $("cc-tbar"); if (!bar || sel !== x.m.id) return;
+    const on = x.phase === "live" && !!x.endsAt && !x.finishing;
+    bar.hidden = !on;
+    if (!on) return;
+    const left = (x.endsAt - nowS()) / 1000;
+    $("cc-tbar-time").textContent = mmss(Math.max(0, left));
+    bar.classList.toggle("low", left < 60);
+    $("cc-phase").textContent = "● 시험 중 · ⏳ " + mmss(Math.max(0, left));
+}
+function drawPanel() {
+    const x = X[sel];
+    if (!x || !$("cc-go")) return;
+    const ph = x.phase, mine = HOST.has(x.m.id), oth = othersOnline(x);
+    const go = $("cc-go");
+    go.disabled = x.finishing || ph === "ended" || !x.loaded;
+    go.classList.toggle("ex-danger", ph === "live" && !x.finishing);
+    go.textContent = x.finishing || ph === "ended" ? "⏳ 정리 중…" : ph === "ready" ? "▶️ 시간 제한 없이 시작" : "🏁 시험 종료";
+    $("cc-go-timed").hidden = x.finishing || ph !== "ready";
+    $("cc-qmode").hidden = x.finishing || ph === "ended";
+    if (ph !== "ready") $("cc-timed").hidden = true;
+    qmDraw(x);
+    const p = $("cc-phase");
+    p.textContent = !x.loaded ? "불러오는 중" : !x.exists ? "아직 안 연 시험" : ph === "ready" ? "⏳ 대기" : ph === "live" ? "● 시험 중" : "⏹ 종료";
+    p.className = "ex-pill ex-phase" + (ph === "live" ? " done" : ph === "ready" ? " wait" : "");
+    const hb = $("cc-host");
+    hb.textContent = mine ? "🚪 대기실 닫기" : "🚪 대기실 열기";
+    hb.classList.toggle("on", mine);
+    hb.title = mine ? "이 화면의 관리자 접속 신호를 끔 (대기 중인 친구는 혼자 풀기로)" : "이 화면을 관리자로 접속시킴 → 친구들이 시험 대기실로 들어옴";
+    $("cc-admins").innerHTML = (mine ? "🛡️ <b>이 화면에서 대기실을 열어 뒀어요</b> — 이 창을 닫으면 대기실도 닫혀요" : ph === "ready" ? "🚪 대기실이 닫혀 있어요 — 친구들은 <b>혼자 풀기</b>로 풀어요" : "🛡️ 이 화면은 대기실을 안 열었어요 (시작한 시험은 그대로 진행)")
+        + (oth ? " · 🛡️ 다른 창(기기) 관리자 " + oth + "명 접속 중" : "");
+    $("cc-help").innerHTML = HELP[ph] + (ph === "live" && x.endsAt ? " ⏱ <b>시간 제한 시험</b> — 시간이 지나면 자동으로 종료돼요 · 위 막대에서 늘리기 · 줄이기 · 지금 종료." : "");
+    $("cc-msg").textContent = x.msg || "";
+    tbarDraw(x);
+    boardDraw(x);
+    rosterDraw(x);
+    $("cc-pass").hidden = !!x.P || !(x.passAsk || KEYSTATE === "none");
+    $("cc-last").hidden = !x.last;
+    $("cc-resume").hidden = !(ph === "ended" && !x.finishing);
+}
+function boardDraw(x) {
+    const box = $("cc-board"), st = $("cc-status");
+    if (!box) return;
+    let h;
+    if (x.phase === "ready") {                    // 대기실: 지금 접속해 있는 사람 (10분 넘게 신호가 없거나 창을 닫은 사람은 숨김)
+        const list = here(x);
+        st.textContent = "⏳ 입장 " + list.length + "명";
+        if (x.lobbyErr) h = '<p class="ex-note">⚠️ 입장한 사람 목록을 불러오지 못했어요 (' + esc(x.lobbyErr) + ") — 시작 · 종료는 그대로 돼요.</p>";
+        else if (!list.length) h = '<p class="ex-note">아직 입장한 사람이 없어요.</p>';
+        else {
+            const solo = list.filter((y) => y.st === "solo").map((y) => y.name);
+            const callBtn = (n) => x.callingAt[n] && Date.now() - x.callingAt[n] < 20000 ? '<button class="ex-call" type="button" disabled>부르는 중…</button>' : '<button class="ex-call" type="button" data-call="' + esc(n) + '">📣 대기실로 부르기</button>';
+            h = (solo.length > 1 ? '<p class="ex-solo-row">📝 혼자 푸는 사람 ' + solo.length + '명 <button class="ex-call" type="button" data-call-all="1">📣 모두 부르기</button></p>' : "")
+                + '<table class="ex-board ex-cards ex-c-lobby"><tr class="ex-hrow"><th>이름</th><th>상태</th><th>연결</th></tr>'
+                + list.map((y) => '<tr><td class="c-name"><b>' + esc(y.name) + '</b></td><td class="c-st">' + (y.st === "solo" ? '<span class="ex-pill solo">📝 혼자 풀기</span>' + callBtn(y.name) : '<span class="ex-pill wait">' + esc(ST[y.st] || "입장") + "</span>") + '</td><td class="c-conn">' + conn(x, y.name) + "</td></tr>").join("") + "</table>"
+                + (solo.length ? '<p class="ex-note">📝 혼자 푸는 사람은 <b>📣 부르기</b>를 누르거나 <b>시험을 시작</b>하면 대기실로 와요 (부르면 대기실도 자동으로 열려요 · 그 전엔 하던 걸 계속 풀어요).</p>' : "");
+        }
+    } else {
+        st.textContent = (x.phase === "live" ? "● 실시간 · " : "⏹ 종료 · ") + x.rows.length + "명" + (x.hintNow ? " · 💡 힌트 모드" : "") + (x.rowsErr ? " · ⚠️ 점수판을 불러오지 못했어요 (" + x.rowsErr + ")" : "");
+        const miss = x.phase === "live" ? missing(x) : [];
+        const missNote = miss.length ? '<p class="ex-note bad" style="color:#d9534f;font-weight:700">⚠️ 접속해 있는데 아직 문제를 못 받은 사람: ' + esc(miss.join(", ")) + " — 5초 안에 안 바뀌면 그 기기에서 새로고침</p>" : "";
+        if (!x.rows.length) h = '<p class="ex-note">' + (x.phase === "live" ? "아직 문제를 받은 사람이 없어요." : "이번 시험 기록이 없어요.") + "</p>" + missNote;
+        else {
+            const show = x.phase === "ended" || x.rows.every((r) => r.submitted);
+            h = '<table class="ex-board ex-cards ' + (show ? "ex-c-rank" : "ex-c-live") + '">';
+            if (!show) {
+                h += '<tr class="ex-hrow"><th>이름</th><th>보는 문제</th><th>점수</th><th>상태</th><th>푼 시간</th><th>답 저장</th><th>연결</th><th>화면</th></tr>';
+                sortRows(x.rows).forEach((r) => {
+                    const pct = r.total ? Math.round(r.score / r.total * 100) : 0;
+                    h += '<tr><td class="c-name"><b>' + esc(r.name) + '</b></td><td class="c-q">' + qText(x, r) + '</td><td class="num c-score"><span class="c-pt">' + r.score + " / " + r.total + '</span><span class="ex-meter"><i style="width:' + pct + '%"></i></span>' + hintTag(r)
+                        + '</td><td class="c-st">' + pill(r) + '</td><td class="c-time"><span class="m-lbl">⏱ 푼 시간 </span>' + timeText(x, r) + '</td><td class="c-ago"><span class="m-lbl">💾 답 저장 </span>' + ago(r.updatedAt)
+                        + '</td><td class="c-conn' + (r.submitted ? " none" : "") + '">' + (r.submitted ? "-" : conn(x, r.name)) + '</td><td class="c-watch"><button class="ex-call" type="button" data-watch="' + esc(r.name) + '">👁 화면 보기</button></td></tr>';
+                });
+            } else {
+                h += '<tr class="ex-hrow"><th>순위</th><th>이름</th><th>점수</th><th>걸린 시간</th><th>상태</th></tr>';
+                rankOf(x.rows).forEach((r) => {
+                    h += '<tr><td class="ex-rank c-rank">' + medal(r.place) + '</td><td class="c-name"><b>' + esc(r.name) + '</b></td><td class="num c-score"><span class="c-pt">' + r.score + " / " + r.total + "</span>" + hintTag(r) + '</td><td class="c-time"><span class="m-lbl">⏱ </span>' + mmss(r.elapsed) + '</td><td class="c-st">' + pill(r) + "</td></tr>";
+                });
+            }
+            h += "</table>" + (show ? "" : '<p class="ex-note">제출 ' + x.rows.filter((r) => r.submitted).length + " / " + x.rows.length + "명 · 👀 = 지금 보는 문제 (그 문제를 본 시간) · 🙈 = 다른 앱 · 탭을 보는 중</p>") + missNote;
+        }
+    }
+    if (box.dataset.v !== h) { box.dataset.v = h; box.innerHTML = h; }
+}
+// ---- 👥 스터디원 명단 (전공 5과목 · 교양 3과목 따로 하나씩 — 한 과목에서 바꾸면 같은 묶음 모든 과목에) ----
+function rosterDraw(x) {
+    const box = $("cc-roster-chips"); if (!box) return;
+    const cur = roster[x.m.group] || null, defs = defaults();
+    const list = (cur || defs || []).slice().sort((a, b) => a.localeCompare(b, "ko"));
+    let h = ADMIN_NAME ? '<span class="ex-chip admin">' + esc(ADMIN_NAME) + " (관리자)</span>" : "";
+    h += list.map((n) => '<span class="ex-chip">' + esc(n) + '<button type="button" data-out="' + esc(n) + '" aria-label="' + esc(n) + ' 빼기" title="명단에서 빼기">✕</button></span>').join("");
+    if (!cur && !defs) h += '<span class="ex-note" style="margin:0">기본 명단을 쓰는 중이에요 (🔑 시험 비밀번호를 한 번 넣으면 이름이 보여요).</span>';
+    else if (!cur) h += '<span class="ex-note" style="margin:0">(기본 명단)</span>';
+    else {
+        if (!list.length) h += '<span class="ex-note" style="margin:0">명단이 비어 있어요 — 지금은 아무도 들어올 수 없어요.</span>';
+        const same = defs && cur.length === defs.length && defs.every((n) => cur.indexOf(n) >= 0);
+        if (defs && defs.length && !same) h += ' <button class="ex-btn ghost" type="button" id="cc-roster-prev" style="padding:5px 12px;font-size:13px">↩️ 기본 명단으로 (' + esc(defs.join(" · ")) + ")</button>";
+    }
+    if (box.dataset.v !== h) { box.dataset.v = h; box.innerHTML = h; }
+}
+async function saveRoster(x, next, done) {
+    const g = x.m.group, msg = $("cc-roster-msg");
+    const uniq = [...new Set(next)];
+    const gone = (roster[g] || defaults() || []).filter((n) => uniq.indexOf(n) < 0);
+    try {
+        await setDoc(rosterRef(g), { round: 0, roster: uniq, updatedAt: serverTimestamp() }, { merge: true });   // round: 0 = 서버 규칙상 필요
+        roster[g] = uniq; drawAll();
+        if (msg) msg.textContent = "✅ " + done + " (" + groupOf(g).label + ")";
+        if (gone.length) {                        // 뺀 사람의 대기실 기록도 지움 — 같은 묶음 모든 과목에서 (입장 표 · 친구 대기실 접속 점에서 사라지게)
+            const b = writeBatch(db);
+            EXAMS.filter((m) => m.group === g).forEach((m) => gone.forEach((n) => b.delete(doc(db, "exams", m.id, "lobby", n))));
+            await b.commit().catch(() => { });
+        }
+    } catch (err) { if (msg) msg.textContent = "⚠️ 저장하지 못했어요 (" + (err.code || err.message) + ") — 인터넷을 확인하고 다시 해 주세요."; }
+}
+// 📣 혼자 푸는 사람 부르기 → 시험 문서 calls.{이름} / callAll (친구 화면이 보고 3초 뒤 대기실로 · 대기실이 열려 있어야 머묾 → 자동으로 엶)
+async function callSolo(x, names) {
+    const patch = {};
+    if (names === "*") patch.callAll = serverTimestamp(); else names.forEach((n) => { patch["calls." + n] = serverTimestamp(); });
+    (names === "*" ? here(x).filter((y) => y.st === "solo").map((y) => y.name) : names).forEach((n) => { x.callingAt[n] = Date.now(); });
+    redraw(x);
+    try {
+        const opened = !HOST.has(x.m.id);
+        if (opened) await host(x, true);
+        await updateDoc(examRef(x.m.id), patch);
+        setMsg(x, "📣 불렀어요 — 몇 초 안에 대기실로 와요" + (opened ? " (대기실도 열었어요)" : ""));
+    } catch (err) { setMsg(x, "⚠️ 부르지 못했어요 (" + (err.code || err.message) + ")"); }
+}
+
+// ---- ▶️ 시작 · 🏁 종료 · 기록 정리 (시험 페이지 관리자 화면과 같은 순서 · 같은 서버 칸) ----
+async function startLive(x, limitSec) {
+    const m = x.m, h = here(x), waiting = h.filter((y) => y.st !== "solo").map((y) => y.name), soloNow = h.filter((y) => y.st === "solo").map((y) => y.name);
+    if (!confirm(m.name + " 시험을 시작할까요?\n" + (x.qsel ? "💡 힌트 모드 (힌트 · 바로 채점 · 정답 보기)\n" : "📝 실제시험\n") + (limitSec ? "⏱ 시험 시간: " + hmsText(limitSec) + " (지나면 자동 종료)\n" : "시간 제한 없음 (🏁 시험 종료를 눌러야 끝나요)\n") + (waiting.length ? "입장한 사람 " + waiting.length + "명: " + waiting.join(", ") : "아직 입장한 사람이 없어요 (나중에 들어와도 바로 풀 수 있어요).") + (soloNow.length ? "\n📝 혼자 푸는 " + soloNow.length + "명(" + soloNow.join(", ") + ")도 대기실로 불러와서 같이 시작해요." : "") + "\n모든 친구 화면에 문제가 바로 나와요.")) return;
+    if (sel === m.id) { $("cc-go").disabled = true; $("cc-go-timed").disabled = true; }
+    setMsg(x, "시작하는 중…");
+    try {
+        await ensureDoc(x);
+        if (!HOST.has(m.id)) await host(x, true);
+        const extra = limitSec ? { endsAt: Math.round(nowS() + limitSec * 1000), limitSec, plannedSec: limitSec } : { plannedSec: null };
+        extra.callAll = serverTimestamp();        // 혼자 푸는 사람도 모두 불러옴 (시험을 놓치지 않게)
+        extra.hintMode = x.qsel;                  // 📝 실제시험 · 💡 힌트 모드
+        extra.drawSeed = newSeed();               // 문제 은행에서 이번 시험 문제를 뽑는 씨앗 (모두 같은 문제)
+        const w = await freshRound(x, "live", extra);
+        setMsg(x, "✅ 시험을 시작했어요" + (limitSec ? " (⏱ " + hmsText(limitSec) + ")" : "") + (w ? " (지난 기록 정리는 일부 실패 — 시험에는 영향 없어요 · " + w + ")" : ""));
+    } catch (err) { setMsg(x, "⚠️ 시작 실패 (" + (err.code || err.message) + ") — 인터넷을 확인하고 다시 눌러 주세요."); }
+    finally { if (sel === m.id && $("cc-go-timed")) $("cc-go-timed").disabled = false; redraw(x); }
+}
+// 새 시험 번호로 넘기고 지난 기록을 지움 (시작할 때 · 종료 정리할 때) — 시험 번호는 서버에서 직접 읽은 값 + 1
+async function freshRound(x, nextPhase, extra) {
+    const ref = examRef(x.m.id), s = await getDocFromServer(ref), d = s.exists() ? s.data() : {};
+    const next = (d.round || 1) + 1;
+    const patch = Object.assign({ round: next, phase: nextPhase, revealed: false, endsAt: null, limitSec: null }, extra || {});
+    patch[nextPhase === "live" ? "startedAt" : "readyAt"] = serverTimestamp();
+    const D = x.D || await Promise.race([loadD(x).catch(() => null), wait(5000).then(() => null)]);
+    if (D && D.build && D.build > (d.pageVer || "")) patch.pageVer = D.build;
+    await updateDoc(ref, patch);
+    let warn = "";
+    try {
+        const refs = (await getDocs(attCol(x.m.id))).docs.filter((dd) => dd.data().round !== next).map((dd) => dd.ref);
+        for (let i = 0; i < refs.length; i += 400) {
+            const b = writeBatch(db);
+            refs.slice(i, i + 400).forEach((r) => b.delete(r));
+            await b.commit();
+        }
+    } catch (e) { warn = e.code || e.message; }
+    return warn;
+}
+// 🏁 종료: 종료 알림 → 친구 화면이 스스로 제출할 시간(6초) → 남은 사람(창을 닫았거나 인터넷이 끊김)은 마지막 저장 점수로 제출 → 결과 창 → 기록 정리 후 대기로
+async function finishExam(x, fromButton) {
+    if (x.finishing) return;
+    x.finishing = true; redraw(x);
+    const m = x.m, round0 = x.round;
+    try {
+        showResult(x, null, "푸는 중인 사람을 자동 제출하는 중…");
+        const s0 = await getDocFromServer(examRef(m.id)), d0 = s0.exists() ? s0.data() : {};
+        if ((d0.round || 1) !== round0 || (d0.phase || "ready") === "ready") { dropResult(x); setMsg(x, "다른 창(기기)에서 이미 종료하고 정리했어요."); return; }
+        const pLoad = loadP(x).catch(() => null);   // 📊 문제별 정답률의 문제 제목 (시험 비밀번호가 저장돼 있으면)
+        if (fromButton && d0.phase === "live") { await updateDoc(examRef(m.id), { phase: "ended", endedAt: serverTimestamp() }); await wait(6000); }
+        const docs = (await getDocs(query(attCol(m.id), where("round", "==", round0)))).docs;
+        const now = nowS(), b = writeBatch(db);
+        let n = 0;
+        const all = docs.map((dd) => {
+            const r = dd.data();
+            if (r.submitted) return r;
+            const t = x.examStart ? Math.round((now - x.examStart) / 1000) : Math.round((Date.now() - new Date(r.startedAt).getTime()) / 1000);
+            const patch = { submitted: true, auto: true, submittedAt: new Date().toISOString(), elapsed: isNaN(t) ? (r.elapsed || 0) : Math.max(r.elapsed || 0, t) };
+            b.update(dd.ref, Object.assign({ updatedAt: serverTimestamp() }, patch)); n++;
+            return Object.assign({}, r, patch);
+        });
+        if (n) await b.commit();
+        await Promise.race([pLoad, wait(4000)]);
+        x.last = makeResult(x, all, false); x.lastNote = "";
+        showResult(x, x.last, "⏳ 다음 시험을 위해 기록을 정리하는 중…");
+        await freshRound(x, "ready");
+        x.keepRows = null;
+        showResult(x, x.last, "✅ 기록을 정리했어요 — 다음엔 <b>시작 버튼</b>만 누르면 돼요.<br>창을 닫아도 이 화면을 새로고침하기 전까지는 <b>📋 지난 결과 다시 보기</b>로 다시 볼 수 있어요 (필요하면 캡처).");
+        setMsg(x, "");
+    } catch (err) {
+        showResult(x, x.last, "⚠️ 정리하다 멈췄어요 (" + esc(err.code || err.message) + ") — 새로고침하거나 <b>⏹ 종료 정리 이어서</b>를 눌러 주세요.");
+    } finally { x.finishing = false; redraw(x); }
+}
+function makeResult(x, rows, other) {
+    const all = other ? rows.map((r) => (r.submitted ? r : Object.assign({}, r, { auto: true }))) : rows;
+    return { when: new Date(nowS()).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }), list: rankOf(all), stats: qStats(x, all), hint: all.some((r) => r.hint || hintN(r) || revN(r)) };
+}
+function qStats(x, rows) {                        // 📊 문제별 정답률 — 응시 기록의 solved(문제마다 맞혔는지)로
+    if (!rows.length) return [];
+    let list = [];
+    const bare = (el) => { if (!el) return ""; const c = el.cloneNode(true); c.querySelectorAll("span:not(.ex-srcref)").forEach((s) => s.remove()); return c.textContent.trim(); };
+    const drawn = (rows.find((r) => Array.isArray(r.drawn)) || {}).drawn;   // 관리자 시험은 모두 같은 문제
+    if (x.P) {
+        const tpl = document.createElement("template"); tpl.innerHTML = x.P.html;
+        keepDrawn(tpl.content, drawn);
+        list = [...tpl.content.querySelectorAll(".ex-q")].map((q) => {
+            const kind = q.dataset.kind;
+            const title = kind === "out" ? ((q.querySelector(".oq-tag") || {}).textContent || "") : bare(q.querySelector(".ct-q, .quiz-q"));
+            return { id: q.id, no: ((q.querySelector(".oq-no, .ct-no, .quiz-cat") || {}).textContent || "").trim(), kind: KIND_SHORT[kind] || "", title };
+        });
+    } else if (drawn) list = drawn.map((id, i) => ({ id, no: String(i + 1), kind: "", title: "" }));
+    else { const n = rows[0].total || 0; for (let i = 1; i <= n; i++) list.push({ id: "ex-q" + i, no: String(i), kind: "", title: "" }); }
+    return list.map((q) => { const okN = rows.filter((r) => r.solved && r.solved[q.id]).length; return Object.assign(q, { ok: okN, n: rows.length, rate: okN / rows.length }); });
+}
+
+// ---- 🏁 결과 창 — 과목마다 한 칸 (두 과목이 같이 끝나도 둘 다) ----
+const RES = {};
+function showResult(x, res, note) { RES[x.m.id] = { res, note }; drawModal(); }
+function dropResult(x) { delete RES[x.m.id]; drawModal(); }
+function resultBlock(x, res, note) {
+    const id = x.m.id, foot = note ? '<p class="ex-note" style="text-align:center">' + note + "</p>" : "";
+    let h = '<section class="cc-res"><h3>' + esc(x.m.emoji + " " + x.m.name) + "</h3>";
+    if (!res) h += '<p class="ex-note" style="text-align:center;margin:14px 0"><span class="ex-dot"></span>' + note + "</p>";
+    else if (!res.list.length) h += '<p class="ex-note" style="text-align:center">' + esc(res.when) + " · 응시한 사람이 없어요.</p>" + foot;
+    else h += '<p class="ex-note" style="text-align:center">' + esc(res.when) + " · " + res.list.length + "명" + (res.hint ? " · 💡 힌트 모드" : "") + "</p>"
+        + '<table class="ex-board"><tr><th>순위</th><th>이름</th><th>점수</th></tr>'
+        + res.list.map((r) => '<tr><td class="ex-rank">' + medal(r.place) + "</td><td><b>" + esc(r.name) + '</b></td><td class="num">' + r.score + " / " + r.total + hintTag(r) + "</td></tr>").join("")
+        + "</table>"
+        + (res.stats && res.stats.length ? '<details class="ex-stats" open><summary>📊 문제별 정답률 (낮은 순 · 관리자만)</summary><table class="ex-board ex-stat"><tr><th>번호</th><th>문제</th><th>정답률</th></tr>'
+            + res.stats.slice().sort((a, b) => a.rate - b.rate || Number(a.no) - Number(b.no)).map((q) => '<tr class="' + (q.rate < 0.5 ? "low" : "") + '"><td>' + esc(q.no) + "</td><td>" + (q.kind ? "<small>" + esc(q.kind) + "</small>" : "") + esc(q.title) + '</td><td class="num">' + Math.round(q.rate * 100) + "%<br><small>" + q.ok + " / " + q.n + "</small></td></tr>").join("")
+            + "</table></details>" : "")
+        + '<button class="ex-btn ghost ex-copy" type="button" data-copy="' + esc(id) + '">📋 결과 복사 (카톡에 붙여넣기)</button>' + foot;
+    return h + "</section>";
+}
+function drawModal() {
+    const ids = Object.keys(RES), modal = $("ex-modal");
+    if (!ids.length) { modal.hidden = true; return; }
+    $("ex-modal-body").innerHTML = ids.map((id) => resultBlock(X[id], RES[id].res, RES[id].note)).join("");
+    $("ex-modal-body").querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => {
+        const x = X[b.dataset.copy], r = RES[b.dataset.copy];
+        if (!x || !r || !r.res) return;
+        copyText(resultText(x, r.res)).then((done) => { b.textContent = done ? "✅ 복사했어요" : "⚠️ 복사 실패 — 화면을 캡처해 주세요"; setTimeout(() => { b.textContent = "📋 결과 복사 (카톡에 붙여넣기)"; }, 2500); });
+    }));
+    const was = modal.hidden;
+    modal.hidden = false;
+    if (was) $("ex-modal-close").focus();
+}
+function resultText(x, res) {
+    const lines = [((x.D && x.D.resultName) || x.m.result || x.m.name + " 실제시험") + (res.hint ? " (💡 힌트 모드)" : "") + " 결과 · " + res.when + " · " + res.list.length + "명"];
+    res.list.forEach((r) => lines.push(medal(r.place) + " " + r.name + " " + r.score + "/" + r.total + (r.elapsed ? " (" + mmss(r.elapsed) + ")" : "") + (r.auto ? " 자동 제출" : "") + (r.hint || hintN(r) || revN(r) ? " 💡" + hintN(r) + (revN(r) ? " 🔓" + revN(r) : "") : "")));
+    if (res.stats && res.stats.length) {
+        const low = res.stats.filter((q) => q.rate < 0.5).sort((a, b) => a.rate - b.rate).slice(0, 8);
+        if (low.length) lines.push("", "📊 많이 틀린 문제: " + low.map((q) => q.no + "번 " + Math.round(q.rate * 100) + "%").join(" · "));
+    }
+    return lines.join("\n");
+}
+$("ex-modal-close").addEventListener("click", () => { Object.keys(RES).forEach((k) => delete RES[k]); $("ex-modal").hidden = true; });
+
+// ---- 👁 스터디원 화면 보기 — 받고 있는 응시 기록(답 · 맞힘 · 틀림 · 보는 문제)으로 그 사람 화면을 다시 그림 (따로 서버에 묻지 않음) ----
+let lvX = null, lvName = "", lvFollow = true, lvLastQ = "", lvOpts = {}, lvTbl = {};
+const lv = $("ex-lv");
+const lvNo = (q) => ((q.querySelector(".oq-no, .ct-no, .quiz-cat") || {}).textContent || "").trim();
+let ccLoad = null;
+function codeColor(root) {                        // 코드 색칠 (필요할 때만 불러옴)
+    if (!ccLoad) ccLoad = new Promise((res, rej) => { if (window.CodeColor) { res(); return; } const s = document.createElement("script"); s.src = "codecolor.js?v=" + VER; s.onload = res; s.onerror = rej; document.body.appendChild(s); });
+    ccLoad.then(() => { if (window.CodeColor) window.CodeColor.run(root); }, () => { });
+}
+async function lvOpen(x, name) {
+    if (!x.P) { try { await loadP(x); } catch (e) { } }
+    if (!x.P) {
+        x.passAsk = true; redraw(x);
+        setMsg(x, "👁 화면 보기는 문제를 열어야 해요 — 아래 🔑 칸에 시험 비밀번호를 한 번만 넣어 주세요.");
+        const b = $("cc-pass"); if (b) { b.scrollIntoView({ block: "center", behavior: "smooth" }); const i = $("cc-pass-in"); if (i) i.focus(); }
+        return;
+    }
+    lvX = x; lvName = name; lvLastQ = ""; lvFollow = true;
+    const tpl = document.createElement("template"); tpl.innerHTML = x.P.html;
+    keepDrawn(tpl.content, (x.rows.find((r) => r.name === name) || {}).drawn);   // 그 사람에게 나온 문제만 · 같은 번호
+    lvOpts = {}; lvTbl = {};
+    tpl.content.querySelectorAll(".ex-q[data-table]").forEach((q) => { lvTbl[q.id] = 1; });
+    tpl.content.querySelectorAll(".ex-q[data-kind='mcq'], .ex-q[data-kind='ox']").forEach((q) => { const mm = {}; q.querySelectorAll(".exmcq-opt").forEach((o) => { mm[o.dataset.opt] = o.textContent.trim(); }); lvOpts[q.id] = mm; });
+    const bare = (el) => { if (!el) return ""; const c = el.cloneNode(true); c.querySelectorAll("span:not(.ex-srcref)").forEach((s) => s.remove()); return c.textContent.trim(); };
+    const qsList = [...tpl.content.querySelectorAll(".ex-q")];
+    const cards = qsList.map((q) => {
+        const kind = q.dataset.kind, desc = q.querySelector(".ex-desc, .ct-desc");
+        const title = kind === "out" ? (bare(q.querySelector(".oq-q")) || "다음 프로그램의 출력결과를 쓰시오.") : bare(q.querySelector(".ct-q, .quiz-q"));
+        const code = kind === "type" ? null : q.querySelector("pre");
+        const opts = kind === "mcq" || kind === "ox" ? '<div class="ex-note" style="margin:6px 0 0">' + [...q.querySelectorAll(".exmcq-opt")].map((o) => esc(o.textContent.trim())).join("<br>") + "</div>" : "";
+        return '<div class="ex-lv-q" data-q="' + q.id + '"><p class="ex-lv-qh"><b>' + esc(lvNo(q)) + "</b><small>" + (KIND_LONG[kind] || "") + "</small>" + esc(title) + '<span class="ex-lv-st" data-st="' + q.id + '"></span></p>'
+            + (desc ? '<div class="ex-note" style="margin:0">' + desc.innerHTML + "</div>" : "") + (code ? code.outerHTML : "") + opts
+            + '<div class="ex-lv-ans" data-ans="' + q.id + '"></div></div>';
+    }).join("");
+    lv.innerHTML = '<div class="ex-lv-box" role="dialog" aria-modal="true" aria-label="스터디원 화면 보기">'
+        + '<div class="ex-lv-head"><b>👁 ' + esc(name) + " 화면 · " + esc(x.m.emoji + " " + x.m.name) + '</b><span class="ex-lv-meta" id="ex-lv-meta"></span>'
+        + '<label><input type="checkbox" id="ex-lv-follow" checked> 📍 보는 문제 따라가기</label><button class="ex-btn ghost" type="button" id="ex-lv-close">닫기 ✕</button></div>'
+        + '<div class="ex-lv-status" id="ex-lv-status"></div>'
+        + '<div class="ex-nav ex-lv-nav" id="ex-lv-nav">' + qsList.map((q) => '<button type="button" data-lvgo="' + q.id + '">' + esc(lvNo(q)) + "</button>").join("") + "</div>"
+        + '<div class="ex-lv-body" id="ex-lv-body">' + cards + "</div></div>";
+    $("ex-lv-close").addEventListener("click", lvClose);
+    $("ex-lv-follow").addEventListener("change", (e) => { lvFollow = e.target.checked; if (lvFollow) { lvLastQ = ""; lvUpdate(); } });
+    $("ex-lv-nav").addEventListener("click", (e) => { const b = e.target.closest("[data-lvgo]"); if (!b) return; lvFollow = false; $("ex-lv-follow").checked = false; const c = lv.querySelector('[data-q="' + b.dataset.lvgo + '"]'); if (c) c.scrollIntoView({ block: "start" }); });
+    lv.hidden = false;
+    codeColor(lv);
+    lvUpdate();
+}
+function lvClose() { lvX = null; lvName = ""; lv.hidden = true; lv.innerHTML = ""; }
+lv.addEventListener("click", (e) => { if (e.target === lv) lvClose(); });   // 바깥을 누르면 닫기
+function lvStatus() {                             // 위쪽 상태 줄 (보는 문제 · 다른 화면 · 점수 · 시간)
+    if (!lvX || !$("ex-lv-status")) return;
+    const x = lvX, r = x.rows.find((y) => y.name === lvName), st = $("ex-lv-status"), meta = $("ex-lv-meta");
+    if (!r) { st.className = "ex-lv-status"; st.textContent = x.phase === "ready" ? "시험이 끝나고 기록이 정리됐어요." : "아직 이번 시험 문제를 받지 않았어요."; meta.textContent = ""; return; }
+    const v = r.view || {}, qb = v.q && lv.querySelector('[data-q="' + v.q + '"] .ex-lv-qh b'), no = qb ? qb.textContent : "";
+    const left = x.endsAt ? leftSec(x) : null, s = x.qSince[r.name];
+    meta.textContent = "✅ " + r.score + " / " + r.total + " · " + (left !== null ? "⏳ 남은 " + mmss(left) : x.examStart ? "⏱ " + mmss(Math.max(0, (nowS() - x.examStart) / 1000)) : "") + " · 답 저장 " + ago(r.updatedAt);
+    const old = v.at && !r.submitted && age(v.at) > 90;
+    if (r.submitted) { st.className = "ex-lv-status"; st.textContent = r.auto ? "⏹ 자동 제출됐어요" : "✅ 제출했어요"; }
+    else if (v.hidden) { st.className = "ex-lv-status away"; st.textContent = "🙈 다른 화면(앱 · 탭) 보는 중 · " + mmss(Math.max(0, (nowS() - (v.since || 0)) / 1000)) + " 전부터"; }
+    else { st.className = "ex-lv-status"; st.textContent = (no ? "👀 " + no + "번 보는 중" + (s && s.q === v.q && s.t ? " · " + mmss(Math.max(0, (nowS() - s.t) / 1000)) + "째" : "") : "👀 시험 화면") + (old ? " · ⚠️ 화면 정보가 " + ago(v.at) + " 것 (연결 확인)" : ""); }
+}
+function lvUpdate() {                             // 답 · 문제별 상태 · 지금 보는 문제 (응시 기록이 바뀔 때마다)
+    if (!lvX || lv.hidden) return;
+    const r = lvX.rows.find((y) => y.name === lvName);
+    lvStatus();
+    if (!r) return;
+    const a = r.answers || {}, sv = r.solved || {}, wr = r.wrong || {}, rvd = r.revealed || {}, hl = r.hints || {}, cur = (r.view || {}).q || "";
+    const optLine = (id, k) => k + ". " + String((lvOpts[id] || {})[k] || "").replace(/^[A-Z]\.\s*/, "");
+    lv.querySelectorAll("[data-ans]").forEach((box) => {
+        const id = box.dataset.ans, raw = typeof a[id] === "string" ? a[id] : "";
+        let ans = raw;
+        if (raw && lvOpts[id]) {                  // 객관식은 고른 보기 글자까지 (모두 고르시오 = 고른 보기마다 한 줄 · OX 는 O · X 만)
+            if (lvOpts[id][raw]) { const t = lvOpts[id][raw].replace(/^[A-Z]\.\s*/, ""); ans = t && t !== raw ? raw + ". " + t : raw; }
+            else if (/^[A-Za-z\s,·]+$/.test(raw) && multiNorm(raw).length > 1 && multiNorm(raw).split("").every((k) => lvOpts[id][k])) ans = multiNorm(raw).split("").map((k) => optLine(id, k)).join("\n");
+        }
+        const html = ans.trim() ? '<span class="lbl">✍️ 쓴 답</span>' + (lvTbl[id] ? tblHtml(ans) : '<div class="ex-lv-text">' + esc(ans) + "</div>") : '<span class="none">(아직 안 씀)</span>';
+        if (box.dataset.v !== html) { box.dataset.v = html; box.innerHTML = html; }
+        const stt = (rvd[id] ? "🔓 정답 봄" : sv[id] ? "✅ 맞힘" : wr[id] ? "❌ 틀림" : ans.trim() ? "✏️ 답 씀" : "· 안 씀") + (hl[id] ? " · 💡" + hl[id] : "");
+        const chip = lv.querySelector('[data-st="' + id + '"]'); if (chip) chip.textContent = stt;
+        const nb = lv.querySelector('[data-lvgo="' + id + '"]'); if (nb) nb.className = (sv[id] ? "ok" : wr[id] ? "no" : ans.trim() ? "wr" : "") + (id === cur ? " cur" : "");
+        const card = box.closest(".ex-lv-q"); if (card) card.classList.toggle("cur", id === cur);
+    });
+    if (cur && cur !== lvLastQ) {                 // 보는 문제가 바뀌면 따라가기
+        lvLastQ = cur;
+        if (lvFollow) { const c = lv.querySelector('[data-q="' + cur + '"]'); if (c) c.scrollIntoView({ block: "start", behavior: "smooth" }); const nb = lv.querySelector('[data-lvgo="' + cur + '"]'); if (nb) nb.scrollIntoView({ block: "nearest" }); }
+    }
+}
+document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!lv.hidden) { lvClose(); return; } if (!$("ex-modal").hidden) $("ex-modal-close").click(); });
+</script>
+</body>
+</html>

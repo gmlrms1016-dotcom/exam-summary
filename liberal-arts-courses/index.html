@@ -197,6 +197,7 @@
 
         /* ───── 응원 한마디 (7.777777초마다 랜덤 교체) ───── */
         .cheer { margin-top:26px; display:flex; justify-content:center; }
+        .admin-entry { margin-top:26px; }   /* 🛡️ 실제시험 중앙제어 (관리자 기기에서만 보임 · 2026-12-09) */
         .cheer-in { display:inline-flex; align-items:center; gap:9px; max-width:100%;
                     background:var(--brand-bg); border:1px solid var(--line);
                     border-radius:var(--r-pill); padding:11px 18px;
@@ -397,6 +398,14 @@
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.3s-7.4-4.6-7.4-9.5A4.1 4.1 0 0 1 12 8.2a4.1 4.1 0 0 1 7.4 2.6c0 4.9-7.4 9.5-7.4 9.5Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                 <span class="cheer-t" id="cheer-text" aria-live="polite">오늘 하루도 수고했어요.</span>
             </p>
+        </div>
+        <!-- 🛡️ 실제시험 중앙제어 — 이 기기에 관리자로 로그인돼 있을 때만 보임 (2026-12-09 · 보이게 하는 건 맨 아래 script) -->
+        <div class="admin-entry" id="admin-entry" hidden>
+            <a class="bigbtn" href="../실제시험-중앙제어.html?from=liberal">
+                <span class="bb-ic g4"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 4.6 5.6v5.6c0 4.6 3.1 8.4 7.4 10 4.3-1.6 7.4-5.4 7.4-10V5.6L12 2.8Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m8.6 11.9 2.4 2.4 4.4-4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="bb-body"><span class="bb-t">실제시험 중앙제어<span class="tag-done">관리자만</span></span></span>
+                <span class="bb-go" aria-hidden="true">›</span>
+            </a>
         </div>
         <p class="foot">COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
     </section>
@@ -1652,6 +1661,28 @@
         card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); poke(); } });
         card.addEventListener("animationend", function (e) { if (e.target === card) card.classList.remove("pop"); });
     }
+})();
+</script>
+<script>
+/* ───── 🛡️ 실제시험 중앙제어 버튼 — 이 기기에 관리자로 로그인돼 있을 때만 보임 (2026-12-09 사용자) ─────
+   · 실제시험 페이지에서 관리자 코드로 들어오면 그 기기에 ex-admin-seen 이 남음(로그아웃하면 지움) → 그때만 Firebase 로그인 상태를 확인
+   · 친구 기기에는 ex-admin-seen 이 없어서 Firebase 를 불러오지도 않음 (첫 화면이 느려지지 않게)
+   · Firebase 웹 설정은 실제시험 페이지에 이미 공개된 값 그대로 (비밀 아님 · 관리자 코드 · 시험 비밀번호는 여기 없음) */
+(function () {
+    var seen = null;
+    try { seen = localStorage.getItem("ex-admin-seen"); } catch (e) { }
+    var box = document.getElementById("admin-entry");
+    if (!seen || !box) return;
+    var CONFIG = { apiKey: "AIzaSyBs4rZVZ1T92sr4f3uL0d2QtoosKoxqfFk", authDomain: "study-exam-96e17.firebaseapp.com", projectId: "study-exam-96e17", storageBucket: "study-exam-96e17.firebasestorage.app", messagingSenderId: "377874646560", appId: "1:377874646560:web:70e71c9e79f91bd9e75e45" };
+    var ADMIN = "exam-admin@study-exam-96e17.firebaseapp.com";
+    var V = "https://www.gstatic.com/firebasejs/10.12.2/";
+    Promise.all([import(V + "firebase-app.js"), import(V + "firebase-auth.js")]).then(function (m) {
+        var auth = m[1].getAuth(m[0].initializeApp(CONFIG));   // 기본 앱 이름 = 실제시험 페이지와 같은 로그인 저장 칸
+        var off = m[1].onAuthStateChanged(auth, function (u) {
+            off();
+            box.hidden = !(u && !u.isAnonymous && u.email === ADMIN);
+        });
+    }).catch(function () { });
 })();
 </script>
 </body>
