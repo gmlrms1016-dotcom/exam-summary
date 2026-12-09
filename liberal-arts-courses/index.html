@@ -524,7 +524,7 @@
     var GRACE = window.EXAM_GRACE_MS || (60 * 60 * 1000);   // 시험 시간 (schedule.js · 시작 + 1시간 = 끝)
     var DDAY = {
         open:       "2026-08-25T09:00:00",   // 2학기 개강 (학기 진행바 기준점)
-        breakStart: "2026-12-12T00:00:00",   // 동계방학 시작 (26.12.12 토)
+        breakStart: "2026-12-12T00:00:00",   // 학사일정 동계방학 시작 (26.12.12 토) — 히어로는 이보다 먼저 끝나는 내 마지막 기말 시험 끝을 씀 (myBreakMs)
         nextOpen:   "2027-03-02T09:00:00"    // 2학년 1학기 개강 (동계방학 27.02.28 종료 · 3/1 삼일절 → 3/2)
     };
     var DAY = 86400000, NEAR = DAY;                   // 남은 시간 24시간 0분 0초부터 '임박'(.soon · 다크 = 파랑 · 2026-12-07 사용자 · 전엔 2일 미만)
@@ -650,7 +650,20 @@
 
     /* ───── 개강 히어로 + 방학 진행바 ───── */
     function seg(n, l) { return '<div class="seg"><span class="seg-n">' + n + '</span><span class="seg-l">' + l + '</span></div>'; }
-    /* 단계 자동 전환: ①학기중→겨울방학까지  ②방학중→2학년 개강까지  ③개강완료 */
+    /* 내 방학 시작 = 내 마지막 기말 시험이 끝나는 때 (2026-12-09 사용자: “내기준으로 최종적으로 시험이 끝나는시간으로 바꿔 · 난 내일 리눅스가 마지막 강의이니까 내일 15시부터 바로 방학을 카운트하면 되겠지”)
+       = schedule.js 의 전공 + 교양 기말 중 이번 학기(개강 ~ 학사일정 방학 시작)에 있는 마지막 시작 + 시험 시간(1시간)
+         → 2026-2 = 운영체제실습 12/10(목) 14:00 → 15:00 · 교양 첫 화면도 같은 값 (전공 + 교양을 다 봄)
+       · 기말 시각을 모르면 학사일정 방학 시작(DDAY.breakStart) 그대로 */
+    function myBreakMs() {
+        var open = new Date(DDAY.open).getTime(), brk = new Date(DDAY.breakStart).getTime(), last = -Infinity, S = window.EXAM_SCHEDULE || {};
+        Object.keys(S).forEach(function (f) {
+            var e = S[f], t = new Date(typeof e === "string" ? e : (e && e.final) || "").getTime();
+            if (t > open && t < brk) last = Math.max(last, t);
+        });
+        return last > -Infinity ? Math.min(brk, last + GRACE) : brk;
+    }
+    function hm(ms) { var d = new Date(ms); return d.getHours() || d.getMinutes() ? " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) : ""; }   // 0시가 아니면 " 15:00"
+    /* 단계 자동 전환: ①학기중→겨울방학까지(내 마지막 기말 시험 끝까지)  ②방학중→2학년 개강까지(방학 진행바도 내 방학 시작부터)  ③개강완료 */
     function tickHero() {
         var el   = document.getElementById("dday-clock");
         var bar  = document.getElementById("dday-bar");
@@ -659,15 +672,15 @@
         var dateEl = document.getElementById("dday-date");
         var now   = nowMs();
         var openMs = new Date(DDAY.open).getTime();        // 2학기 개강
-        var brkMs  = new Date(DDAY.breakStart).getTime();  // 동계방학 시작
+        var brkMs  = myBreakMs();                          // 내 방학 시작 = 내 마지막 기말 시험 끝 (모르면 학사일정 동계방학 시작)
         var nextMs = new Date(DDAY.nextOpen).getTime();    // 2학년 개강
 
-        var target, base, barLabel, targetIso;
-        if (now < brkMs) {                 // ① 학기 중 → 겨울방학까지
-            target = brkMs; base = openMs; targetIso = DDAY.breakStart;
+        var target, base, barLabel, dateText;
+        if (now < brkMs) {                 // ① 학기 중 → 겨울방학까지 · 날짜 줄 '2026년 12월 10일 (목) 15:00'
+            target = brkMs; base = openMs; dateText = kdate(brkMs) + hm(brkMs);
             eye.textContent = "겨울방학까지"; barLabel = "학기";
         } else if (now < nextMs) {         // ② 방학 중 → 2학년 개강까지
-            target = nextMs; base = brkMs; targetIso = DDAY.nextOpen;
+            target = nextMs; base = brkMs; dateText = kdate(DDAY.nextOpen);
             eye.textContent = "2학년 개강까지"; barLabel = "방학";
         } else {                           // ③ 2학년 개강 완료
             eye.textContent = "2학년 개강";
@@ -682,7 +695,7 @@
         var ratio = Math.max(0, Math.min(100, (now - base) / (target - base) * 100));
         bar.style.width = ratio.toFixed(1) + "%";
         pct.innerHTML = barLabel + " <b>" + ratio.toFixed(5) + "%</b> 진행";
-        dateEl.textContent = kdate(targetIso);
+        dateEl.textContent = dateText;
     }
 
     /* ───── (숨김) 카운트다운 카드를 일 → 시간 → 분 → 초 순서대로 누르면 전공 ↔ 교양 이동 ─────
