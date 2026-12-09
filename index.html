@@ -196,7 +196,12 @@
 
         /* ───── 응원 한마디 (7.777777초마다 랜덤 교체) ───── */
         .cheer { margin-top:26px; display:flex; justify-content:center; }
-        .admin-entry { margin-top:26px; }   /* 🛡️ 실제시험 중앙제어 (관리자 기기에서만 보임 · 2026-12-09) */
+        /* 🛡️ 실제시험 중앙제어 (관리자 기기에서만 보임 · 2026-12-09) — 응원 문구 상자와 같은 알약(.cheer-in 그대로 · 다크 색도 theme.js 의 .cheer-in 규칙) · 가운데 (2026-12-10 사용자) */
+        .admin-entry { margin-top:12px; display:flex; justify-content:center; }
+        .admin-entry[hidden] { display:none; }
+        .ae-in { text-decoration:none; }
+        .ae-in .ae-sub { opacity:.6; font-weight:500; }
+        .admin-entry .ae-in svg { animation:none; }   /* 하트처럼 뛰는 motion.js 효과는 응원 문구에만 */
         .cheer-in { display:inline-flex; align-items:center; gap:9px; max-width:100%;
                     background:var(--brand-bg); border:1px solid var(--line);
                     border-radius:var(--r-pill); padding:11px 18px;
@@ -401,11 +406,7 @@
         </div>
         <!-- 🛡️ 실제시험 중앙제어 — 이 기기에 관리자로 로그인돼 있을 때만 보임 (2026-12-09 · 보이게 하는 건 맨 아래 script) -->
         <div class="admin-entry" id="admin-entry" hidden>
-            <a class="bigbtn" href="실제시험-중앙제어.html">
-                <span class="bb-ic g4"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 4.6 5.6v5.6c0 4.6 3.1 8.4 7.4 10 4.3-1.6 7.4-5.4 7.4-10V5.6L12 2.8Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m8.6 11.9 2.4 2.4 4.4-4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span class="bb-body"><span class="bb-t">실제시험 중앙제어<span class="tag-done">관리자만</span></span></span>
-                <span class="bb-go" aria-hidden="true">›</span>
-            </a>
+            <a class="cheer-in ae-in" href="실제시험-중앙제어.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 4.6 5.6v5.6c0 4.6 3.1 8.4 7.4 10 4.3-1.6 7.4-5.4 7.4-10V5.6L12 2.8Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.6 11.9 2.4 2.4 4.4-4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>실제시험 중앙제어 <span class="ae-sub">· 관리자만</span></span></a>
         </div>
         <p class="foot">COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
     </section>
