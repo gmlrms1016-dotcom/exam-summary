@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612132053"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이썬프로그래밍 4주차 · 문자열 · 리스트 · 튜플 · 첨자와 슬라이싱 (Chapter 4)</title>
+    <meta name="description" content="파이썬프로그래밍 4주차 정리 — 문자열 · 리스트 · 튜플 · 첨자와 슬라이싱 (Chapter 4)">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="파이썬프로그래밍 4주차 · 문자열 · 리스트 · 튜플 · 첨자와 슬라이싱 (Chapter 4)">
+    <meta property="og:description" content="파이썬프로그래밍 4주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612132053">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../파이썬프로그래밍.html">← 파이썬프로그래밍 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🐍 파이썬프로그래밍 · 4주차</h1>
+        <p>문자열 · 리스트 · 튜플 · 첨자와 슬라이싱 (Chapter 4)</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="파이썬프로그래밍-3주차.html">‹ 이전 · <b>3주차</b><br><small>함수 · 조건문 if · 반복문 for · while (Chapter 3)</small></a><span></span></nav>
+
+<div class="tip">자료: <code>파이썬프로그래밍 4주차 - 문자열, 인덱스, 리스트, 튜플.pptx</code>(41장) · 내 실습 파일 <code>실습.py</code>(따옴표 출력 · len · min / max → 04-02 세 실수 합 → 슬라이싱 실습) · <code>과거 시험 출제1.png</code> · <code>과거 시험 출제2.png</code>(과거 시험에 나온 곳이라 캡처해 둔 슬라이드 26 · 39) — iCloud <code>2026년1학기/강의/전공/파이썬프로그래밍/4주차</code></div>
+<div class="tip">📅 <b>중간고사 범위(2 ~ 7주차)</b> · 🔥 = 과거 시험 출제 캡처 2장(시퀀스 표 · 리스트 vs 튜플 요약) + 7주차 「중간고사 맛보기」에서 찍어 준 것 — <b>순서 O/X · 수정 가능 여부 O/X + append · 리스트 / 튜플 특징 · replace()</b></div>
+<section class="card" id="s1">
+<h2>🎨 4주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/파이썬프로그래밍-그림정리.html?week=4" title="4주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/파이썬프로그래밍-그림정리.html?week=4" target="_blank" rel="noopener">🎬 4주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<div class="wk-hot"><div class="wk-hot-h">🔥 중간고사 — 교수님이 찍어 준 문제</div>
+<section class="card wk-hot-sec" id="s2">
+<h2>10. 🔥 replace() — 바꾸기 (4주차 11쪽)</h2>
+<ul><li><code>'문자열'.replace(a, b)</code> = 문자열에서 a 가 나오는 <b>모든</b> 부분을 b 로 바꾼 <b>새 문자열</b> 반환 · 셋째 인자 = 앞에서부터 바꿀 <b>횟수</b></li><li>🔥 7주차 「중간고사 맛보기」 2쪽에 <code>replace()</code> 가 찍혀 있음</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ s = '파이썬 파이썬 파이썬'
+$ s.replace('파이썬', 'python')  ## '파이썬' 3곳 모두 → 'python'
+'python python python'
+$ s.replace('파이썬', 'python', 2)  ## 셋째 인자 2 → 앞에서부터 2번만
+'python python 파이썬'
+$ s  ## 원본 s 는 그대로 (문자열은 수정 불가 · 메서드는 새 문자열을 돌려줄 뿐)
+'파이썬 파이썬 파이썬'
+$ s = s.replace('파이썬', 'python')  ## 바뀐 문자열을 쓰려면 변수에 다시 대입
+$ s
+'python python python'
+$ 'a-b-c'.replace('-', '')  ## 🤖 빈 문자열로 바꾸면 = 지우기
+'abc'
+</script></div>
+</section>
+<section class="card wk-hot-sec" id="s3">
+<h2>17. 🔥 리스트 개요 (4주차 18쪽)</h2>
+<ul><li><code>[항목0, 항목1, 항목2, … , 항목n]</code> 형식 · 리스트(목록) = ‘항목의 모임(collections of items)’ · 항목은 <b>순서가 있는 시퀀스(sequence)</b></li><li>항목 = 원소(elements) · 요소(items) · <b>모든 유형의 객체</b> 가능 (숫자 · 문자열 · 리스트 · 튜플 …)</li><li>항목의 추가 · 삭제 · 변경이 <b>가능</b> = <b>가변적(mutable)</b> 성질</li><li><b>중복 허용</b> — 같은 값의 항목을 여러 개 가질 수 있음</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ coffee = ['에스프레소', '아메리카노', '카페라떼', '카페모카']  ## 문자열 4개짜리 리스트
+$ coffeeprice = [['에스프레소', 2500], ['아메리카노', 2800], ['카페라떼', 3200]]  ## 리스트 안에 리스트 (이름 + 가격)
+$ program_lanugages = [('basic', 1964), ('java', 1995), ('python', 1991), ('c', 1972)]  ## 리스트 안에 튜플 (변수 이름 철자는 슬라이드 그대로)
+$ coffeeprice[1]  ## 둘째 항목 = 리스트 ['아메리카노', 2800]
+['아메리카노', 2800]
+$ coffeeprice[1][1]  ## 둘째 항목의 둘째 값 → 2800
+2800
+$ nums = [1, 2, 2, 3]  ## 🤖 중복 허용 — 같은 값 2 가 두 번
+$ nums
+[1, 2, 2, 3]
+$ type(coffee)
+<class 'list'>
+</script></div>
+</section>
+<section class="card wk-hot-sec" id="s4">
+<h2>19. 🔥 항목 추가 insert() · append() · extend() (4주차 20쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>메서드</th><th>어디에</th><th>무엇을</th></tr>
+<tr><td><code>insert(index, item)</code></td><td>첨자 index 자리 (<b>그 앞에 끼움</b>)</td><td>항목 1개</td></tr>
+<tr><td><code>append(item)</code></td><td><b>무조건 맨 끝</b></td><td>항목 1개 (리스트를 넣으면 리스트 통째로 1개)</td></tr>
+<tr><td><code>extend(iterable)</code></td><td>맨 끝</td><td>iterable 의 항목을 <b>하나씩 풀어서</b> 여러 개 (반드시 반복 가능한 객체)</td></tr>
+</tbody></table>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ languages = ["Python", "Java", "C++", "Go"]
+$ languages.insert(2, 'JavaScript')  ## 첨자 2 자리("C++" 앞)에 끼움 · 반환값 None 이라 아무것도 안 찍힘
+$ languages
+['Python', 'Java', 'JavaScript', 'C++', 'Go']
+$ languages.append('Kotlin')  ## 무조건 맨 끝에 1개
+$ languages
+['Python', 'Java', 'JavaScript', 'C++', 'Go', 'Kotlin']
+$ devices = ['phone']
+$ devices.extend(('laptop', 'tablet'))  ## 튜플의 항목을 하나씩 풀어서 끝에
+$ devices
+['phone', 'laptop', 'tablet']
+$ devices.extend(range(3))  ## range 도 반복 가능 → 0 1 2 가 하나씩
+$ devices
+['phone', 'laptop', 'tablet', 0, 1, 2]
+$ devices.append(['a', 'b'])  ## 🤖 비교 — append 는 리스트를 통째로 항목 1개로
+$ devices
+['phone', 'laptop', 'tablet', 0, 1, 2, ['a', 'b']]
+$ devices.extend(5)  ## 정수는 반복 가능하지 않음 → 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'int' object is not iterable
+</script></div>
+<ul><li>⚠️ 슬라이드 결과의 <code>' Kotlin'</code>(앞 공백)은 오타 — 실제는 <code>'Kotlin'</code></li><li>🔥 맛보기 “수정 가능 여부 + append” — <code>append</code> 는 <b>리스트(수정 가능)</b> 의 메서드 · 튜플 · 문자열(수정 불가)에는 없음 (22절에서 오류 확인)</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s5">
+<h2>20. 🔥 항목 삭제 remove() · pop() · del · clear() (4주차 21쪽)</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>방법</th><th>무엇으로 지움</th><th>돌려주는 값</th><th>없으면</th></tr>
+<tr><td><code>remove(obj)</code></td><td><b>값</b> obj (같은 값이 여럿이면 <b>맨 앞 하나만</b>)</td><td>None</td><td>오류(ValueError)</td></tr>
+<tr><td><code>pop(index)</code></td><td><b>첨자</b> index (생략하면 <b>마지막</b> 항목)</td><td><b>지운 항목</b></td><td>오류(IndexError)</td></tr>
+<tr><td><code>del 리스트[첨자]</code></td><td>뒤에 쓴 변수나 항목 (문장)</td><td>—</td><td>오류</td></tr>
+<tr><td><code>clear()</code></td><td><b>전체</b></td><td>None</td><td>—</td></tr>
+</tbody></table>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ fruits = ["orange", "banana", "melon"]
+$ fruits.remove('orange')  ## 값으로 지움
+$ fruits
+['banana', 'melon']
+$ fruits.remove('apple')  ## 없는 값 → 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: list.remove(x): x not in list
+$ languages = ["Python", "Java", "C++", "Go"]
+$ languages.pop()  ## 첨자 생략 → 마지막 'Go' 를 꺼내 돌려줌
+'Go'
+$ languages
+['Python', 'Java', 'C++']
+$ languages.pop(1)  ## 첨자 1 'Java' 를 꺼내 돌려줌
+'Java'
+$ languages
+['Python', 'C++']
+$ ai = ['chatgpt', 'bard', 'clovax']
+$ del ai[1]  ## del 은 문장 → 돌려주는 값 없음
+$ ai
+['chatgpt', 'clovax']
+$ nums = [1, 2, 1, 2]
+$ nums.remove(2)  ## 🤖 2 가 두 개 → 맨 앞 하나만
+$ nums
+[1, 1, 2]
+$ nums.clear()  ## 전부 지움
+$ nums
+[]
+</script></div>
+<ul><li>⚠️ 슬라이드 코드 <code>"C++". "Go"</code>(쉼표 자리에 마침표) · <code>" Java"</code>(앞 공백)는 오타 — 위는 고쳐서 실행</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s6">
+<h2>22. 🔥 튜플 개요 · tuple() (4주차 23쪽)</h2>
+<ul><li><code>(항목0, 항목1, … , 항목n)</code> 형식 · <b>괄호는 생략 가능</b> · 항목이 하나여도 <b>콤마 필요</b> → <code>t = 1,</code> 은 튜플 · <code>t = 1</code> 은 int</li><li>항목은 정수 · 실수 · 문자열 · 리스트 · 튜플 등 <b>제한 없음</b></li><li>리스트와 다르게 항목의 <b>순서 변경 · 추가 · 삭제 불가</b> (수정 불가 = immutable) → 정해진 나열에 쓰면 편리</li><li><code>tuple(iterable)</code> — 인자가 없으면 빈 튜플 · int · float · bool 처럼 반복 가능하지 않은 값은 못 옴</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ t = 1,  ## 콤마가 있으면 괄호 없이도 튜플
+$ t, type(t)
+((1,), <class 'tuple'>)
+$ t = 1  ## 콤마가 없으면 그냥 정수
+$ type(t)
+<class 'int'>
+$ t = (1)  ## 🤖 괄호만으로는 튜플이 안 됨 → 그냥 정수 1
+$ type(t)
+<class 'int'>
+$ tuple()  ## 빈 튜플
+()
+$ tuple('potato')  ## 문자열 → 글자 하나씩
+('p', 'o', 't', 'a', 't', 'o')
+$ tuple(range(5))
+(0, 1, 2, 3, 4)
+$ tuple(['bar', 'bars', 'foo'])  ## 리스트 → 튜플
+('bar', 'bars', 'foo')
+$ goods = ('볼펜', '만년필')
+$ goods.append('연필')  ## 🔥 튜플에는 append 가 없음 → 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+AttributeError: 'tuple' object has no attribute 'append'
+$ tuple(5)  ## 정수는 반복 가능하지 않음 → 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'int' object is not iterable
+</script></div>
+</section>
+<section class="card wk-hot-sec" id="s7">
+<h2>25. 🔥 시퀀스 — 순서 · 수정 가능 여부 표 (4주차 26쪽 · 과거 시험 출제)</h2>
+<ul><li><b>시퀀스</b> = 위치에 따라 정렬된 항목 모음 · str · list · tuple · range · bytearray · bytes 등</li><li>시퀀스에서 항목이 <b>순서가 있으면 첨자(index)</b> 로 그 위치를 지정 가능 (과거 시험 캡처에 이 줄 형광펜)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th></th><th>순서가 있는 항목 <b>시퀀스</b></th><th>순서가 없는 항목 <b>모음</b></th></tr>
+<tr><td><b>수정 가능 (mutable)</b></td><td><code>list</code> · <code>bytearray</code></td><td><code>set</code> · <code>dict</code></td></tr>
+<tr><td><b>수정 불가능 (immutable)</b></td><td><code>str</code> · <code>tuple</code> · <code>bytes</code></td><td><code>frozenset</code></td></tr>
+</tbody></table>
+<ul><li>그림 예: 첨자 <code>'Jhon'</code>(0 · -3) <code>'Bob'</code>(1 · -2) <code>'Alice'</code>(2 · -1) · Python Tuples <code>(30, 4.5, 'kotlin', [1, 2, 3])</code> · Python Strings <code>'python'</code></li><li>🤖 dict 는 파이썬 3.7 부터 <b>넣은 순서를 기억</b>하지만 첨자 0 · 1 … 로 꺼낼 수 없어서(키로 꺼냄) 시퀀스가 아님 → 표에서는 ‘순서가 없는 모음’ 칸</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ s = {3, 1, 2}
+$ s[0]  ## 집합은 첨자로 못 꺼냄
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'set' object is not subscriptable
+$ d = {'a': 1, 'b': 2}
+$ d[0]  ## 딕셔너리 [0] = 첨자가 아니라 키 0 을 찾음 → 없음
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+KeyError: 0
+$ fs = frozenset([1, 2])
+$ fs.add(3)  ## frozenset = 수정 불가 집합 → add 없음
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+AttributeError: 'frozenset' object has no attribute 'add'
+$ range(5)[2]  ## range 는 시퀀스 → 첨자 O
+2
+</script></div>
+</section>
+<section class="card wk-hot-sec" id="s8">
+<h2>28. 🔥 첨자로 항목 수정 — 리스트 O · 문자열 · 튜플 X (4주차 30쪽)</h2>
+<ul><li>수정 가능한 객체(<b>리스트</b>)는 첨자로 항목을 바꿀 수 있음 · 수정 불가능한 객체(<b>문자열 · 튜플</b>)는 못 바꿈 → TypeError</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ season = ['봄', '여름', '가을', '겨울']  ## 수정 가능 객체
+$ season[1] = 'summer'  ## 첨자 1 항목을 바꿈
+$ season
+['봄', 'summer', '가을', '겨울']
+$ p = 'python'  ## 수정 불가능한 객체
+$ p[0] = 'p'
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'str' object does not support item assignment
+$ goods = ('볼펜', '만년필')
+$ goods[1] = '연필'
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'tuple' object does not support item assignment
+$ p = 'P' + p[1:]  ## 🤖 문자열을 바꾸고 싶으면 새 문자열을 만들어 다시 대입
+$ p
+'Python'
+</script></div>
+</section>
+<section class="card wk-hot-sec" id="s9">
+<h2>36. 🔥 리스트와 튜플 요약 (4주차 39쪽 · 과거 시험 출제)</h2>
+<table class="ref">
+<tbody>
+<tr><th>구분</th><th>list</th><th>tuple</th></tr>
+<tr><td>기호</td><td><code>[]</code></td><td><code>()</code></td></tr>
+<tr><td>변경 가능?</td><td>✅ 가능 (mutable)</td><td>❌ 불가능 (immutable)</td></tr>
+<tr><td>요소 추가 / 삭제</td><td><b>가능 (<code>append</code> · <code>pop</code>)</b></td><td>불가</td></tr>
+<tr><td>속도</td><td>상대적으로 느림</td><td>상대적으로 빠름</td></tr>
+<tr><td>용도</td><td>자주 바뀌는 데이터</td><td>고정 데이터</td></tr>
+</tbody></table>
+<p>리스트 메서드 요약 (과거 시험 캡처에 ‘리스트’ 형광펜):</p>
+<table class="ref">
+<tbody>
+<tr><th>분류</th><th>메서드</th><th>하는 일</th></tr>
+<tr><td>추가 / 삽입</td><td><code>append(x)</code></td><td>맨 뒤에 추가</td></tr>
+<tr><td></td><td><code>insert(i, x)</code></td><td>i 위치에 삽입</td></tr>
+<tr><td></td><td><code>extend(iterable)</code></td><td>여러 개 한 번에 추가</td></tr>
+<tr><td>삭제</td><td><code>pop()</code></td><td>마지막 요소 제거 + 반환</td></tr>
+<tr><td></td><td><code>pop(i)</code></td><td>i 번째 제거 + 반환</td></tr>
+<tr><td></td><td><code>remove(x)</code></td><td>값 x 삭제 (첫 번째만)</td></tr>
+<tr><td></td><td><code>clear()</code></td><td>전체 삭제</td></tr>
+<tr><td>정렬</td><td><code>sort()</code></td><td>정렬 (<b>원본 변경</b>)</td></tr>
+<tr><td></td><td><code>reverse()</code></td><td>뒤집기 (원본 변경)</td></tr>
+<tr><td>그 외</td><td><code>index(x)</code></td><td>x 의 위치 반환</td></tr>
+<tr><td></td><td><code>count(x)</code></td><td>x 개수 반환</td></tr>
+</tbody></table>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ nums = [3, 1, 2]
+$ nums.sort()  ## 원본을 정렬 · 반환값 None 이라 아무것도 안 찍힘
+$ nums
+[1, 2, 3]
+$ nums.reverse()  ## 원본을 뒤집음
+$ nums
+[3, 2, 1]
+$ nums.index(2), nums.count(2)
+(1, 1)
+$ print(nums.sort())  ## 🤖 sort() 의 결과를 찍으면 None
+None
+$ t = (3, 1, 2)
+$ t.sort()  ## 튜플에는 sort 가 없음 (수정 불가) → 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+AttributeError: 'tuple' object has no attribute 'sort'
+$ sorted(t)  ## sorted() 는 튜플도 됨 → 정렬한 새 리스트 (3주차)
+[1, 2, 3]
+$ t.index(1), t.count(1)  ## 튜플도 index · count 는 됨 (안 바꾸니까)
+(1, 1)
+</script></div>
+<ul><li>시험 포인트: <b>리스트 = 바꿀 수 있음(append · insert · extend · pop · remove · clear · sort · reverse)</b> · <b>튜플 = 못 바꿈(index · count 만)</b> · 둘 다 순서 O · 첨자 · 슬라이싱 O · 중복 O</li></ul>
+</section>
+</div>
+<section class="card" id="s10">
+<h2>1. 문자열 표현 — 작은따옴표 · 큰따옴표 · 삼중 따옴표 (4주차 2쪽)</h2>
+<ul><li>문자열(str) = 작은따옴표 <code>' '</code> 또는 큰따옴표 <code>" "</code> 로 묶음 — 둘은 <b>완전히 같은</b> 문자열</li><li>따옴표 글자 자체를 넣으려면 <b>바깥과 다른 종류</b>의 따옴표로 묶기 (또는 이스케이프 시퀀스 <code>\'</code> · <code>\"</code> → 4절)</li><li>여러 줄 문자열 = <b>삼중 따옴표</b> <code>''' '''</code> · <code>""" """</code> — 엔터(줄바꿈)까지 그대로 문자열에 들어감</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ stmt1 = 'Explicit is better than implicit.'  ## 작은따옴표로 묶은 문자열
+$ stmt2 = "Simple is better than complex."  ## 큰따옴표로 묶어도 똑같은 str
+$ print(stmt1)
+Explicit is better than implicit.
+$ print(stmt2)
+Simple is better than complex.
+$ stmt1 = '"Explicit" is better than implicit.'  ## 안에 큰따옴표 → 바깥은 작은따옴표
+$ stmt2 = "'Simple' is better than complex."  ## 안에 작은따옴표 → 바깥은 큰따옴표
+$ print(stmt1)
+"Explicit" is better than implicit.
+$ print(stmt2)
+'Simple' is better than complex.
+</script></div>
+<pre><code class="language-python">stmt3 = '''Explicit is better than implicit.
+Simple is better than complex.'''          # 삼중 작은따옴표 — 줄바꿈까지 문자열에 들어감 → 2줄짜리 문자열
+smtm4 = """Simple is better than complex.
+Explicit is better than implicit."""       # 삼중 큰따옴표도 똑같음 (변수 이름 smtm4 는 슬라이드 그대로)
+print(stmt3)                               # stmt3 → 두 줄로 출력
+print(smtm4)                               # smtm4 → 두 줄로 출력</code></pre>
+<pre class="io"><code class="language-text">Explicit is better than implicit.
+Simple is better than complex.
+Simple is better than complex.
+Explicit is better than implicit.</code></pre>
+<ul><li>⚠️ 슬라이드의 <code>print(smt1)</code> · <code>print(smt3)</code> 은 오타 — 만든 변수는 <code>stmt1</code> · <code>stmt3</code> 이라 그대로 치면 <code>NameError: name 'smt1' is not defined</code></li></ul>
+</section>
+<section class="card" id="s11">
+<h2>2. 문자열 관련 내장 함수 str() · len() · ord() · chr() (4주차 3쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>함수</th><th>하는 일</th><th>예 → 결과</th></tr>
+<tr><td><code>str(obj)</code></td><td>객체를 <b>문자열로</b></td><td><code>str(12+8)</code> → <code>'20'</code></td></tr>
+<tr><td><code>len(문자열)</code></td><td>문자열 <b>길이</b>(글자 수)</td><td><code>len('potato')</code> → <code>6</code></td></tr>
+<tr><td><code>ord(c)</code></td><td>문자 → <b>유니코드 값</b></td><td><code>ord('A')</code> → <code>65</code></td></tr>
+<tr><td><code>chr(n)</code></td><td>유니코드 값 → <b>문자</b></td><td><code>chr(65)</code> → <code>'A'</code></td></tr>
+</tbody></table>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ str(12+8)  ## 12+8 = 20 먼저 계산 → 문자열 '20'
+'20'
+$ print(str(18)+'학점')  ## '18' + '학점' → 문자열끼리 + = 이어 붙이기
+18학점
+$ print(18+'학점')  ## 정수 + 문자열 → 자료형이 달라 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: unsupported operand type(s) for +: 'int' and 'str'
+$ len('potato')  ## p o t a t o → 6글자
+6
+$ ord('A'), ord('a')  ## 대문자 A = 65 · 소문자 a = 97 (32 차이)
+(65, 97)
+$ ord('가'), ord('힣')  ## 한글 첫 글자 · 마지막 글자의 코드 값
+(44032, 55203)
+$ chr(65), chr(97)  ## 코드 값 → 문자 (ord 의 반대)
+('A', 'a')
+$ chr(44032), chr(55203)
+('가', '힣')
+</script></div>
+<ul><li>⚠️ 슬라이드는 <code>print(18+'학점')</code> 의 결과를 그냥 “Error” 로만 적음 → 실제는 위처럼 <b>TypeError</b> (int 와 str 은 + 못 함) · 숫자를 붙이려면 <code>str(18)</code> 로 바꿔서</li></ul>
+</section>
+<section class="card" id="s12">
+<h2>3. min() · max() 와 문자열 (4주차 4쪽)</h2>
+<ul><li>인자가 <b>문자열 하나</b> → 그 안의 <b>글자</b> 중 코드 값이 가장 작은 · 큰 글자</li><li>인자가 <b>문자열 두 개 이상</b> → 문자열끼리 비교(첫 글자부터 차례로 = 사전 순)해서 가장 작은 · 큰 <b>문자열</b></li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ min('python'), max('python')  ## p112 y121 t116 h104 o111 n110 → 가장 작은 h · 가장 큰 y
+('h', 'y')
+$ min('1234'), max('1234')  ## 글자 '1' ~ '4' 의 코드 값 비교
+('1', '4')
+$ min('python', 'java')  ## 첫 글자 j(106) < p(112) → 'java' 가 작음
+'java'
+$ max('python', 'java')
+'python'
+</script></div>
+<p>내 <code>실습.py</code> 첫 부분 (따옴표 출력 · len · min / max):</p>
+<pre><code class="language-python">print('"도 출력 하기')            # 바깥 작은따옴표 → 안의 큰따옴표 " 가 글자로 → "도 출력 하기
+print("'도 출력 하기")            # 바깥 큰따옴표 → 안의 작은따옴표 ' 가 글자로 → '도 출력 하기
+print(len("python"))              # 글자 수 6 → 6
+print(min("python","java"))       # 문자열 두 개 비교 → j &lt; p → java
+print(max("python","java"))       # 더 큰 쪽 → python</code></pre>
+<pre class="io"><code class="language-text">"도 출력 하기
+'도 출력 하기
+6
+java
+python</code></pre>
+</section>
+<section class="card" id="s13">
+<h2>4. 이스케이프 시퀀스 (4주차 5 ~ 6쪽)</h2>
+<ul><li>하나의 글자로 바로 쓸 수 없는 문자 · 기능을 <b>역슬래시 <code>\</code> + 글자</b>로 표현 = 이스케이프 시퀀스(escape sequence) · ‘제어 시퀀스(control sequence)’ 라고도 함</li></ul>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>이스케이프</th><th>뜻</th><th>이스케이프</th><th>뜻</th></tr>
+<tr><td><code>\\</code></td><td>역슬래시</td><td><code>\r</code></td><td>같은 줄 맨 앞으로 이동</td></tr>
+<tr><td><code>\'</code></td><td>작은따옴표</td><td><code>\f</code></td><td>폼피드(예전 프린터에서 다음 페이지 첫 줄로)</td></tr>
+<tr><td><code>\"</code></td><td>큰따옴표</td><td><code>\t</code></td><td>수평 탭</td></tr>
+<tr><td><code>\a</code></td><td>벨소리(알람)</td><td><code>\v</code></td><td>수직 탭</td></tr>
+<tr><td><code>\b</code></td><td>백스페이스(이전 문자 지우기)</td><td><code>\n</code></td><td><b>새 줄</b></td></tr>
+<tr><td><code>\uxxxx</code></td><td>16비트 16진수 코드</td><td><code>\Uxxxxxxxx</code></td><td>32비트 16진수 코드</td></tr>
+<tr><td><code>\ooo</code></td><td>8진수 3자리 코드 문자</td><td><code>\xhh</code></td><td>16진수 2자리 코드 문자</td></tr>
+<tr><td><code>\N{name}</code></td><td>유니코드 이름</td><td></td><td></td></tr>
+</tbody></table>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ print('This is a single quote: \'')  ## \' = 작은따옴표 글자 (문자열이 안 끝남)
+This is a single quote: '
+$ print("This is a double quote: \"")  ## \" = 큰따옴표 글자
+This is a double quote: "
+$ print("This is a backslash: \\")  ## \\ = 역슬래시 글자 하나
+This is a backslash: \
+$ print("This is Line 1\nLine 2")  ## \n 자리에서 줄이 바뀜
+This is Line 1
+Line 2
+$ print("Tap\tSeparated")  ## \t = 탭 간격
+Tap	Separated
+$ print("\u2713")  ## \u + 16진수 4자리 → 체크 표시
+✓
+$ print("\U0001f600")  ## \U + 16진수 8자리 → 웃는 얼굴 이모지
+😀
+$ print('\N{DANGER}')  ## \N{이름} — 슬라이드 예 그대로
+  File "<stdin>", line 1
+    print('\N{DANGER}')
+                      ^
+SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 0-9: unknown Unicode character name
+$ print('\N{CHECK MARK}')  ## 🤖 진짜 있는 유니코드 이름으로 다시
+✓
+$ print('\N{WARNING SIGN}')  ## 🤖 ‘위험’ 표시 ⚠ 의 진짜 이름
+⚠
+$ print('\x41\101')  ## 🤖 \x41 = 16진수 41 = 65 · \101 = 8진수 101 = 65 → 둘 다 A
+AA
+</script></div>
+<ul><li>⚠️ 슬라이드 예 <code>\N{DANGER}</code> 는 <b>없는 유니코드 이름</b>이라 실행하면 위처럼 <code>SyntaxError</code> (unknown Unicode character name) → 이름은 정확히 써야 함 · ‘위험’ 느낌의 ⚠ 는 <code>WARNING SIGN</code></li><li>진수 풀이: <code>\x41</code> → 16진수 <code>41</code> = 4×16 + 1 = <b>65</b> · <code>\101</code> → 8진수 <code>101</code> = 001 000 001 = 1×64 + 0×8 + 1 = <b>65</b> → 둘 다 <code>chr(65)</code> = <code>A</code></li></ul>
+</section>
+<section class="card" id="s14">
+<h2>5. 실습 01 — 04-01-string.py (4주차 6 ~ 7쪽)</h2>
+<pre><code class="language-python"># 1. ASCII 코드를 사용하여 문자열을 생성
+message = "Hello, Unicode!"                    # 쉼표 · 공백 · ! 까지 15글자를 message 에 저장
+
+# 2. 문자열 출력
+print(message)                                 # 그대로 출력 → Hello, Unicode!
+
+# 3. 문자열의 길이 확인
+length = len(message)                          # len → 글자 수 15
+print(f"문자열 길이: {length} 문자")            # {length} 자리에 15 → 문자열 길이: 15 문자
+
+# 4. 문자열의 첫 번째 문자 출력
+first_char = message[0]                        # 첨자 0 = 맨 앞 글자 → 'H'
+print(f"첫 번째 문자: {first_char}")            # → 첫 번째 문자: H
+
+# 5. 문자 'A'의 유니 코드 값 출력
+ascii_value = ord('R')                         # 주석은 'A' 지만 코드는 'R' → ord('R') = 82
+print(f'\'R\'의 유니 코드 값: {ascii_value}')    # \' = 작은따옴표 글자 → 'R'의 유니 코드 값: 82
+
+# 6. 유니 코드 값 65를 문자로 변환
+char_from_unicode = chr(100)                   # 주석은 65 지만 코드는 100 → chr(100) = 'd'
+print(f"유니 코드 100을 문자로 변환: {char_from_unicode}")   # → 유니 코드 100을 문자로 변환: d</code></pre>
+<pre class="io"><code class="language-text">Hello, Unicode!
+문자열 길이: 15 문자
+첫 번째 문자: H
+'R'의 유니 코드 값: 82
+유니 코드 100을 문자로 변환: d</code></pre>
+<ul><li>⚠️ 강의자료 화면 그대로 — 주석 5 · 6 은 <code>'A'</code> · <code>65</code> 인데 코드는 <code>ord('R')</code> · <code>chr(100)</code> → 출력은 코드대로 <code>82</code> · <code>d</code> (주석대로면 <code>ord('A')</code> = 65 · <code>chr(65)</code> = <code>'A'</code>)</li></ul>
+</section>
+<section class="card" id="s15">
+<h2>6. 함수와 메서드 · capitalize() (4주차 8쪽)</h2>
+<ul><li><b>함수(function)</b> = 특정 작업을 하는 독립된 ‘코드 모임’ → <code>len('python')</code> 처럼 <b>혼자 호출</b></li><li><b>메서드(method)</b> = 클래스에 포함된 함수 → <code>'python'.count('th')</code> 처럼 <b>객체 뒤에 점(.)</b> 을 찍고 호출 (객체 또는 클래스에 소속)</li><li><code>'문자열'.capitalize()</code> = 첫 문자만 대문자 · 나머지는 모두 소문자로 바꾼 <b>새 문자열</b> 반환</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ len('python')  ## 함수 — 혼자서 호출
+6
+$ 'python'.count('th')  ## 메서드 — 문자열 객체.메서드() → 'th' 가 1번
+1
+$ 'pyThon'.capitalize()  ## 첫 글자만 대문자 · 나머지(T 포함)는 소문자로
+'Python'
+$ name = 'rimuru tempest'
+$ name.capitalize()  ## 문자열 맨 앞 한 글자만 → 'Rimuru tempest' (단어마다 X)
+'Rimuru tempest'
+$ name  ## 원본은 그대로 — 문자열은 수정 불가라 메서드는 새 문자열을 돌려줌
+'rimuru tempest'
+</script></div>
+</section>
+<section class="card" id="s16">
+<h2>7. split() · rsplit() — 문자열 → 리스트 (4주차 9쪽)</h2>
+<ul><li><code>'문자열'.split()</code> — 인자가 없으면 <b>공백 문자(whitespace)</b> = 스페이스 · <code>\n</code> · <code>\r</code> · <code>\t</code> · <code>\f</code> 를 기준으로 나눠 <b>리스트</b>로</li><li><code>split(',')</code> 처럼 구분자를 주면 그 글자 기준 · <code>maxsplit=n</code> = 앞에서부터 n 번만 나눔</li><li><code>'문자열'.rsplit()</code> — 뒤에서부터 나눔 · <code>maxsplit</code> 이 없으면 <code>split()</code> 과 결과가 같음</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ '동 양 미 래 대'.split()  ## 공백 기준 → 5조각
+['동', '양', '미', '래', '대']
+$ '동,양,미,래,대'.split(',')  ## 쉼표 기준
+['동', '양', '미', '래', '대']
+$ '동, 양, 미, 래, 대'.split(', ')  ## 쉼표 + 공백 두 글자를 한 덩어리 구분자로
+['동', '양', '미', '래', '대']
+$ '동 양 미 래 대'.split(maxsplit=2)  ## 앞에서부터 2번만 → 3조각 · 나머지는 통째로
+['동', '양', '미 래 대']
+$ '동 양 미 래 대'.rsplit()  ## maxsplit 없으면 split() 과 같음
+['동', '양', '미', '래', '대']
+$ '동 양 미 래 대'.rsplit(maxsplit=2)  ## 뒤에서부터 2번만 → 앞쪽이 통째로
+['동 양 미', '래', '대']
+</script></div>
+<ul><li>⚠️ 슬라이드 결과의 <code>' 양'</code> 은 오타(앞 공백 X → <code>'양'</code>) · 슬라이드 마지막 줄 <code>split(maxsplit=2)</code> → <code>['동 양 미', '래', '대']</code> 는 <b><code>rsplit(maxsplit=2)</code></b> 의 결과 (위에서 실행해 확인)</li></ul>
+</section>
+<section class="card" id="s17">
+<h2>8. 실습 02 — 04-02-inputsplit.py (4주차 9 ~ 10쪽)</h2>
+<pre><code class="language-python"># 표준 입력으로 세 개의 실수 입력받기
+input_str = input("세 개의 실수를 입력하시오 (공백으로 구분) : ")   # 한 줄로 '3.14 2.5 1.0' 입력 → 문자열 하나
+numbers = input_str.split()                    # 공백 기준으로 나눔 → ['3.14', '2.5', '1.0'] (아직 문자열)
+
+# 다음 한 줄로도 가능
+# numbers = input("세 개의 실수를 입력하시오 (공백으로 구분) : ").split()
+
+# 문자열을 실수로 변환하고 더하기
+num1 = float(numbers[0])                       # '3.14' → 3.14
+num2 = float(numbers[1])                       # '2.5' → 2.5
+num3 = float(numbers[2])                       # '1.0' → 1.0
+
+# 실수들 합 출력
+result = num1 + num2 + num3                    # 3.14 + 2.5 + 1.0 = 6.64
+
+print(f"세 개의 실수의 합 : {result:.2f}")      # :.2f → 소수 둘째 자리까지 → 6.64</code></pre>
+<pre class="io"><code class="language-text">세 개의 실수를 입력하시오 (공백으로 구분) : 3.14 2.5 1.0
+세 개의 실수의 합 : 6.64</code></pre>
+<ul><li>📝 내 <code>실습.py</code> 둘째 부분도 같은 코드 (변수 이름 · 문장 그대로 따라 침)</li><li><code>split()</code> 결과는 <b>문자열 리스트</b> → 계산하려면 <code>float()</code> · <code>int()</code> 로 바꿔야 함 (안 바꾸면 <code>'3.14' + '2.5'</code> = <code>'3.142.5'</code> 처럼 이어 붙음)</li></ul>
+</section>
+<section class="card" id="s18">
+<h2>9. join() — 리스트 → 문자열 (4주차 11쪽)</h2>
+<ul><li><code>'문자열'.join(리스트)</code> = 리스트 항목 <b>사이사이에</b> <code>'문자열'</code> 을 끼워 하나의 문자열로 (split 의 반대) · 항목은 <b>str 이어야</b> 함</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ '&'.join(['a', 'b', 'c'])  ## 항목 사이에만 & → 맨 앞 · 맨 뒤에는 안 붙음
+'a&b&c'
+$ num = '12345'
+$ '>'.join(num)  ## 문자열도 한 글자씩 꺼낼 수 있어서(이터러블) 글자 사이에 >
+'1>2>3>4>5'
+$ ' '.join(['파이썬', '화이팅'])  ## 공백으로 이으면 문장 — 실습 03 에서 씀
+'파이썬 화이팅'
+$ '-'.join([1, 2, 3])  ## 🤖 항목이 정수면 오류 → 먼저 str 로
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: sequence item 0: expected str instance, int found
+</script></div>
+</section>
+<section class="card" id="s19">
+<h2>11. zfill() · count() · find() · index() (4주차 12쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>메서드</th><th>하는 일</th><th>못 찾으면</th></tr>
+<tr><td><code>'문자열'.zfill(폭)</code></td><td>전체 폭이 되게 <b>앞에 0</b> 을 채움 (부호는 맨 앞 유지)</td><td>—</td></tr>
+<tr><td><code>'전체'.count('부분')</code></td><td>부분 문자열이 나온 <b>횟수</b></td><td>0</td></tr>
+<tr><td><code>'전체'.find(sub)</code></td><td>sub 가 <b>처음</b> 나오는 첨자</td><td><b>-1</b></td></tr>
+<tr><td><code>'전체'.index(sub)</code></td><td>find 와 같음</td><td><b>오류(ValueError)</b></td></tr>
+<tr><td><code>rfind()</code> · <code>rindex()</code></td><td><b>뒤에서부터</b> 찾아 첨자 반환</td><td>-1 · 오류</td></tr>
+</tbody></table>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ '123'.zfill(5)  ## 폭 5 → 앞에 0 두 개
+'00123'
+$ '-345'.zfill(8)  ## 부호 - 는 맨 앞 · 그 뒤에 0 을 채워 폭 8
+'-0000345'
+$ s = '단순한 것이 복잡한 것보다 낫다.'
+$ s.count('것')  ## '것' 이 2번
+2
+$ pl = 'python java c++ kotlin swift'
+$ pl.find('java')  ## python(0~5) 공백(6) → j 는 첨자 7
+7
+$ pl.index('java')  ## 찾으면 find 와 같은 값
+7
+$ pl.find('go')  ## 없으면 -1
+-1
+$ pl.index('go')  ## 없으면 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: substring not found
+$ 'a-b-a'.rfind('a')  ## 🤖 뒤에서부터 → 마지막 a 의 첨자 4
+4
+</script></div>
+<ul><li>⚠️ 슬라이드는 변수 이름을 <code>str</code> 로 씀 (<code>str = '단순한 것이 …'</code>) — 문법 오류는 아니지만 <b>내장 함수 <code>str</code> 을 덮어써서</b> 그 뒤 <code>str(18)</code> 이 오류 → 내장 이름을 변수로 안 쓰는 건 <b>관례</b>(필수 X · 대신 이렇게 꼬임):</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ str = '단순한 것이 복잡한 것보다 낫다.'  ## 슬라이드처럼 변수 이름을 str 로
+$ str.count('것')  ## 이건 됨 — 문자열 메서드라서
+2
+$ str(18)  ## 내장 str() 이 가려져서 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'str' object is not callable
+$ del str  ## 덮어쓴 변수를 지우면
+$ str(18)  ## 다시 내장 str() → '18'
+'18'
+</script></div>
+</section>
+<section class="card" id="s20">
+<h2>12. 실습 03 — 04-03-stranalysis.py (4주차 12 ~ 13쪽)</h2>
+<pre><code class="language-python"># 텍스트 입력 받기
+text = input("텍스트를 입력하세요: ")           # '파이썬 4주차 수업 입니다. 화이팅!' 입력 → text
+# 입력받은 텍스트 출력
+print("입력한 텍스트:")                         # 제목 줄
+print(text)                                     # 입력한 문장 그대로
+
+# 단어 리스트 입력 받기
+words_input = input("단어 리스트를 입력하세요 (단어들을 공백으로 구분): ")   # '파이썬 화이팅' 입력
+words_list = words_input.split()                # 공백 기준 → ['파이썬', '화이팅']
+
+# 단어 리스트 출력
+print("단어 리스트:")                           # 제목 줄
+print(words_list)                               # 리스트 그대로 → ['파이썬', '화이팅']
+
+# 입력한 단어 리스트의 개수 세기
+for word in words_list:                         # word = '파이썬' → '화이팅' 차례로
+    count = text.count(word)                    # 문장 안에 그 단어가 몇 번 → 각각 1
+    print(f"'{word}' 단어 개수: {count}개")      # → '파이썬' 단어 개수: 1개 …
+
+# 특정 단어 위치 찾기
+search_word = input("찾고 싶은 단어를 입력하세요: ")   # '화이팅' 입력
+position = text.find(search_word)               # 처음 나오는 첨자 → 16 (없으면 -1)
+
+if position != -1:                              # -1 이 아니면 = 찾았으면
+    print(f"'{search_word}' 단어의 위치: {position}번째 문자부터 시작")   # → … 16번째 문자부터 시작
+else:                                           # -1 이면 = 못 찾았으면
+    print(f"'{search_word}' 단어를 찾을 수 없습니다.")
+
+# 단어를 공백으로 연결하여 문장으로 만들기
+new_sentence = ' '.join(words_list)             # ['파이썬', '화이팅'] → '파이썬 화이팅'
+
+# 새로운 문장 출력
+print("새로운 문장:")                           # 제목 줄
+print(new_sentence)                             # → 파이썬 화이팅</code></pre>
+<pre class="io"><code class="language-text">텍스트를 입력하세요: 파이썬 4주차 수업 입니다. 화이팅!
+입력한 텍스트:
+파이썬 4주차 수업 입니다. 화이팅!
+단어 리스트를 입력하세요 (단어들을 공백으로 구분): 파이썬 화이팅
+단어 리스트:
+['파이썬', '화이팅']
+'파이썬' 단어 개수: 1개
+'화이팅' 단어 개수: 1개
+찾고 싶은 단어를 입력하세요: 화이팅
+'화이팅' 단어의 위치: 16번째 문자부터 시작
+새로운 문장:
+파이썬 화이팅</code></pre>
+<ul><li>위치 16 세기: <code>파0 이1 썬2 ␣3 44 주5 차6 ␣7 수8 업9 ␣10 입11 니12 다13 .14 ␣15 화16</code> → 공백 · 마침표도 한 글자 · 첨자는 0 부터</li><li><code>find</code> 대신 <code>index</code> 를 쓰면 못 찾았을 때 -1 이 아니라 <b>오류</b>가 나서 프로그램이 멈춤 → 그래서 <code>find</code> + <code>!= -1</code> 검사</li></ul>
+</section>
+<section class="card" id="s21">
+<h2>13. 대소문자 변환 upper · lower · swapcase · casefold · title (4주차 14쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>메서드</th><th>하는 일</th></tr>
+<tr><td><code>upper()</code></td><td>모두 <b>대문자</b></td></tr>
+<tr><td><code>lower()</code> · <code>casefold()</code></td><td>모두 <b>소문자</b> (casefold = 대소문자 구분 없는 비교용 · 더 강하게 바꿈)</td></tr>
+<tr><td><code>swapcase()</code></td><td>대문자 ↔ 소문자 <b>서로 바꿈</b></td></tr>
+<tr><td><code>title()</code></td><td><b>단어마다</b> 첫 글자를 대문자</td></tr>
+<tr><td><code>capitalize()</code></td><td>문자열 <b>맨 앞 한 글자만</b> 대문자 (6절)</td></tr>
+</tbody></table>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ 'potato'.upper()
+'POTATO'
+$ 'POTATO'.lower()
+'potato'
+$ 'PoTaTo'.swapcase()  ## P→p o→O T→t a→A …
+'pOtAtO'
+$ 'PoTaTo'.casefold()
+'potato'
+$ 'professor potato'.title()  ## 단어마다 첫 글자
+'Professor Potato'
+$ 'professor potato'.capitalize()  ## 비교 — 맨 앞 한 글자만
+'Professor potato'
+$ 'Straße'.lower(), 'Straße'.casefold()  ## 🤖 차이 — 독일어 ß 는 casefold 만 ss 로
+('straße', 'strasse')
+</script></div>
+<ul><li>슬라이드는 결과를 <code>POTATO</code> 처럼 따옴표 없이 적었는데 셸(&gt;&gt;&gt;)에서는 <code>'POTATO'</code> 처럼 <b>따옴표가 붙어</b> 나옴 (<code>print()</code> 로 찍으면 따옴표 X)</li></ul>
+</section>
+<section class="card" id="s22">
+<h2>14. center() · ljust() · rjust() · strip() (4주차 15쪽)</h2>
+<ul><li><code>center(폭, '문자')</code> = 폭 <b>가운데</b>에 놓고 남는 칸을 문자(생략 = 공백)로 · <code>ljust</code> = <b>왼쪽</b> 정렬 · <code>rjust</code> = <b>오른쪽</b> 정렬</li><li><code>strip()</code> = <b>앞뒤</b> 공백 제거 · <code>lstrip()</code> = <b>왼쪽</b>만 · <code>rstrip()</code> = <b>오른쪽</b>만</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ ' 감자 '.center(20, '=')  ## ' 감자 ' 4글자 → 남는 16칸을 양쪽 8칸씩 =
+'======== 감자 ========'
+$ ' 감자 '.center(20)  ## 채울 문자 생략 → 공백
+'         감자         '
+$ 'potato'.ljust(20, '*')  ## 왼쪽에 놓고 오른쪽 14칸을 *
+'potato**************'
+$ 'potato'.rjust(20)  ## 오른쪽에 놓고 왼쪽 14칸을 공백
+'              potato'
+$ '   potato   '.strip()
+'potato'
+$ '   potato   '.lstrip()
+'potato   '
+$ '   potato   '.rstrip()
+'   potato'
+$ '--potato--'.strip('-')  ## 🤖 인자를 주면 그 문자를 앞뒤에서 제거
+'potato'
+</script></div>
+</section>
+<section class="card" id="s23">
+<h2>15. 실습 04 — 04-04-strmethod.py (4주차 15 ~ 16쪽)</h2>
+<pre><code class="language-python"># 문자열을 가운데 정렬하여 출력하기
+text = "Python"                                # 6글자
+centered_text = text.center(20, '-')           # 폭 20 가운데 → 남는 14칸을 양쪽 7칸씩 '-'
+print(centered_text)                           # → -------Python-------
+
+# 대문자를 소문자로 변환하기
+text = "HELLO WORLD"                           # text 에 새 문자열 대입
+lowercase_text = text.lower()                  # 모두 소문자 → 'hello world'
+print(lowercase_text)                          # → hello world
+
+# 문자열을 대문자로 변환하기
+text = "hello world"                           # 다시 대입
+uppercase_text = text.upper()                  # 모두 대문자 → 'HELLO WORLD'
+print(uppercase_text)                          # → HELLO WORLD
+
+# 문자열의 양쪽 공백 제거하기
+text_with_spaces = "   Hello, World!   "       # 앞뒤에 공백 3칸씩
+trimmed_text = text_with_spaces.strip()        # 앞뒤 공백 제거 → 'Hello, World!'
+print(trimmed_text)                            # → Hello, World!</code></pre>
+<pre class="io"><code class="language-text">-------Python-------
+hello world
+HELLO WORLD
+Hello, World!</code></pre>
+</section>
+<section class="card" id="s24">
+<h2>16. 문자열 메서드 요약 (4주차 17쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>분류</th><th>메서드</th></tr>
+<tr><td>1. 대소문자</td><td><code>upper()</code> · <code>lower()</code> · <code>capitalize()</code> · <code>title()</code></td></tr>
+<tr><td>2. 공백 제거</td><td><code>strip()</code> · <code>lstrip()</code> · <code>rstrip()</code></td></tr>
+<tr><td>3. 찾기 / 개수</td><td><code>find()</code> → 없으면 <b>-1</b> · <code>index()</code> → 없으면 <b>에러</b> · <code>count()</code></td></tr>
+<tr><td>4. 바꾸기</td><td><code>replace(기존, 새값)</code></td></tr>
+<tr><td>5. 분리 / 결합</td><td><code>split()</code> → 문자열 → <b>리스트</b> · <code>join()</code> → 리스트 → <b>문자열</b></td></tr>
+<tr><td>6. 검사 (True / False)</td><td><code>isdigit()</code> · <code>isalpha()</code> · <code>isalnum()</code> · <code>islower()</code> · <code>isupper()</code></td></tr>
+</tbody></table>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ '2026'.isdigit(), 'abc'.isalpha(), 'abc123'.isalnum()  ## 숫자만? · 글자만? · 글자나 숫자만?
+(True, True, True)
+$ 'abc'.islower(), 'ABC'.isupper()  ## 모두 소문자? · 모두 대문자?
+(True, True)
+$ '3.14'.isdigit()  ## 점(.)은 숫자가 아님 → False
+False
+$ '파이썬'.isalpha()  ## 🤖 한글도 글자(alpha) → True
+True
+$ 'abc 123'.isalnum()  ## 🤖 공백이 끼면 False
+False
+</script></div>
+<ul><li>문자열 메서드는 모두 <b>원본을 바꾸지 않고 새 값을 돌려줌</b> (문자열 = 수정 불가 · immutable) → 바뀐 걸 쓰려면 <code>s = s.upper()</code> 처럼 다시 대입</li></ul>
+</section>
+<section class="card" id="s25">
+<h2>18. list() 로 리스트 만들기 (4주차 19쪽)</h2>
+<ul><li><code>list([iterable])</code> — 인자 iterable 은 <b>생략 가능</b> · 생략하면 <b>빈 리스트</b></li><li>인자는 <b>반복 가능한 객체(iterable)</b> 면 가능 → str · list · tuple · set · frozenset · dict · range 등</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ list()  ## 인자 생략 → 빈 리스트 (슬라이드의 list[] 는 오타)
+[]
+$ []  ## 대괄호만 써도 빈 리스트
+[]
+$ list((0, 1, 2, 3, 4))  ## 튜플 → 리스트
+[0, 1, 2, 3, 4]
+$ list(range(10))  ## 0 ~ 9
+[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+$ list('potato')  ## 문자열 → 글자 하나씩
+['p', 'o', 't', 'a', 't', 'o']
+$ list({'name': 'Potato', 'age': 38, 'city': 'Seoul'})  ## 딕셔너리 → 키만
+['name', 'age', 'city']
+$ list({'name': 'Potato', 'age': 38, 'city': 'Seoul'}.items())  ## items() → (키, 값) 튜플들
+[('name', 'Potato'), ('age', 38), ('city', 'Seoul')]
+$ list({'circle', 'square', 'triangle', 'rectangle'})  ## 집합(set) → 순서 없음 (아래 ⚠️)
+['triangle', 'square', 'circle', 'rectangle']
+$ list(10)  ## 정수는 반복 가능한 객체가 아님 → 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'int' object is not iterable
+</script></div>
+<ul><li>⚠️ 집합(set)은 <b>순서가 없어서</b> <code>list(집합)</code> 의 순서는 실행할 때마다 달라질 수 있음 (위 결과 · 슬라이드 결과 모두 한 번 실행한 예일 뿐) · 슬라이드 괄호 <code>list({…}]</code> 는 오타(<code>list({…})</code>)</li><li>📝 실습 05 <code>04-05-funclist.py</code>(교재 166쪽)는 슬라이드에 코드 화면이 없음 → 위 셸 예로 대신</li></ul>
+</section>
+<section class="card" id="s26">
+<h2>21. 실습 06 — 04-06-todolist.py (4주차 21 ~ 22쪽)</h2>
+<pre><code class="language-python"># 1. 할일 목록을 리스트로 생성
+todo_list = ["공부하기", "운동하기", "식사하기", "독서하기"]   # 항목 4개 (첨자 0 ~ 3)
+
+# 2. 할일 목록 출력
+print("할일 목록:")                             # 제목 줄
+for task in todo_list:                          # task = 항목 4개를 차례로
+    print(task)                                 # 한 줄에 하나씩 → 공부하기 운동하기 식사하기 독서하기
+
+# 3. '식사하기' 항목 제거
+todo_list.remove("식사하기")                    # 값으로 지움 → ['공부하기', '운동하기', '독서하기']
+
+# 4. '운동하기' 항목 팝 (인덱스 1의 항목)
+popped_task = todo_list.pop(1)                  # 첨자 1 = '운동하기' 를 꺼내 popped_task 에 → ['공부하기', '독서하기']
+
+# 5. '쇼핑하기' 항목을 리스트의 끝에 추가
+todo_list.append("쇼핑하기")                    # 맨 끝에 → ['공부하기', '독서하기', '쇼핑하기']
+
+# 6. '공부하기' 항목을 리스트의 첫 번째 위치에 삽입
+todo_list.insert(0, "코딩하기")                 # 첨자 0 앞에 → ['코딩하기', '공부하기', '독서하기', '쇼핑하기']
+
+# 7. 새로운 할일 목록 확장
+new_tasks = ["영화 보기", "친구 만나기"]        # 붙일 항목 2개
+todo_list.extend(new_tasks)                     # 하나씩 풀어서 끝에 → 항목 6개
+
+# 8. 수정된 할일 목록 출력
+print("\n수정된 할일 목록:")                    # \n 때문에 빈 줄 하나 먼저
+for task in todo_list:                          # 항목 6개를 차례로
+    print(task)                                 # 한 줄에 하나씩
+
+# 9. 할일 목록의 길이 확인
+task_count = len(todo_list)                     # 항목 개수 → 6
+print(f"\n할일 목록의 길이: {task_count}개")     # 빈 줄 뒤 → 할일 목록의 길이: 6개</code></pre>
+<pre class="io"><code class="language-text">할일 목록:
+공부하기
+운동하기
+식사하기
+독서하기
+
+수정된 할일 목록:
+코딩하기
+공부하기
+독서하기
+쇼핑하기
+영화 보기
+친구 만나기
+
+할일 목록의 길이: 6개</code></pre>
+<ul><li>⚠️ 주석 6 은 ‘공부하기’ 를 삽입한다고 적혀 있지만 코드는 <code>"코딩하기"</code> 를 삽입 → 출력은 코드대로 맨 위가 <b>코딩하기</b></li></ul>
+</section>
+<section class="card" id="s27">
+<h2>23. 튜플을 쓰는 이유 · 패킹 · 언패킹 (4주차 24쪽)</h2>
+<ul><li>튜플을 쓰는 이유 (강의자료 그대로)<ul><li>같은 내용의 리스트보다 튜플을 다루면 프로그램을 <b>더 빠르게</b> 실행할 수 있음 (속도는 여기서 재 보진 않음)</li><li>실수로 <b>수정되는 것을 방지</b> → 추가 · 삭제를 원하지 않는 목록에 유용</li><li>딕셔너리(dict)의 <b>키(key)</b> 는 수정할 수 없는 객체만 됨 → 여러 항목을 키로 쓰고 싶으면 튜플</li></ul></li><li><b>패킹</b> = 여러 항목을 튜플 하나에 담아 변수 하나에 대입 · <b>언패킹</b> = 튜플 항목을 <b>같은 개수</b>의 변수에 나눠 대입</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ day = ('월', '화', '수')  ## 패킹 — 값 3개를 튜플 하나로
+$ a, b, c = day  ## 언패킹 — 항목 3개를 변수 3개에 차례로
+$ a, b, c
+('월', '화', '수')
+$ a
+'월'
+$ x, y = day  ## 🤖 개수가 다르면 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: too many values to unpack (expected 2)
+$ point = {(0, 0): '원점'}  ## 🤖 튜플은 딕셔너리 키로 가능
+$ point[(0, 0)]
+'원점'
+$ bad = {[0, 0]: '원점'}  ## 🤖 리스트는 수정 가능이라 키로 못 씀
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: unhashable type: 'list'
+</script></div>
+</section>
+<section class="card" id="s28">
+<h2>24. 실습 07 — 04-07-tuplecolor.py (4주차 24 ~ 25쪽)</h2>
+<pre><code class="language-python"># 1. 목록을 튜플로 저장
+color = ('green', 'blue', 'indigo', 'violet')   # 항목 4개 튜플
+
+# 2. 튜플에서 원소 접근
+print("색상 목록:")                             # 제목 줄
+for friend in color:                            # friend = 항목을 차례로 (변수 이름은 슬라이드 그대로)
+    print(friend, end = ' ')                    # end=' ' → 줄을 안 바꾸고 공백 → green blue indigo violet
+
+# 3. 튜플에서 원소 추가 (새로운 친구 추가)
+new_color = "orange"                            # 붙일 값
+color += (new_color,)                           # color + ('orange',) = 새 튜플을 만들어 color 에 다시 대입
+
+# 4. 친구 목록 다시 출력
+print("\n색상 목록 (새로운 색상 포함):")        # 앞 줄이 end=' ' 로 안 끝났으니 \n 으로 줄을 바꾸고 제목
+for c in color:                                 # 항목 5개를 차례로
+    print(c, end = ' ')                         # → green blue indigo violet orange
+
+# 5. 튜플의 길이 확인
+num = len(color)                                # 항목 개수 → 5
+print(f"\n색상 수: {num}개")                    # 줄 바꾸고 → 색상 수: 5개
+
+# 6. 튜플을 정렬하여 알파벳순으로 출력
+sorted_color = sorted(color)                    # 정렬한 새 **리스트** (튜플 원본은 그대로)
+print("\n알파벳순으로 정렬된 색상 목록:")       # 앞 print 가 줄을 바꿨으니 \n → 빈 줄 하나 생김
+for c in sorted_color:                          # 정렬된 순서로
+    print(c, end = ' ')                         # → blue green indigo orange violet</code></pre>
+<pre class="io"><code class="language-text">색상 목록:
+green blue indigo violet 
+색상 목록 (새로운 색상 포함):
+green blue indigo violet orange 
+색상 수: 5개
+
+알파벳순으로 정렬된 색상 목록:
+blue green indigo orange violet </code></pre>
+<ul><li>⚠️ <code>color += (new_color,)</code> 는 튜플을 <b>고친 게 아니라</b> 새 튜플을 만들어 변수에 <b>다시 대입</b>한 것 (튜플은 수정 불가) — <code>id()</code> 로 확인:</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ color = ('green', 'blue')
+$ before = id(color)  ## 지금 튜플 객체의 번호
+$ color += ('orange',)  ## (콤마 필수) 새 튜플을 만들어 다시 대입
+$ color
+('green', 'blue', 'orange')
+$ id(color) == before  ## False → 다른 객체 = 새 튜플
+False
+</script></div>
+<ul><li><code>(new_color,)</code> 의 <b>콤마</b>가 빠지면 <code>('orange')</code> = 그냥 문자열 → <code>튜플 + 문자열</code> 이라 오류</li><li>출력에서 <code>색상 수: 5개</code> 다음 빈 줄 = 앞 print 는 이미 줄을 바꿨는데 다음 print 가 <code>\n</code> 으로 시작해서</li></ul>
+</section>
+<section class="card" id="s29">
+<h2>26. bytes · bytearray (4주차 27 ~ 28쪽)</h2>
+<ul><li><b>bytes</b> = 8비트 정수(0 ~ 255)의 시퀀스 · <code>bytes()</code> 로 생성 · 문자열 앞에 <code>b</code> 를 붙이면 바이트 객체 · <b>수정 불가</b></li><li><b>bytearray</b> = 수정할 수 있는 바이트 → <code>bytearray()</code> 로 생성 · 첨자로 항목 수정 O</li><li>쓰는 곳: 소켓 통신 · 미디어 파일(그림 / 영상) 처리 · 암호화 · 문자열 → 바이트 <code>bytes(text, 'utf-8')</code> · 바이트 → 문자열 <code>binary_data.decode('utf-8')</code></li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ bytes(5)  ## 0 으로 채운 길이 5
+b'\x00\x00\x00\x00\x00'
+$ bytes([0, 0, 0, 0, 0])  ## 리스트 항목으로 채움 (슬라이드는 닫는 괄호가 빠짐)
+b'\x00\x00\x00\x00\x00'
+$ b = bytes(b'python')  ## b'…' = 바이트 객체
+$ b
+b'python'
+$ b[1]  ## 항목은 0 ~ 255 정수 → 'y' 의 코드 121
+121
+$ ord('y')
+121
+$ b[0] = 80  ## bytes 는 수정 불가 → 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'bytes' object does not support item assignment
+$ ba = bytearray(b'python')
+$ ba
+bytearray(b'python')
+$ ba[0]  ## 'p' 의 코드 112
+112
+$ ba[0] = ord('P')  ## bytearray 는 수정 가능 → 첫 글자를 대문자 P(80)로
+$ ba
+bytearray(b'Python')
+$ binary_data = bytes('안녕', 'utf-8')  ## 🤖 문자열 → 바이트 (UTF-8 에서 한글 한 글자 = 3바이트)
+$ binary_data
+b'\xec\x95\x88\xeb\x85\x95'
+$ len(binary_data)
+6
+$ binary_data.decode('utf-8')  ## 바이트 → 문자열
+'안녕'
+</script></div>
+<ul><li>⚠️ 슬라이드의 <code>b[1]</code> · <code>ord('y')</code> 결과 <code>1121</code> 은 오타 → 실제 <b>121</b></li><li>📝 실습 08 <code>04-08-bytes.py</code>(교재 178쪽)는 슬라이드에 코드 화면이 없음 → 위 셸 예로 대신</li></ul>
+</section>
+<section class="card" id="s30">
+<h2>27. 첨자로 항목 참조 (4주차 29쪽)</h2>
+<ul><li>인덱싱(indexing) = 대괄호 안에 정수 첨자 → <code>시퀀스[첨자]</code></li><li>첨자는 첫 항목이 <b>0</b> 부터 1씩 증가 · 역순은 마지막이 <b>-1</b> 부터 1씩 감소</li><li>범위: <b>0 ~ len(시퀀스)-1</b> · 음수는 <b>-1 ~ -len(시퀀스)</b> · 벗어나면 <b>IndexError</b></li></ul>
+<table class="ref">
+<tbody style="min-width:375px;">
+<tr><th>글자</th><th>p</th><th>y</th><th>t</th><th>h</th><th>o</th><th>n</th></tr>
+<tr><td>양수 첨자</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><td>음수 첨자</td><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr>
+</tbody></table>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ p = 'python'
+$ p[0]
+'p'
+$ p[5]
+'n'
+$ p[-6]  ## -len(p) = -6 = 맨 앞
+'p'
+$ p[-1]  ## 맨 뒤
+'n'
+$ p[len(p)-1]  ## 마지막 양수 첨자 = 6 - 1 = 5
+'n'
+$ p[6]  ## 범위(0 ~ 5) 밖 → 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+IndexError: string index out of range
+</script></div>
+</section>
+<section class="card" id="s31">
+<h2>29. 시퀀스의 count() · index() — 실습 09 (4주차 31쪽)</h2>
+<ul><li><code>count(obj)</code> = 시퀀스 안에서 obj 의 <b>출현 횟수</b> · <code>index(obj)</code> = obj 의 (처음) <b>위치</b> — 리스트 · 튜플 · 문자열 모두 가능</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ cities = ["New York", "Los Angeles", "Chicago", "New York"]
+$ cities.count('New York')  ## 2번
+2
+$ cities.index('Los Angeles')  ## 첨자 1
+1
+$ seasons = ("봄", "여름", "가을", "겨울", "겨울")  ## 튜플도 됨
+$ seasons.count('겨울')
+2
+$ seasons.index('가을')
+2
+$ cities.index('Seoul')  ## 🤖 없으면 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ValueError: 'Seoul' is not in list
+</script></div>
+<ul><li>📝 실습 09 = <code>04-09-indexcount.py</code>(교재 181쪽) — 슬라이드는 위 셸 화면</li></ul>
+</section>
+<section class="card" id="s32">
+<h2>30. 슬라이싱 [start:stop:step] (4주차 32쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>인자</th><th>뜻</th><th>생략하면</th></tr>
+<tr><td><code>start</code></td><td>시작 첨자</td><td>0 (처음부터)</td></tr>
+<tr><td><code>stop</code></td><td>끝 첨자 — <b>stop 은 포함 X</b></td><td>시퀀스 끝까지</td></tr>
+<tr><td><code>step</code></td><td>간격</td><td>1</td></tr>
+</tbody></table>
+<ul><li>읽는 법 두 가지 (그림 4) — <b>첨자 방식</b>: <code>[1:5]</code> = 첨자 1 에서 5 <b>전인 4까지</b> · <b>경계선 방식</b>: 글자 <b>사이</b> 경계선에 0 ~ 6 번호 → <code>[1:5]</code> = 경계선 1 에서 5 까지 (그 사이 글자)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ 'python'[1:5]  ## 첨자 1 ~ 4 → y t h o
+'ytho'
+$ 'python'[2:4]  ## 첨자 2 ~ 3
+'th'
+$ 'python'[0:3]  ## 첨자 0 ~ 2
+'pyt'
+$ 'python'[0:6]  ## 전체
+'python'
+$ 'python'[0:len('python')]  ## len = 6 → [0:6] 과 같음
+'python'
+$ tel = '010-1234-5709'  ## 🤖 슬라이드 제목 ‘개인정보 마스킹’ 예
+$ tel[:4] + '****' + tel[8:]  ## 앞 4글자 + **** + 첨자 8 부터 끝
+'010-****-5709'
+</script></div>
+</section>
+<section class="card" id="s33">
+<h2>31. 음수를 섞은 슬라이싱 · 빈 결과 (4주차 33쪽)</h2>
+<ul><li>start · stop 에 0 · 양수 · <b>음수를 섞어</b> 써도 됨 · <code>[1:-1]</code> = 첨자 1 에서 -1 <b>전인 -2까지</b> (경계선 방식: 경계선 1 에서 -1 까지)</li><li>start ~ stop 으로 만들 수 있는 부분이 없으면 <b>빈 시퀀스</b></li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ 'python'[1:-1]  ## 앞 1글자 · 뒤 1글자 빼고
+'ytho'
+$ 'python'[0:-2]
+'pyth'
+$ 'python'[2:-2]
+'th'
+$ 'python'[-5:5]  ## -5 = 1 → [1:5] 와 같음
+'ytho'
+$ 'python'[-6:4]  ## -6 = 0 → [0:4]
+'pyth'
+$ 'python'[-4:6]  ## -4 = 2 → [2:6]
+'thon'
+$ 'python'[5:-1]  ## 5 = -1 → 시작 = 끝 → 빈 문자열
+''
+$ 'python'[-3:-6]  ## 시작이 끝보다 오른쪽 (step 1) → 빈 문자열
+''
+$ jumin = '220102-4123456'  ## 🤖 슬라이드 제목 ‘주민등록번호 마스킹’ 예 (가짜 번호)
+$ jumin[:8] + '*' * 6  ## 앞 8글자(뒷자리 첫 숫자까지) + * 6개
+'220102-4******'
+</script></div>
+<ul><li>⚠️ 슬라이드는 빈 결과를 <code>‘ ’</code>(공백처럼)으로 적었지만 실제는 <b>빈 문자열 <code>''</code></b> (글자 0개)</li></ul>
+</section>
+<section class="card" id="s34">
+<h2>32. 생략 · 간격 step (4주차 34쪽)</h2>
+<ul><li>start 를 생략하면 <b>처음부터</b> · stop 을 생략하면 <b>끝까지</b> · step 을 생략하면 간격 <b>1</b></li><li><code>seq[:]</code> == <code>seq[::]</code> == <code>seq[::1]</code> = 전체 시퀀스</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ 'python'[:]  ## 처음부터 끝까지
+'python'
+$ 'python'[::2]  ## 0 2 4 → p t o
+'pto'
+$ 'python'[1::2]  ## 1 3 5 → y h n
+'yhn'
+$ 'python'[1:5:2]  ## 1 3 → y h
+'yh'
+$ 'python'[1:5:3]  ## 1 4 → y o
+'yo'
+</script></div>
+</section>
+<section class="card" id="s35">
+<h2>33. step 이 음수 = 반대 방향 (4주차 35쪽)</h2>
+<ul><li>step 이 <b>양수</b>면 start 가 stop 보다 <b>왼쪽</b> · step 이 <b>음수</b>면 start 가 stop 보다 <b>오른쪽</b> 첨자여야 함 (아니면 빈 결과)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ 'python'[5:0:-1]  ## 5 4 3 2 1 → 0 은 포함 X
+'nohty'
+$ 'python'[-1:-7:-2]  ## -1 -3 -5 → n h y
+'nhy'
+$ 'python'[-1:-7:-1]  ## -1 ~ -6 → 거꾸로 전체
+'nohtyp'
+$ 'python'[::-1]  ## 역순의 문자열을 반환 (가장 많이 씀)
+'nohtyp'
+$ 'python'[0:5:-1]  ## 🤖 step 음수인데 start 가 왼쪽 → 빈 문자열
+''
+</script></div>
+</section>
+<section class="card" id="s36">
+<h2>34. 슬라이스로 리스트 일부 바꾸기 (4주차 36 ~ 37쪽)</h2>
+<ul><li>슬라이싱도 대입 연산자 <code>=</code> 의 <b>왼쪽</b>에 쓸 수 있음 → 그 부분을 바꾸는 문장 (리스트처럼 수정 가능한 시퀀스만)</li><li>리스트 슬라이스에 같은 리스트 · 다른 리스트의 슬라이스를 대입해도 됨 · 개수가 달라도 됨(늘거나 줄어듦)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ sports = ['풋살', '족구', '비치사커', '야구', '농구', '배구']
+$ sports[0:3] = ['축구']  ## 항목 3개 자리를 1개로 → 리스트가 짧아짐
+$ print(sports)
+['축구', '야구', '농구', '배구']
+$ sports = ['풋살', '족구', '비치사커', '야구', '농구', '배구']
+$ sports[5] = ['핸드볼']  ## 첨자(슬라이스 X)에 리스트 → 리스트가 항목 1개로 통째로
+$ print(sports)
+['풋살', '족구', '비치사커', '야구', '농구', ['핸드볼']]
+$ sports = ['풋살', '족구', '비치사커', '야구', '농구', '배구']
+$ sports[5] = '핸드볼'  ## 첨자에 문자열 → 그 항목만 바뀜
+$ print(sports)
+['풋살', '족구', '비치사커', '야구', '농구', '핸드볼']
+$ sports = ['풋살', '족구', '비치사커', '야구', '농구', '배구']
+$ sports[1:3] = sports[4:6]  ## '족구' '비치사커' → '농구' '배구' 로 대체
+$ print(sports)
+['풋살', '농구', '배구', '야구', '농구', '배구']
+$ sports = ['풋살', '족구', '비치사커', '야구', '농구', '배구']
+$ others = ['축구', '미식축구', '골프']
+$ sports[1:4] = others[:2]  ## 3칸(족구 · 비치사커 · 야구)을 2개로
+$ print(sports)
+['풋살', '축구', '미식축구', '농구', '배구']
+</script></div>
+</section>
+<section class="card" id="s37">
+<h2>35. 슬라이싱 실습 — 날짜 · 전화번호 · 확장자 · 최근 주문 (4주차 38쪽)</h2>
+<pre><code class="language-python"># 회원가입 데이터 처리 (날짜 분리)
+date = "20260217"                               # 8글자 문자열 (첨자 0 ~ 7)
+
+year = date[:4]                                 # 첨자 0 ~ 3 → '2026'
+month = date[4:6]                               # 첨자 4 ~ 5 → '02'
+day = date[6:]                                  # 첨자 6 ~ 끝 → '17'
+
+print("가입 날짜 :", year, month, day)          # 쉼표마다 공백 하나 → 가입 날짜 : 2026 02 17
+
+# 전화번호 뒷 번호만 표시
+phone = "01012345678"                           # 11글자
+
+masked = "***-****-" + phone[-4:]               # 뒤에서 4글자 '5678' 을 붙임
+print("전화번호 :", masked)                     # → 전화번호 : ***-****-5678
+
+# 파일 확장자 추출 (파일 업로드 시 확장자 표시)
+filename = "report.pdf"                         # 10글자
+
+ext = filename[-3:]                             # 뒤에서 3글자 → 'pdf'
+print("파일 확장자 :", ext)                     # → 파일 확장자 : pdf
+
+# 최근 주문 3개 보기 (쇼핑몰 최근 주문 내역)
+orders = ["A001", "A002", "A003", "A004", "A005"]   # 리스트 5개
+
+recent = orders[-3:]                            # 뒤에서 3개 → 리스트 ['A003', 'A004', 'A005']
+print("최근 주문 상품 코드 :", recent)          # 리스트 그대로 출력</code></pre>
+<pre class="io"><code class="language-text">가입 날짜 : 2026 02 17
+전화번호 : ***-****-5678
+파일 확장자 : pdf
+최근 주문 상품 코드 : ['A003', 'A004', 'A005']</code></pre>
+<p>📝 내 <code>실습.py</code> 셋째 부분 — 같은 내용인데 문장을 조금 다르게 침:</p>
+<pre><code class="language-python">date="20260217"                                 # 8글자
+year=date[:4]                                   # '2026'
+month=date[4:6]                                 # '02'
+day=date[6:]                                    # '17'
+
+print("가입 날짜 : ",year,month,day)            # 문자열 끝 공백 + 쉼표 공백 → ‘:’ 뒤가 두 칸
+phone="01012345678"                             # 11글자
+masked="***-****-"+phone[-4:]                   # 뒤 4글자 붙임
+print("전화번호 : ",masked)                     # 역시 ‘:’ 뒤 두 칸
+filename="report.pdf"                           # 10글자
+ext=filename[-3:]                               # 'pdf'
+print("파일 확정자 : ",ext)                     # 글자는 쓴 그대로 (‘확정자’ = 확장자 오타)
+orders=["A001","A002","A003","A004","A005"]     # 리스트 5개
+recent=orders[-3:]                              # 뒤 3개
+print("최근 주문 상품 코드 : ",recent)          # ‘:’ 뒤 두 칸 + 리스트</code></pre>
+<pre class="io"><code class="language-text">가입 날짜 :  2026 02 17
+전화번호 :  ***-****-5678
+파일 확정자 :  pdf
+최근 주문 상품 코드 :  ['A003', 'A004', 'A005']</code></pre>
+<ul><li><code>print("가입 날짜 : ", year)</code> 처럼 문자열 끝에 공백을 넣고 <b>쉼표</b>로 이으면 print 가 쉼표마다 공백을 하나 더 넣어서 <b>두 칸</b> → 출력 결과 문제에서 자주 틀리는 곳</li></ul>
+</section>
+<section class="card" id="s38">
+<h2>37. Cursor AI 로 이번 주 복습 (4주차 40쪽)</h2>
+<ul><li>입력 프롬프트: “파이썬으로 인덱스/슬라이싱을 활용한 지렁이 게임을 만들어줘”</li><li>📝 내 4주차 실습 파일에는 이 게임 코드가 없음</li></ul>
+</section>
+<section class="card" id="s39">
+<h2>✏️ 문제로 확인하기</h2>
+<ul><li><a href="../파이썬프로그래밍.html#quiz">파이썬프로그래밍 과목 페이지 — 주차별 퀴즈</a></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="파이썬프로그래밍-3주차.html">‹ 이전 · <b>3주차</b><br><small>함수 · 조건문 if · 반복문 for · while (Chapter 3)</small></a><span></span></nav>
+
+    <p class="wk-src">「파이썬프로그래밍 · 4주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612132053"></script>
+</body>
+</html>
