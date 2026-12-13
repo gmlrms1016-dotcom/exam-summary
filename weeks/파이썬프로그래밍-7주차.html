@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612132053"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이썬프로그래밍 7주차 · 특수 매개변수 / · * · 모듈 · __name__ · 중간고사 맛보기 (Chapter 6 ~ 7)</title>
+    <meta name="description" content="파이썬프로그래밍 7주차 정리 — 특수 매개변수 / · * · 모듈 · __name__ · 중간고사 맛보기 (Chapter 6 ~ 7)">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="파이썬프로그래밍 7주차 · 특수 매개변수 / · * · 모듈 · __name__ · 중간고사 맛보기 (Chapter 6 ~ 7)">
+    <meta property="og:description" content="파이썬프로그래밍 7주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612132053">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../파이썬프로그래밍.html">← 파이썬프로그래밍 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🐍 파이썬프로그래밍 · 7주차</h1>
+        <p>특수 매개변수 / · * · 모듈 · __name__ · 중간고사 맛보기 (Chapter 6 ~ 7)</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="파이썬프로그래밍-6주차.html">‹ 이전 · <b>6주차</b><br><small>zip · enumerate · 지역 변수와 전역 변수 · 함수 인자 · *args · **kwargs (Chapter 5 ~ 6)</small></a><span></span></nav>
+
+<div class="tip">자료: <code>파이썬프로그래밍 7주차 - 함수 인자 활용, 특수 매개변수.pptx</code>(23장) · 내 파일 <code>todolist.py</code> · <code>todomain.py</code>(예제 7-1 · 7-2 모듈) · <code>실습.py</code>(특수 매개변수 함수 1 덩어리 + 중간고사 맛보기 문제 7개 — 앞 7 덩어리는 <code>'''</code> 로 막아 두고 마지막 점수 문제만 실행 · <code>실습/실습.py</code> 도 같은 내용) — iCloud <code>2026년1학기/강의/전공/파이썬프로그래밍/7주차</code></div>
+<div class="tip">📅 <b>중간고사 범위(2 ~ 7주차)</b> · 🔥 = 이번 주 20 ~ 22쪽 「중간고사 맛보기」(교수님이 보여 준 문제 · 8주차 폴더 <code>중간고사 맛보기.pdf</code> 와 같은 내용) + 8주차 폴더의 내 공부 자료 <code>중간고사서술.py</code> 문제 5(특수 매개변수 / · *) · 15(<code>__name__</code> 조건문)</div>
+<section class="card" id="s1">
+<h2>🎨 7주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/파이썬프로그래밍-그림정리.html?week=7" title="7주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/파이썬프로그래밍-그림정리.html?week=7" target="_blank" rel="noopener">🎬 7주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<div class="wk-hot"><div class="wk-hot-h">🔥 중간고사 — 교수님이 찍어 준 문제</div>
+<section class="card wk-hot-sec" id="s2">
+<h2>1. 🔥 특수 매개변수 / 와 * — 인자 넘기는 방법 정하기 (7주차 2 ~ 3쪽)</h2>
+<ul><li>함수 헤더 모양: <code>def 함수이름([위치 전용], /, [위치 · 키워드 둘 다], *, [키워드 전용]):</code></li><li><code>/</code> <b>앞</b> = <b>위치 인자로만</b> 넘김 · <code>/</code> 와 <code>*</code> <b>사이</b> = 위치 · 키워드 <b>둘 다</b> · <code>*</code> <b>뒤</b> = <b>키워드 인자로만</b> 넘김</li><li><code>/</code> · <code>*</code> 는 값을 받는 매개변수가 아니라 <b>경계 표시</b> → 함수를 부를 때는 안 씀 (3쪽 표 “호출 시 불필요”)</li><li>둘 다 옵션 · 같이 쓰면 <code>/</code> 가 <code>*</code> 보다 앞 · 둘 다 없으면 지금까지처럼 위치 · 키워드 아무거나</li></ul>
+<pre><code class="language-python">def f(a, b, /, c, *, d):     # a · b = 위치 전용 · c = 둘 다 · d = 키워드 전용
+    print(a, b, c, d)        # 받은 값 4개를 그대로 찍기
+
+f(1, 2, 3, d=4)              # c 를 위치로 · d 는 키워드로 → 1 2 3 4
+f(1, 2, c=3, d=4)            # c 를 키워드로 바꿔도 됨 → 1 2 3 4</code></pre>
+<pre class="io"><code class="language-text">1 2 3 4
+1 2 3 4</code></pre>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>구분</th><th>위치 전용 (<code>/</code> 앞)</th><th>일반 (<code>/</code> 와 <code>*</code> 사이)</th><th>키워드 전용 (<code>*</code> 뒤)</th></tr>
+<tr><td>3쪽 헤더</td><td><code>pos1, pos2</code></td><td><code>arg</code></td><td><code>kwd1, kwd2</code></td></tr>
+<tr><td>넘기는 법</td><td>순서(위치)대로만 · 키워드 X</td><td>위치 · 키워드 둘 다</td><td>반드시 키워드 · 위치 X</td></tr>
+<tr><td>✅ 됨</td><td><code>10</code> · <code>'java'</code></td><td><code>3.14</code> · <code>arg='ja'</code></td><td><code>kwd1=3</code> · <code>kwd2=10</code></td></tr>
+<tr><td>❌ 안 됨</td><td><code>pos1=3</code> · <code>pos2=3.4</code></td><td>(둘 다 됨)</td><td><code>3</code> · <code>'py'</code></td></tr>
+</tbody></table>
+<ul><li>2쪽 “<code>/</code> 는 맨 앞에 올 수 없으며, <code>*</code> 은 맨 뒤에 올 수 없음” → 실행해 보면 셋 다 함수를 <b>만들 때부터</b> SyntaxError (문법 · 필수)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ def f(/, a): print(a)  ## / 가 맨 앞 → 앞에 위치 전용 매개변수가 하나도 없음
+  File "<stdin>", line 1
+    def f(/, a): print(a)
+          ^
+SyntaxError: invalid syntax
+$ def f(a, *): print(a)  ## * 가 맨 뒤 → 뒤에 키워드 전용 매개변수가 하나도 없음
+  File "<stdin>", line 1
+    def f(a, *): print(a)
+             ^
+SyntaxError: named arguments must follow bare *
+$ def f(a, *, /, b): print(a)  ## / 가 * 보다 뒤
+  File "<stdin>", line 1
+    def f(a, *, /, b): print(a)
+                ^
+SyntaxError: invalid syntax
+</script></div>
+<ul><li>📝 <code>중간고사서술.py</code> 문제 5 = 이 두 기호를 빈칸에 쓰는 문제</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s3">
+<h2>2. 🔥 / 와 * 를 같이 쓴 함수 (7주차 3 ~ 4쪽)</h2>
+<pre><code class="language-python">def pos_kwd_function(pos1, pos2, /, arg, *, kwd1, kwd2):
+    print(f'위치 인자: pos1 = {pos1}, pos2 = {pos2}')   # / 앞 → 위치로만 받은 값
+    print(f'일반 인자: arg = {arg}')                     # 위치 · 키워드 둘 다 되는 값
+    print(f'키워드 인자: kwd1 = {kwd1}, kwd2 = {kwd2}')  # * 뒤 → 키워드로만 받은 값
+
+pos_kwd_function(1, 2, 3.4, kwd1='java', kwd2='kotlin')   # arg 를 위치로
+pos_kwd_function(1, 2, arg=3.4, kwd1=10, kwd2=7.9)        # arg 를 키워드로</code></pre>
+<pre class="io"><code class="language-text">위치 인자: pos1 = 1, pos2 = 2
+일반 인자: arg = 3.4
+키워드 인자: kwd1 = java, kwd2 = kotlin
+위치 인자: pos1 = 1, pos2 = 2
+일반 인자: arg = 3.4
+키워드 인자: kwd1 = 10, kwd2 = 7.9</code></pre>
+<ul><li>⚠️ 4쪽 결과 <code>일반 인자: arg =3.4</code> 는 공백이 빠짐 — 실제 <code>arg = 3.4</code></li><li>⚠️ 3쪽 정의는 <code>pos_kwd_fuction</code> (<b>n 이 빠짐</b>) · 4쪽 호출은 <code>pos_kwd_function</code> → 슬라이드 그대로 치면 이름이 달라서 NameError (파이썬 3.10 부터는 <code>Did you mean</code> 으로 비슷한 이름을 알려 줌)</li><li>⚠️ 4쪽 두 번째 호출의 <code>kws1=10</code> 도 오타 (<code>kwd1</code>) → 그대로 치면 TypeError</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ def pos_kwd_fuction(pos1, pos2, /, arg, *, kwd1, kwd2): print(pos1, pos2, arg, kwd1, kwd2)  ## 3쪽처럼 fuction 으로 정의
+$ pos_kwd_function(1, 2, 3.4, kwd1='java', kwd2='kotlin')  ## 4쪽처럼 function 으로 호출
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'pos_kwd_function' is not defined. Did you mean: 'pos_kwd_fuction'?
+$ pos_kwd_fuction(1, 2, arg=3.4, kws1=10, kwd2=7.9)  ## 이름을 맞춰도 kws1 오타
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: pos_kwd_fuction() got an unexpected keyword argument 'kws1'
+</script></div>
+<ul><li>4쪽 오류 두 개는 이유가 슬라이드 설명과 다름 — 둘 다 <b>키워드 인자 뒤에 위치 인자</b> 가 와서 호출 줄을 읽을 때부터 SyntaxError (6주차 19절 규칙)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ def pos_kwd_function(pos1, pos2, /, arg, *, kwd1, kwd2): print(pos1, pos2, arg, kwd1, kwd2)
+$ pos_kwd_function(1, pos2=2, 3.4, kwd1='java', kwd2='kotlin')  ## 4쪽 — pos2=2 뒤에 위치 인자 3.4
+  File "<stdin>", line 1
+    pos_kwd_function(1, pos2=2, 3.4, kwd1='java', kwd2='kotlin')
+                                                               ^
+SyntaxError: positional argument follows keyword argument
+$ pos_kwd_function(1, 2, arg=3.4, 10, kwd2=7.9)  ## 4쪽 — arg=3.4 뒤에 위치 인자 10
+  File "<stdin>", line 1
+    pos_kwd_function(1, 2, arg=3.4, 10, kwd2=7.9)
+                                                ^
+SyntaxError: positional argument follows keyword argument
+$ pos_kwd_function(1, pos2=2, arg=3.4, kwd1='java', kwd2='kotlin')  ## 순서를 지켜도 pos2 를 키워드로 → 위치 전용 위반
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: pos_kwd_function() got some positional-only arguments passed as keyword arguments: 'pos2'
+$ pos_kwd_function(1, 2, 3.4, 10, kwd2=7.9)  ## 순서를 지켜도 kwd1 을 위치로 → 키워드 전용 위반
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: pos_kwd_function() takes 3 positional arguments but 4 positional arguments (and 1 keyword-only argument) were given
+</script></div>
+<ul><li>슬라이드가 말하려던 오류(위치 전용을 키워드로 · 키워드 전용을 위치로)는 위 마지막 두 줄 — <b>TypeError</b> (호출할 때 남)</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s4">
+<h2>3. 🔥 위치 전용만 · 키워드 전용만 (7주차 5쪽)</h2>
+<ul><li><code>/</code> 가 <b>맨 뒤</b> → 모든 매개변수가 위치 전용 · <code>*</code> 가 <b>맨 앞</b> → 모든 매개변수가 키워드 전용</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ def pos_only_arg(arg, /): print(arg)  ## / 가 맨 뒤
+$ pos_only_arg(100)  ## 위치로 → 됨
+100
+$ pos_only_arg(arg=100)  ## 키워드로 → 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: pos_only_arg() got some positional-only arguments passed as keyword arguments: 'arg'
+$ def kwd_only_arg(*, arg): print(arg)  ## * 가 맨 앞
+$ kwd_only_arg(arg=100)  ## 키워드로 → 됨
+100
+$ kwd_only_arg(100)  ## 위치로 → 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: kwd_only_arg() takes 0 positional arguments but 1 was given
+</script></div>
+</section>
+<section class="card wk-hot-sec" id="s5">
+<h2>12. 🔥 __name__ — 직접 실행했나 · import 됐나 (7주차 16 ~ 17쪽)</h2>
+<ul><li><code>__name__</code> = 지금 실행되는 <b>모듈의 이름</b>이 저장되는 특수 변수<ul><li>그 파일을 <b>직접 실행</b> (<code>python hello3.py</code> · VS Code 실행 버튼) → <code>'__main__'</code></li><li>다른 파일이 <b>import</b> → 그 모듈 이름 <code>'hello3'</code></li></ul></li><li><code>if __name__ == '__main__':</code> 을 넣으면 → 직접 실행할 때만 그 블록이 돌고 · import 할 때는 안 돎 → 한 파일이 <b>모듈 역할 · 스크립트 역할</b> 둘 다</li></ul>
+<p><code>hello3.py</code></p>
+<pre><code class="language-python">def hi():
+    print('Hi, Python!')
+    print(__name__)                 # 이 코드가 들어 있는 모듈의 이름
+
+msg = '파이썬, 재미있네요!'
+
+if __name__ == '__main__':          # 직접 실행했을 때만 True
+    hi()                            # Hi, Python! · __main__
+    print(msg)                      # 파이썬, 재미있네요!</code></pre>
+<pre class="io"><code class="language-text">Hi, Python!
+__main__
+파이썬, 재미있네요!</code></pre>
+<ul><li>같은 폴더의 다른 파일(또는 셸 <code>&gt;&gt;&gt;</code>)에서 import 하면:</li></ul>
+<pre><code class="language-python">import hello3          # import → hello3 의 __name__ = 'hello3' → if 블록 안 돎 → 아무것도 안 나옴
+print(__name__)        # 지금 실행 중인 이쪽 파일(셸)의 이름 → __main__
+hello3.hi()            # hi() 안의 print(__name__) → hello3</code></pre>
+<pre class="io"><code class="language-text">__main__
+Hi, Python!
+hello3</code></pre>
+<ul><li>위 결과 = <code>hello3.py</code> 옆에서 셸로 실행한 결과 (17쪽 그림과 같음)</li><li>✍️ 17쪽 메모: “<code>__name__</code> : 현재 모듈의 이름이 저장되는 변수 · <code>__main__</code> : 이 파일이 프로그램 시작점이다 · <code>if __name__ == "__main__":</code> → 파이썬의 entry point(진입점) 역할”</li><li>⚠️ 파이썬은 C 의 <code>main()</code> 처럼 정해진 시작 함수가 <b>없음</b> → 파일 맨 위부터 차례로 실행 · <code>if __name__ == '__main__':</code> 은 “직접 실행할 때만 돌릴 코드” 를 모아 두는 <b>관례</b> (안 써도 실행됨 · 문법상 필수 아님 — 위 <code>hello.py</code> 도 if 없이 잘 돎)</li><li>📝 <code>중간고사서술.py</code> 문제 15 = 직접 실행할 때만 문장을 찍는 이 조건문 쓰기</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s6">
+<h2>14. 🔥 중간고사 맛보기 ① — 자료형의 순서 · 수정 O/X (7주차 20쪽)</h2>
+<ul><li>20쪽 맨 위 자료형 8개 + 메모 “순서 O/X · 수정가능여부 O/X”</li><li>표 = 4주차 「시퀀스 개요」 표 그대로 (8주차 폴더 <code>과거 시험 출제1.png</code> 와 같은 표) — <b>순서 있음 = 시퀀스</b>(첨자 0, 1, 2 … 로 꺼냄)</li></ul>
+<table class="ref">
+<tbody style="min-width:608px;">
+<tr><th>자료형</th><th>순서 (시퀀스)</th><th>수정</th><th>확인</th></tr>
+<tr><td><code>str</code></td><td>O</td><td>X</td><td><code>'abc'[0]</code> 됨 · 칸 바꾸기 오류</td></tr>
+<tr><td><code>list</code></td><td>O</td><td>O</td><td></td></tr>
+<tr><td><code>tuple</code></td><td>O</td><td>X</td><td>칸 바꾸기 오류</td></tr>
+<tr><td><code>bytes</code></td><td>O</td><td>X</td><td>칸 바꾸기 오류</td></tr>
+<tr><td><code>bytearray</code></td><td>O</td><td>O</td><td>칸 바꾸기 됨</td></tr>
+<tr><td><code>dict</code></td><td>X</td><td>O</td><td>키로 꺼냄 · 첨자 X</td></tr>
+<tr><td><code>set</code></td><td>X</td><td>O</td><td>첨자 X</td></tr>
+<tr><td><code>frozenset</code></td><td>X</td><td>X</td><td><code>add</code> 없음</td></tr>
+</tbody></table>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ s = 'abc'; s[0]  ## str — 첨자로 꺼내기 됨
+'a'
+$ s[0] = 'z'  ## str — 수정 X
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'str' object does not support item assignment
+$ t = (1, 2); t[0] = 5  ## tuple — 수정 X
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'tuple' object does not support item assignment
+$ b = b'ab'; b[0]  ## bytes — 첨자 O (글자 a 의 번호 97)
+97
+$ b[0] = 120  ## bytes — 수정 X
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'bytes' object does not support item assignment
+$ ba = bytearray(b'ab'); ba[0] = 120; ba  ## bytearray — 수정 O (120 = x)
+bytearray(b'xb')
+$ d = {'a': 1}; d[0]  ## dict — 0 을 첨자가 아니라 키로 찾음 → 없음
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+KeyError: 0
+$ st = {1, 2}; st[0]  ## set — 첨자 X
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'set' object is not subscriptable
+$ fs = frozenset({1, 2}); fs.add(3)  ## frozenset — 수정 X
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+AttributeError: 'frozenset' object has no attribute 'add'
+</script></div>
+<ul><li>⚠️ <code>dict</code> 는 파이썬 3.7 부터 <b>넣은 순서를 기억</b>함 (출력하면 넣은 순서대로) — 그래도 첨자로 못 꺼내서 시퀀스가 아님 → 교수님 표에선 ‘순서가 없는 항목 모음’</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s7">
+<h2>15. 🔥 중간고사 맛보기 ② — 리스트 메서드 · 리스트 vs 튜플 (7주차 20쪽)</h2>
+<ul><li>20쪽 상자: <code>append()</code> <code>pop()</code> <code>sort()</code> <code>reserve()</code> <code>index()</code> <code>insert()</code> <code>remove()</code> <code>extend()</code> <code>count()</code> <code>del()</code> <code>len()</code> <code>copy()</code> — <b>노랗게 칠한 것 = <code>insert()</code> · <code>remove()</code> · <code>count()</code> · <code>len()</code> · <code>copy()</code></b> + 메모 “append() 까지 숙지”</li></ul>
+<pre><code class="language-python">lst = [30, 10, 20]
+lst.append(40)          # 맨 뒤에 하나 추가 → [30, 10, 20, 40]
+print(lst)
+lst.insert(1, 99)       # 1번 자리에 99 끼우기 → [30, 99, 10, 20, 40]
+print(lst)
+lst.remove(99)          # 값 99 를 찾아 지우기 (같은 값이 여럿이면 첫 번째만) → [30, 10, 20, 40]
+print(lst)
+print(lst.pop())        # 맨 뒤를 꺼내며 지우기 → 40 · lst = [30, 10, 20]
+print(lst.index(20))    # 값 20 의 첨자 → 2
+print(lst.count(10))    # 값 10 의 개수 → 1
+lst.extend([50, 60])    # 여러 개를 하나씩 이어 붙임 → [30, 10, 20, 50, 60]
+print(lst)
+lst.sort()              # 원본을 작은 것부터 → [10, 20, 30, 50, 60]
+print(lst)
+lst.reverse()           # 원본을 뒤집기 → [60, 50, 30, 20, 10]
+print(lst)
+c = lst.copy()          # 새 리스트로 복사 (5주차)
+c.append(0)             # c 만 바뀜
+print(lst, c)
+del lst[0]              # del 은 문(statement) → 0번 칸 지우기
+print(lst, len(lst))    # len() 은 내장 함수 → 개수 4</code></pre>
+<pre class="io"><code class="language-text">[30, 10, 20, 40]
+[30, 99, 10, 20, 40]
+[30, 10, 20, 40]
+40
+2
+1
+[30, 10, 20, 50, 60]
+[10, 20, 30, 50, 60]
+[60, 50, 30, 20, 10]
+[60, 50, 30, 20, 10] [60, 50, 30, 20, 10, 0]
+[50, 30, 20, 10] 4</code></pre>
+<ul><li>⚠️ <code>reserve()</code> 는 없는 메서드 → <code>reverse()</code>(뒤집기) 오타 · ⚠️ <code>del</code> · <code>len</code> 은 리스트 메서드가 아님 — <code>del lst[0]</code>(문) · <code>len(lst)</code>(내장 함수) 처럼 씀</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ [1, 2].reserve()  ## 20쪽 글자 그대로 → 없는 메서드
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+AttributeError: 'list' object has no attribute 'reserve'. Did you mean: 'reverse'?
+$ [1, 2].len()  ## len 은 메서드가 아님
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+AttributeError: 'list' object has no attribute 'len'
+$ a = [1]; a.append([2, 3]); a  ## append — 리스트를 통째로 한 칸에
+[1, [2, 3]]
+$ a = [1]; a.extend([2, 3]); a  ## extend — 하나씩 풀어서 여러 칸에
+[1, 2, 3]
+$ a = [10, 20, 10]; a.remove(10); a  ## remove — 앞의 10 하나만 지움
+[20, 10]
+$ a = [10, 20, 30]; a.pop(0); a  ## pop(i) — i번 칸을 꺼냄 (꺼낸 값을 돌려줌)
+10
+[20, 30]
+</script></div>
+<ul><li>20쪽 메모 “리스트 다루기 + 리스트/튜플 특징 (옳은 것/틀린 것 고르기)” → 4주차 「리스트와 튜플 요약」 표 (8주차 폴더 <code>과거 시험 출제2.png</code> · 내 <code>필기 1 · 2.png</code> 에도 손으로 옮겨 씀)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>구분</th><th>list</th><th>tuple</th></tr>
+<tr><td>기호</td><td><code>[ ]</code></td><td><code>( )</code></td></tr>
+<tr><td>변경</td><td>가능 (mutable)</td><td>불가능 (immutable)</td></tr>
+<tr><td>요소 추가 · 삭제</td><td>가능 (<code>append</code> · <code>pop</code> …)</td><td>불가</td></tr>
+<tr><td>속도</td><td>상대적으로 느림</td><td>상대적으로 빠름</td></tr>
+<tr><td>용도</td><td>자주 바뀌는 데이터</td><td>고정 데이터</td></tr>
+</tbody></table>
+<ul><li>속도 줄은 표 그대로 옮김 (직접 재 보진 않음)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ t = (1, 2, 3); t.append(4)  ## 튜플은 append 없음
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+AttributeError: 'tuple' object has no attribute 'append'
+$ t.count(2), t.index(3)  ## 튜플도 값을 안 바꾸는 count · index 는 있음
+(1, 2)
+$ type((1)), type((1,))  ## 괄호만 → 정수 · 쉼표가 있어야 튜플
+(<class 'int'>, <class 'tuple'>)
+</script></div>
+</section>
+<section class="card wk-hot-sec" id="s8">
+<h2>16. 🔥 중간고사 맛보기 ③ — 전역 변수 global · 리스트 칸 바꾸기 (7주차 20쪽 · 내 실습.py)</h2>
+<ul><li>지역 · 전역 변수 = 6주차 8 ~ 11절 · 함수 안에서 <code>global a</code> 를 쓰면 그 함수의 <code>a</code> 는 <b>전역 a</b> → 대입하면 전역이 바뀜</li></ul>
+<pre><code class="language-python">def func1():
+    global a                              # 이 함수의 a = 전역 a
+    a = 18                                # 전역 a: 24 → 18 로 바뀜
+    print("func1()에서의 a값: ", a*3)      # 18 * 3 = 54
+def func2():
+    print("func2()에서의 a값: ", a-2)      # 전역 a 읽기 (이제 18) → 16
+a = 24                                    # 전역 a = 24
+func1()                                   # 먼저 func1 → a 가 18 이 됨
+func2()                                   # 그다음 func2 → 18 - 2</code></pre>
+<pre class="io"><code class="language-text">func1()에서의 a값:  54
+func2()에서의 a값:  16</code></pre>
+<ul><li>⚠️ 내 실습.py <code>#결과</code> 의 <code>func1()에서의 a값: 54</code> 는 공백 한 칸 — 실제는 <b>두 칸</b> (문자열 끝 공백 + print 가 값 사이에 넣는 공백 <code>sep=' '</code>)</li><li><code>func1()</code> 을 안 부르고 <code>func2()</code> 만 부르면 <code>24 - 2 = 22</code></li></ul>
+<pre><code class="language-python">lst = [100, 200, 300, 400, 500]
+lst[1] = 777                # 1번 칸 하나 → [100, 777, 300, 400, 500]
+print(lst)
+lst[1] = (444, 555)         # 1번 칸에 튜플을 통째로 한 칸 → [100, (444, 555), 300, 400, 500]
+print(lst)
+lst[2:4] = [333, 666]       # 2 ~ 3번 칸(4 는 안 들어감)을 바꿔 끼움 → [100, (444, 555), 333, 666, 500]
+print(lst)
+lst[3:] = []                # 3번부터 끝까지를 빈 리스트로 → 지워짐 → [100, (444, 555), 333]
+print(lst)</code></pre>
+<pre class="io"><code class="language-text">[100, 777, 300, 400, 500]
+[100, (444, 555), 300, 400, 500]
+[100, (444, 555), 333, 666, 500]
+[100, (444, 555), 333]</code></pre>
+<ul><li>교수님 문제는 마지막 <code>print(lst)</code> 하나 → 답 = 맨 아랫줄 · 칸을 하나씩 따라가며 위처럼 중간 결과를 적어 보기</li><li>📝 내 실습.py <code>#결과</code> <code>[100,(444,555),333]</code> = 맞음 (실제 출력은 쉼표 뒤에 공백)</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s9">
+<h2>17. 🔥 중간고사 맛보기 ④ — *args 개수 · 5의 배수 · replace (7주차 21쪽 · 내 실습.py)</h2>
+<pre><code class="language-python">def sum_num(*args):          # 인자들을 튜플 하나로 → (3, 6, 5, 10, 15)
+    result = 0
+    for i in args:           # 5번 돎
+        result += 1          # 값(i)이 아니라 1 을 더함 → 합이 아니라 개수
+    return result
+a = [5, 10, 15]
+print(sum_num(3, 6, *a))     # *a → 5, 10, 15 로 풀려서 인자 5개 → 5</code></pre>
+<pre class="io"><code class="language-text">5</code></pre>
+<ul><li>함정: 이름은 sum 이지만 <code>result += 1</code> → <b>개수</b> (합이면 <code>result += i</code> → 39)</li><li>⚠️ 21쪽 문제는 마지막 줄이 <code>sum_num(3, 6, *a)</code> 뿐 (print 없음) → 셸(<code>&gt;&gt;&gt;</code>)에선 5 가 보이지만 <b>파일로 실행하면 아무것도 안 나옴</b> (실행 확인) · 📝 내 실습.py 는 <code>print()</code> 로 감쌈 · 8주차 <code>연습.py</code> 에도 같은 문제 (6주차 22절)</li><li>21쪽 5의 배수 문제 = <code>if ________ :</code> 빈칸 채우기 (if – else) → 나머지 <code>%</code> 가 0 이 아니면 배수가 아님</li></ul>
+<pre><code class="language-python">num = int(input("정수를 입력하세요 : "))   # 글자 → 정수
+
+if num % 5 != 0:                       # 5 로 나눈 나머지가 0 이 아니면
+    print("5의 배수가 아닙니다.")
+else:                                  # 나머지 0
+    print("5의 배수입니다.")</code></pre>
+<pre class="io"><code class="language-text">정수를 입력하세요 : 7
+5의 배수가 아닙니다.</code></pre>
+<ul><li><code>25</code> 를 넣으면 <code>5의 배수입니다.</code> (같은 코드를 직접 실행)</li><li>📝 내 실습.py = <code>if num%5!=0:</code> → <code>elif num%5==0:</code> → <code>else: print("오류")</code> — 정수는 나머지가 0 이거나 아니거나 둘 중 하나라 <code>else</code> 는 실행될 일이 없음 · 교수님 문제처럼 if – else 하나면 빈칸 = <code>num % 5 != 0</code></li><li>21쪽 replace 문제: <code>ss = "Python 파이썬"</code> · ① <code>ss.replace('Python', '파이썬')</code></li></ul>
+<pre><code class="language-python">ss = "Python 파이썬"
+s = ss.replace("Python", "파이썬")    # "Python" 을 찾아 "파이썬" 으로 바꾼 **새 문자열** → s
+print(s)                             # 파이썬 파이썬
+print(ss)                            # 원본은 그대로 (문자열은 수정 X) → Python 파이썬
+ss.replace("Python", "파이썬")        # 결과를 변수에 안 받으면 → 아무 데도 안 남음
+print(ss)                            # 여전히 Python 파이썬</code></pre>
+<pre class="io"><code class="language-text">파이썬 파이썬
+Python 파이썬
+Python 파이썬</code></pre>
+<ul><li>✍️ 내 실습.py 설명: “"Python"을 찾아서 "파이썬"으로 바꿔서 s에 대입해라” · 결과 <code>파이썬 파이썬</code> = 맞음</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s10">
+<h2>18. 🔥 중간고사 맛보기 ⑤ — 딕셔너리 update · pop · if 안의 if (7주차 22쪽 · 내 실습.py)</h2>
+<ul><li>22쪽 문제: <code>menu = {'에스프레소': 2500, '아메리카노': 3000, '카페라떼': 3500}</code> → <b>아메리카노 · 카페라떼 500원씩 인상 · 에스프레소 삭제 · 4500원 바닐라라떼 추가</b> · <code>update()</code> 와 <code>pop()</code> 으로 · 마지막은 <code>print()</code></li></ul>
+<pre><code class="language-python">menu = {'에스프레소': 2500, '아메리카노': 3000, '카페라떼': 3500}
+
+menu.pop('에스프레소')        # 키로 지우기 (지운 값 2500 을 돌려줌)
+menu.update({'바닐라라떼': 4500, '아메리카노': 3500, '카페라떼': 4000})   # 있는 키 → 값만 바꿈 · 없는 키 → 맨 뒤에 추가
+
+print(menu)</code></pre>
+<pre class="io"><code class="language-text">{'아메리카노': 3500, '카페라떼': 4000, '바닐라라떼': 4500}</code></pre>
+<ul><li>📝 내 실습.py 답 = 위 코드 · <code>#결과</code> 도 맞음</li><li>update 에 바닐라라떼를 <b>먼저</b> 썼어도 출력에선 <b>맨 뒤</b> — 이미 있던 키(아메리카노 · 카페라떼)는 원래 자리에서 값만 바뀌고 새 키만 뒤에 붙음</li><li>500원 인상을 숫자로 안 쓰고 계산해도 같음:</li></ul>
+<pre><code class="language-python">menu = {'에스프레소': 2500, '아메리카노': 3000, '카페라떼': 3500}
+
+menu.pop('에스프레소')
+menu.update({'아메리카노': menu['아메리카노'] + 500,    # 3000 + 500
+             '카페라떼': menu['카페라떼'] + 500,        # 3500 + 500
+             '바닐라라떼': 4500})                       # 새로 추가
+print(menu)</code></pre>
+<pre class="io"><code class="language-text">{'아메리카노': 3500, '카페라떼': 4000, '바닐라라떼': 4500}</code></pre>
+<ul><li>22쪽 점수 문제 = <code>if</code> 의 <code>else</code> 안에 또 <code>if – else</code> (중첩) · <code>end=' '</code> → 줄을 안 바꾸고 공백 → 마지막 <code>print("입니다 :)")</code> 가 같은 줄에 붙음</li></ul>
+<pre><code class="language-python">score = int(input("점수를 입력하세요: "))
+
+if score &gt;= 90:
+    print("장학생", end=' ')        # 90 이상
+else:
+    if score &gt;= 60:                 # 90 미만 중에서 60 이상
+        print("합격", end=' ')
+    else:                           # 60 미만
+        print("불합격", end=' ')
+
+print("입니다 :)")                  # if 밖 → 항상 실행 · 앞 글자 뒤에 이어서</code></pre>
+<pre class="io"><code class="language-text">점수를 입력하세요: 90
+장학생 입니다 :)</code></pre>
+<ul><li>다른 점수 (같은 코드를 직접 실행): <code>75</code> → <code>합격 입니다 :)</code> · <code>59</code> → <code>불합격 입니다 :)</code> · <code>60</code> → <code>합격 입니다 :)</code> (<code>&gt;=</code> 라서 60 은 합격)</li><li>⚠️ 22쪽 첫 줄 <code>int(input("점수를 입력하세요: ")</code> 는 닫는 괄호 하나 모자람 → 그대로 치면 <code>SyntaxError: '(' was never closed</code></li><li>📝 내 실습.py = 같은 조건을 <code>if – elif – else</code> 로 펴서 씀 (마지막 <code>print("입니다 :)")</code> 는 안 씀) — 중첩 if 와 결과 같음</li></ul>
+<pre><code class="language-python">score = int(input("점수를 입력하세요: "))
+if score &gt;= 90:
+    print("장학생", end=' ')
+elif score &gt;= 60:                   # 위가 거짓일 때만 검사 → 90 미만 · 60 이상
+    print("합격", end=' ')
+else:
+    print("불합격", end=' ')</code></pre>
+<pre class="io"><code class="language-text">점수를 입력하세요: 75
+합격 </code></pre>
+</section>
+</div>
+<section class="card" id="s11">
+<h2>4. 내장 함수 sum() 의 / (7주차 6쪽)</h2>
+<ul><li><code>sum(iterable, /, start=0)</code> → <code>iterable</code> = 위치 전용 · <code>start</code> = 기본값 0 인 <b>일반</b> 매개변수 (위치 · 키워드 둘 다)</li><li><code>start</code> 는 기본값이 있어서 생략 가능 · 넣으면 합에 더해서 시작</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ import inspect; print(inspect.signature(sum))  ## 함수 헤더 보기 (help(sum) 첫 줄과 같은 모양)
+(iterable, /, start=0)
+$ sum([1, 2])  ## start 생략 → 0 + 1 + 2
+3
+$ sum([1, 2], start=5)  ## start 를 키워드로 → 5 + 1 + 2
+8
+$ sum([1, 2], 10)  ## start 를 위치로 → 10 + 1 + 2
+13
+$ sum(iterable=[1, 2])  ## iterable 은 / 앞 → 키워드로 넘기면 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: sum() takes at least 1 positional argument (0 given)
+</script></div>
+</section>
+<section class="card" id="s12">
+<h2>5. 내장 함수 sorted() 의 / 와 * (7주차 7쪽 · 11쪽)</h2>
+<ul><li><code>sorted(iterable, /, *, key=None, reverse=False)</code> → <code>iterable</code> = 위치 전용 · <code>key</code> · <code>reverse</code> = <b>키워드 전용</b></li><li><code>sorted()</code> 는 <b>정렬한 새 리스트</b>를 돌려줌 → 원래 리스트는 그대로 (리스트의 <code>sort()</code> 는 원본을 바꿈)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ import inspect; print(inspect.signature(sorted))  ## 함수 헤더 보기
+(iterable, /, *, key=None, reverse=False)
+$ pl = ['c', 'python', 'java', 'go']
+$ sorted(pl)  ## 글자 순서
+['c', 'go', 'java', 'python']
+$ sorted(pl, reverse=True)  ## 거꾸로
+['python', 'java', 'go', 'c']
+$ sorted(pl, key=len)  ## 길이(len) 순서 — c 1 · go 2 · java 4 · python 6
+['c', 'go', 'java', 'python']
+$ sorted(pl, key=len, reverse=True)  ## 길이 긴 것부터
+['python', 'java', 'go', 'c']
+$ pl  ## 원래 리스트는 그대로
+['c', 'python', 'java', 'go']
+$ sorted(pl, len, True)  ## 7쪽 — key · reverse 를 위치로 → 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: sorted expected 1 argument, got 3
+$ sorted([3, 1, 2], True)  ## 11쪽 — reverse 는 키워드 전용
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: sorted expected 1 argument, got 2
+$ sorted([3, 1, 2], reverse=True)  ## 키워드로 쓰면 됨
+[3, 2, 1]
+</script></div>
+</section>
+<section class="card" id="s13">
+<h2>6. **kwds 와 / — 이름 충돌 막기 (7주차 8 ~ 9쪽)</h2>
+<ul><li>키워드 가변 인자 <code>**kwds</code> 는 <b>맨 끝</b> → 뒤에 아무 매개변수도 못 옴 (<code>*</code> 도 X)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ def func(n, **kwds, *, kwd): print(n)  ## **kwds 뒤에 * · kwd → 오류
+  File "<stdin>", line 1
+    def func(n, **kwds, *, kwd): print(n)
+                        ^
+SyntaxError: invalid syntax
+</script></div>
+<ul><li>일반 매개변수 <code>name</code> + <code>**kwds</code> → 키워드 인자 <code>name</code> 이 들어오면 <b><code>name</code> 매개변수에 넣을지 kwds 에 넣을지</b> 겹침 → 오류</li><li>그래서 <code>func1</code> 은 <code>'name' in kwds</code> 가 <b>True 가 되는 호출이 없음</b> (name 키를 넣으면 오류 · 안 넣으면 False)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ def func1(name, **kwds): return 'name' in kwds  ## kwds 에 'name' 키가 있나?
+$ func1(30000, **{'name': 'Julia', 'age': 38})  ## 30000 → name · 'name' 키도 name 으로 → 두 번 들어옴
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: func1() got multiple values for argument 'name'
+$ func1(2000, **{'job': 'professor', 'age': 38})  ## name 키 없음 → False
+False
+</script></div>
+<ul><li>⚠️ 8쪽 <code>func1(2000, **{'job': 'professor', 'age': 38}</code> 은 닫는 괄호 하나 모자람</li><li>해결 = <code>name</code> 을 <b>위치 전용</b>(<code>/</code> 앞)으로 → 키워드 <code>name</code> 은 더 이상 <code>name</code> 매개변수로 못 감 → <code>kwds</code> 로 들어감</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ def func2(name, /, **kwds): return 'name' in kwds  ## name = 위치 전용
+$ func2(30000, **{'name': 'Jay', 'age': 34})  ## 30000 → name · 'name' 키 → kwds
+True
+$ def func3(name, /, **kwds): print(name, kwds)  ## 둘이 어디로 갔는지 찍어 보기
+$ func3(30000, **{'name': 'Jay', 'age': 34})
+30000 {'name': 'Jay', 'age': 34}
+</script></div>
+</section>
+<section class="card" id="s14">
+<h2>7. 특수 매개변수 요약 (7주차 11쪽)</h2>
+<table class="ref">
+<tbody style="min-width:556px;">
+<tr><th>구분</th><th><code>/</code></th><th><code>*</code></th><th><code>**kwds</code></th></tr>
+<tr><td>역할</td><td>위치 전용 경계</td><td>키워드 전용 시작</td><td>키워드 인자 여러 개 받기</td></tr>
+<tr><td>쓰는 곳</td><td>함수 정의</td><td>함수 정의</td><td>정의 &amp; 호출</td></tr>
+<tr><td>자료형</td><td>X</td><td>X</td><td>딕셔너리</td></tr>
+<tr><td>예시 함수</td><td><code>sum()</code></td><td><code>sorted()</code></td><td>사용자 정의 함수</td></tr>
+</tbody></table>
+<ul><li>11쪽 그림 메모: <code>*args</code> 는 위치 인자를 <b>튜플</b>로 · <code>**kwds</code> 는 키워드 인자를 <b>딕셔너리</b>로</li><li>혼자 쓴 <code>*</code> 는 아무 값도 안 받는 경계 · <code>*args</code> 는 남는 위치 인자를 다 모음 → <code>*args</code> <b>뒤에 쓴 매개변수도 키워드 전용</b> (실행 확인)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ def f(*args, last): print(args, last)  ## *args 뒤의 last
+$ f(1, 2, last=3)  ## last 는 키워드로만
+(1, 2) 3
+$ f(1, 2, 3)  ## 3 까지 args 가 다 가져감 → last 가 비어 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: f() missing 1 required keyword-only argument: 'last'
+</script></div>
+<pre><code class="language-python">def order(*items, **options):     # 위치 인자 → items 튜플 · 키워드 인자 → options 딕셔너리
+    print("주문 상품:", items)     # ('아메리카노', '케이크')
+    print("옵션:", options)        # {'size': 'large', 'ice': False}
+
+order("아메리카노", "케이크", size="large", ice=False)   # 위치 2개 + 키워드 2개</code></pre>
+<pre class="io"><code class="language-text">주문 상품: ('아메리카노', '케이크')
+옵션: {'size': 'large', 'ice': False}</code></pre>
+</section>
+<section class="card" id="s15">
+<h2>8. 📝 실습 — 특수 매개변수 다 쓰기 process_scores (7주차 10쪽 · 내 실습.py)</h2>
+<ul><li><code>student</code> · <code>scores</code> = 위치 전용 · <code>bonus</code> = 일반(기본값 0) · <code>reverse</code> = 키워드 전용(기본값 False) · 나머지 키워드 = <code>**kwds</code></li></ul>
+<pre><code class="language-python">def process_scores(student, scores, /, bonus=0, *, reverse=False, **kwds):
+    total = sum(scores, bonus)                      # sum 의 start = bonus → 5 + 90 + 80 + 100 = 275
+    sorted_scores = sorted(scores, reverse=reverse) # reverse=True → 큰 것부터 [100, 90, 80]
+    print(f"학생: {student}")
+    print(f"총점: {total}")
+    print(f"정렬 점수: {sorted_scores}")
+    print(f"추가 정보: {kwds}")                     # 남은 키워드 인자 → 딕셔너리
+
+process_scores(
+    "철수",             # 위치 전용 → student
+    [90, 80, 100],      # 위치 전용 → scores
+    5,                  # bonus (위치로 넘김)
+    reverse=True,       # 키워드 전용
+    grade="A",          # **kwds 로
+    class_name="Python" # **kwds 로
+)</code></pre>
+<pre class="io"><code class="language-text">학생: 철수
+총점: 275
+정렬 점수: [100, 90, 80]
+추가 정보: {'grade': 'A', 'class_name': 'Python'}</code></pre>
+<ul><li>📝 내 실습.py 는 <code>total = sum(scores) + bonus</code> 로 더하고 <code>bonus=5</code> 를 <b>키워드</b>로 넘김 → 결과 같음 (<code>bonus</code> 는 일반 매개변수라 둘 다 됨)</li><li>한 줄 함수로 줄여서 되는 호출 · 안 되는 호출 확인:</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ def ps(student, scores, /, bonus=0, *, reverse=False, **kwds): print(student, sum(scores, bonus), sorted(scores, reverse=reverse), kwds)
+$ ps("철수", [90, 80, 100], bonus=5, reverse=True, grade="A")  ## 내 실습.py 처럼 bonus 를 키워드로
+철수 275 [100, 90, 80] {'grade': 'A'}
+$ ps("철수", [90, 80, 100], 5, True)  ## reverse 를 위치로 → 위치 인자가 너무 많음
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: ps() takes from 2 to 3 positional arguments but 4 were given
+$ ps(student="철수", scores=[90, 80, 100])  ## / 앞을 키워드로 → **kwds 가 있어서 kwds 로 가 버림 → 위치 인자 2개가 비어 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: ps() missing 2 required positional arguments: 'student' and 'scores'
+</script></div>
+</section>
+<section class="card" id="s16">
+<h2>9. 모듈 · 표준 모듈 · 외부 모듈 (7주차 12쪽)</h2>
+<ul><li><b>모듈(module)</b> = 다시 쓰려고 함수 · 변수 · 클래스 등을 저장해 둔 <b>파이썬 소스 파일(.py)</b> → 다른 프로그램에서 <code>import</code> 로 불러 씀</li><li><b>표준 모듈</b> = 파이썬을 설치하면 같이 깔림 · 따로 설치 X (그림: <code>[설치 폴더]/Lib</code>) — <code>math</code> <code>random</code> <code>statistics</code> · <code>site</code> <code>sys</code> <code>os</code> <code>csv</code> <code>io</code> · <code>turtle</code> <code>array</code> <code>collections</code> <code>datetime</code> <code>calendar</code></li><li><b>외부 모듈 = 서드 파티(third party) 모듈</b> = 회사 · 전문가가 만들어 배포 · <b>설치 필요</b> (<code>pip install numpy</code> → <code>[설치 폴더]/Lib/site-packages</code>) — <code>numpy</code> <code>scipy</code> · <code>matplotlib</code> <code>bokeh</code> <code>seaborn</code> · <code>tensorflow</code> <code>pytorch</code> <code>scikit-learn</code></li></ul>
+<pre><code class="language-python">import sys                                     # 표준 모듈 이름 목록을 가진 sys
+
+std = ['math', 'random', 'statistics', 'site', 'sys', 'os', 'csv', 'io',
+       'turtle', 'array', 'collections', 'datetime', 'calendar']   # 12쪽 그림의 표준 모듈
+print(all(m in sys.stdlib_module_names for m in std))   # 13개 모두 표준 라이브러리에 있나 → True
+print('numpy' in sys.stdlib_module_names)               # numpy 는 표준이 아님 → False (pip 로 설치)</code></pre>
+<pre class="io"><code class="language-text">True
+False</code></pre>
+</section>
+<section class="card" id="s17">
+<h2>10. sys · site — 파이썬 정보 보기 (7주차 13 ~ 14쪽)</h2>
+<ul><li><code>sys</code> = 인터프리터와 주고받는 기능을 가진 표준 모듈 · <code>dir(sys)</code> = sys 안의 이름 목록</li><li>결과가 컴퓨터마다 다른 것(폴더 경로 · 버전 문장)은 자료형만 찍어 봄 — 이 맥 = 파이썬 3.10 · 학교 PC = 3.13 (7주차 폴더의 <code>cpython-313</code> 파일)</li></ul>
+<pre><code class="language-python">import sys                                    # 표준 모듈 sys
+
+print(sys.platform)                           # 운영체제 이름 → 맥 'darwin' (공식 문서: 윈도우 'win32' · 리눅스 'linux')
+print(type(sys.version))                      # 파이썬 버전 설명 → 문자열
+print(type(sys.path))                         # 모듈을 찾는 폴더 목록 → 리스트
+print(type(sys.stdlib_module_names))          # 표준 라이브러리 모듈 이름 → frozenset (집합)
+print(type(sys.builtin_module_names))         # C 로 만들어 인터프리터에 들어 있는 모듈 이름 → 튜플
+print('sys' in sys.builtin_module_names)      # sys 자신도 내장 모듈 → True
+print(type(sys.modules))                      # 지금 메모리에 불러와 있는 모듈 → 딕셔너리 (키 = 모듈 이름)
+
+import random                                 # random 을 불러오면
+print('random' in sys.modules.keys())         # sys.modules 에 키 'random' 이 생김 → True
+print(type(sys.modules['random']))            # 값 = 모듈 객체
+print(sys.modules['random'].__file__.endswith('random.py'))   # 그 모듈의 파일 = random.py → True</code></pre>
+<pre class="io"><code class="language-text">darwin
+&lt;class 'str'&gt;
+&lt;class 'list'&gt;
+&lt;class 'frozenset'&gt;
+&lt;class 'tuple'&gt;
+True
+&lt;class 'dict'&gt;
+True
+&lt;class 'module'&gt;
+True</code></pre>
+<ul><li>⚠️ 13쪽 “값이 모듈 설치 폴더” → 실제 값은 <b>모듈 객체</b> — 셸에서 <code>sys.modules['random']</code> 을 보면 <code>&lt;module 'random' from '…/random.py'&gt;</code> 처럼 <b>파일 경로가 같이 보여서</b> 그렇게 읽힘</li><li><code>sys.stdlib_module_names</code> 는 파이썬 <b>3.10 부터</b> 있음 (공식 문서)</li></ul>
+<pre><code class="language-python">import site                                   # 설치 폴더 정보를 가진 표준 모듈 site
+
+folders = site.getsitepackages()              # 외부 모듈이 설치되는 폴더 목록
+print(type(folders))                          # 리스트
+print(folders[0].endswith('site-packages'))   # 폴더 이름 끝이 site-packages → True</code></pre>
+<pre class="io"><code class="language-text">&lt;class 'list'&gt;
+True</code></pre>
+</section>
+<section class="card" id="s18">
+<h2>11. 모듈 직접 만들기 — hello.py + mypg.py (7주차 14 ~ 15쪽)</h2>
+<ul><li><code>.py</code> 파일 하나 = 모듈 하나 · <b>모듈 이름 = 파일 이름</b>(<code>.py</code> 뺀 것) → <code>hello.py</code> 는 <code>import hello</code></li><li>모듈 파일은 지금까지 쓰던 소스와 똑같이 작성 (함수 · 변수 · 클래스)</li><li>일반 프로그램으로 실행하는 파일 = <b>스크립트(script)</b> — 모듈(불려 가는 쪽)의 반대말</li></ul>
+<p><code>hello.py</code> (모듈)</p>
+<pre><code class="language-python">def hi():                          # 함수 hi
+    print('Hi, Python!')
+
+msg = '파이썬, 재미있네요!'          # 변수 msg</code></pre>
+<p><code>mypg.py</code> (스크립트 · hello.py 와 같은 폴더)</p>
+<pre><code class="language-python">import hello                       # hello.py 를 모듈로 불러옴 (.py 는 안 씀)
+hello.hi()                         # 모듈이름.함수() → Hi, Python!
+
+from hello import msg              # hello 안의 msg 만 바로 가져옴
+print(msg)                         # 모듈 이름 없이 바로 씀 → 파이썬, 재미있네요!</code></pre>
+<pre class="io"><code class="language-text">Hi, Python!
+파이썬, 재미있네요!</code></pre>
+<ul><li>위 결과 = 두 파일을 한 폴더에 만들어 <code>mypg.py</code> 를 직접 실행한 결과</li><li>파일 이름이 import 문의 <b>이름(식별자)</b> 이 됨 → 공백 · <code>-</code> 같은 특수 문자를 넣으면 import 문을 못 씀</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ import my-mod  ## my-mod.py 가 있어도 import 문에서 - 를 빼기로 읽음 → 문법 오류
+  File "<stdin>", line 1
+    import my-mod
+             ^
+SyntaxError: invalid syntax
+</script></div>
+<ul><li>⚠️ 15쪽 “반드시 모듈 hello.py 와 mypg.py 를 동일한 폴더에” → 같은 폴더가 <b>가장 쉬운 방법</b> (실행한 파일의 폴더가 <code>sys.path</code> 맨 앞에 들어가서 찾음) · 다른 폴더의 모듈도 그 폴더를 <code>sys.path</code> 에 넣으면 import 됨 (실행 확인 — 안 넣으면 <code>ModuleNotFoundError</code>)</li></ul>
+</section>
+<section class="card" id="s19">
+<h2>13. 📝 예제 7-1 · 7-2 — todolist 모듈 + todomain 스크립트 (7주차 18 ~ 19쪽 · 내 todolist.py · todomain.py)</h2>
+<ul><li>모듈 <code>todolist</code> = 할 일 목록 <code>tasks</code> + 항목 추가 함수 <code>create_task</code> + 목록 출력 함수 <code>list_tasks</code></li><li>스크립트 <code>todomain.py</code> = todolist 에서 함수 두 개와 리스트 <code>tasks</code> 를 불러와 할 일을 관리</li></ul>
+<p><code>todolist.py</code> (모듈)</p>
+<pre><code class="language-python">def create_task(task_list, task_name):              # 리스트와 할 일 이름을 받아
+    task_list.append(task_name)                     # 리스트 맨 뒤에 추가
+
+def list_tasks(task_list):                          # 리스트를 받아
+    for index, task in enumerate(task_list, start=1):   # 번호를 1 부터 붙여서
+        print(f"{index}. {task}")                   # 1. 청소하기 …
+
+tasks = []                                          # 할 일 목록 (빈 리스트)</code></pre>
+<p><code>todomain.py</code> (스크립트)</p>
+<pre><code class="language-python">from todolist import create_task, list_tasks, tasks   # 세 이름을 바로 가져옴
+
+create_task(tasks, "청소하기")             # tasks = ['청소하기']
+create_task(tasks, "식료품 쇼핑하기")       # tasks = ['청소하기', '식료품 쇼핑하기']
+create_task(tasks, "운동하기")             # 3개
+
+print("할 일 목록:")
+list_tasks(tasks)                         # 번호 붙여 한 줄씩</code></pre>
+<pre class="io"><code class="language-text">할 일 목록:
+1. 청소하기
+2. 식료품 쇼핑하기
+3. 운동하기</code></pre>
+<ul><li>19쪽 아래 <code>import todolist</code> 판 = 이름 앞에 모듈 이름을 붙여 씀 → 결과 같음 (두 판 모두 직접 실행해 확인)</li></ul>
+<pre><code class="language-python">import todolist                                        # 모듈 통째로
+
+todolist.create_task(todolist.tasks, "청소하기")       # 모듈이름.함수(모듈이름.변수, …)
+todolist.create_task(todolist.tasks, "식료품 쇼핑하기")
+todolist.create_task(todolist.tasks, "운동하기")
+
+print("할 일 목록:")
+todolist.list_tasks(todolist.tasks)</code></pre>
+<table class="ref">
+<tbody>
+<tr><th>쓰는 법</th><th>부를 때</th><th>언제</th></tr>
+<tr><td><code>import todolist</code></td><td><code>todolist.create_task(…)</code></td><td>어느 모듈 것인지 잘 보임</td></tr>
+<tr><td><code>from todolist import create_task</code></td><td><code>create_task(…)</code></td><td>짧게 · 이름이 겹치지 않을 때</td></tr>
+</tbody></table>
+<ul><li><code>__pycache__</code> 폴더 = <b>처음 import 할 때</b> 생김 → 안에 <code>todolist.cpython-버전.pyc</code>(번역해 둔 파일) → 다음부터 <b>불러오는 속도</b>가 빨라짐 · 실행 속도가 빨라지는 건 아님 (파이썬 공식 튜토리얼 “Compiled Python files”)</li><li>import 된 <b>모듈만</b> 생김 — 직접 실행한 <code>todomain.py</code> 는 안 생김 (이 맥에서 실행해 확인 → <code>todolist.cpython-310.pyc</code> 하나)</li><li>파일 이름의 숫자 = 실행한 파이썬 버전 — 19쪽 그림 <code>cpython-312</code> · 내 7주차 폴더 <code>cpython-313</code>(학교 PC) · 이 맥 <code>cpython-310</code></li></ul>
+</section>
+<section class="card" id="s20">
+<h2>✏️ 문제로 확인하기</h2>
+<ul><li><a href="../파이썬프로그래밍.html#quiz">파이썬프로그래밍 과목 페이지 — 주차별 퀴즈</a></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="파이썬프로그래밍-6주차.html">‹ 이전 · <b>6주차</b><br><small>zip · enumerate · 지역 변수와 전역 변수 · 함수 인자 · *args · **kwargs (Chapter 5 ~ 6)</small></a><span></span></nav>
+
+    <p class="wk-src">「파이썬프로그래밍 · 7주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612132053"></script>
+</body>
+</html>
