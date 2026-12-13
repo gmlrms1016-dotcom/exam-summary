@@ -1119,6 +1119,8 @@ def render_md(md):
             while i < len(lines) and not lines[i].startswith("```"):
                 code.append(lines[i])
                 i += 1
+            if lang == "python" and code and code[0].strip() == "# norun":   # pyfill(1학기 파이썬 출력 채우기 도구)용 표시 — 화면엔 안 보이게
+                code = code[1:]
             body = html.escape("\n".join(code), quote=False)
             if lang.startswith("variant "):                 # 🎲 숫자 바꾼 변형 문제 (C 코드를 숫자만 바꿔 8가지 · 정답 = 실제 실행 결과)
                 parts.append(render_variant(lang[8:].strip(), code))
