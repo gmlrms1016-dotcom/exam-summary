@@ -43,6 +43,12 @@ SITES = {
         ("웹프로그래밍", "🕸️"),
         ("데이터베이스관리", "🗄️"),
         ("자바프로그래밍", "☕"),
+        # 1학기 (2026-1) — 2026-12-13 사용자: “1학기도 2학기처럼 1~15주차 모두 정리하고 2학기랑 기능이 완전 똑같이”
+        ("파이썬프로그래밍", "🐍"),
+        ("프로그래밍방법론", "🧭"),
+        ("컴퓨터공학기초", "💻"),
+        ("웹프로그래밍기초", "🌐"),
+        ("SW개발도구활용", "🔧"),
     ]},
     "liberal-arts-courses": {"dir": "liberal-arts-courses", "asset": "../../", "subjects": [
         ("공동체와배려의실천", "🤝"),
@@ -51,6 +57,9 @@ SITES = {
     ]},
 }
 EXAMS = {8: "중간고사", 15: "기말고사"}
+
+# 1학기 과목은 노션 없이 iCloud 강의자료 · 실습 파일로 정리 (2026-12-13 사용자: “그때는 노션을 안 써서 icloud에 있는게 다야”) → 페이지 끝 출처 문구만 다르게
+FILE_SOURCED = {"파이썬프로그래밍", "프로그래밍방법론", "컴퓨터공학기초", "웹프로그래밍기초", "SW개발도구활용"}
 
 TAGS = [
     ("⭐ **강조**", "star", "⭐ 강조"),
@@ -1358,7 +1367,7 @@ PAGE = """<!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <script src="{asset}theme.js?v=202612082029"></script>
+    <script src="{asset}theme.js?v=202612132053"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{subject} {week_label} · {title}</title>
     <meta name="description" content="{subject} {week_label} 정리 — {title}">
@@ -1368,7 +1377,7 @@ PAGE = """<!DOCTYPE html>
     <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
     <link rel="icon" href="{asset}favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{asset}icon-180.png">
-    <link rel="stylesheet" href="{asset}style.css?v=202612082029">
+    <link rel="stylesheet" href="{asset}style.css?v=202612132053">
     <style>{css}</style>
 </head>
 <body>
@@ -1396,7 +1405,7 @@ PAGE = """<!DOCTYPE html>
         <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
     </footer>
 </div>
-<script src="{asset}ink.js?v=202612082029"></script>
+<script src="{asset}ink.js?v=202612132053"></script>
 </body>
 </html>
 """
@@ -1565,8 +1574,12 @@ def main(site_key=""):
             prev_w = order[idx - 1] if idx > 0 else None
             next_w = order[idx + 1] if idx + 1 < len(order) else None
             pager = '    <nav class="wk-pager">%s%s</nav>' % (link(prev_w, "prev", "prev"), link(next_w, "next", "next"))
-            source = ("노션 「%s」 주차 페이지들의 시험 포인트를 모은 정리입니다." % subject if week in EXAMS
-                      else "노션 「%s · %d주차」 페이지를 정리한 내용입니다." % (subject, week))
+            if subject in FILE_SOURCED:
+                source = ("「%s」 주차 정리의 시험 포인트를 모은 정리입니다." % subject if week in EXAMS
+                          else "「%s · %d주차」 강의자료 · 실습 파일을 정리한 내용입니다." % (subject, week))
+            else:
+                source = ("노션 「%s」 주차 페이지들의 시험 포인트를 모은 정리입니다." % subject if week in EXAMS
+                          else "노션 「%s · %d주차」 페이지를 정리한 내용입니다." % (subject, week))
             out = PAGE.format(asset=site["asset"], subject=subject, emoji=emoji, label=label, week_label="%d주차" % week, title=html.escape(title),
                               title_html=html.escape(title), css=PAGE_CSS, pager=pager, body=body, source=source)
             path = os.path.join(OUT, page_name(subject, week) + ".html")

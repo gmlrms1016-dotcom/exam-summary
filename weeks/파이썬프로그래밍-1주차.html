@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612132053"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이썬프로그래밍 1주차 · 파이썬 개요 · 개발 환경 설치 · 첫 코딩 (Chapter 1)</title>
+    <meta name="description" content="파이썬프로그래밍 1주차 정리 — 파이썬 개요 · 개발 환경 설치 · 첫 코딩 (Chapter 1)">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="파이썬프로그래밍 1주차 · 파이썬 개요 · 개발 환경 설치 · 첫 코딩 (Chapter 1)">
+    <meta property="og:description" content="파이썬프로그래밍 1주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612132053">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../파이썬프로그래밍.html">← 파이썬프로그래밍 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🐍 파이썬프로그래밍 · 1주차</h1>
+        <p>파이썬 개요 · 개발 환경 설치 · 첫 코딩 (Chapter 1)</p>
+    </header>
+
+    <nav class="wk-pager"><span></span><span></span></nav>
+
+<div class="tip">자료: <code>파이썬프로그래밍 1주차 - 언어개요, 설치.pptx</code>(36장) · <code>파이썬프로그래밍 0_설치가이드.pptx</code>(40장) — iCloud <code>2026년1학기/강의/전공/파이썬프로그래밍/1주차</code></div>
+<div class="tip">📅 <b>시험 범위 (1주차 4쪽 평가비율)</b> — 중간고사 <b>8주차(4/24) = 2 ~ 7주차 강의</b> · 기말고사 <b>16주차(6/19) = 9 ~ 15주차 강의</b> → 1주차는 두 시험 범위 밖이지만, 인터프리터 · REPL · 오류 메시지 읽기는 매주 쓰는 기본기</div>
+<section class="card" id="s1">
+<h2>🎨 1주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/파이썬프로그래밍-그림정리.html?week=1" title="1주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/파이썬프로그래밍-그림정리.html?week=1" target="_blank" rel="noopener">🎬 1주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 수업 안내 — 교재 · 평가 · 일정</h2>
+<ul><li>담당: <b>배재연</b> 교수님 · 금요일 수업</li><li>교재: <b>최신 파이썬 완전정복: 기초에서 심화까지</b> (강환수 · 조진형 · 김유두 · 도서출판 홍릉)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>평가</th><th>비율</th><th>내용</th></tr>
+<tr><td>출석</td><td>20%</td><td>수업 시작 <b>1시간이 지난 뒤</b> 무단 지각 = 결석 · 출석률 <b>50% 미만 = 낙제</b></td></tr>
+<tr><td>중간</td><td>40%</td><td>8주차 (4/24) — <b>2 ~ 7주차</b> 강의 기반</td></tr>
+<tr><td>기말</td><td>40%</td><td>16주차 (6/19) — <b>9 ~ 15주차</b> 강의 기반</td></tr>
+</tbody></table>
+<h3>강의 일정 (1주차 5 · 6쪽 — 진도는 상황에 따라 바뀔 수 있음)</h3>
+<table class="ref">
+<tbody>
+<tr><th>주차</th><th>날짜</th><th>주제</th></tr>
+<tr><td>2</td><td>03/13</td><td>Chapter 1. 파이썬 언어의 개요 및 개발환경 설정</td></tr>
+<tr><td>3</td><td>03/20</td><td>Chapter 2. 자료형과 변수</td></tr>
+<tr><td>4</td><td>03/27</td><td>Chapter 3. 함수의 기초와 제어문</td></tr>
+<tr><td>5</td><td>04/03</td><td>Chapter 4. 문자열과 리스트</td></tr>
+<tr><td>6</td><td>04/10</td><td>Chapter 5. 딕셔너리와 집합</td></tr>
+<tr><td>7</td><td>04/17</td><td>Chapter 6. 사용자 정의함수</td></tr>
+<tr><td>8</td><td>04/24</td><td><b>중간고사</b></td></tr>
+<tr><td>9</td><td>05/01</td><td>근로자의 날 휴강</td></tr>
+<tr><td>10</td><td>05/08</td><td>Chapter 6. 사용자 정의함수</td></tr>
+<tr><td>11</td><td>05/15</td><td>Chapter 7. 모듈과 패키지</td></tr>
+<tr><td>12</td><td>05/22</td><td>Chapter 8. 컴프리헨션과 매핑</td></tr>
+<tr><td>13</td><td>05/29</td><td>Chapter 9. 패키지 활용 및 새로운 기능</td></tr>
+<tr><td>14</td><td>06/05</td><td>Chapter 10. 예외 처리와 파일 입출력</td></tr>
+<tr><td>15</td><td>06/12</td><td>Chapter 11. 객체지향 프로그래밍</td></tr>
+<tr><td>16</td><td>06/19</td><td><b>기말고사</b></td></tr>
+</tbody></table>
+<div class="tip">📂 이 사이트의 주차 번호는 <b>내 iCloud 주차 폴더(1 ~ 15)</b> 를 따름 — 1 ~ 8주차는 일정표와 같고, <b>9주차(5/1 근로자의 날 휴강)부터 하나씩 밀림</b>: 내 9주차 = 5/8 · 10주차 = 5/15 · … · 14주차 = 6/12 · 기말 = 6/19 (실습 파일 날짜로 확인) · 실제 진도는 이 표보다 한 주 빨랐음 (예: 3/13 = <code>2주차 - 변수, 자료형, 입출력</code>)</div>
+</section>
+<section class="card" id="s3">
+<h2>2. 파이썬 언어의 개요</h2>
+<ul><li><b>1991년</b> 네덜란드의 <b>귀도 반 로섬(Guido van Rossum)</b> 이 개발</li><li><b>오픈 소스(open source) 무료 소프트웨어</b> — 모든 소스가 깃허브 <code>www.github.com/python/cpython</code> 에 공개</li><li><b>배우기 쉽고 강력한 프로그래밍 언어</b> — 강의자료가 꼽은 네 가지<ol><li>간결하고 배우기 쉽다</li><li>무료이고 생산성이 높다</li><li>강력한 라이브러리를 제공한다</li><li>다양한 프로그램에 잘 붙는 <b>풀 언어(glue language)</b> — 다른 언어로 개발했거나 이미 쓰이고 있는 모듈들을 연결</li></ol></li><li>교육 · 학술 · 실무, 특히 <b>인공지능 구현과 빅데이터 분석 처리</b> 분야에 사용</li></ul>
+<h3>주요 라이브러리 (1주차 8쪽)</h3>
+<table class="ref">
+<tbody>
+<tr><th>라이브러리</th><th>하는 일</th></tr>
+<tr><td>NumPy</td><td>배열 처리 및 수치 계산을 위한 필수 라이브러리</td></tr>
+<tr><td>SciPy</td><td>고급 과학 계산 함수 · NumPy 를 기반으로 구축</td></tr>
+<tr><td>Matplotlib</td><td>데이터 시각화</td></tr>
+<tr><td>Scikit-learn</td><td>머신 러닝 알고리즘 구현 · 모델 훈련</td></tr>
+<tr><td>TensorFlow</td><td>딥 러닝 모델 구축 · 학습</td></tr>
+</tbody></table>
+<h3>다양한 플랫폼 · 개발 환경 (1주차 9 · 10쪽)</h3>
+<ul><li>윈도우 · macOS · 리눅스 · 유닉스 등 주요 운영 체제 + 모바일 환경에서도 무료로 사용</li><li><b>개발 환경 종류</b><ul><li><b>파이썬 셸</b> — 간단한 코드를 실행하고 테스트하는 <b>대화형</b> 환경</li><li><b>통합 개발 환경(IDE)</b> — 코드 편집 · 디버깅 · 실행 · 버전 관리 — PyDev(Eclipse 기반) · PyCharm(JetBrains) · Spyder(과학 계산 · 데이터 분석) · Jupyter Notebook(코드 · 결과 · 설명을 함께) · Thonny(초보자용)</li><li><b>텍스트 편집기</b> — 파이썬 플러그인으로 개발 환경 구축 — Sublime Text · <b>Visual Studio Code</b> · Notepad++ · Atom · Vim</li></ul></li><li><b>아이파이썬(IPython)</b> — 대화형 REPL 기능을 확장한 파이썬 · 콘솔 환경에서 <b>웹 기반 주피터 노트북</b>으로 · 쉽게 쓰려면 <b>아나콘다(anaconda)</b> 배포판 설치 · VS Code 에서도 주피터 확장으로 사용 가능<ul><li>강의자료는 “Jupyter 라고도 부름” 이라고 함 — 🤖 보충: 엄밀히는 IPython = 대화형 파이썬 셸 · Jupyter = IPython Notebook 에서 갈라져 나온 웹 노트북 프로젝트라 같은 이름은 아님 (확인 못 함 · 수업에서는 같은 계열로 묶어 설명)</li></ul></li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 컴파일러 언어 vs 인터프리터 언어 ★핵심</h2>
+<table class="ref">
+<tbody>
+<tr><th></th><th>인터프리터(interpreter) 방식</th><th>컴파일러(compiler) 방식</th></tr>
+<tr><td>대표 언어</td><td><b>파이썬</b></td><td><b>C 언어</b></td></tr>
+<tr><td>실행 방법</td><td>소스 코드를 <b>한 줄씩 해석하여 실행</b></td><td>소스 코드를 <b>기계어로 변환해 실행 파일</b>을 만든 뒤 실행</td></tr>
+<tr><td>속도</td><td>실행 속도는 <b>느림</b></td><td>실행 속도 <b>빠름</b></td></tr>
+<tr><td>수정</td><td>코드 수정 · 테스트가 <b>쉬움</b> → 빠른 개발 · 생산성 ↑</td><td>코드를 고치면 <b>다시 컴파일</b>해야 하는 번거로움</td></tr>
+</tbody></table>
+<div class="tip">📌 파이썬 = <b>인터프리터</b> = 한 줄씩 해석 · 실행 = 느리지만 고치고 바로 다시 돌리기 쉬움 · C = <b>컴파일러</b> = 실행 파일을 만든 뒤 실행 = 빠르지만 고칠 때마다 다시 컴파일</div>
+<ul><li>🤖 보충: 실제 파이썬(CPython)은 소스를 먼저 <b>바이트코드</b>로 바꾼 뒤 그걸 한 줄씩 실행함 — 모듈을 <code>import</code> 하면 생기는 <code>__pycache__/이름.cpython-313.pyc</code> 가 그 바이트코드 파일 (9주차 실습 zip 에 실제로 있음)</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. 파이썬 · C · 자바 비교 (1주차 12쪽)</h2>
+<table class="ref">
+<tbody style="min-width:751px;">
+<tr><th>항목</th><th>Python</th><th>C</th><th>Java</th></tr>
+<tr><td>난이도</td><td>쉬움</td><td>어려움</td><td>보통</td></tr>
+<tr><td>실행 속도</td><td>느림</td><td>매우 빠름</td><td>빠름</td></tr>
+<tr><td>개발 속도</td><td>매우 빠름</td><td>느림</td><td>보통</td></tr>
+<tr><td>메모리 관리</td><td>자동</td><td>직접 관리</td><td>자동 (GC)</td></tr>
+<tr><td>주요 사용 분야</td><td>AI · 데이터 · 자동화</td><td>OS · 임베디드 · 시스템</td><td>기업 시스템 · 웹 · 앱</td></tr>
+<tr><td>추천 상황</td><td>빠른 개발</td><td>최고 성능 필요</td><td>대규모 서비스</td></tr>
+</tbody></table>
+<ul><li>Python → 빠른 아웃풋 (AI · 데이터 · 자동화) · C → 성능이 가장 중요할 때 (OS · 임베디드) · Java → 대규모 서비스 · 기업 시스템</li><li>강의 내용 흐름 (13쪽): 변수 · 자료형 · 입출력(공통 기본 문법) → 조건문 · 반복문(기본 문법 + 자동화) → 함수와 자료형 활용(자동화) → 함수 직접 구현(자동화 + 커스터마이징) → 모듈 · 패키지 활용(커스터마이징)</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 표준 파이썬 설치 (설치가이드 1 ~ 6쪽 · 1주차 16 ~ 19쪽)</h2>
+<ol><li>파이썬 공식 웹사이트 <code>www.python.org/downloads</code> → Downloads → Windows</li><li>운영체제에 맞는 설치 파일 — 설치가이드는 <b>Python 3.12.10 · Windows 64-bit</b> (32비트 · 64비트 확인 = 윈도우 <b>정보 → 장치 사양 → 시스템 종류</b>)</li><li>설치 마법사 — <b>기본 설치 폴더 경로는 그대로</b> → <b>Install Now</b>(기본 설정) · <b>하단 체크박스 전부 체크 (중요)</b> · Customize installation = 설치 위치 · 추가 기능을 직접 고름<ul><li>🤖 보충: 그 체크박스 중 하나가 <code>Add python.exe to PATH</code> — 켜 두면 cmd 에서 <code>python</code> 명령을 바로 쓸 수 있음 (윈도우 설치 화면 · 이 맥에서는 확인 못 함)</li></ul></li><li>설치 확인 — 윈도우 키 → <code>cmd</code> → <code>python --version</code></li><li>함께 설치되는 기본 개발 환경 <b>IDLE</b> — 시작 메뉴 <code>Python 3.13 &gt; IDLE (Python 3.13 64-bit)</code><ul><li>⚠️ 팩트체크: 강의자료는 IDLE = “Integrated Development Learning Environment” 라고 썼지만 파이썬 공식 도움말(<code>idlelib/help.html</code>)은 <b>Integrated Development and Learning Environment</b> (and 가 있음)</li></ul></li></ol>
+<div class="tclick" data-prompt="C:\&gt;"><script type="text/plain" class="tc-src">
+$ python --version  ## 설치 확인 — 버전이 찍히면 설치 성공 (설치가이드 버전 3.12.10)
+Python 3.12.10
+</script></div>
+</section>
+<section class="card" id="s7">
+<h2>6. REPL — 대화형 모드와 스크립트 모드 ★</h2>
+<ul><li>파이썬 셸은 <b>REPL(Read-Eval-Print Loop)</b> 방식으로 동작<ul><li><b>R</b>ead 입력을 받고 → <b>E</b>val 평가(계산)하고 → <b>P</b>rint 결과를 출력하고 → <b>L</b>oop 다시 입력을 받는 과정을 <b>반복</b></li></ul></li><li>코드를 한 줄씩 넣고 바로 결과를 보니 <b>문법 익히기 · 간단한 테스트</b>에 좋음</li><li><b>대화형(interactive) 모드</b> = REPL 에서 한 줄씩 실행 (<code>&gt;&gt;&gt;</code> 프롬프트) — 빠른 테스트 · 디버깅</li><li><b>스크립트(script) 모드</b> = 미리 작성한 코드 파일(<code>.py</code>)을 실행 — 완성된 프로그램 실행</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ 3 + 4  ## 덧셈 — Eval(계산) 결과 7 을 Print 하고 다시 >>> (Loop)
+7
+$ 7 / 2  ## 나눗셈 `/` 는 결과가 실수
+3.5
+$ 2 ** 10  ## 지수 연산 `**` — 2 의 10제곱
+1024
+$ "안녕"  ## 큰따옴표로 감싼 텍스트 = 문자열 · 셸은 값을 따옴표째 보여 줌
+'안녕'
+$ print("Hello World!")  ## print() 는 따옴표 없이 내용만 출력
+Hello World!
+</script></div>
+<ul><li>🤖 보충: 셸에 값만 치면 <code>'안녕'</code> 처럼 <b>따옴표째</b> 보여 주고(값 그대로), <code>print()</code> 는 내용만 찍음 — 위 결과는 이 맥 파이썬 3.10 셸에서 확인</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>7. 첫 코딩 — 연산 · 문자열 · print · 주석 (1주차 26쪽)</h2>
+<ul><li><b>기본 연산</b> — 사칙 연산 · 지수 연산 등 수학 계산을 지원</li><li><b>문자열</b> — <code>"안녕"</code> 처럼 큰따옴표로 감싼 텍스트</li><li><b>출력</b> — <code>print()</code> 함수 · <code>print("Hello World!")</code> → 화면에 Hello World!</li><li><b>주석</b> — <code>#</code> 뒤는 설명 · <b>실행에 영향 없음</b></li><li><b>파이썬 셸의 명령어는 첫 칸부터</b> 입력 (앞에 공백이 있으면 오류)</li></ul>
+<pre><code class="language-python">print(3 + 4)      # 3 + 4 → 덧셈 → 7
+print(7 - 2)      # 7 - 2 → 뺄셈 → 5
+print(3 * 4)      # 3 * 4 → 곱셈 → 12
+print(7 / 2)      # 7 / 2 → 나눗셈은 실수로 → 3.5
+print(2 ** 10)    # 2 ** 10 → 2 를 10번 곱함 → 1024
+print("안녕")     # 큰따옴표 안 글자 → 문자열 그대로 출력 → 안녕
+# print("이 줄은 주석이라 실행되지 않음")
+print("Hello World!")   # 문자열 출력 → Hello World!</code></pre>
+<pre class="io"><code class="language-text">7
+5
+12
+3.5
+1024
+안녕
+Hello World!</code></pre>
+</section>
+<section class="card" id="s9">
+<h2>8. 오류 메시지 읽기 · 디버깅 ★</h2>
+<ul><li>셸이 알아들을 수 없는 명령 → <b>한 줄 ~ 네 줄 정도의 빨간 메시지</b> = 개발자에게 오류를 알려 고치게 하는 방법</li><li><b>오류 메시지 구성</b> — 소스 파일 이름 · 오류가 있다고 추정되는 <b>줄 번호</b> · 추정 오류 문장 · <b>오류 이름: 에러 메시지</b></li><li>마지막 줄 <b>콜론(:) 뒤</b>에 오류 원인이 나옴 → 빨간 메시지는 <b>항상 읽어 보는 습관</b></li><li><code>SyntaxError</code> = <b>구문 오류</b> — 앞으로 가장 자주 보게 될 오류 · 주로 한 줄로 표시</li><li><b>디버깅(debugging)</b> = 프로그램의 잘못을 수정하는 과정 — 많은 오류가 <b>철자 · 기호를 잘못 입력</b>해서 생김</li></ul>
+<h3>따옴표를 닫지 않음 → SyntaxError</h3>
+<pre><code class="language-python"># 닫는 큰따옴표가 없음 → 문자열이 끝나지 않음 (주석을 같은 줄에 쓰면 그것까지 문자열이 됨)
+print("Hello)</code></pre>
+<pre class="io"><code class="language-text">  File "hello.py", line 2
+    print("Hello)
+          ^
+SyntaxError: unterminated string literal (detected at line 2)</code></pre>
+<div class="tip">📌 <code>SyntaxError</code> 가 <b>오류 이름</b> · <code>unterminated string literal</code> 이 <b>오류 메시지</b>(끝나지 않은 문자열) · <code>^</code> 가 문제가 시작된 자리 · <code>(detected at line 2)</code> 는 파이썬 3.10 이 덧붙이는 줄 번호</div>
+<h3>맨 앞에 공백 → IndentationError (첫 칸부터 입력해야 하는 이유)</h3>
+<pre><code class="language-python"># 다음 줄 맨 앞에 공백 한 칸 → 들여쓰기가 필요 없는 자리
+ print("hi")</code></pre>
+<pre class="io"><code class="language-text">  File "hello.py", line 2
+    print("hi")
+IndentationError: unexpected indent</code></pre>
+<h3>함수 이름 오타 → NameError</h3>
+<pre><code class="language-python"># print 를 prnt 로 잘못 씀 → 그런 이름이 없음
+prnt("hi")</code></pre>
+<pre class="io"><code class="language-text">Traceback (most recent call last):
+  File "hello.py", line 2, in &lt;module&gt;
+    prnt("hi")
+NameError: name 'prnt' is not defined. Did you mean: 'print'?</code></pre>
+<div class="tip">📌 <code>NameError</code> = 정의되지 않은 이름을 씀 · 파이썬 3.10 부터는 <code>Did you mean: 'print'?</code> 처럼 <b>비슷한 이름을 추천</b>해 줌 · 이 오류는 실행하다가 그 줄에서 나므로 <code>in &lt;module&gt;</code> 이 붙음</div>
+</section>
+<section class="card" id="s10">
+<h2>9. Visual Studio Code — 설치 · 화면 · 실행 (설치가이드 7 ~ 19쪽 · 1주차 21 ~ 35쪽)</h2>
+<ul><li><b>VS Code</b> = 마이크로소프트가 만든 가볍고 강력한 <b>오픈소스 코드 편집기</b> · Electron 프레임워크 기반(웹 기술 활용) · 공식 사이트 <code>code.visualstudio.com</code></li><li>설치 — <b>System Installer → x64</b> · 설치 화면 체크박스 <b>전부 체크</b> → 탐색기에서 폴더를 오른쪽 클릭 → <b>[Code(으)로 열기]</b> 가 생김</li></ul>
+<h3>첫 파일 hello.py 실행 (설치가이드 13 ~ 19쪽)</h3>
+<ol><li>왼쪽 <b>네모 4개 아이콘(확장)</b> → <code>python</code> 검색 → <b>Python 확장 설치</b> (IntelliSense · Linting · Debugging 제공) — 다 되면 버튼이 Disable / Uninstall 로 바뀜</li><li>바탕화면에 <b>py_prac</b> 폴더 → VS Code <b>File → Open Folder</b> → 그 폴더 선택 (강의자료 23쪽은 폴더 이름 <b>py3 code</b>)</li><li>서류 <b>+</b> 아이콘(New File…) → <code>hello.py</code></li><li><code>print("Hello Python!")</code> 입력 → 오른쪽 위 <b>▷ 삼각형</b> 또는 <b>Run Python File</b></li><li>아래 패널의 <b>터미널(Terminal)</b> 에 결과 → <code>Hello Python!</code></li><li>상태 표시줄 <b>오른쪽 아래</b>에서 언어 <b>Python</b> 과 인터프리터 버전(3.OO.O 64-bit) 확인</li></ol>
+<h3>화면 구성 (1주차 24쪽)</h3>
+<table class="ref">
+<tbody>
+<tr><th>영역</th><th>하는 일</th></tr>
+<tr><td>메뉴</td><td>파일 · 편집 · 선택 · 보기 · 이동 · 실행 · 터미널</td></tr>
+<tr><td>명령 팔레트</td><td>단축키 또는 <b>F1</b> — 명령을 검색해 실행</td></tr>
+<tr><td>활동 표시줄</td><td>탐색 · 검색 · 소스 제어 · 실행 · 확장으로 바로 가기</td></tr>
+<tr><td>사이드 바</td><td>파일 탐색기 · 검색 결과 · 디버깅 정보</td></tr>
+<tr><td>편집기</td><td>코드를 작성하고 편집하는 곳</td></tr>
+<tr><td>상태 표시줄</td><td>파일 정보 · 커서 위치 · 줄 번호</td></tr>
+<tr><td>패널</td><td>터미널 · 출력 · 문제</td></tr>
+</tbody></table>
+<ul><li>설정 — 활동바 설정 → <b>[Settings]</b> 또는 <b>Ctrl + ,</b> → <code>Editor: Font Size</code> 로 글자 크기 · <b>Ctrl + +</b> 확대 · <b>Ctrl + -</b> 축소</li></ul>
+</section>
+<section class="card" id="s11">
+<h2>10. 설치가이드 덤 — Cursor AI 로 테트리스 만들기 (설치가이드 20 ~ 40쪽)</h2>
+<ul><li><b>Cursor AI</b> (생성 응용 · 코드 리뷰 목적) 설치 → 새 폴더 <code>tetris_prj</code> → <code>main.py</code></li><li>아래 터미널에서 <code>pip install pygame</code> (게임 라이브러리 설치)</li><li>입력 프롬프트: “pygame을 사용해서 실행 가능한 간단한 테트리스 게임 전체 코드를 작성해줘. 한 파일로 작성하고, 키보드 조작(좌우 이동, 회전, 아래로 빠르게 내리기)이 가능하게 해줘.”</li><li><code>python main.py</code> 로 실행 → <b>ㅡ 모양 블록 회전이 안 되는 버그</b> → 오른쪽 아래 채팅에서 <b>버그 수정 요청</b> → 다시 <code>python main.py</code></li><li>cmd 에서 실행하려면 폴더 주소 복사 → <code>cd 붙여넣기</code> → <code>python main.py</code></li></ul>
+<div class="tclick" data-prompt="C:\Users\...\tetris_prj&gt;"><script type="text/plain" class="tc-src">
+$ pip install pygame  ## pygame 라이브러리 설치 (써드파티 모듈)
+$ python main.py  ## 스크립트 모드로 main.py 실행 → 테트리스 창이 뜸
+</script></div>
+</section>
+<section class="card" id="s12">
+<h2>✏️ 문제로 확인하기</h2>
+<ul><li><a href="../파이썬프로그래밍.html#quiz">파이썬프로그래밍 과목 페이지 — 주차별 퀴즈</a></li></ul>
+</section>
+
+    <nav class="wk-pager"><span></span><span></span></nav>
+
+    <p class="wk-src">「파이썬프로그래밍 · 1주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612132053"></script>
+</body>
+</html>

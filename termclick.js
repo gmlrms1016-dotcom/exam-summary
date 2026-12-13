@@ -85,6 +85,10 @@
         var ps = /[#$]\s*$/.test(prompt) ? prompt.trim().slice(-1) : "$";          // 줄 앞에는 # / $ 만 (긴 프롬프트는 위 제목 줄에)
         var title = box.getAttribute("data-title") || "";
         var where = prompt.replace(/[#$]\s*$/, "").trim();
+        if (/>>>\s*$/.test(prompt)) {                                                // 🐍 파이썬 셸(REPL) — 줄 앞 >>> (2026-12-13 · 1학기 파이썬프로그래밍)
+            ps = ">>>";
+            where = prompt.replace(/>>>\s*$/, "").trim() || "파이썬 셸 (REPL)";
+        }
 
         var h = '<div class="tc-bar"><span class="tc-dots"><i></i><i></i><i></i></span><span class="tc-title">🖥️ '
               + esc(title ? title + (where ? " · " + where : "") : (where || "터미널")) + '</span><button class="tc-all" type="button">모두 펼치기</button></div>'

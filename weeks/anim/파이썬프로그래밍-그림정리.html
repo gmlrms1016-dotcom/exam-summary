@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>파이썬프로그래밍 그림 정리</title>
+<script>
+    // 사이트와 같은 테마 (theme.js 의 저장값 "exam-summary-theme" — 없으면 다크)
+    (function () {
+        function pick() { try { return localStorage.getItem("exam-summary-theme") === "light" ? "light" : "dark"; } catch (e) { return "dark"; } }
+        var forced = /[?&]theme=(light|dark)\b/.exec(location.search);
+        document.documentElement.setAttribute("data-theme", forced ? forced[1] : pick());
+        window.addEventListener("storage", function (e) { if (e.key === "exam-summary-theme") document.documentElement.setAttribute("data-theme", pick()); });
+    })();
+</script>
+<style>
+    :root{--bg:#f4f6f4;--card:#fff;--line:#d7ddd7;--ink:#1d241e;--ink2:#5d6a60;--main:#2d6a4f;
+          --cell:#7c6ae6;--myelin:#e0a838;--astro:#e0862b;--oligo:#0f9f74;--micro:#d9363e;--schwann:#2b8fd1;--vessel:#d9363e;
+          --ex:#16a34a;--inh:#2563eb;--ap:#e5484d;--fore:#e0862b;--mid:#c9b48a;--hind:#a0522d;
+          --fr:#8b7cf6;--pa:#ec5f9e;--te:#22b07d;--oc:#e9b52c;--light:#f5a524;--eye:#eef4fb;--nerve:#e8a3a3;--hl:#f59e0b;}
+    html[data-theme=dark]{--bg:#0c1014;--card:#13171b;--line:#262a2f;--ink:#f5f5f5;--ink2:#a8a8a8;--main:#4cb5f9;
+          --cell:#a596f5;--myelin:#f0c35a;--astro:#f5a04a;--oligo:#34d399;--micro:#ff6369;--schwann:#5ab8f0;--vessel:#ff6369;
+          --ex:#4cc38a;--inh:#6b9cff;--ap:#ff6369;--fore:#f5a04a;--mid:#d9c79c;--hind:#d07a4f;
+          --fr:#a596f5;--pa:#f27db3;--te:#4cc38a;--oc:#f5c84a;--light:#ffb547;--eye:#1c2733;--nerve:#c97878;--hl:#ffb547;}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;}
+    .box{max-width:780px;margin:0 auto;padding:10px 12px 14px;}
+    .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 8px;}
+    .tabs button{min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 4px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1.25;}
+    .tabs button[aria-pressed=true]{border-color:var(--main);color:var(--main);box-shadow:inset 0 0 0 1px var(--main);}
+    .src{margin:0 0 6px;font-size:13px;color:var(--ink2);}
+    .src b{color:var(--main);}
+    .stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;}
+    svg{display:block;width:100%;height:auto;}
+    svg[hidden]{display:none;}
+    svg text{fill:var(--ink);font-family:inherit;font-size:19px;}
+    svg text.s{font-size:15px;fill:var(--ink2);}
+    svg text.b{font-weight:800;}
+    svg text.w{fill:#fff;}
+    svg text.m{font-family:Menlo,Consolas,"D2Coding",monospace;}
+    svg .ln{stroke:var(--ink2);stroke-width:1.6;fill:none;}
+    svg .ax{stroke:var(--ink2);stroke-width:2;fill:none;}
+    svg .dash{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 5;fill:none;}
+    svg [data-s]{transition:opacity .45s ease;}
+    svg [data-s].off{opacity:0;}
+    svg [data-s].dim{opacity:.28;}
+    svg [data-s].hl{filter:drop-shadow(0 0 5px var(--hl));}
+    .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0;}
+    .ctl button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+    .ctl button.main{border-color:var(--main);color:var(--main);}
+    .ctl .pos{margin-left:auto;font-size:13px;color:var(--ink2);}
+    ol.cap{margin:8px 0 0;padding:9px 12px 9px 34px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14.5px;line-height:1.65;}
+    ol.cap li{margin:2px 0;padding:1px 4px;border-radius:6px;cursor:pointer;}
+    ol.cap li b{color:var(--main);}
+    ol.cap li.cur{background:color-mix(in srgb,var(--hl) 22%,transparent);}
+    ol.cap li.later{opacity:.45;}
+    .note{margin:6px 0 0;font-size:13px;color:var(--ink2);line-height:1.6;}
+    .note a{color:var(--main);}
+    @media (max-width:560px){ .tabs{grid-template-columns:repeat(3,minmax(0,1fr));} .tabs button{font-size:12px;} ol.cap{font-size:14px;padding-left:28px;}
+        /* 폰: 그림이 작아지니 그림 속 글자를 키움 (긴 줄도 600 폭 안에 들어가는 크기까지만) */
+        svg text{font-size:22px;} svg text.s{font-size:17px;} .stage{padding:3px;} }
+</style>
+</head>
+<body>
+<div class="box" id="box">
+    <div class="tabs" id="tabs" role="group" aria-label="그림 고르기"></div>
+    <p class="src" id="src"></p>
+    <div class="stage">
+
+<!-- ① 인터프리터 vs 컴파일러 — 한 줄씩 해석 vs 통째로 번역 -->
+<svg data-fig="interp" viewBox="0 0 600 500" role="img" aria-label="인터프리터 방식과 컴파일러 방식 비교" hidden>
+  <rect x="12" y="12" width="280" height="62" rx="10" style="fill:var(--te);fill-opacity:.18;stroke:var(--te);stroke-width:2"/>
+  <text x="152" y="39" text-anchor="middle" class="b">인터프리터 방식</text>
+  <text x="152" y="63" text-anchor="middle" class="s">파이썬 · 한 줄씩 해석</text>
+  <rect x="308" y="12" width="280" height="62" rx="10" style="fill:var(--inh);fill-opacity:.16;stroke:var(--inh);stroke-width:2"/>
+  <text x="448" y="39" text-anchor="middle" class="b">컴파일러 방식</text>
+  <text x="448" y="63" text-anchor="middle" class="s">C 언어 · 통째로 번역</text>
+  <g data-s="1">
+    <rect x="42" y="92" width="220" height="40" rx="8" style="fill:none;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="152" y="118" text-anchor="middle" class="s">hello.py · 소스 코드</text>
+    <path class="d" d="M152,132 L152,150" style="stroke:var(--te);stroke-width:2.5;fill:none"/><path d="M146,148 L158,148 L152,158 Z" style="fill:var(--te)"/>
+    <rect x="42" y="160" width="220" height="40" rx="8" style="fill:var(--te);fill-opacity:.25;stroke:var(--te);stroke-width:2"/>
+    <text x="152" y="187" text-anchor="middle" class="b">인터프리터</text>
+    <rect x="42" y="212" width="220" height="36" rx="6" style="fill:none;stroke:var(--te);stroke-width:1.4"/>
+    <text x="54" y="236" class="m" style="font-size:14px">print(3 + 4)</text><text x="252" y="236" text-anchor="end" class="s b" style="fill:var(--te)">→ 7</text>
+    <rect x="42" y="254" width="220" height="36" rx="6" style="fill:none;stroke:var(--te);stroke-width:1.4"/>
+    <text x="54" y="278" class="m" style="font-size:14px">print(7 / 2)</text><text x="252" y="278" text-anchor="end" class="s b" style="fill:var(--te)">→ 3.5</text>
+    <rect x="42" y="296" width="220" height="36" rx="6" style="fill:none;stroke:var(--te);stroke-width:1.4"/>
+    <text x="54" y="320" class="m" style="font-size:14px">print(2 ** 10)</text><text x="252" y="320" text-anchor="end" class="s b" style="fill:var(--te)">→ 1024</text>
+    <text x="152" y="360" text-anchor="middle" class="s b" style="fill:var(--te)">한 줄 해석 → 바로 실행</text>
+  </g>
+  <g data-s="2">
+    <rect x="338" y="92" width="220" height="40" rx="8" style="fill:none;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="448" y="118" text-anchor="middle" class="s">hello.c · 소스 코드</text>
+    <path class="d" d="M448,132 L448,150" style="stroke:var(--inh);stroke-width:2.5;fill:none"/><path d="M442,148 L454,148 L448,158 Z" style="fill:var(--inh)"/>
+    <rect x="338" y="160" width="220" height="40" rx="8" style="fill:var(--inh);fill-opacity:.22;stroke:var(--inh);stroke-width:2"/>
+    <text x="448" y="187" text-anchor="middle" class="b">컴파일러</text>
+    <path class="d" d="M448,200 L448,218" style="stroke:var(--inh);stroke-width:2.5;fill:none"/><path d="M442,216 L454,216 L448,226 Z" style="fill:var(--inh)"/>
+    <rect x="338" y="228" width="220" height="56" rx="8" style="fill:none;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="448" y="252" text-anchor="middle" class="m" style="font-size:15px">hello.exe</text>
+    <text x="448" y="274" text-anchor="middle" class="s">기계어 실행 파일</text>
+    <path class="d" d="M448,284 L448,302" style="stroke:var(--inh);stroke-width:2.5;fill:none"/><path d="M442,300 L454,300 L448,310 Z" style="fill:var(--inh)"/>
+    <rect x="338" y="312" width="220" height="36" rx="8" style="fill:var(--inh);fill-opacity:.12;stroke:var(--inh);stroke-width:1.4"/>
+    <text x="448" y="336" text-anchor="middle" class="s b">실행 → 결과</text>
+    <text x="448" y="372" text-anchor="middle" class="s b" style="fill:var(--inh)">번역 먼저 · 실행은 빠름</text>
+  </g>
+  <g data-s="3">
+    <path class="dash" d="M12,392 L588,392"/>
+    <text x="152" y="420" text-anchor="middle" class="b" style="fill:var(--te)">실행 속도 느림</text>
+    <text x="152" y="446" text-anchor="middle" class="s">고치고 바로 다시 실행</text>
+    <text x="448" y="420" text-anchor="middle" class="b" style="fill:var(--inh)">실행 속도 빠름</text>
+    <text x="448" y="446" text-anchor="middle" class="s">고치면 다시 컴파일</text>
+  </g>
+  <g data-s="4">
+    <text x="300" y="484" text-anchor="middle" class="s">🤖 실제로는 바이트코드(.pyc)로 바꾼 뒤 실행</text>
+  </g>
+</svg>
+
+<!-- ② REPL — Read → Eval → Print → Loop · 대화형 모드 vs 스크립트 모드 -->
+<svg data-fig="repl" viewBox="0 0 600 470" role="img" aria-label="REPL 네 단계와 대화형 스크립트 모드" hidden>
+  <g data-s="1">
+    <rect x="24" y="16" width="236" height="100" rx="12" style="fill:var(--oc);fill-opacity:.16;stroke:var(--oc);stroke-width:2"/>
+    <text x="142" y="46" text-anchor="middle" class="b">① Read</text>
+    <text x="142" y="72" text-anchor="middle" class="s">입력을 읽음</text>
+    <text x="142" y="100" text-anchor="middle" class="m" style="font-size:15px">&gt;&gt;&gt; 3 + 4</text>
+  </g>
+  <g data-s="2">
+    <path class="d" d="M262,66 L326,66" style="stroke:var(--ink2);stroke-width:2.5;fill:none"/><path d="M324,60 L324,72 L336,66 Z" style="fill:var(--ink2)"/>
+    <rect x="340" y="16" width="236" height="100" rx="12" style="fill:var(--fr);fill-opacity:.16;stroke:var(--fr);stroke-width:2"/>
+    <text x="458" y="46" text-anchor="middle" class="b">② Eval</text>
+    <text x="458" y="72" text-anchor="middle" class="s">평가(계산)함</text>
+    <text x="458" y="100" text-anchor="middle" class="m" style="font-size:15px">3 + 4 → 7</text>
+  </g>
+  <g data-s="3">
+    <path class="d" d="M458,118 L458,182" style="stroke:var(--ink2);stroke-width:2.5;fill:none"/><path d="M452,180 L464,180 L458,192 Z" style="fill:var(--ink2)"/>
+    <rect x="340" y="196" width="236" height="100" rx="12" style="fill:var(--te);fill-opacity:.16;stroke:var(--te);stroke-width:2"/>
+    <text x="458" y="226" text-anchor="middle" class="b">③ Print</text>
+    <text x="458" y="252" text-anchor="middle" class="s">결과를 보여 줌</text>
+    <text x="458" y="280" text-anchor="middle" class="m" style="font-size:15px">7</text>
+  </g>
+  <g data-s="4">
+    <path class="d" d="M338,246 L274,246" style="stroke:var(--ink2);stroke-width:2.5;fill:none"/><path d="M276,240 L276,252 L264,246 Z" style="fill:var(--ink2)"/>
+    <rect x="24" y="196" width="236" height="100" rx="12" style="fill:var(--inh);fill-opacity:.14;stroke:var(--inh);stroke-width:2"/>
+    <text x="142" y="226" text-anchor="middle" class="b">④ Loop</text>
+    <text x="142" y="252" text-anchor="middle" class="s">다시 입력을 기다림</text>
+    <text x="142" y="280" text-anchor="middle" class="m" style="font-size:15px">&gt;&gt;&gt; _</text>
+    <path class="d" d="M142,194 L142,130" style="stroke:var(--ink2);stroke-width:2.5;fill:none"/><path d="M136,132 L148,132 L142,120 Z" style="fill:var(--ink2)"/>
+    <text x="300" y="164" text-anchor="middle" class="b" style="fill:var(--main)">REPL</text>
+  </g>
+  <g data-s="5">
+    <rect x="12" y="322" width="282" height="136" rx="12" style="fill:var(--main);fill-opacity:.1;stroke:var(--main);stroke-width:1.6"/>
+    <text x="153" y="352" text-anchor="middle" class="b">대화형 모드</text>
+    <text x="153" y="382" text-anchor="middle" class="s">&gt;&gt;&gt; 한 줄씩 바로 실행</text>
+    <text x="153" y="408" text-anchor="middle" class="s">빠른 테스트 · 디버깅</text>
+    <text x="153" y="434" text-anchor="middle" class="s">IDLE · 파이썬 셸</text>
+    <rect x="306" y="322" width="282" height="136" rx="12" style="fill:var(--main);fill-opacity:.1;stroke:var(--main);stroke-width:1.6"/>
+    <text x="447" y="352" text-anchor="middle" class="b">스크립트 모드</text>
+    <text x="447" y="382" text-anchor="middle" class="s">.py 파일을 통째로 실행</text>
+    <text x="447" y="408" text-anchor="middle" class="s">완성된 프로그램</text>
+    <text x="447" y="434" text-anchor="middle" class="s">VS Code ▷ Run Python File</text>
+  </g>
+</svg>
+
+<!-- ③ 오류 메시지 해부 — 파일 · 줄 번호 · 문장 · ^ · 오류 이름 : 메시지 -->
+<svg data-fig="errmsg" viewBox="0 0 600 480" role="img" aria-label="SyntaxError 오류 메시지 네 줄을 부분별로 읽기" hidden>
+  <rect x="12" y="12" width="576" height="160" rx="10" style="fill:#111418;stroke:var(--line);stroke-width:1.5"/>
+  <text x="24" y="48" class="m" xml:space="preserve" style="font-size:14px;fill:#e8e8e8;white-space:pre">  File "hello.py", line 2</text>
+  <text x="24" y="80" class="m" xml:space="preserve" style="font-size:14px;fill:#e8e8e8;white-space:pre">    print("Hello)</text>
+  <text x="24" y="112" class="m" xml:space="preserve" style="font-size:14px;fill:#ff8a8a;white-space:pre">          ^</text>
+  <text x="24" y="144" class="m" xml:space="preserve" style="font-size:14px;fill:#ff8a8a;white-space:pre">SyntaxError: unterminated string literal (detected at line 2)</text>
+  <g data-s="1">
+    <rect x="16" y="28" width="568" height="28" rx="5" style="fill:var(--oc);fill-opacity:.3"/>
+    <text x="16" y="208" class="b">① 파일 이름 · 줄 번호</text>
+    <text x="16" y="232" class="s">hello.py 의 2번째 줄에서 문제가 생김</text>
+  </g>
+  <g data-s="2">
+    <rect x="16" y="60" width="568" height="60" rx="5" style="fill:var(--fr);fill-opacity:.3"/>
+    <text x="16" y="266" class="b">② 오류가 난 문장 + ^</text>
+    <text x="16" y="290" class="s">^ = 문제가 시작된 자리 (여는 따옴표)</text>
+  </g>
+  <g data-s="3">
+    <rect x="16" y="124" width="112" height="28" rx="5" style="fill:var(--ap);fill-opacity:.35"/>
+    <text x="16" y="324" class="b">③ 콜론 앞 = 오류 이름</text>
+    <text x="16" y="348" class="s">SyntaxError = 구문 오류 (가장 자주 봄)</text>
+  </g>
+  <g data-s="4">
+    <rect x="130" y="124" width="454" height="28" rx="5" style="fill:var(--inh);fill-opacity:.3"/>
+    <text x="16" y="382" class="b">④ 콜론 뒤 = 오류 메시지</text>
+    <text x="16" y="406" class="s">unterminated string literal = 끝나지 않은 문자열</text>
+  </g>
+  <g data-s="5">
+    <text x="16" y="444" class="b" style="fill:var(--te)">✅ 고치기: print("Hello")</text>
+    <text x="16" y="468" class="s">닫는 따옴표를 넣고 다시 실행 → Hello</text>
+  </g>
+</svg>
+
+<!-- ④ VS Code 화면 구성 — 메뉴 · 활동 표시줄 · 사이드 바 · 편집기 · 패널 · 상태 표시줄 · 명령 팔레트 -->
+<svg data-fig="vscode" viewBox="0 0 600 430" role="img" aria-label="비주얼 스튜디오 코드 화면 일곱 영역" hidden>
+  <rect x="12" y="12" width="576" height="406" rx="10" style="fill:none;stroke:var(--ink2);stroke-width:1.6"/>
+  <g data-s="1">
+    <rect x="12" y="12" width="576" height="36" rx="10" style="fill:var(--main);fill-opacity:.18"/>
+    <text x="24" y="36" class="s b">① 메뉴 — 파일 · 편집 · 선택 · 보기 · 실행</text>
+  </g>
+  <g data-s="2">
+    <rect x="12" y="48" width="52" height="336" style="fill:var(--fr);fill-opacity:.2"/>
+    <text x="38" y="84" text-anchor="middle" class="b">②</text>
+    <text x="38" y="120" text-anchor="middle" class="s b">활</text><text x="38" y="146" text-anchor="middle" class="s b">동</text>
+    <text x="38" y="172" text-anchor="middle" class="s b">표</text><text x="38" y="198" text-anchor="middle" class="s b">시</text>
+    <text x="38" y="224" text-anchor="middle" class="s b">줄</text>
+  </g>
+  <g data-s="3">
+    <rect x="64" y="48" width="140" height="336" style="fill:var(--oc);fill-opacity:.15"/>
+    <text x="134" y="84" text-anchor="middle" class="b">③ 사이드 바</text>
+    <text x="134" y="112" text-anchor="middle" class="s">탐색기</text>
+    <text x="78" y="146" class="m" style="font-size:14px">py_prac</text>
+    <text x="92" y="172" class="m" style="font-size:14px">hello.py</text>
+  </g>
+  <g data-s="4">
+    <rect x="204" y="48" width="384" height="214" style="fill:var(--te);fill-opacity:.1"/>
+    <text x="222" y="140" class="m" style="font-size:15px">1  print("Hello Python!")</text>
+    <text x="396" y="214" text-anchor="middle" class="b">④ 편집기</text>
+    <text x="574" y="76" text-anchor="end" class="b" style="fill:var(--te)">▷</text>
+  </g>
+  <g data-s="5">
+    <rect x="204" y="262" width="384" height="122" style="fill:var(--inh);fill-opacity:.12"/>
+    <text x="396" y="292" text-anchor="middle" class="b">⑤ 패널 — 터미널</text>
+    <text x="222" y="340" class="m" style="font-size:15px">Hello Python!</text>
+  </g>
+  <g data-s="6">
+    <rect x="12" y="384" width="576" height="34" rx="10" style="fill:var(--main);fill-opacity:.3"/>
+    <text x="24" y="407" class="s b">⑥ 상태 표시줄 — Python 3.12.10 64-bit</text>
+  </g>
+  <g data-s="7">
+    <rect x="232" y="58" width="320" height="42" rx="8" style="fill:var(--card);stroke:var(--main);stroke-width:2;stroke-dasharray:6 4"/>
+    <text x="392" y="85" text-anchor="middle" class="s b">⑦ 명령 팔레트 (F1)</text>
+  </g>
+</svg>
+
+    </div>
+    <div class="ctl">
+        <button type="button" id="redraw" class="main" title="처음부터 다시 그리기">✏️ 다시 그리기</button>
+        <button type="button" id="prev" title="이전 단계">◀ 이전</button>
+        <button type="button" id="next" title="다음 단계">다음 ▶</button>
+        <button type="button" id="all" title="모두 보기">전체</button>
+        <span class="pos" id="pos"></span>
+    </div>
+    <ol class="cap" id="cap"></ol>
+    <p class="note" id="note"></p>
+</div>
+<script>
+(function () {
+    "use strict";
+    // 그림마다: 탭 이름 · 강의자료 출처 · 단계 설명 (단계 번호 = SVG 의 data-s) · 아래 메모
+    var FIGS = [
+        { id: "interp", week: 1, tab: "① 인터프리터", src: "1주차 11 · 12쪽 — 컴파일러 언어와 인터프리터 언어 · 파이썬과 타 언어 비교",
+          steps: [
+            "<b>인터프리터(파이썬)</b> — 소스 코드를 <b>한 줄씩 해석해서 바로 실행</b> · 1줄 결과 7 → 2줄 결과 3.5 → 3줄 결과 1024",
+            "<b>컴파일러(C 언어)</b> — 소스 코드를 먼저 <b>기계어 실행 파일</b>(hello.exe)로 통째로 바꾼 뒤 실행",
+            "비교 — 인터프리터는 <b>실행 속도 느림</b> · 고치고 바로 다시 실행(빠른 개발 · 생산성) / 컴파일러는 <b>실행 속도 빠름</b> · 고치면 다시 컴파일",
+            "🤖 보충 — 실제 파이썬(CPython)은 먼저 <b>바이트코드</b>(.pyc)로 바꾼 뒤 그걸 실행 · <code>import</code> 한 모듈의 <code>__pycache__/*.pyc</code> 가 그 파일" ],
+          note: "강의자료 12쪽 비교 표 — 실행 속도: Python 느림 · C 매우 빠름 · Java 빠름 / 개발 속도: Python 매우 빠름 · C 느림 · Java 보통 / 메모리 관리: Python 자동 · C 직접 · Java 자동(GC)" },
+        { id: "repl", week: 1, tab: "② REPL", src: "1주차 20 · 26쪽 — REPL (Read-Eval-Print Loop) · 대화형 모드와 스크립트 모드",
+          steps: [
+            "<b>Read</b> — 입력을 읽음 · 프롬프트 <code>&gt;&gt;&gt;</code> 뒤에 <code>3 + 4</code>",
+            "<b>Eval</b> — 평가(계산) · <code>3 + 4</code> → <b>7</b>",
+            "<b>Print</b> — 결과 7 을 화면에 출력 (값만 치면 <code>'안녕'</code> 처럼 따옴표째 보여 줌)",
+            "<b>Loop</b> — 다시 <code>&gt;&gt;&gt;</code> 로 돌아가 다음 입력을 기다림 → 이 네 단계를 <b>반복</b>",
+            "<b>대화형 모드</b> = REPL 에서 한 줄씩 (빠른 테스트 · 디버깅) · <b>스크립트 모드</b> = <code>.py</code> 파일을 실행 (완성된 프로그램)" ],
+          note: "IDLE = 파이썬을 설치하면 함께 깔리는 기본 개발 환경 (공식 이름 Integrated Development <b>and</b> Learning Environment) · 셸 명령은 <b>첫 칸부터</b> 입력" },
+        { id: "errmsg", week: 1, tab: "③ 오류 메시지", src: "1주차 27 ~ 29쪽 — 오류 메시지 이해 · 디버깅 (메시지는 이 맥 파이썬 3.10 으로 실행한 그대로)",
+          steps: [
+            "1줄 — <b>파일 이름</b>(hello.py)과 오류가 있다고 추정되는 <b>줄 번호</b>(line 2)",
+            "2 · 3줄 — 오류가 난 <b>문장</b>과 <code>^</code> = 문제가 시작된 자리(여는 따옴표)",
+            "마지막 줄 콜론 앞 — <b>오류 이름</b> <code>SyntaxError</code> = 구문 오류 · 앞으로 가장 자주 보는 오류",
+            "콜론 뒤 — <b>오류 메시지</b> <code>unterminated string literal</code> = 끝나지 않은 문자열 → 원인이 여기 나옴",
+            "<b>디버깅</b> — 닫는 따옴표를 넣어 <code>print(\"Hello\")</code> → 다시 실행하면 <b>Hello</b>" ],
+          note: "빨간 오류 메시지는 <b>항상 읽기</b> (특히 마지막 줄 콜론 뒤) · 맨 앞 공백 = <code>IndentationError: unexpected indent</code> · 이름 오타 = <code>NameError</code>" },
+        { id: "vscode", week: 1, tab: "④ VS Code 화면", src: "1주차 24 · 25쪽 — 비주얼 스튜디오 코드 화면 인터페이스 구성 · 설치가이드 13 ~ 19쪽",
+          steps: [
+            "<b>메뉴</b> — 파일 · 편집 · 선택 · 보기 · 이동 · 실행 · 터미널",
+            "<b>활동 표시줄</b> — 탐색 · 검색 · 소스 제어 · 실행 · <b>확장</b>(네모 4개 아이콘 → Python 확장 설치)",
+            "<b>사이드 바</b> — 파일 탐색기 · 검색 결과 · 디버깅 정보 (File → Open Folder 로 연 <code>py_prac</code> 폴더)",
+            "<b>편집기</b> — 코드를 쓰는 곳 · 오른쪽 위 <b>▷</b>(Run Python File)로 실행",
+            "<b>패널</b> — 터미널 · 출력 · 문제 · 실행 결과 <code>Hello Python!</code> 이 여기",
+            "<b>상태 표시줄</b> — 파일 정보 · 커서 위치 · 줄 번호 · 오른쪽 아래에 언어 Python 과 인터프리터 버전",
+            "<b>명령 팔레트</b> — <b>F1</b>(또는 단축키)로 열어 명령을 검색해 실행" ],
+          note: "설정 = <b>Ctrl + ,</b> → Editor: Font Size · 확대 <b>Ctrl + +</b> · 축소 <b>Ctrl + -</b>" },
+    ];
+
+    var tabsBox = document.getElementById("tabs"), cap = document.getElementById("cap"), src = document.getElementById("src"),
+        note = document.getElementById("note"), pos = document.getElementById("pos"), box = document.getElementById("box");
+    var S = { fig: 0, step: 0, timers: [] };   // step 0 = 전체
+
+    function svgOf(i) { return document.querySelector('svg[data-fig="' + FIGS[i].id + '"]'); }
+    function parts(svgEl) { return Array.prototype.slice.call(svgEl.querySelectorAll("[data-s]")); }
+    function clearTimers() { S.timers.forEach(clearTimeout); S.timers = []; }
+
+    function drawIn(root) {                       // 선이 그려지듯이 (stroke-dashoffset)
+        var list = root.matches && root.matches(".d") ? [root] : [];
+        list = list.concat(Array.prototype.slice.call(root.querySelectorAll(".d")));
+        list.forEach(function (p) {
+            if (!p.getTotalLength) return;
+            var L; try { L = p.getTotalLength(); } catch (e) { return; }
+            if (!L) return;
+            p.style.transition = "none"; p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+            p.getBoundingClientRect();
+            p.style.transition = "stroke-dashoffset 0.9s ease"; p.style.strokeDashoffset = 0;
+            setTimeout(function () { p.style.strokeDasharray = ""; }, 1000);
+        });
+    }
+
+    function renderCap() {
+        var f = FIGS[S.fig];
+        cap.innerHTML = "";
+        f.steps.forEach(function (t, i) {
+            var li = document.createElement("li"); li.innerHTML = t;
+            if (S.step && i + 1 === S.step) li.className = "cur";
+            else if (S.step && i + 1 > S.step) li.className = "later";
+            li.addEventListener("click", function () { go(i + 1); });
+            cap.appendChild(li);
+        });
+        pos.textContent = S.step ? S.step + " / " + f.steps.length + " 단계" : "전체 " + f.steps.length + " 단계";
+    }
+
+    function apply(animateNew) {                  // 지금 단계에 맞게 보이기 · 숨기기
+        var svgEl = svgOf(S.fig);
+        parts(svgEl).forEach(function (g) {
+            var k = +g.getAttribute("data-s");
+            var wasOff = g.classList.contains("off");
+            var show = !S.step || k <= S.step;
+            g.classList.toggle("off", !show);
+            g.classList.toggle("hl", !!S.step && k === S.step);
+            if (show && wasOff && animateNew) drawIn(g);
+        });
+        renderCap();
+    }
+
+    function drawAll() {                          // 전체를 단계 순서대로 그리면서 보여 주기
+        clearTimers();
+        var svgEl = svgOf(S.fig), n = FIGS[S.fig].steps.length;
+        S.step = 0;
+        parts(svgEl).forEach(function (g) { g.classList.add("off"); g.classList.remove("hl"); });
+        drawIn(svgEl);
+        renderCap();
+        for (var k = 1; k <= n; k++) (function (k) {
+            S.timers.push(setTimeout(function () {
+                parts(svgEl).forEach(function (g) { if (+g.getAttribute("data-s") === k) { g.classList.remove("off"); drawIn(g); } });
+            }, 350 + (k - 1) * 650));
+        })(k);
+    }
+
+    function go(step) {
+        clearTimers();
+        var n = FIGS[S.fig].steps.length;
+        S.step = Math.max(1, Math.min(n, step));
+        apply(true);
+    }
+
+    function show(i, draw) {
+        clearTimers();
+        S.fig = i; S.step = 0;
+        Array.prototype.forEach.call(document.querySelectorAll("svg[data-fig]"), function (s) {   // SVG 는 .hidden 속성이 없어서 attribute 로
+            if (s.getAttribute("data-fig") === FIGS[i].id) s.removeAttribute("hidden"); else s.setAttribute("hidden", "");
+        });
+        Array.prototype.forEach.call(tabsBox.children, function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+        src.innerHTML = "📄 " + FIGS[i].src;
+        note.innerHTML = FIGS[i].note || "";
+        if (draw) drawAll(); else { parts(svgOf(i)).forEach(function (g) { g.classList.remove("off", "hl"); }); renderCap(); }
+        tell();
+    }
+
+    // 주차로 골라 보기 — ?week=5 = 그 주차 그림만 · ?weeks=1-7 = 그 범위 (주차 페이지 · 중간고사 · 기말고사 · 완전정리가 같은 그림 파일을 나눠 씀 · README 🎨)
+    (function () {
+        var q = location.search, m1 = /[?&]week=(\d+)/.exec(q), m2 = /[?&]weeks=(\d+)-(\d+)/.exec(q);
+        if (!m1 && !m2) return;
+        var lo = m1 ? +m1[1] : +m2[1], hi = m1 ? +m1[1] : +m2[2];
+        var keep = FIGS.filter(function (f) { return [].concat(f.week).some(function (w) { return w >= lo && w <= hi; }); });
+        if (keep.length) FIGS = keep;
+    })();
+
+    // 그림 검사 — 콘솔에서 figCheck() → 글자끼리 겹침 · 600 폭 밖으로 넘침 목록 (없으면 [] · 폰 폭에서도 한 번 더)
+    window.figCheck = function () {
+        var out = [];
+        Array.prototype.forEach.call(document.querySelectorAll("svg[data-fig]"), function (sv) {
+            var wasHidden = sv.hasAttribute("hidden"); sv.removeAttribute("hidden");
+            var vb = sv.viewBox.baseVal, ts = Array.prototype.map.call(sv.querySelectorAll("text"), function (t) { return { t: t, b: t.getBBox() }; });
+            ts.forEach(function (o) { if (o.b.x < -1 || o.b.x + o.b.width > vb.width + 1) out.push(sv.getAttribute("data-fig") + " 넘침: " + o.t.textContent.slice(0, 24)); });
+            for (var i = 0; i < ts.length; i++) for (var j = i + 1; j < ts.length; j++) {
+                var a = ts[i].b, c = ts[j].b, ox = Math.min(a.x + a.width, c.x + c.width) - Math.max(a.x, c.x), oy = Math.min(a.y + a.height, c.y + c.height) - Math.max(a.y, c.y);
+                if (ox > 2 && oy > 3) out.push(sv.getAttribute("data-fig") + " 겹침: " + ts[i].t.textContent.slice(0, 16) + " × " + ts[j].t.textContent.slice(0, 16));
+            }
+            if (wasHidden) sv.setAttribute("hidden", "");
+        });
+        return out;
+    };
+
+    FIGS.forEach(function (f, i) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = f.tab;
+        b.addEventListener("click", function () { show(i, true); try { history.replaceState(null, "", "#" + f.id); } catch (e) {} });
+        tabsBox.appendChild(b);
+    });
+    document.getElementById("redraw").addEventListener("click", function () { drawAll(); });
+    document.getElementById("all").addEventListener("click", function () { clearTimers(); S.step = 0; apply(false); });
+    document.getElementById("prev").addEventListener("click", function () { go(S.step ? S.step - 1 : 1); });
+    document.getElementById("next").addEventListener("click", function () { go(S.step ? S.step + 1 : 1); });
+    document.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") go(S.step + 1); else if (e.key === "ArrowLeft") go(S.step ? S.step - 1 : 1); });
+
+    // 주차 페이지 iframe 높이 맞추기 (build_weeks.py 의 🎬 와 같은 약속)
+    function tell() { try { if (parent !== window) parent.postMessage({ wkAnimH: Math.ceil(box.getBoundingClientRect().height) + 4 }, "*"); } catch (e) {} }
+    if (window.ResizeObserver) new ResizeObserver(tell).observe(box);
+    window.addEventListener("load", tell);
+
+    var start = 0, h = (location.hash || "").slice(1);
+    FIGS.forEach(function (f, i) { if (f.id === h) start = i; });
+    show(start, false);
+    // 처음 화면에 보일 때 한 번 그리면서 보여 주기
+    if (window.IntersectionObserver) {
+        var done = false;
+        new IntersectionObserver(function (es) { if (!done && es[0].isIntersecting) { done = true; drawAll(); } }, { threshold: 0.3 }).observe(document.querySelector(".stage"));
+    }
+})();
+</script>
+<script src="../../figink.js?v=202612132053"></script>
+</body>
+</html>
