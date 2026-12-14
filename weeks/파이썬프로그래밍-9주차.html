@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612132053"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이썬프로그래밍 9주차 · 모듈화 · 패키지 · collections.Counter · 터틀 그래픽 (Chapter 7)</title>
+    <meta name="description" content="파이썬프로그래밍 9주차 정리 — 모듈화 · 패키지 · collections.Counter · 터틀 그래픽 (Chapter 7)">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="파이썬프로그래밍 9주차 · 모듈화 · 패키지 · collections.Counter · 터틀 그래픽 (Chapter 7)">
+    <meta property="og:description" content="파이썬프로그래밍 9주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612132053">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../파이썬프로그래밍.html">← 파이썬프로그래밍 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🐍 파이썬프로그래밍 · 9주차</h1>
+        <p>모듈화 · 패키지 · collections.Counter · 터틀 그래픽 (Chapter 7)</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="파이썬프로그래밍-8주차-중간고사.html">‹ 이전 · <b>8주차 중간고사</b><br><small>중간고사 시험문제 정리 (2 ~ 7주차 반영)</small></a><span></span></nav>
+
+<div class="tip">자료: <code>파이썬프로그래밍 9주차 - 모듈, 패키지, 터틀.pptx</code>(26장) · 내 파일 <code>실습.zip</code>(5/8) = <code>calculator/</code> 패키지(<code>sum.py</code> · <code>sub.py</code>) · <code>init.py</code> · <code>counter.py</code> · <code>filemod.py</code> · <code>editmod.py</code> · <code>maineditor.py</code> · <code>tturtle1.py</code> · <code>tturtle2.py</code> · <code>서울시 지형.py</code>(Cursor AI 가 만든 코드)</div>
+<div class="tip">📅 9주차 = 5/8(금) 수업 (5/1 휴강) · 중간고사 뒤 첫 수업 · 🔥 = <b>기말 실기 3번이 거북이 그림 문제</b> (15주차 폴더 <code>실제기말고사제출파일/3_turtle</code> — <code>shape</code> · <code>speed</code> · <code>setup</code> · <code>pu</code> · <code>goto</code> · <code>pd</code> · <code>forward</code> · <code>left</code> 로 사각형) → 터틀 절</div>
+<section class="card" id="s1">
+<h2>🎨 9주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/파이썬프로그래밍-그림정리.html?week=9" title="9주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/파이썬프로그래밍-그림정리.html?week=9" target="_blank" rel="noopener">🎬 9주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<div class="wk-hot"><div class="wk-hot-h">🔥 기말고사 — 교수님이 찍어 준 문제</div>
+<section class="card wk-hot-sec" id="s2">
+<h2>11. 🔥 터틀 그래픽 — 기본 명령 (9주차 21쪽)</h2>
+<ul><li><b>터틀(turtle)</b> = 창 안에서 거북이가 돌아다니며 지나간 곳에 선을 그리는 표준 모듈 · 1967년 아동 교육용 언어 로고(logo)에서 옴 · <code>import turtle as t</code> → <code>t.shape('turtle')</code> → 창 가운데 거북이 (22쪽 메모: <code>Screen()</code> 을 안 써도 창 · 거북이가 자동으로 만들어짐)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>명령</th><th>하는 일</th></tr>
+<tr><td><code>forward(거리)</code></td><td>앞으로</td></tr>
+<tr><td><code>right(각도)</code> · <code>left(각도)</code></td><td>오른쪽 · 왼쪽으로 돌기</td></tr>
+<tr><td><code>setheading(각도)</code></td><td>지금 방향과 상관없이 <b>절대 각도</b> · 반시계 — 0 오른쪽 · 90 위 · 180 왼쪽 · 270 아래</td></tr>
+<tr><td><code>goto(x, y)</code></td><td>좌표로 이동 (선 그리며) · 창 가운데 = (0, 0)</td></tr>
+<tr><td><code>home()</code></td><td>(0, 0) 으로 · 방향도 처음(0)</td></tr>
+<tr><td><code>pencolor('red')</code></td><td>선 색</td></tr>
+<tr><td><code>pu()</code> · <code>pd()</code></td><td>펜 들기(선 X) · 내리기 (24쪽 · 기말 3번)</td></tr>
+</tbody></table>
+<ul><li>🔥 기말 실기 3번 = 거북이로 사각형 (<code>pu</code> → <code>goto</code> → <code>pd</code> → <code>forward</code> · <code>left(90)</code> 4번) — 15주차에서 자세히</li><li>거북이는 창이 떠야 해서 이 페이지에선 실행 대신 <b>좌표</b>로 확인 (아래 <code>TNavigator</code> = turtle 모듈 안의 창 없는 거북이 · 🤖 수업엔 없음)</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s3">
+<h2>12. 🔥 거북이로 삼각형 · 사각형 — 내 tturtle1.py (9주차 22쪽 · 07-07-basicturtle.py)</h2>
+<pre><code class="language-python">import turtle as t
+t.shape("turtle")
+t.speed(1)
+
+t.forward(100)
+t.left(120)
+t.forward(100)
+t.left(120)
+t.forward(100)
+t.left(120)
+
+t.pencolor("blue")
+for _ in range(4):
+    t.left(90)
+    t.forward(150)
+
+t.pencolor("green")
+t.goto(100,-100)
+t.goto(-100,-100)
+t.home()</code></pre>
+<ul><li>같은 움직임을 창 없는 거북이로 — 지나가는 좌표</li></ul>
+<pre><code class="language-python">import turtle
+t = turtle.TNavigator()
+for _ in range(3):
+    t.forward(100)
+    print("삼각형", t.pos())
+    t.left(120)
+for _ in range(4):
+    t.left(90)
+    t.forward(150)
+    print("사각형", t.pos())
+t.goto(100, -100)
+print("goto", t.pos())
+t.goto(-100, -100)
+print("goto", t.pos())
+t.home()
+print("home", t.pos(), t.heading())</code></pre>
+<pre class="io"><code class="language-text">삼각형 (100.00,0.00)
+삼각형 (50.00,86.60)
+삼각형 (-0.00,0.00)
+사각형 (0.00,150.00)
+사각형 (-150.00,150.00)
+사각형 (-150.00,0.00)
+사각형 (-0.00,0.00)
+goto (100.00,-100.00)
+goto (-100.00,-100.00)
+home (0.00,0.00) 0.0</code></pre>
+<ul><li>검정(기본) 삼각형 (0,0) → (100,0) → (50,86.6) → (0,0) · 외각 120° × 3 = 360° · 파랑 사각형은 위로 먼저 (<code>left(90)</code> 뒤 <code>forward</code>) → (0,150) → (-150,150) → (-150,0) → (0,0) · 초록은 <code>goto</code> 두 번 + <code>home()</code> = 아래쪽 삼각형 (슬라이드 주석 “#삼각형 그리기” 맞음)</li><li><code>-0.00</code> = 계산 오차로 아주 작은 음수가 0 으로 보이는 것</li><li>22쪽 메모: <code>t.shape()</code> 아래에 <code>speed</code> 를 넣고 느려진 거북이로 <b>forward vs goto</b> 를 비교해 보기 (내 파일 3줄 <code>t.speed(1)</code>)</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s4">
+<h2>13. 🔥 창 크기 · 속도 · 글씨 · 모양 (9주차 23쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>명령</th><th>하는 일</th></tr>
+<tr><td><code>setup(가로, 세로)</code></td><td>창 크기(픽셀)</td></tr>
+<tr><td><code>speed(속도)</code></td><td>1 ~ 10 빨라짐 · <b>0 = 가장 빠름</b></td></tr>
+<tr><td><code>write('글자')</code></td><td>지금 자리에 글씨</td></tr>
+<tr><td><code>clear()</code></td><td>창 지우기</td></tr>
+<tr><td><code>shape('모양')</code></td><td><code>classic</code> · <code>turtle</code> · <code>arrow</code> · <code>circle</code> · <code>square</code> · <code>triangle</code></td></tr>
+</tbody></table>
+<ul><li>⚠️ 슬라이드 예 <code>t.shape('classic’)</code> 처럼 끝이 굽은 따옴표 <code>’</code> 면 <code>SyntaxError: unterminated string literal</code> (실행해 봄) → 곧은 따옴표로 · “원도” = 윈도(창) 오타</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s5">
+<h2>14. 🔥 함수로 다각형 — 내 tturtle2.py (9주차 24쪽 · 07-09-drawpolygon.py)</h2>
+<pre><code class="language-python">import turtle as t
+
+cols=["red","blue","green","purple","magenta","black","gray","yellow","cyan","orange","aqua"]
+
+def drawpolygon(n,size):
+    for i in range(n):
+        t.pencolor(cols[i%len(cols)])
+        t.forward(size)
+        t.left(360/n)
+
+t.setup(500,400)
+t.speed(3)
+
+t.pu()
+t.goto(-50,-170)
+
+t.pd()
+
+for i in range(3,12):
+    drawpolygon(i,100)</code></pre>
+<ul><li>n각형 = <code>forward(size)</code> + <code>left(360/n)</code> 을 n 번 (돌아가는 각을 다 더하면 360°) · <code>range(3, 12)</code> → 3 ~ 11각형 9개를 한 변 100 으로 겹쳐 그림</li><li><code>pu()</code> 로 펜을 들고 <code>goto(-50, -170)</code> (선 없이 이동) → <code>pd()</code> 로 내려서 시작 · 변마다 색 = <code>cols[i % len(cols)]</code> (11색을 돌려 씀 · % = 나머지)</li><li>다각형 하나를 다 그리면 시작점 (-50, -170) 으로 돌아옴 — 창 없는 거북이로 확인</li></ul>
+<pre><code class="language-python">import turtle
+t = turtle.TNavigator()
+t.goto(-50, -170)
+for n in range(3, 12):
+    for i in range(n):
+        t.forward(100)
+        t.left(360 / n)
+    print(n, "각형 끝", t.pos())</code></pre>
+<pre class="io"><code class="language-text">3 각형 끝 (-50.00,-170.00)
+4 각형 끝 (-50.00,-170.00)
+5 각형 끝 (-50.00,-170.00)
+6 각형 끝 (-50.00,-170.00)
+7 각형 끝 (-50.00,-170.00)
+8 각형 끝 (-50.00,-170.00)
+9 각형 끝 (-50.00,-170.00)
+10 각형 끝 (-50.00,-170.00)
+11 각형 끝 (-50.00,-170.00)</code></pre>
+</section>
+</div>
+<section class="card" id="s6">
+<h2>1. 모듈화 프로그래밍 — 장점 4가지 (9주차 2쪽)</h2>
+<ul><li><b>모듈화 프로그래밍</b> = 프로그램을 적당한 단위의 <b>모듈</b>로 나누어 코딩하는 방식 · 함수(function) · 모듈(modules) · 패키지(packages) 가 도와줌</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>장점</th><th>뜻</th></tr>
+<tr><td>단순성(simplicity)</td><td>전체 문제 대신 <b>작은 부분</b>에 집중</td></tr>
+<tr><td>유지관리(maintainability)</td><td>모듈끼리 의존을 줄여 한 모듈을 고쳐도 다른 부분에 영향이 적음</td></tr>
+<tr><td>재사용(reusability)</td><td>만든 기능을 다른 곳에서 다시 씀 · 코드 복제 X</td></tr>
+<tr><td>범위지정(scoping)</td><td>모듈마다 따로 <b>네임스페이스</b> → 이름 충돌 X</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s7">
+<h2>2. 편집기 모의 개발 — filemod · editmod · maineditor (9주차 3 ~ 6쪽 · 예제 7-3 ~ 7-5)</h2>
+<ul><li>편집기를 파일 3개로 나눔 → 모듈 <code>filemod</code>(파일 메뉴) · <code>editmod</code>(편집 메뉴)를 먼저 만들고 → 스크립트 <code>maineditor</code> 가 <code>import … as</code> 별칭 <code>fm</code> · <code>em</code> 으로 불러 씀 (6쪽 = VS Code 탐색기 우클릭 → New File 로 세 파일 만들기)</li><li>모듈 파일 혼자 실행하면 <code>if __name__ == "__main__":</code> 아래가 돌아감 (7주차 <code>__name__</code>)</li></ul>
+<pre><code class="language-python">menu=["Open File...","Open Folder...","Save"]
+
+def open_file():
+    print(f"개발 중: {menu[0]}")
+
+def open_folder():
+    print(f"개발 중: {menu[1]}")
+
+def save():
+    print(f"개발 중: {menu[2]}")
+
+if __name__=="__main__":
+    print(f"File 메뉴: {menu}")
+    open_file()
+    open_folder()
+    save()</code></pre>
+<pre class="io"><code class="language-text">File 메뉴: ['Open File...', 'Open Folder...', 'Save']
+개발 중: Open File...
+개발 중: Open Folder...
+개발 중: Save</code></pre>
+<pre><code class="language-python">menu=["Copy","Paste"]
+
+def copy():
+    print(f"개발 중: {menu[0]}")
+
+def paste():
+    print(f"개발 중: {menu[1]}")
+
+if __name__=="__main__":
+    print(f"File 메뉴: {menu}")
+    copy()
+    paste()</code></pre>
+<pre class="io"><code class="language-text">File 메뉴: ['Copy', 'Paste']
+개발 중: Copy
+개발 중: Paste</code></pre>
+<ul><li>⚠️ 내 <code>editmod.py</code> 10줄은 편집 메뉴인데 <code>File 메뉴</code> 라고 찍음 (filemod 에서 복사한 채) — 교재 그림 10 은 <code>Edit 메뉴</code></li></ul>
+<pre><code class="language-python">import filemod as fm
+import editmod as em
+
+print("편집기 개발 중")
+print()
+
+print(f"File 메뉴: {fm.menu}")
+fm.open_file()
+fm.open_folder()
+fm.save()
+print()
+
+print(f"Edit 메뉴: {em.menu}")
+em.copy()
+em.paste()
+print()
+
+print("편집기 main 종료")</code></pre>
+<pre class="io"><code class="language-text">편집기 개발 중
+
+File 메뉴: ['Open File...', 'Open Folder...', 'Save']
+개발 중: Open File...
+개발 중: Open Folder...
+개발 중: Save
+
+Edit 메뉴: ['Copy', 'Paste']
+개발 중: Copy
+개발 중: Paste
+
+편집기 main 종료</code></pre>
+<ul><li>위 결과 = 세 파일을 한 폴더에 두고 <code>maineditor.py</code> 를 직접 실행한 것 · import 된 쪽은 <code>__name__</code> 이 모듈 이름이라 <code>if</code> 아래(혼자 실행용 출력)는 안 나옴</li><li>⚠️ 교재 그림 10 의 maineditor 둘째 줄은 <code>import filemod as em</code> (editmod 오타) → 그대로면 <code>em.copy()</code> 에서 <code>AttributeError: module 'filemod' has no attribute 'copy'</code> · 마지막 줄 <code>print(/편집기 main 종료')</code> 도 따옴표 오타 → <code>SyntaxError: unterminated string literal</code> (둘 다 실행해 봄)</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>3. 패키지 — 모듈을 폴더로 묶기 (9주차 7 ~ 10쪽)</h2>
+<ul><li>모듈이 많아지면 폴더 하나에 다 두기 어려움 → <b>패키지(package)</b> = 패키지 이름의 <b>폴더</b>에 모듈을 저장하고 하부 폴더로 나누는 계층 구조 · 모듈이 전역 변수 이름 충돌을 막듯 패키지는 <b>모듈 이름 충돌</b>을 막음</li><li>예: 표준 패키지 <code>tkinter</code> = 폴더 이름이 패키지 이름 · 안에 <code>colorchooser.py</code> 등 모듈과 하부 폴더</li><li>교재 패키지 <code>myai</code> (10쪽)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>패키지 계층</th><th>모듈</th><th>함수 · 변수</th></tr>
+<tr><td><code>myai</code></td><td><code>ai.py</code></td><td><code>getAI()</code> · <code>msg = '저는 인공지능 모듈입니다.'</code></td></tr>
+<tr><td><code>myai</code></td><td><code>gpt.py</code></td><td><code>getGPT()</code> · <code>msg = '저는 생성형 모델 인공지능 모듈입니다.'</code></td></tr>
+<tr><td><code>myai/ml</code></td><td><code>machine.py</code></td><td><code>getML()</code> · <code>msg = '저는 머신러닝 모듈입니다.'</code></td></tr>
+<tr><td><code>myai/nn</code></td><td><code>neural.py</code></td><td><code>getANN()</code> · <code>msg = '저는 뉴럴 네트워크 모듈입니다.'</code></td></tr>
+</tbody></table>
+<pre><code class="language-python">def getAI():
+    print(msg)
+
+msg = '저는 인공지능 모듈입니다.'</code></pre>
+<ul><li>함수 안의 <code>msg</code> 는 <b>부를 때</b> 찾음 → def 뒤에 만든 전역 변수여도 됨 (6주차 지역 · 전역)</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>4. 패키지 모듈 import 하기 (9주차 11 ~ 13쪽)</h2>
+<ul><li><code>import 패키지.모듈</code> → 부를 때도 <code>패키지.모듈.함수()</code> · <code>from 패키지.모듈 import 함수</code> → <code>함수()</code> 로 바로</li></ul>
+<pre><code class="language-python">import myai.ai, myai.gpt
+myai.ai.getAI()
+myai.gpt.getGPT()
+print(myai.ai.msg)
+print(myai.gpt.msg)
+
+from myai.ml import machine
+machine.getML()
+
+from myai.nn.neural import getANN
+getANN()</code></pre>
+<pre class="io"><code class="language-text">저는 인공지능 모듈입니다.
+저는 생성형 모델 인공지능 모듈입니다.
+저는 인공지능 모듈입니다.
+저는 생성형 모델 인공지능 모듈입니다.
+저는 머신러닝 모듈입니다.
+저는 뉴럴 네트워크 모듈입니다.</code></pre>
+<ul><li>위 결과 = 교재 10쪽 파일 4개로 <code>myai</code> 폴더를 만들어 직접 실행한 것</li><li>⚠️ 11쪽 셸 예의 <code>myai.gtp.getGTP()</code> = 오타 → <code>AttributeError: module 'myai' has no attribute 'gtp'</code> (gpt · getGPT 가 맞음)</li><li><code>import myai</code> 만 하고 새 셸에서 <code>myai.ai.getAI()</code> → <code>AttributeError: module 'myai' has no attribute 'ai'</code> (슬라이드: “패키지 이름 자체를 import 는 활용 가치가 없음” · 앞에서 <code>import myai.ai</code> 를 했으면 그냥 되어 버리니 <b>셸을 다시 켜서</b> 확인)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>형식</th><th>예</th><th>부르는 법 · 특징</th></tr>
+<tr><td><code>import 모듈1, 모듈2</code></td><td><code>import math, random</code></td><td><code>math.gcd()</code> 처럼 <b>모듈이름.이름</b> (<code>gcd()</code> 만으로는 X)</td></tr>
+<tr><td><code>import 모듈 as 별칭</code></td><td><code>import math as m</code></td><td><code>m.gcd()</code></td></tr>
+<tr><td><code>from 모듈 import 이름1, 이름2</code> · <code>from 모듈 import *</code></td><td><code>from math import gcd, trunc</code></td><td><code>gcd()</code> 바로 · <code>*</code> = 모든 이름 (편하지만 실제 프로젝트에선 권장 X — 관례)</td></tr>
+<tr><td><code>from 모듈 import 이름 as 별칭</code></td><td><code>from math import sqrt as sr</code></td><td><code>sr()</code> · 이미 있는 이름과 충돌 피하기</td></tr>
+</tbody></table>
+<pre><code class="language-python">def f():
+    from math import *</code></pre>
+<pre class="io"><code class="language-text">  File "main.py", line 2
+    from math import *
+                     ^
+SyntaxError: import * only allowed at module level</code></pre>
+<ul><li><code>import *</code> 는 함수 안에서 못 씀 (12쪽 그대로 — 실행하면 위 SyntaxError)</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>5. 내 실습 — calculator 패키지 (9주차 14쪽)</h2>
+<ul><li><code>calculator</code> 폴더 안에 <code>sum.py</code> · <code>sub.py</code> · 폴더 <b>밖</b>에 <code>init.py</code></li></ul>
+<pre><code class="language-python">def add(a,b):
+    return a+b</code></pre>
+<pre><code class="language-python">def subtract(a,b):
+    return a-b</code></pre>
+<pre><code class="language-python">from calculator import sum,sub
+
+print(f"sum=={sum.add(3,2)} | sub=={sub.subtract(3,2)}")</code></pre>
+<pre class="io"><code class="language-text">sum==5 | sub==1</code></pre>
+<ul><li>위 결과 = 내 실습 폴더 그대로 실행 (교수님 14쪽 화면은 <code>print(sum.add(3, 2))</code> · <code>print(sub.subtract(3, 2))</code> 두 줄 → 5 · 1)</li><li><code>init.py</code> 는 그냥 파일 이름 (패키지 표시 파일 <code>__init__.py</code> 와 다름 · 밑줄 없음)</li><li>⚠️ <code>from calculator import sum</code> 을 하면 그 파일에서 이름 <code>sum</code> 이 <b>모듈</b>을 가리켜 내장 <code>sum()</code> 이 가려짐 → <code>sum([1, 2])</code> 는 <code>TypeError: 'module' object is not callable</code> (실행해 봄) · 모듈 이름은 내장 함수 이름을 피하는 게 안전 (관례)</li></ul>
+</section>
+<section class="card" id="s11">
+<h2>6. 표준 패키지 collections · __init__.py (9주차 15쪽)</h2>
+<ul><li><code>collections</code> = dict · list · str · tuple 과 비슷하게 동작하는 특별한 컨테이너 클래스 (<code>defaultdict</code> · <code>namedtuple</code> · <code>Counter</code> · <code>OrderedDict</code> …)</li><li>폴더 안 파일은 <code>__init__.py</code> · <code>abc.py</code> 둘뿐 · 코드는 거의 <code>__init__.py</code> 에 (⚠️ 슬라이드 “abc.dy” 는 오타)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ import collections, os
+$ sorted(os.listdir(os.path.dirname(collections.__file__)))  ## 이 맥 파이썬의 collections 폴더
+['__init__.py', '__pycache__', 'abc.py']
+</script></div>
+<ul><li>예전엔 <code>__init__.py</code> 가 있어야 패키지 · <b>파이썬 3.3 부터는 없어도 됨(선택)</b> — 위 <code>myai</code> · <code>calculator</code> 도 <code>__init__.py</code> 없이 import 됨 · 예전부터 있던 패키지는 대부분 <code>__init__.py</code> 가 있음</li></ul>
+</section>
+<section class="card" id="s12">
+<h2>7. collections 주요 클래스 (9주차 16쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>클래스</th><th>설명</th></tr>
+<tr><td><code>Counter</code></td><td>요소들의 <b>개수를 세어</b> 딕셔너리 모양으로 저장</td></tr>
+<tr><td><code>defaultdict</code></td><td>딕셔너리와 비슷 · 키가 없으면 <b>기본값</b>을 돌려줌 (5주차)</td></tr>
+<tr><td><code>deque</code></td><td>양방향 큐 (Double-ended queue)</td></tr>
+<tr><td><code>namedtuple</code></td><td>이름 있는 튜플을 만드는 클래스</td></tr>
+<tr><td><code>OrderedDict</code></td><td>키-값 쌍을 넣은 순서대로 유지하는 딕셔너리</td></tr>
+<tr><td><code>ChainMap</code></td><td>여러 딕셔너리를 하나로 이어 차례로 찾음</td></tr>
+<tr><td><code>UserDict</code> · <code>UserList</code> · <code>UserString</code></td><td>딕셔너리 · 리스트 · 문자열을 상속해 내 클래스를 만드는 기본 클래스</td></tr>
+</tbody></table>
+<ul><li>⚠️ 슬라이드 오타: “새어” → 세어 · “생성학기 위한 글래스” → 생성하기 위한 클래스</li></ul>
+</section>
+<section class="card" id="s13">
+<h2>8. Counter — 개수 세기 (9주차 17 ~ 18쪽)</h2>
+<pre><code class="language-python">from collections import Counter
+
+lst = [1, 2, 3, 1, 2, 1, 1, 3, 4, 5]
+dgt_counter = Counter(lst)
+print(dgt_counter)
+count_of_ones = dgt_counter[1]
+print(f"요소 1의 개수: {count_of_ones}")
+most_common_element = dgt_counter.most_common(1)
+print(f"가장 많이 등장하는 요소와 개수: {most_common_element}")
+top_two_elements = dgt_counter.most_common(2)
+print(f"상위 2개 요소와 개수: {top_two_elements}")</code></pre>
+<pre class="io"><code class="language-text">Counter({1: 4, 2: 2, 3: 2, 4: 1, 5: 1})
+요소 1의 개수: 4
+가장 많이 등장하는 요소와 개수: [(1, 4)]
+상위 2개 요소와 개수: [(1, 4), (2, 2)]</code></pre>
+<ul><li>⚠️ 17쪽 <code>print(f”…: most_common_element}”)</code> 는 <code>{</code> 가 빠짐 (굽은 따옴표도) → 그대로 치면 <code>SyntaxError: f-string: single '}' is not allowed</code></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>메서드 (18쪽)</th><th>하는 일</th></tr>
+<tr><td><code>elements()</code></td><td>요소를 개수만큼 반복해 꺼냄</td></tr>
+<tr><td><code>most_common(n)</code></td><td>상위 n 개를 <code>(요소, 개수)</code> 리스트로 · 개수 큰 순</td></tr>
+<tr><td><code>subtract(…)</code></td><td>개수를 <b>뺌</b> (0 · 음수도 남음)</td></tr>
+<tr><td><code>update(…)</code></td><td>개수를 <b>더함</b></td></tr>
+<tr><td><code>clear()</code> · <code>copy()</code></td><td>비우기 · 얕은 복사</td></tr>
+<tr><td><code>items()</code> · <code>keys()</code> · <code>values()</code></td><td>딕셔너리처럼</td></tr>
+</tbody></table>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ from collections import Counter
+$ c = Counter('aab')  ## a 2개 · b 1개
+$ c['z']  ## 없는 요소 → 0 (KeyError 아님)
+0
+$ sorted(c.elements())
+['a', 'a', 'b']
+$ c.subtract('abc'); c  ## 개수 빼기 — 0 · 음수도 남음
+Counter({'a': 1, 'b': 0, 'c': -1})
+$ c2 = Counter('aab'); c2.update('abc'); c2  ## 개수 더하기
+Counter({'a': 3, 'b': 2, 'c': 1})
+$ Counter('aab') | Counter('abc')  ## 진짜 합집합 = 큰 쪽
+Counter({'a': 2, 'b': 1, 'c': 1})
+$ Counter('aab') & Counter('abc')  ## 교집합 = 작은 쪽
+Counter({'a': 1, 'b': 1})
+$ Counter.fromkeys('ab', 1)  ## 18쪽 표에 있지만 실제로는 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/collections/__init__.py", line 637, in fromkeys
+    raise NotImplementedError(
+NotImplementedError: Counter.fromkeys() is undefined.  Use Counter(iterable) instead.
+</script></div>
+<ul><li>⚠️ 18쪽은 subtract = “차집합” · update = “합집합” 이라 했지만 실제는 개수 빼기 · 더하기 (위 실행) · <code>fromkeys</code> 는 Counter 에선 못 씀</li></ul>
+</section>
+<section class="card" id="s14">
+<h2>9. 예제 7-6 문자열 Counter — 내 counter.py (9주차 19쪽 · 07-06strcounter.py)</h2>
+<pre><code class="language-python">from collections import Counter
+
+s="numpy scipy python programming"
+counter=Counter(s)
+print(counter)
+
+count_p=counter["p"]
+print(f"요소 'p'의 개수: {count_p}")
+
+for i ,item in enumerate(counter.most_common(5)):
+    print(f"{i+1}등 {item[0]}: {item[1]}")</code></pre>
+<pre class="io"><code class="language-text">Counter({'p': 4, 'n': 3, 'm': 3, 'y': 3, ' ': 3, 'i': 2, 'o': 2, 'r': 2, 'g': 2, 'u': 1, 's': 1, 'c': 1, 't': 1, 'h': 1, 'a': 1})
+요소 'p'의 개수: 4
+1등 p: 4
+2등 n: 3
+3등 m: 3
+4등 y: 3
+5등  : 3</code></pre>
+<ul><li><code>enumerate(…)</code> → <code>(0, ('p', 4))</code> 처럼 (첨자, 값) · <code>i+1</code> = 등수 · <code>item[0]</code> = 글자 · <code>item[1]</code> = 개수 (6주차 enumerate)</li><li>⚠️ 5등이 <b>공백 문자</b> <code> </code> (단어 사이 공백 3개) · 개수가 같으면(3개: n · m · y · 공백) <b>먼저 나온 순서</b> — 파이썬 문서 most_common 설명</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ from collections import Counter
+$ list(enumerate(Counter("numpy scipy python programming").most_common(5)))
+[(0, ('p', 4)), (1, ('n', 3)), (2, ('m', 3)), (3, ('y', 3)), (4, (' ', 3))]
+</script></div>
+</section>
+<section class="card" id="s15">
+<h2>10. 모듈 · 패키지 요약 (9주차 20쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th></th><th>모듈</th><th>패키지</th></tr>
+<tr><td>무엇</td><td>함수 · 변수 · 클래스를 담은 코드 단위 · <b>파일 1개 = 모듈 1개</b></td><td>여러 모듈을 모아 둔 <b>폴더</b></td></tr>
+<tr><td>왜</td><td>재사용 · 코드 분리 · 기능별 분리 · 유지보수 쉬움</td><td>모듈을 체계적으로 관리 · 큰 프로그램 구조화</td></tr>
+<tr><td>사용법</td><td><code>import 모듈</code> · <code>from 모듈 import 함수</code> · 직접 실행이면 <code>__name__ == "__main__"</code></td><td><code>import 패키지.모듈</code> · <code>from 패키지.모듈 import 함수</code></td></tr>
+</tbody></table>
+<ul><li>⚠️ 요약 그림의 <code>__init__.py</code> 메모 “파이썬 3.3 이후 잘 안 씀” — 3.3 부터 <b>없어도 되는 것</b>(필수 X)이지 안 쓰는 건 아님 (표준 <code>collections</code> 도 <code>__init__.py</code> 가 있음 — 6절)</li></ul>
+</section>
+<section class="card" id="s16">
+<h2>15. Cursor AI 로 복습 — 서울시 지형 3D (9주차 25쪽)</h2>
+<ul><li>Cursor AI 아래 터미널에서 설치 → 오른쪽 New Agent 에 프롬프트 “파이썬으로 numpy 및 matplotlib 을 사용해서 대한민국 서울시 지형의 고도를 표현해주는 3d 지도를 만들어줘” → 내 <code>서울시 지형.py</code> (62줄)</li><li>진짜 고도 데이터가 아니라 <b>수식으로 흉내</b> — 산 3개(북한산 · 관악산 · 남산 계열 가우시안) + 사인 · 코사인 노이즈 + 한강 물길 깎기 · <code>np.random.rand()</code> 라 실행할 때마다 모양이 조금 다름 · <code>plot_surface</code> 3D 그래프 (넘파이 · 맷플롯립은 10주차)</li></ul>
+</section>
+<section class="card" id="s17">
+<h2>✏️ 문제로 확인하기</h2>
+<ul><li><a href="../파이썬프로그래밍.html#quiz">파이썬프로그래밍 과목 페이지 — 주차별 퀴즈</a></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="파이썬프로그래밍-8주차-중간고사.html">‹ 이전 · <b>8주차 중간고사</b><br><small>중간고사 시험문제 정리 (2 ~ 7주차 반영)</small></a><span></span></nav>
+
+    <p class="wk-src">「파이썬프로그래밍 · 9주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612132053"></script>
+</body>
+</html>
