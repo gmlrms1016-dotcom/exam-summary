@@ -3087,6 +3087,254 @@
   </g>
 </svg>
 
+<!-- ① 파일 입출력 순서 · 모드 (14주차 2 ~ 6 · 13 ~ 14쪽) -->
+<svg data-fig="fileio" viewBox="0 0 600 300" role="img" aria-label="파일을 open 으로 열고 write read 한 뒤 close 로 닫는 순서와 with 문 모드별 동작" hidden>
+  <text x="12" y="22" class="s b">파일 = 보조 기억 장치에 영구 저장 (2 ~ 6 · 13 ~ 14쪽)</text>
+  <g data-s="1">
+    <rect x="12" y="40" width="170" height="30" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="97.0" y="60.5" text-anchor="middle" class="m" style="font-size:13px">f = open(이름, 모드)</text>
+    <text x="12" y="90" class="s">파일 객체 f 받기</text>
+  </g>
+  <g data-s="2">
+    <path d="M186.0 55.0L205.0 55.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="214.0,55.0 205.0,60.0 205.0,50.0" style="fill:var(--ink2)"/>
+    <rect x="218" y="40" width="150" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="293.0" y="60.5" text-anchor="middle" class="m" style="font-size:13px">f.write('…')</text>
+    <text x="218" y="90" class="s">쓰기 · s = f.read() 읽기</text>
+  </g>
+  <g data-s="3">
+    <path d="M372.0 55.0L391.0 55.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="400.0,55.0 391.0,60.0 391.0,50.0" style="fill:var(--ink2)"/>
+    <rect x="404" y="40" width="110" height="30" rx="6" style="fill:var(--ap);fill-opacity:0.16;stroke:var(--ap);stroke-width:2"/><text x="459.0" y="60.5" text-anchor="middle" class="m" style="font-size:13px">f.close()</text>
+    <text x="404" y="90" class="s">꼭 닫기 (자원 · 손실)</text>
+  </g>
+  <g data-s="4">
+    <text x="12.0" y="126" class="m" style="font-size:12px">with open('data.txt', 'w') as file:</text>
+    <text x="40.8" y="146" class="m" style="font-size:12px">file.write('파이썬')</text>
+    <text x="330" y="136" class="s b" style="fill:var(--te)">블록 끝 → 자동 close()</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="184" class="s b">모드</text>
+    <text x="110" y="184" class="s b">파일이 있으면</text>
+    <text x="330" y="184" class="s b">파일이 없으면</text>
+    <text x="12" y="210" class="m" style="font-size:13px;fill:var(--ap)">'w'</text>
+    <text x="110" y="210" class="s">덮어씀 (원래 내용 X)</text>
+    <text x="330" y="210" class="s">새로 만듦</text>
+    <text x="12" y="236" class="m" style="font-size:13px;fill:var(--te)">'a'</text>
+    <text x="110" y="236" class="s">끝에 이어 씀</text>
+    <text x="330" y="236" class="s">새로 만듦</text>
+    <text x="12" y="262" class="m" style="font-size:13px;fill:var(--ap)">'x'</text>
+    <text x="110" y="262" class="s">FileExistsError</text>
+    <text x="330" y="262" class="s">새로 만듦</text>
+    <text x="12" y="288" class="m" style="font-size:13px;fill:var(--main)">'r' 기본</text>
+    <text x="110" y="288" class="s">처음부터 읽기</text>
+    <text x="330" y="288" class="s">FileNotFoundError</text>
+  </g>
+</svg>
+
+<!-- ② read · readline · readlines (14주차 7 ~ 11쪽) -->
+<svg data-fig="readfn" viewBox="0 0 600 318" role="img" aria-label="read readline readlines 가 돌려주는 모양과 for 문 print 의 빈 줄 함정" hidden>
+  <text x="12" y="22" class="s b">pyzen.txt 를 읽는 세 가지 (7 ~ 11쪽)</text>
+  <rect x="12" y="32" width="300" height="74" rx="8" style="fill:var(--ink2);fill-opacity:0.06;stroke:var(--ink2);stroke-width:1.2"/>
+  <text x="22" y="52" class="m" style="font-size:12px">파이썬 철학\n</text>
+  <text x="22" y="72" class="m" style="font-size:12px">아름다움이 추한 것보다 낫다.\n</text>
+  <text x="22" y="92" class="m" style="font-size:12px">명시적인 것이 암묵적인 것보다 낫다.\n</text>
+  <g data-s="1">
+    <text x="330" y="46" class="m b" style="font-size:13px;fill:var(--main)">f.read()</text>
+    <text x="330" y="66" class="s">→ 문자열 하나 (전체 · str)</text>
+  </g>
+  <g data-s="2">
+    <text x="330" y="92" class="m b" style="font-size:13px;fill:var(--te)">f.readline()</text>
+    <text x="330" y="112" class="s">→ 한 줄씩 · 끝나면 빈 문자열</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="140" class="m" style="font-size:12px;fill:var(--fore)">f.readlines()  →  리스트 (줄마다 원소 · list(f) 와 같음)</text>
+    <text x="12" y="162" class="m" style="font-size:12px">['파이썬 철학\n', '아름다움이 …\n', '명시적인 …\n']</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="198" class="m" style="font-size:12px;fill:var(--ap)">for line in f:  print(line)</text>
+    <text x="330" y="198" class="s">파이썬 철학</text>
+    <text x="330" y="216" class="s" style="fill:var(--ap)">(빈 줄)</text>
+    <text x="330" y="234" class="s">아름다움이 …</text>
+    <text x="330" y="252" class="s" style="fill:var(--ap)">(빈 줄)</text>
+    <text x="12" y="222" class="s b" style="fill:var(--ap)">line 끝 '\n' + print 줄바꿈 = 두 번</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="284" class="m" style="font-size:12px;fill:var(--te)">print(line, end='')  또는  print(line.strip())</text>
+    <text x="12" y="306" class="s b" style="fill:var(--te)">→ 빈 줄 없이 · 10쪽 「실무에서 가장 많이 사용」</text>
+  </g>
+</svg>
+
+<!-- ③ os — create.py · delete.py (14주차 18 ~ 20쪽) -->
+<svg data-fig="osfile" viewBox="0 0 600 352" role="img" aria-label="os 모듈로 폴더를 만들고 파일을 쓰고 이름을 바꾸고 지운 뒤 폴더를 지우는 순서" hidden>
+  <text x="12" y="22" class="s b">create.py → delete.py — 폴더 · 파일 (18 ~ 20쪽)</text>
+  <g data-s="1">
+    <text x="12.0" y="54" class="m" style="font-size:12px;fill:var(--main)">os.mkdir('test_dir')</text>
+    <text x="12" y="74" class="s">폴더 만들기</text>
+    <rect x="330" y="36" width="250" height="56" rx="8" style="fill:var(--main);fill-opacity:0.1;stroke:var(--main);stroke-width:1.4"/>
+    <text x="342" y="58" class="m" style="font-size:12px">test_dir/</text>
+    <text x="342" y="80" class="m" style="font-size:12px">  (비어 있음)</text>
+  </g>
+  <g data-s="2">
+    <text x="12.0" y="110" class="m" style="font-size:12px">os.path.join('test_dir', 'pyfile.txt')</text>
+    <text x="12" y="130" class="s">→ 'test_dir/pyfile.txt' (윈도우는 \)</text>
+    <text x="12.0" y="150" class="m" style="font-size:12px;fill:var(--te)">with open(…, 'w', encoding='utf-8')</text>
+    <rect x="330" y="102" width="250" height="56" rx="8" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.4"/>
+    <text x="342" y="124" class="m" style="font-size:12px">test_dir/</text>
+    <text x="342" y="146" class="m" style="font-size:12px">  pyfile.txt</text>
+  </g>
+  <g data-s="3">
+    <text x="12.0" y="190" class="m" style="font-size:12px;fill:var(--fore)">os.rename(옛 경로, 새 경로)</text>
+    <text x="12" y="210" class="s">이름 바꾸기</text>
+    <rect x="330" y="176" width="250" height="56" rx="8" style="fill:var(--fore);fill-opacity:0.1;stroke:var(--fore);stroke-width:1.4"/>
+    <text x="342" y="198" class="m" style="font-size:12px">test_dir/</text>
+    <text x="342" y="220" class="m" style="font-size:12px">  파일수정삭제.txt</text>
+  </g>
+  <g data-s="4">
+    <text x="12.0" y="254" class="m" style="font-size:12px;fill:var(--ap)">os.remove(new_file_path)</text>
+    <text x="12" y="274" class="s">파일 삭제</text>
+    <rect x="330" y="240" width="250" height="56" rx="8" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.4"/>
+    <text x="342" y="262" class="m" style="font-size:12px">test_dir/</text>
+    <text x="342" y="284" class="m" style="font-size:12px">  (비어 있음)</text>
+  </g>
+  <g data-s="5">
+    <text x="12.0" y="318" class="m" style="font-size:12px;fill:var(--ap)">os.rmdir('test_dir')</text>
+    <text x="12" y="338" class="s b" style="fill:var(--ap)">폴더 삭제 — 빈 폴더만 (파일이 있으면 OSError)</text>
+    <text x="342" y="324" class="s" style="fill:var(--ap)">(폴더 사라짐)</text>
+  </g>
+</svg>
+
+<!-- ④ 클래스 · 객체 · 속성 (14주차 21 ~ 26쪽) -->
+<svg data-fig="classobj" viewBox="0 0 600 314" role="img" aria-label="클래스 Rectangle 로 객체 r1 r2 를 만들고 클래스 속성 count 를 공유하는 모습" hidden>
+  <text x="12" y="22" class="s b">클래스 = 설계도 · 객체 = 실체 (21 ~ 26쪽 · 11-04)</text>
+  <rect x="12" y="34" width="250" height="150" rx="8" style="fill:var(--main);fill-opacity:0.08;stroke:var(--main);stroke-width:1.8"/>
+  <text x="24" y="56" class="m b" style="font-size:13px;fill:var(--main)">class Rectangle:</text>
+  <text x="38.4" y="80" class="m" style="font-size:12px;fill:var(--fore)">count = 0</text>
+  <text x="150" y="80" class="s" style="fill:var(--fore)">클래스 속성</text>
+  <text x="38.4" y="104" class="m" style="font-size:12px">__init__(self, w, h)</text>
+  <text x="38.4" y="126" class="m" style="font-size:12px">__str__ · area</text>
+  <text x="38.4" y="148" class="m" style="font-size:12px">perimeter</text>
+  <text x="24" y="174" class="s">붕어빵 틀</text>
+  <g data-s="1">
+    <path d="M266.0 70.0L309.0 70.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="318.0,70.0 309.0,75.0 309.0,65.0" style="fill:var(--te)"/>
+    <rect x="322" y="40" width="250" height="60" rx="8" style="fill:var(--te);fill-opacity:0.12;stroke:var(--te);stroke-width:1.6"/>
+    <text x="334" y="62" class="m" style="font-size:12px">r1 = Rectangle(2.3, 3.2)</text>
+    <text x="334" y="86" class="s">width 2.3 · height 3.2  (r1 것)</text>
+  </g>
+  <g data-s="2">
+    <text x="334" y="120" class="s b" style="fill:var(--fore)">count += 1 → 1</text>
+  </g>
+  <g data-s="3">
+    <path d="M266.0 150.0L309.0 150.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="318.0,150.0 309.0,155.0 309.0,145.0" style="fill:var(--te)"/>
+    <rect x="322" y="136" width="250" height="60" rx="8" style="fill:var(--te);fill-opacity:0.12;stroke:var(--te);stroke-width:1.6"/>
+    <text x="334" y="158" class="m" style="font-size:12px">r2 = Rectangle(1.4, 2.8)</text>
+    <text x="334" y="182" class="s">width 1.4 · height 2.8  (r2 것)</text>
+    <text x="12" y="216" class="s b" style="fill:var(--fore)">count → 2 · Rectangle.count · r1.count · r2.count 모두 2 (공유)</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="248" class="m" style="font-size:12px;fill:var(--main)">r1.area()  =  Rectangle.area(r1)  → self 가 r1</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="278" class="m" style="font-size:12px">print(r1) → __str__ → 사각형 가로: 2.3 세로: 3.2</text>
+    <text x="12" y="302" class="s">self.__age = 비공개 · 밖에서 p.__age → AttributeError</text>
+  </g>
+</svg>
+
+<!-- ⑤ 상속 · 오버라이딩 · 추상 (14주차 27 ~ 29쪽) -->
+<svg data-fig="inherit" viewBox="0 0 600 290" role="img" aria-label="부모 Animal 을 상속한 Dog 가 sound 를 재정의하고 추상 클래스는 자식이 꼭 구현해야 하는 구조" hidden>
+  <text x="12" y="22" class="s b">상속 · 오버라이딩 · 추상 클래스 (27 ~ 29쪽)</text>
+  <g data-s="1">
+    <rect x="12" y="40" width="170" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="97.0" y="60.5" text-anchor="middle" class="m" style="font-size:12px">Animal: sound → 소리</text>
+    <path d="M97.0 72.0L97.0 89.0" style="fill:none;stroke:var(--main);stroke-width:1.8"/><polygon points="97.0,98.0 92.0,89.0 102.0,89.0" style="fill:var(--main)"/>
+    <rect x="12" y="100" width="170" height="30" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="97.0" y="120.5" text-anchor="middle" class="m" style="font-size:13px">Dog(Animal)</text>
+    <text x="196" y="60" class="s">부모 = 공통 기능</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="154" class="s b" style="fill:var(--main)">sound → 멍멍 (오버라이딩)</text>
+    <text x="12" y="174" class="s">같은 이름 · 다른 동작</text>
+  </g>
+  <g data-s="3">
+    <rect x="330" y="40" width="250" height="30" rx="6" style="fill:var(--ap);fill-opacity:0.16;stroke:var(--ap);stroke-width:2"/><text x="455.0" y="60.5" text-anchor="middle" class="m" style="font-size:12px">Animal(ABC) · @abstractmethod</text>
+    <text x="330" y="92" class="m" style="font-size:12px;fill:var(--ap)">Animal() → TypeError</text>
+    <text x="330" y="112" class="s">추상 클래스는 직접 못 만듦</text>
+  </g>
+  <g data-s="4">
+    <path d="M400.0 120.0L400.0 141.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="400.0,150.0 395.0,141.0 405.0,141.0" style="fill:var(--te)"/>
+    <rect x="330" y="152" width="120" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="390.0" y="172.5" text-anchor="middle" class="m" style="font-size:13px">Cat: 야옹</text>
+    <text x="330" y="204" class="s b" style="fill:var(--te)">Cat 은 구현함 → Cat() OK</text>
+  </g>
+  <g data-s="5">
+    <path d="M530.0 120.0L530.0 141.0" style="fill:none;stroke:var(--ap);stroke-width:1.8"/><polygon points="530.0,150.0 525.0,141.0 535.0,141.0" style="fill:var(--ap)"/>
+    <rect x="462" y="152" width="118" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4;stroke-dasharray:5 4"/><text x="521.0" y="172.5" text-anchor="middle" class="m" style="font-size:13px">Fish: pass</text>
+    <text x="330" y="226" class="s b" style="fill:var(--ap)">Fish 는 구현 X → TypeError</text>
+    <text x="12" y="256" class="s">추상 메서드 = 자식이 반드시 구현 (규칙 강제) · 구조 통일 · 실수 방지</text>
+    <text x="12" y="278" class="s">class Polygon(metaclass = ABCMeta) = ABC 상속과 같은 뜻 (11-15)</text>
+  </g>
+</svg>
+
+<!-- ⑥ 🔥 기말 2번 단어 길이 (14주차 32쪽) -->
+<svg data-fig="wordzip" viewBox="0 0 600 320" role="img" aria-label="입력 문장을 split 으로 단어로 나누고 map len 으로 길이를 구해 zip 으로 짝지어 출력하는 흐름" hidden>
+  <text x="12" y="22" class="s b" style="fill:var(--ap)">🔥 기말 2번 — split · map(len) · zip (32쪽)</text>
+  <text x="12" y="50" class="m" style="font-size:12px">input_text = "Your submitted manuscript …"</text>
+  <g data-s="1">
+    <text x="12" y="82" class="m b" style="font-size:13px;fill:var(--main)">split()</text>
+    <rect x="100" y="64" width="104" height="28" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="152.0" y="83.5" text-anchor="middle" class="m" style="font-size:12px">Your</text>
+    <rect x="212" y="64" width="104" height="28" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="264.0" y="83.5" text-anchor="middle" class="m" style="font-size:12px">submitted</text>
+    <rect x="324" y="64" width="104" height="28" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="376.0" y="83.5" text-anchor="middle" class="m" style="font-size:12px">manuscript</text>
+    <rect x="436" y="64" width="104" height="28" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="488.0" y="83.5" text-anchor="middle" class="m" style="font-size:12px">…</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="128" class="m b" style="font-size:13px;fill:var(--te)">map(len, …)</text>
+    <rect x="100" y="110" width="104" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="152.0" y="129.5" text-anchor="middle" class="m" style="font-size:13px">4</text>
+    <rect x="212" y="110" width="104" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="264.0" y="129.5" text-anchor="middle" class="m" style="font-size:13px">9</text>
+    <rect x="324" y="110" width="104" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="376.0" y="129.5" text-anchor="middle" class="m" style="font-size:13px">10</text>
+    <rect x="436" y="110" width="104" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="488.0" y="129.5" text-anchor="middle" class="m" style="font-size:13px">…</text>
+    <path d="M152.0 94.0L152.0 99.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="152.0,108.0 147.0,99.0 157.0,99.0" style="fill:var(--te)"/>
+    <path d="M264.0 94.0L264.0 99.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="264.0,108.0 259.0,99.0 269.0,99.0" style="fill:var(--te)"/>
+    <path d="M376.0 94.0L376.0 99.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="376.0,108.0 371.0,99.0 381.0,99.0" style="fill:var(--te)"/>
+  </g>
+  <g data-s="3">
+    <text x="12" y="168" class="s b" style="fill:var(--te)">list(…) 로 감싸야 리스트 → return</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="204" class="m b" style="font-size:13px;fill:var(--fore)">zip(words, word_lengths)</text>
+    <text x="12" y="228" class="m" style="font-size:12px">('Your', 4) · ('submitted', 9) · ('manuscript', 10) …</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="262" class="m" style="font-size:12px">for word, length in zip(…):</text>
+    <text x="40.8" y="282" class="m" style="font-size:12px">print(f"{word}: {length}글자")</text>
+    <text x="12" y="308" class="s b" style="fill:var(--te)">Your: 4글자 / submitted: 9글자 / … / review: 6글자</text>
+  </g>
+</svg>
+
+<!-- ⑦ 🔥 기말 3번 turtle 별 (14주차 33쪽) -->
+<svg data-fig="turtlestar" viewBox="0 0 600 300" role="img" aria-label="거북이가 펜을 올려 옮긴 뒤 144도씩 다섯 번 꺾어 별을 그리고 색을 칠하는 순서" hidden>
+  <text x="12" y="22" class="s b" style="fill:var(--ap)">🔥 기말 3번 — turtle 별 · 144도 × 5번 (33쪽)</text>
+  <g data-s="1">
+    <path d="M250.0 250.0L330.0 120.0" style="fill:none;stroke:var(--ink2);stroke-width:1.6;stroke-dasharray:5 4"/>
+    <text x="12" y="60" class="m" style="font-size:12px;fill:var(--main)">pu() → goto(x, y)</text>
+    <text x="12" y="80" class="s">펜 올리고 옮김 (선 X · 점선)</text>
+    <text x="12" y="100" class="m" style="font-size:12px">x, y = randint(-200, 200)</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="132" class="m" style="font-size:12px;fill:var(--te)">pd() · fillcolor(color[i])</text>
+    <text x="12" y="152" class="m" style="font-size:12px;fill:var(--te)">begin_fill()</text>
+  </g>
+  <g data-s="3">
+    <path d="M330.0 120.0L460.0 120.0L354.8 196.4L395.0 72.8L435.2 196.4L330.0 120.0" style="fill:none;stroke:var(--ap);stroke-width:2.2"/>
+    <text x="12" y="184" class="m" style="font-size:12px;fill:var(--ap)">forward(100) · right(144) × 5</text>
+    <text x="474.0" y="120.0" text-anchor="middle" class="s" style="font-size:11px;fill:var(--ap)">144°</text>
+    <text x="340.8" y="214.4" text-anchor="middle" class="s" style="font-size:11px;fill:var(--ap)">144°</text>
+    <text x="381.0" y="90.8" text-anchor="middle" class="s" style="font-size:11px;fill:var(--ap)">144°</text>
+    <text x="449.2" y="196.4" text-anchor="middle" class="s" style="font-size:11px;fill:var(--ap)">144°</text>
+  </g>
+  <g data-s="4">
+    <path d="M330.0 120.0L460.0 120.0L354.8 196.4L395.0 72.8L435.2 196.4Z" style="fill:var(--fore);fill-opacity:.35;stroke:var(--fore);stroke-width:1.2"/>
+    <text x="12" y="212" class="s b" style="fill:var(--fore)">end_fill() → 칠해짐</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="244" class="s b">5 × 144° = 720° = 두 바퀴 → 처음 자리로</text>
+    <text x="12" y="266" class="s">for i in range(6): 별 6개 · color[i] 색</text>
+    <text x="12" y="288" class="m" style="font-size:12px">shape("turtle") · setup(600, 600) · speed(3)</text>
+  </g>
+</svg>
+
     </div>
     <div class="ctl">
         <button type="button" id="redraw" class="main" title="처음부터 다시 그리기">✏️ 다시 그리기</button>
@@ -3583,6 +3831,62 @@
             "<b>finally</b> (선택) = 예외와 상관없이 무조건 · 10-02 · <code>10 / 0</code> 예 모두 마지막에 찍힘",
             "🔥 기말 4번 <code>student_count()</code> = <code>while True</code> 안에 try · <code>\"a\"</code> → <code>int()</code> 가 <b>ValueError</b> → except 안내 → 다시 · 범위 안이면 <code>return</code>" ],
           note: "예외 O → except · 예외 X → else · 둘 다 → finally · 잘못된 입력은 while + try 로 다시 받기" },
+        { id: "fileio", week: 14, tab: "① 파일 열기 · 쓰기 · 닫기", src: "14주차 2 ~ 6 · 13 ~ 14쪽 — open · write · read · close · with · 모드",
+          steps: [
+            "<code>open(파일 이름, 모드)</code> → <b>파일 객체</b> f · 모드를 안 적으면 <code>'r'</code>(읽기 · 기본값)",
+            "<code>f.write('문자열')</code> = 쓰기 (돌려주는 값 = 쓴 글자 수 · 셸에서만 보임) · <code>f.read()</code> = 전체를 문자열로",
+            "<code>f.close()</code> = 닫기 — 안 닫으면 데이터 손실 · 자원 누수가 생길 수 있음",
+            "<code>with open(…) as file:</code> — 블록이 끝나면 <b>자동으로 close()</b> (with 다음엔 <code>file.closed</code> = True)",
+            "<code>'w'</code> 덮어씀 · <code>'a'</code> 끝에 이어 씀 · <code>'x'</code> 이미 있으면 FileExistsError · <code>'r'</code> 없으면 FileNotFoundError (try except 로 처리)" ],
+          note: "open → write / read → close · with = 자동 close · w 덮어씀 · a 이어 씀 · x 새 파일만 · r 없으면 오류" },
+        { id: "readfn", week: 14, tab: "② read · readline · readlines", src: "14주차 7 ~ 11쪽 — 파일 읽기 메서드 · for line in f",
+          steps: [
+            "<code>read()</code> = 파일 <b>전체</b>를 문자열 하나로 (반환형 str) · <code>read(3)</code> = 텍스트 모드에선 <b>글자</b> 3개",
+            "<code>readline()</code> = <b>한 줄</b> (끝 <code>'\\n'</code> 포함) · 다시 부르면 다음 줄 · 다 읽으면 <code>''</code> → <code>while line:</code> 이 끝남",
+            "<code>readlines()</code> = 줄마다 원소인 <b>리스트</b> · 파일 객체 자체도 줄을 내줘서 <code>list(f)</code> 와 같음",
+            "<code>for line in f: print(line)</code> → line 끝 <code>'\\n'</code> + print 의 줄바꿈 → 줄 사이마다 <b>빈 줄</b>",
+            "<code>print(line, end='')</code> · <code>line.strip()</code> 으로 빈 줄 없이 — 한 줄씩 읽어 메모리도 적게" ],
+          note: "read = 전체 str · readline = 한 줄 str · readlines = list · print(line) 은 빈 줄이 끼임" },
+        { id: "osfile", week: 14, tab: "③ os 폴더 · 파일", src: "14주차 18 ~ 20쪽 — os.mkdir · path.join · rename · remove · rmdir",
+          steps: [
+            "<code>os.mkdir('test_dir')</code> = 폴더 만들기 · 이미 있으면 FileExistsError (create.py 를 두 번 돌리면 <code>예외 발생: [Errno 17] File exists</code>)",
+            "<code>os.path.join</code> = 폴더 + 파일 이름을 <b>경로</b>로 (맥 <code>/</code> · 윈도우 <code>\\</code>) · <code>encoding='utf-8'</code> 로 한글 쓰기",
+            "<code>os.rename(옛, 새)</code> = 이름 바꾸기 → <code>파일수정삭제.txt</code>",
+            "<code>os.remove(파일)</code> = 파일 삭제 → 폴더가 빔",
+            "<code>os.rmdir(폴더)</code> = <b>빈 폴더만</b> 삭제 — 그래서 파일을 먼저 지움 · 모두 try 안 → 성공하면 else 「삭제 작업 성공!」" ],
+          note: "mkdir → join · open w → rename → remove → rmdir (빈 폴더만) · 실패하면 except 로" },
+        { id: "classobj", week: 14, tab: "④ 클래스 · 객체 · 속성", src: "14주차 21 ~ 26쪽 — class · __init__ · self · 클래스/인스턴스 속성 · 11-04",
+          steps: [
+            "<code>Rectangle(2.3, 3.2)</code> → <code>__init__</code> 이 <b>자동 실행</b> · <code>self.width</code> · <code>self.height</code> = 그 객체만의 <b>인스턴스 속성</b>",
+            "<code>Rectangle.count += 1</code> = 클래스 이름으로 고쳐서 <b>클래스 속성</b>이 1",
+            "r2 를 만들면 count 2 — 클래스 속성은 <b>모든 객체가 공유</b> → <code>2 2 2</code>",
+            "<code>r1.area()</code> 는 <code>Rectangle.area(r1)</code> 과 같음 → 메서드 첫 매개변수 <code>self</code> = 부른 객체",
+            "<code>print(r1)</code> 은 매직 메서드 <code>__str__</code> 이 돌려준 문자열 · <code>__이름</code> = 비공개(관례적 보호 · <code>_클래스__이름</code> 으로는 보임)" ],
+          note: "class = 설계도 · 객체 = 실체 · self.x = 객체마다 · 클래스 변수 = 공유 · __str__ = print 모양" },
+        { id: "inherit", week: 14, tab: "⑤ 상속 · 추상 클래스", src: "14주차 27 ~ 29쪽 — 상속 · 오버라이딩 · ABC · abstractmethod · 11-15",
+          steps: [
+            "<code>class Dog(Animal):</code> = 상속 — 부모 기능을 물려받음 (「공통 기능은 부모에」)",
+            "Dog 이 <code>sound</code> 를 다시 정의 = <b>오버라이딩</b> → <code>Dog().sound()</code> 는 멍멍 (「특수 기능은 자식에」)",
+            "<code>class Animal(ABC):</code> + <code>@abstractmethod</code> = <b>추상 클래스</b> → <code>Animal()</code> 은 TypeError",
+            "자식 Cat 이 <code>sound</code> 를 구현 → <code>Cat()</code> 을 만들 수 있음 → 야옹",
+            "구현을 안 한 Fish 는 <code>Fish()</code> 도 TypeError — 추상 메서드 = 규칙 강제 · 11-15 는 <code>metaclass = ABCMeta</code> 로 같은 일" ],
+          note: "상속 = 확장 · 오버라이딩 = 재정의 · 추상 = 자식에게 구현을 강제 (안 하면 객체를 못 만듦)" },
+        { id: "wordzip", week: 14, tab: "⑥ 🔥 기말 2번 zip", src: "14주차 32쪽 기말고사 맛보기 2 = 15주차 기말 2번",
+          steps: [
+            "<code>input_text.split()</code> = 공백 기준으로 나눈 <b>단어 리스트</b>",
+            "<code>map(len, words)</code> = 단어마다 <code>len</code> 을 적용 → 4 · 9 · 10 …",
+            "map 은 바로 리스트가 아님 → <code>list(map(len, words))</code> 로 「리스트로 반환」",
+            "<code>zip(단어들, 길이들)</code> = 같은 자리끼리 <b>짝</b> (튜플)",
+            "<code>for word, length in zip(…):</code> 로 풀어서 <code>Your: 4글자</code> … 처럼 출력" ],
+          note: "🔥 split → map(len) → list → zip → for 로 두 개씩 받아 출력" },
+        { id: "turtlestar", week: 14, tab: "⑦ 🔥 기말 3번 별", src: "14주차 33쪽 기말고사 맛보기 3 = 15주차 기말 3번",
+          steps: [
+            "<code>pu()</code> 펜을 올리고 <code>goto(x, y)</code> — 옮기는 길엔 선이 안 생김 · x · y = <code>random.randint(-200, 200)</code>",
+            "<code>pd()</code> 펜 내림 · <code>fillcolor(color[i])</code> · <code>begin_fill()</code> = 여기부터 칠할 모양",
+            "<code>forward(100)</code> 앞으로 · <code>right(144)</code> 꺾기를 <b>5번</b> → 별 (꼭짓점마다 바깥으로 144°)",
+            "<code>end_fill()</code> → 그린 별 안을 채우기 색으로 칠함",
+            "5 × 144 = 720 = 두 바퀴 → 처음 자리로 돌아와 닫힘 · <code>for i in range(6)</code> 으로 별 6개" ],
+          note: "🔥 pu → goto → pd → begin_fill → (forward · right 144) × 5 → end_fill" },
     ];
 
     var tabsBox = document.getElementById("tabs"), cap = document.getElementById("cap"), src = document.getElementById("src"),

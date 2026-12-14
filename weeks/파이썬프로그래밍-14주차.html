@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612132053"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이썬프로그래밍 14주차 · 파일 입출력 · 객체지향 프로그래밍 · 기말고사 맛보기 (Chapter 10-2 · 11-1)</title>
+    <meta name="description" content="파이썬프로그래밍 14주차 정리 — 파일 입출력 · 객체지향 프로그래밍 · 기말고사 맛보기 (Chapter 10-2 · 11-1)">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="파이썬프로그래밍 14주차 · 파일 입출력 · 객체지향 프로그래밍 · 기말고사 맛보기 (Chapter 10-2 · 11-1)">
+    <meta property="og:description" content="파이썬프로그래밍 14주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612132053">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../파이썬프로그래밍.html">← 파이썬프로그래밍 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🐍 파이썬프로그래밍 · 14주차</h1>
+        <p>파일 입출력 · 객체지향 프로그래밍 · 기말고사 맛보기 (Chapter 10-2 · 11-1)</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="파이썬프로그래밍-13주차.html">‹ 이전 · <b>13주차</b><br><small>numpy 난수 · 구조적 패턴 match · 예외 처리 try (Chapter 9-1 · 9-2 · 10-1)</small></a><span></span></nav>
+
+<div class="tip">자료: <code>파이썬프로그래밍 14주차 - 파일 입출력, 객체지향.pptx</code>(35장) · 내 파일 <code>writereadfile.py</code> · <code>pyzen.txt</code> · <code>create.py</code> · <code>delete.py</code> · <code>clsinstattribute.py</code></div>
+<div class="tip">📅 14주차 = 6/12(금) 수업 · 🔥 = 31 ~ 34쪽 <b>「기말고사 맛보기」 4문제가 15주차 기말 실기 1 ~ 4번</b> (학점 <code>match case</code> · 단어 길이 <code>map</code> + <code>zip</code> · <code>turtle</code> 그림 · 사물함 <code>try</code> + <code>random.sample</code>) → 14 ~ 17절 · 파일 입출력 · 객체지향(1 ~ 13절)은 기말 실기 문제엔 없음</div>
+<section class="card" id="s1">
+<h2>🎨 14주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/파이썬프로그래밍-그림정리.html?week=14" title="14주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/파이썬프로그래밍-그림정리.html?week=14" target="_blank" rel="noopener">🎬 14주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<div class="wk-hot"><div class="wk-hot-h">🔥 기말고사 — 교수님이 찍어 준 문제</div>
+<section class="card wk-hot-sec" id="s2">
+<h2>14. 🔥 기말고사 맛보기 1 — 학점 함수 match case (14주차 31쪽 = 기말 1번)</h2>
+<ul><li>문제: <code>match case</code> 구문으로 이루어진 함수를 작성 · <b>매개변수는 <code>int</code> 로 타입 힌트</b> · 90 ~ 100 A+ · 80 ~ 89 A · 70 ~ 79 B+ · 60 ~ 69 B · 50 ~ 59 C+ · 40 ~ 49 C · 나머지 F · <code>main()</code> 은 문제에 주어짐 (<code>while True</code> · <code>isdigit()</code> · <code>0 &lt;= score &lt;= 100</code>)</li><li>31쪽 힌트: 「if <b>guard</b> 없으면 match case 문 복잡해질 수 있음」 — <code>case 90 | 91 | 92 | … | 100:</code> 처럼 다 나열하지 않으려면 → <b>가드</b> (13주차 10절)</li><li>🤖 가드 풀이: <code>case s if s &gt;= 90:</code> = 값을 s 에 담고(캡처) 조건이 참일 때만 · 위에서부터 비교하니 90 이상이 먼저 걸러짐 (교수님 풀이 화면 = <code>str(score)[0]</code> 첫 글자 방식 → 13주차 10절)</li></ul>
+<pre><code class="language-python">def get_grade(score: int):
+    match score:
+        case s if s &gt;= 90:
+            return "A+"
+        case s if s &gt;= 80:
+            return "A"
+        case s if s &gt;= 70:
+            return "B+"
+        case s if s &gt;= 60:
+            return "B"
+        case s if s &gt;= 50:
+            return "C+"
+        case s if s &gt;= 40:
+            return "C"
+        case _:
+            return "F"
+
+def main():
+
+    while True:
+        score = input("점수를 입력하세요: ")
+        if score.isdigit():
+            score = int(score)
+            if 0 &lt;= score &lt;= 100:
+                print(f"당신의 학점은 {get_grade(score)} 입니다.")
+            else:
+                print("잘못된 점수입니다. 0에서 100 사이의 값을 입력해주세요.")
+        else:
+            print("유효하지 않은 입력입니다. 다시 입력해주세요.")
+
+if __name__ == "__main__":
+    main()</code></pre>
+<pre class="io"><code class="language-text">점수를 입력하세요: 90
+당신의 학점은 A+ 입니다.
+점수를 입력하세요: 200
+잘못된 점수입니다. 0에서 100 사이의 값을 입력해주세요.
+점수를 입력하세요: A
+유효하지 않은 입력입니다. 다시 입력해주세요.
+점수를 입력하세요: 100
+당신의 학점은 A+ 입니다.
+점수를 입력하세요: 5
+당신의 학점은 F 입니다.
+점수를 입력하세요: -5
+유효하지 않은 입력입니다. 다시 입력해주세요.
+점수를 입력하세요: </code></pre>
+<ul><li>🤖 <code>while True</code> 에 끝이 없어서 6번 입력한 뒤에도 7번째 「점수를 입력하세요:」 에서 <b>계속 기다림</b> (끝내려면 Ctrl+C)</li><li>🤖 <code>-5</code> 는 <code>'-5'.isdigit()</code> 가 <b>거짓</b>(<code>-</code> 는 숫자가 아님) → 「잘못된 점수」 가 아니라 「유효하지 않은 입력」</li><li>⚠️ 31쪽 〈출력 결과〉 는 <code>A+입니다.</code>(붙임) · <code>숫자를 입력해주세요.</code> 인데 문제 코드는 <code>{…} 입니다.</code>(띄움) · <code>다시 입력해주세요.</code> → 코드대로 돌리면 위처럼</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s3">
+<h2>15. 🔥 기말고사 맛보기 2 — 단어 길이 map · zip (14주차 32쪽 = 기말 2번)</h2>
+<ul><li>문제 뼈대: <code>calculate_word_lengths(text)</code> 안에서 <code>split()</code> 으로 단어 목록 <code>words</code> → <code>map(len, words)</code> 로 길이 → <b>리스트로 반환</b> · <code>input_text = input(…)</code> · 그 함수로 <code>word_lengths</code> 만들기 · <code>for in</code> + <b><code>zip()</code></b> 으로 단어와 길이를 차례로 출력</li><li>32쪽 힌트: <code>input()</code> → <code>split()</code> 으로 쪼개 변수에 → 그 변수를 길이 함수에 → 길이 리스트 return → 단어 리스트와 길이 리스트 2개를 <code>zip</code> → for 문 출력 (<code>map</code> · <code>zip</code> = 11 · 12주차)</li></ul>
+<pre><code class="language-python">def calculate_word_lengths(text):
+    words = text.split()
+    return list(map(len, words))
+
+input_text = input("문자열을 입력하세요: ")
+word_lengths = calculate_word_lengths(input_text)
+
+print("각 단어의 길이:")
+for word, length in zip(input_text.split(), word_lengths):
+    print(f"{word}: {length}글자")</code></pre>
+<pre class="io"><code class="language-text">문자열을 입력하세요: Your submitted manuscript is currently under review
+각 단어의 길이:
+Your: 4글자
+submitted: 9글자
+manuscript: 10글자
+is: 2글자
+currently: 9글자
+under: 5글자
+review: 6글자</code></pre>
+<ul><li>🤖 <code>map(len, words)</code> 는 바로 리스트가 아님(map 객체) → <code>list(…)</code> 로 감싸야 「리스트로 반환」 · <code>zip(단어들, 길이들)</code> = 같은 순서끼리 짝 <code>('Your', 4)</code> …</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s4">
+<h2>16. 🔥 기말고사 맛보기 3 — turtle 별 6개 (14주차 33쪽 = 기말 3번)</h2>
+<ul><li>문제: 임의의 위치에 별 6개 · 색상 리스트 <code>color = [red, orange, yellow, green, blue, magenta]</code> · 모양 거북이 · 창 600×600 · 속도 3 · <code>for in</code> 으로 6개 · <code>random.randint</code> 로 -200 ~ 200 x · y · <b>별 모양에만 펜</b> · color 의 i번째를 채우기 색 · 별 하나도 <code>for in</code> · 한 변 100</li><li>33쪽 「숙지」: <code>shape</code> · <code>setup</code> · <code>speed</code> · <code>pu</code> · <code>pd</code> · <code>forward</code> · <code>left</code>/<code>right</code> · <code>goto</code> · <code>fillcolor</code> · <code>begin_fill</code> · <code>end_fill</code> · 힌트 「<b>144도</b>씩 5번 꺾어야 별 모양」 (5 × 144 = 720 = 두 바퀴 → 제자리로)</li><li>33쪽 글자 메모: 「시험에서는 input(1~5) 받은 숫자 내에서 <b>사각형</b> 그리기 반복 · 입력값이 숫자인지 1 ~ 5 인지 체크 · 거북이 속도 5 고정」 → 실제 기말 문제지 3번은 위 문제(별 6개 · 속도 3) 그대로 · 문제지 · 풀이는 15주차</li><li>🤖 문제 조건대로 쓴 코드 (turtle 은 그림 창이 떠서 사이트에선 안 돌림 · 문법만 확인)</li></ul>
+<pre><code class="language-python">import turtle as t
+import random
+
+color = ["red", "orange", "yellow", "green", "blue", "magenta"]
+t.shape("turtle")
+t.setup(600, 600)
+t.speed(3)
+
+for i in range(6):
+    x = random.randint(-200, 200)
+    y = random.randint(-200, 200)
+    t.pu()
+    t.goto(x, y)
+    t.pd()
+    t.fillcolor(color[i])
+    t.begin_fill()
+    for _ in range(5):
+        t.forward(100)
+        t.right(144)
+    t.end_fill()
+
+t.done()</code></pre>
+<ul><li><code>pu()</code> 펜 올림 → <code>goto(x, y)</code> 로 옮길 때 선 X → <code>pd()</code> 펜 내림 → 별만 그려짐 (「별 모양에만 펜」) · <code>begin_fill()</code> ~ <code>end_fill()</code> 사이에 그린 모양을 <code>fillcolor</code> 로 칠함</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s5">
+<h2>17. 🔥 기말고사 맛보기 4 — 사물함 번호 student_count · locker_num · main (14주차 34쪽 = 기말 4번)</h2>
+<ul><li>문제: n명의 학생에게 <b>두 자리 수</b> 사물함 번호를 랜덤 배정 · <code>student_count()</code> = <code>try except</code> 로 잘못된 값 예외 처리 · 유효한 입력이 들어올 때까지 반복 / <code>locker_num()</code> = <code>random.sample</code> 로 <b>중복 없이</b> 두 자리 자연수 / <code>main()</code> = 시작 메시지 · 학생 수만큼 번호 출력 · <b>import 될 때는 실행되지 않게</b> (<code>if __name__ == "__main__":</code>)</li><li>34쪽 힌트 흐름: <code>main()</code> → <code>student_count()</code> (while 안 try · 정수가 아니면 except · 숫자인지 / 범위 안인지 확인 · <b>x 또는 X 면 while break</b>) → 유효한 값 return → 그 값을 <code>locker_num(n)</code> 에 → <code>random.sample</code> 결과 return → main 에서 print · 범위 메모 = 「1 ~ 50명」 · 「1 ~ 10명」 둘 다 적혀 있음</li><li>실행되는 전체 코드 = 13주차 15절 (기말 문제지 출력 문장대로 · 150 → a → 10) · 교수님 풀이 화면 = 15주차</li><li>🤖 <code>random.sample(range(10, 100), n)</code> = 10 ~ 99 (<b>두 자리</b> 90개) 에서 <b>겹치지 않게</b> n개 (12주차) · 90개보다 많이 뽑으면 <code>ValueError</code></li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ import random
+$ random.seed(14)  ## 사이트 결과 고정용 (시험 답안엔 X)
+$ random.sample(range(10, 100), 5)
+[23, 88, 99, 93, 77]
+$ len(set(random.sample(range(10, 100), 90)))  ## 90개 다 뽑아도 모두 다름
+90
+</script></div>
+<pre><code class="language-python">import random
+
+try:
+    random.sample(range(10, 100), 91)
+except ValueError as e:
+    print("ValueError:", e)</code></pre>
+<pre class="io"><code class="language-text">ValueError: Sample larger than population or is negative</code></pre>
+</section>
+</div>
+<section class="card" id="s6">
+<h2>1. 파일 쓰기 write() · 읽기 read() — 10-06 writereadfile (14주차 2 ~ 4쪽)</h2>
+<ul><li>변수 값은 <b>RAM</b>(메인 메모리)에 있어서 프로그램이 끝나면 사라짐(<b>휘발성</b> volatile) → 끝난 뒤에도 쓰려면 <b>파일</b>로 하드디스크 · USB 같은 보조 기억 장치에 영구 저장</li><li>순서 = <code>open()</code> 으로 열어 <b>파일 객체</b> 받기 → <code>write('문자열')</code> 쓰기 · <code>read()</code> 읽기 → <code>close()</code> 로 <b>꼭 닫기</b></li><li>4쪽: <code>close()</code> 를 안 하면 데이터 손실 · 자원 누수가 생길 수 있음 · 모드 <code>'r'</code> 은 <b>기본값</b>이라 안 적어도 됨</li></ul>
+<pre><code class="language-python">f = open('pyzen.txt', 'wt')
+f.write('파이썬 철학\n')
+f.write('아름다움이 추한 것보다 낫다.\n')
+f.write('명시적인 것이 암묵적인 것보다 낫다.\n')
+f.close()
+
+f = open('pyzen.txt', mode='r')
+s = f.read()
+print(s)
+f.close()</code></pre>
+<pre class="io"><code class="language-text">파이썬 철학
+아름다움이 추한 것보다 낫다.
+명시적인 것이 암묵적인 것보다 낫다.</code></pre>
+<ul><li>🤖 실제 화면은 맨 끝에 <b>빈 줄이 하나 더</b> = 읽은 <code>s</code> 의 마지막 <code>'\n'</code> + <code>print()</code> 의 줄바꿈 (결과 칸은 끝 빈 줄을 생략)</li><li>⚠️ 내 파일 <code>writereadfile.py</code> 7줄은 <code>f.open("pyzen.txt",mode="r")</code> — <code>open()</code> 은 <b>내장 함수</b>라 <code>f = open(…)</code> 이어야 함 (파일 객체에는 <code>open</code> 메서드가 없음)</li></ul>
+<pre><code class="language-python">f=open("pyzen.txt","wt")
+f.write("파이썬 철학\n")
+f.write("아름다움이 추한 것보다 낫다.\n")
+f.write("명시적인 것이 암묵적인 것보다 낫다.\n")
+f.close()
+
+f.open("pyzen.txt",mode="r")
+s=f.read()
+print(s)
+f.close()</code></pre>
+<pre class="io"><code class="language-text">Traceback (most recent call last):
+  File "writereadfile.py", line 7, in &lt;module&gt;
+    f.open("pyzen.txt",mode="r")
+AttributeError: '_io.TextIOWrapper' object has no attribute 'open'</code></pre>
+<ul><li>그래도 앞 5줄은 돌아서 <code>pyzen.txt</code> 는 만들어짐 (4쪽 화면 = 메모장으로 연 pyzen.txt)</li><li>⚠️ 🤖 내 <code>pyzen.txt</code> 는 <b>80바이트 · CP949</b> — 학교 윈도우에서 <code>encoding</code> 없이 쓰면 한글 2바이트(CP949) + 줄바꿈 <code>\r\n</code> 으로 저장됨 → UTF-8 로 읽으면 깨짐 · 맥 · 다른 컴퓨터와 주고받을 파일은 <code>encoding='utf-8'</code> 을 적기 (20쪽 create.py 처럼)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ s = '파이썬 철학\n아름다움이 추한 것보다 낫다.\n명시적인 것이 암묵적인 것보다 낫다.\n'
+$ len(s)  ## 글자 수
+45
+$ len(s.encode('utf-8'))  ## UTF-8 = 한글 한 글자 3바이트
+109
+$ b = s.replace('\n', '\r\n').encode('cp949')  ## 윈도우 텍스트 모드 = 줄바꿈 \r\n · CP949 = 한글 2바이트
+$ len(b)  ## 내 pyzen.txt 크기와 같음
+80
+$ b.decode('cp949') == s.replace('\n', '\r\n')  ## CP949 로 읽으면 그대로
+True
+$ b.decode('utf-8')  ## ⚠️ UTF-8 로 읽으면 오류
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc6 in position 0: invalid continuation byte
+</script></div>
+</section>
+<section class="card" id="s7">
+<h2>2. open() 모드 — r · w · a · x · + (14주차 5 ~ 6 · 14쪽)</h2>
+<ul><li><code>open(file, mode='r', …)</code> — 첫 두 인자 = <b>파일 이름</b>(문자열) · <b>모드</b> · 위치 인자 <code>open('a.txt', 'w')</code> 도 키워드 인자 <code>open('a.txt', mode='w')</code> 도 됨</li><li>모드 뒤 <code>t</code> = 텍스트 (생략돼 있는 것) → <code>'r'</code> = <code>'rt'</code> · 🤖 <code>b</code> = 바이너리 (<code>'rb'</code> · 그림 파일 등 · 슬라이드엔 없음)</li></ul>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>모드 (6 · 14쪽)</th><th>뜻</th><th>파일이 없으면</th><th>파일이 있으면</th></tr>
+<tr><td><code>r</code> · <code>rt</code></td><td>읽기 전용 · <b>기본값</b> · 읽는 위치(파일 포인터) = 처음</td><td><code>FileNotFoundError</code></td><td>처음부터 읽기</td></tr>
+<tr><td><code>w</code> · <code>wt</code></td><td>쓰기 전용</td><td>새로 만듦</td><td><b>덮어씀</b> (원래 내용 사라짐)</td></tr>
+<tr><td><code>a</code> · <code>at</code></td><td>추가 · 파일 포인터 = 끝</td><td>새로 만듦</td><td><b>끝에 이어 씀</b></td></tr>
+<tr><td><code>x</code></td><td>배타적 생성 (exclusive creation)</td><td>새로 만듦</td><td><code>FileExistsError</code></td></tr>
+<tr><td><code>r+</code> · <code>rt+</code></td><td>읽기 + 쓰기 · 파일 포인터 = 처음</td><td>🤖 <code>FileNotFoundError</code></td><td>처음 위치부터</td></tr>
+<tr><td><code>w+</code> · <code>wt+</code></td><td>쓰기 + 읽기</td><td>새로 만듦</td><td>덮어씀</td></tr>
+<tr><td><code>a+</code> · <code>at+</code></td><td>추가 + 읽기 · 파일 포인터 = 끝</td><td>새로 만듦</td><td>끝에 이어 씀</td></tr>
+</tbody></table>
+<pre><code class="language-python">f = open('memo.txt', 'w')
+f.write('첫 줄\n')
+f.close()
+
+f = open('memo.txt', 'a')
+f.write('추가한 줄\n')
+f.close()
+
+f = open('memo.txt')
+print(f.read(), end='')
+f.close()
+
+f = open('memo.txt', 'w')
+f.write('덮어쓴 줄\n')
+f.close()
+
+f = open('memo.txt')
+print(f.read(), end='')
+f.close()</code></pre>
+<pre class="io"><code class="language-text">첫 줄
+추가한 줄
+덮어쓴 줄</code></pre>
+<ul><li>🤖 <code>'a'</code> → 앞 내용 뒤에 이어짐 · 다시 <code>'w'</code> → 앞 두 줄이 <b>사라지고</b> 새 내용만</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>3. readlines() · readline() · for line in f (14주차 7 ~ 11쪽)</h2>
+<ul><li><code>readlines()</code> = 전체를 <b>줄마다 원소인 리스트</b>로 (원소 끝에 <code>'\n'</code> 포함) · <code>readline()</code> = <b>한 줄</b> 문자열 · <code>read()</code> = 전체를 <b>문자열 하나</b>로</li><li>8쪽: 파일 객체 <code>f</code>(TextIOWrapper 클래스) 자체를 <code>list(f)</code> 하면 <code>readlines()</code> 와 같음 → <code>for line in f.readlines():</code> 는 <code>for line in f:</code> 로 줄여 씀</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ f = open('pyzen.txt', 'w')  ## 🤖 준비 — 사이트는 빈 폴더에서 돌아서 먼저 만듦
+$ f.write('파이썬 철학\n아름다움이 추한 것보다 낫다.\n명시적인 것이 암묵적인 것보다 낫다.\n')  ## 셸(>>>)은 write() 가 돌려준 글자 수를 찍음
+45
+$ f.close()
+$ f = open('pyzen.txt', mode='r')
+$ lines = f.readlines()
+$ print(lines)
+['파이썬 철학\n', '아름다움이 추한 것보다 낫다.\n', '명시적인 것이 암묵적인 것보다 낫다.\n']
+$ f.closed  ## ⚠️ 7 · 8쪽 끝 줄 `f.close` (괄호 X) 는 메서드를 꺼내 보기만 → 아직 열려 있음
+False
+$ f.close()
+$ f.closed
+True
+$ f = open('pyzen.txt', 'r')
+$ list(f)  ## 8쪽 — readlines() 와 같은 리스트
+['파이썬 철학\n', '아름다움이 추한 것보다 낫다.\n', '명시적인 것이 암묵적인 것보다 낫다.\n']
+$ f.close()
+</script></div>
+<ul><li>7쪽 <code>for line in f.readlines(): print(line)</code> → 줄 사이마다 <b>빈 줄</b> (<code>line</code> 끝 <code>'\n'</code> + <code>print</code> 줄바꿈) · ⚠️ 7 · 8쪽 출력의 「명시적인 <b>적</b>이」 = 오타 (파일엔 「것이」)</li></ul>
+<pre><code class="language-python">f = open('pyzen.txt', 'w')
+f.write('파이썬 철학\n아름다움이 추한 것보다 낫다.\n명시적인 것이 암묵적인 것보다 낫다.\n')
+f.close()
+
+f = open('pyzen.txt', 'r')
+for line in f.readlines():
+    print(line)
+f.close()</code></pre>
+<pre class="io"><code class="language-text">파이썬 철학
+
+아름다움이 추한 것보다 낫다.
+
+명시적인 것이 암묵적인 것보다 낫다.</code></pre>
+<ul><li>9쪽 10-07 readlinefile: <code>readline()</code> 을 <code>while</code> 로 — 다 읽으면 <code>readline()</code> 이 <b>빈 문자열 <code>''</code></b> 을 돌려줘서(거짓) 반복이 끝남 · 빈 줄을 없애려면 <code>print(line, end='')</code> 또는 <code>print(line.strip('\n'))</code></li></ul>
+<pre><code class="language-python">f = open('pyzen.txt', 'w')
+f.write('파이썬 철학\n아름다움이 추한 것보다 낫다.\n명시적인 것이 암묵적인 것보다 낫다.\n')
+f.close()
+
+f = open('pyzen.txt', 'r')
+line = f.readline()
+while line:
+    print(line, end='')
+    line = f.readline()
+f.close()
+
+f = open('pyzen.txt', 'r')
+while True:
+    line = f.readline()
+    if not line: break
+    print(line.strip('\n'))
+f.close()</code></pre>
+<pre class="io"><code class="language-text">파이썬 철학
+아름다움이 추한 것보다 낫다.
+명시적인 것이 암묵적인 것보다 낫다.
+파이썬 철학
+아름다움이 추한 것보다 낫다.
+명시적인 것이 암묵적인 것보다 낫다.</code></pre>
+<ul><li>10쪽 「실무에서 가장 많이 사용」 = <code>for line in f:</code> + <code>print(line.strip())</code> (한 줄씩 읽어서 메모리를 적게 씀)</li></ul>
+<pre><code class="language-python">f = open('pyzen.txt', 'w')
+f.write('파이썬 철학\n아름다움이 추한 것보다 낫다.\n명시적인 것이 암묵적인 것보다 낫다.\n')
+f.close()
+
+f = open('pyzen.txt')
+for line in f:
+    print(line.strip())
+f.close()</code></pre>
+<pre class="io"><code class="language-text">파이썬 철학
+아름다움이 추한 것보다 낫다.
+명시적인 것이 암묵적인 것보다 낫다.</code></pre>
+<table class="ref">
+<tbody style="min-width:621px;">
+<tr><th>구분 (10쪽)</th><th><code>read()</code></th><th><code>readline()</code></th><th><code>readlines()</code></th></tr>
+<tr><td>읽는 단위</td><td>전체</td><td>한 줄</td><td>전체 (줄 단위)</td></tr>
+<tr><td>반환형</td><td><code>str</code></td><td><code>str</code></td><td><code>list</code></td></tr>
+<tr><td>메모리 사용</td><td>많음</td><td>적음</td><td>많음</td></tr>
+<tr><td>줄 구분</td><td>없음</td><td>있음</td><td>있음</td></tr>
+<tr><td>부분 읽기</td><td>가능 (<code>read(n)</code>)</td><td>불가</td><td>불가</td></tr>
+</tbody></table>
+<table class="ref">
+<tbody>
+<tr><th>메서드 (11쪽)</th><th>설명</th></tr>
+<tr><td><code>read(size=-1)</code></td><td>size 만큼 읽어 문자열로 · size 를 안 주면 파일 <b>전체</b></td></tr>
+<tr><td><code>readline(size=-1)</code></td><td>한 줄을 읽어 문자열로 · size 를 주면 최대 그만큼</td></tr>
+<tr><td><code>readlines(hint=-1)</code></td><td>한 줄씩 읽어 줄마다 원소인 <b>리스트</b>로 · hint 를 주면 최대 그만큼</td></tr>
+<tr><td><code>readinto(b)</code></td><td>바이트 데이터를 바이트 배열 b 에 읽고 읽은 바이트 수를 반환</td></tr>
+</tbody></table>
+<ul><li>11쪽 size: <code>0</code> = 아무것도 안 읽음 · <code>n</code>(양수) = n 까지 · <code>-1</code> = 제한 없음 · 파일 끝까지 (기본)</li><li>🤖 슬라이드는 「바이트 크기」 라고 적었지만 <b>텍스트 모드</b>(<code>'r'</code>)에선 <code>read(3)</code> = <b>글자 3개</b> (바이트 X)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ f = open('pyzen.txt', 'w')  ## 🤖 준비
+$ f.write('파이썬 철학\n아름다움이 추한 것보다 낫다.\n')
+24
+$ f.close()
+$ f = open('pyzen.txt')  ## mode 생략 = 'r'
+$ f.read(3)  ## 글자 3개
+'파이썬'
+$ f.read(0)  ## size 0 → 아무것도 안 읽음
+''
+$ f.readline()  ## 읽던 자리(파일 포인터)부터 그 줄 끝까지
+' 철학\n'
+$ f.read()  ## size 생략 = -1 → 남은 것 전부
+'아름다움이 추한 것보다 낫다.\n'
+$ f.read()  ## 끝까지 읽은 뒤 → 빈 문자열
+''
+$ f.close()
+</script></div>
+</section>
+<section class="card" id="s9">
+<h2>4. 파일 읽기 예외 처리 · with 문 · mode='x' (14주차 12 ~ 14쪽)</h2>
+<ul><li><code>'w'</code> 로 열면 파일이 있어도 <b>덮어씀</b> · 없는 파일을 <code>'r'</code> 로 열면 <code>FileNotFoundError</code> → <code>try except</code> 로 처리 (13주차 🔥 예외 처리)</li><li>12쪽 10-08 exceptreadfile — 파일이 <b>없을 때</b> (사이트는 빈 폴더에서 돌림)</li></ul>
+<pre><code class="language-python">try:
+    f = open('pyzen.txt', 'r')
+except FileNotFoundError as e:
+    print('예외 처리:', e)
+else:
+    print(f.read())
+    f.close()</code></pre>
+<pre class="io"><code class="language-text">예외 처리: [Errno 2] No such file or directory: 'pyzen.txt'</code></pre>
+<ul><li>⚠️ 12쪽 출력 「[<b>Error</b> 2] No such file or <b>dictionary</b>」 = 오타 → 실제는 <code>[Errno 2] No such file or directory</code> · 파일이 <b>있으면</b> <code>else</code> 로 가서 내용을 찍고 닫음 (아래 🤖 준비 3줄로 만든 뒤)</li></ul>
+<pre><code class="language-python">f = open('pyzen.txt', 'w')
+f.write('파이썬 철학\n아름다움이 추한 것보다 낫다.\n명시적인 것이 암묵적인 것보다 낫다.\n')
+f.close()
+
+try:
+    f = open('pyzen.txt', 'r')
+except FileNotFoundError as e:
+    print('예외 처리:', e)
+else:
+    print(f.read())
+    f.close()</code></pre>
+<pre class="io"><code class="language-text">파이썬 철학
+아름다움이 추한 것보다 낫다.
+명시적인 것이 암묵적인 것보다 낫다.</code></pre>
+<ul><li>13쪽 <code>with open(…) as 파일 객체명:</code> → 블록이 끝나면 <b>자동으로 close()</b> (4쪽 「대안 코드」) · 13쪽 셸 화면의 <code>3</code> = <code>write()</code> 가 돌려준 <b>쓴 글자 수</b> (셸만 찍음 → .py 에선 <code>print</code> 해야 보임)</li></ul>
+<pre><code class="language-python">with open('data.txt', mode='w') as file:
+    n = file.write('파이썬')
+print(n)
+
+with open('data.txt', mode='r') as file:
+    print(file.read())
+print(file.closed)</code></pre>
+<pre class="io"><code class="language-text">3
+파이썬
+True</code></pre>
+<ul><li>🤖 <code>file.closed</code> 가 <code>True</code> = with 블록을 나오면서 닫힘</li><li>14쪽 mode=<code>'x'</code> = <b>배타적 생성</b>(exclusive) — 새 파일에만 쓰고 이미 있으면 <code>FileExistsError</code> → 기존 파일을 실수로 덮어쓰지 않게 · 셸 화면 <code>8</code> = <code>"mode='x'"</code> 8글자</li></ul>
+<pre><code class="language-python">with open('mode.txt', mode='x') as file:
+    print(file.write("mode='x'"))
+
+with open('mode.txt', mode='x') as file:
+    file.write("mode='x'......")</code></pre>
+<pre class="io"><code class="language-text">8
+Traceback (most recent call last):
+  File "modex.py", line 4, in &lt;module&gt;
+    with open('mode.txt', mode='x') as file:
+FileExistsError: [Errno 17] File exists: 'mode.txt'</code></pre>
+</section>
+<section class="card" id="s10">
+<h2>5. writelines() · for line in file — 10-09 forinfile (14주차 15 ~ 17쪽)</h2>
+<ul><li><code>writelines(리스트)</code> = 여러 줄 문자열을 <b>한 번에</b> 씀 · 원소 끝에 <code>'\n'</code> 을 <b>자동으로 안 붙임</b> → 줄을 나누려면 직접 <code>'\n'</code></li><li>⚠️ 15쪽은 <code>'mode.txt'</code> 에 쓰고 <code>'modex.txt'</code> 를 읽음 (이름이 다름 → <code>FileNotFoundError</code>) · 14쪽에서 <code>mode.txt</code> 를 이미 만들었다면 <code>'x'</code> 쓰기부터 <code>FileExistsError</code> → 아래는 둘 다 <code>modex.txt</code> 로</li></ul>
+<pre><code class="language-python">lst = ['파일 처리 모드\n', "mode='x'\n", "mode='rt'\n"]
+with open('modex.txt', mode='x') as file:
+    file.writelines(lst)
+
+with open('modex.txt', mode='rt') as file:
+    for line in file:
+        print(line, end=' ')</code></pre>
+<pre class="io"><code class="language-text">파일 처리 모드
+ mode='x'
+ mode='rt'
+ </code></pre>
+<ul><li>🤖 <code>end=' '</code> 함정 — 줄 끝 <code>'\n'</code> <b>다음에</b> 공백이 찍혀서 2 · 3번째 줄 <b>맨 앞에 공백</b> 한 칸 (마지막에도 공백 하나)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>메서드 (16쪽)</th><th>설명</th></tr>
+<tr><td><code>write(string)</code></td><td>문자열 하나를 파일에 쓰기 · 🤖 쓴 글자 수를 돌려줌</td></tr>
+<tr><td><code>writelines(lines)</code></td><td>리스트 등 반복 가능한(iterable) 객체의 문자열을 차례로 쓰기 · <code>'\n'</code> 은 직접</td></tr>
+</tbody></table>
+<ul><li>17쪽: <code>write()</code> 와 <code>writelines()</code> 를 같이 써서 세 줄 (슬라이드 그림 = 영어 문장판)</li></ul>
+<pre><code class="language-python">with open('example.txt', 'w') as file:
+    file.write("file content\n")
+    file.writelines(['first line\n', '2nd line \n'])
+
+with open('example.txt') as file:
+    for line in file:
+        print(line, end='')</code></pre>
+<pre class="io"><code class="language-text">file content
+first line
+2nd line </code></pre>
+<ul><li>17쪽 글자판(한글 문장)은 <code>file.write('이것은 파일에 쓰인 내용입니다.\n')</code> 뒤 셸 화면에 <code>19</code> — 🤖 이 문장을 그대로 세면 <b>18</b> (차이 이유는 확인 못 함)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ len('이것은 파일에 쓰인 내용입니다.\n')  ## \n 도 한 글자
+18
+</script></div>
+</section>
+<section class="card" id="s11">
+<h2>6. os 모듈 — rename · remove · mkdir · rmdir (14주차 18 ~ 19쪽)</h2>
+<ul><li><code>import os</code> (표준 모듈) · <code>os.rename(옛 이름, 새 이름)</code> = 파일 이름 바꾸기 · <code>os.remove(파일)</code> = 파일 삭제 · <code>os.mkdir(폴더)</code> = 폴더 만들기 · <code>os.rmdir(폴더)</code> = 폴더 삭제</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ import os
+$ f = open('pyfile.txt', 'w')  ## 🤖 준비 — 바꿀 파일 하나
+$ f.close()
+$ os.path.exists('pyfile.txt')
+True
+$ os.rename('pyfile.txt', '파일수정삭제.txt')  ## 18쪽 10-12 renamefile
+$ os.listdir('.')  ## '.' = 지금 폴더 → 안의 이름 목록
+['파일수정삭제.txt']
+$ os.path.isfile('파일수정삭제.txt')
+True
+$ os.remove('파일수정삭제.txt')
+$ os.listdir('.')
+[]
+$ os.mkdir('python fold')  ## 19쪽 — 폴더 이름에 공백도 됨
+$ os.path.isdir('python fold')
+True
+$ os.rmdir('python fold')
+$ os.path.exists('python fold')
+False
+</script></div>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>함수 (19쪽)</th><th>설명</th><th>함수</th><th>설명</th></tr>
+<tr><td><code>os.chdir(path)</code></td><td>현재 폴더를 path 로 이동</td><td><code>os.rename(ofile, nfile)</code></td><td>파일 이름 ofile → nfile</td></tr>
+<tr><td><code>os.mkdir(d)</code></td><td>폴더 d 생성</td><td><code>os.remove(file)</code></td><td>파일 file 삭제</td></tr>
+<tr><td><code>os.rmdir(d)</code></td><td>폴더 d 삭제</td><td><code>os.path.exists(f)</code></td><td>f 가 있는지 (<code>True</code> / <code>False</code>)</td></tr>
+<tr><td><code>os.getcwd()</code></td><td>현재 폴더를 반환</td><td><code>os.path.isfile(f)</code></td><td>f 가 파일인지</td></tr>
+<tr><td><code>os.listdir(d)</code></td><td>폴더 d 안의 목록 (리스트)</td><td><code>os.path.isdir(f)</code></td><td>f 가 폴더인지</td></tr>
+</tbody></table>
+<ul><li>⚠️ 19쪽 표 「파일 이름 <b>0</b>file 을」 = 오타 (<code>ofile</code>)</li><li>🤖 <code>os.rmdir()</code> 은 <b>빈 폴더만</b> 지움 → 안에 파일이 있으면 오류 (그래서 20쪽 delete.py 는 파일을 먼저 지우고 폴더를 지움)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ import os
+$ os.mkdir('d')
+$ f = open(os.path.join('d', 'a.txt'), 'w')
+$ f.close()
+$ os.rmdir('d')  ## 안에 a.txt 가 있음
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+OSError: [Errno 66] Directory not empty: 'd'
+</script></div>
+</section>
+<section class="card" id="s12">
+<h2>7. create.py · delete.py — 폴더 · 파일 만들고 지우기 (14주차 20쪽)</h2>
+<ul><li><code>os.path.join('test_dir', 'pyfile.txt')</code> = 폴더 이름과 파일 이름을 <b>경로</b>로 이어 줌 → 🤖 맥 · 리눅스 <code>test_dir/pyfile.txt</code> · 윈도우 <code>test_dir\pyfile.txt</code> (운영체제마다 알맞은 구분 기호)</li><li><code>with open(file_path, 'w', encoding='utf-8')</code> = 한글을 UTF-8 로 · <code>try</code> → 전부 성공하면 <code>else</code> (13주차 🔥 try · except · else)</li></ul>
+<pre><code class="language-python">import os
+
+try:
+    # 1 디렉토리 생성
+    os.mkdir('test_dir')
+    print("디렉토리 생성 완료")
+
+    # 2 파일 생성 및 내용 작성
+    file_path = os.path.join('test_dir', 'pyfile.txt')
+    with open(file_path, 'w', encoding='utf-8') as f:
+        f.write('파일 이름 수정과 삭제')
+
+    print("파일 생성 완료")
+
+    # 3 파일 내용 확인
+    with open(file_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+        print("파일 내용:", content)
+
+except Exception as e:
+    print("예외 발생:", e)
+
+else:
+    print("생성 작업 성공!")</code></pre>
+<pre class="io"><code class="language-text">디렉토리 생성 완료
+파일 생성 완료
+파일 내용: 파일 이름 수정과 삭제
+생성 작업 성공!</code></pre>
+<ul><li>🤖 create.py 를 <b>한 번 더</b> 돌리면 <code>test_dir</code> 이 이미 있어서 <code>os.mkdir</code> 에서 예외 → except 로 → 아래 한 줄만 (맥에서 두 번 돌린 결과)</li></ul>
+<pre class="io"><code class="language-text">예외 발생: [Errno 17] File exists: 'test_dir'</code></pre>
+<ul><li>delete.py = 이름 바꾸기 → 파일 삭제 → 폴더 삭제 · 아래는 create.py 를 먼저 돌린 것처럼 🤖 준비 4줄을 붙여 돌림</li></ul>
+<pre><code class="language-python">import os
+os.mkdir('test_dir')
+with open(os.path.join('test_dir', 'pyfile.txt'), 'w', encoding='utf-8') as f:
+    f.write('파일 이름 수정과 삭제')
+
+try:
+    file_path = os.path.join('test_dir', 'pyfile.txt')
+    new_file_path = os.path.join('test_dir', '파일수정삭제.txt')
+
+    # 1 파일 이름 변경
+    os.rename(file_path, new_file_path)
+    print("파일 이름 변경 완료")
+
+    # 2 파일 삭제
+    os.remove(new_file_path)
+    print("파일 삭제 완료")
+
+    # 3 디렉토리 삭제
+    os.rmdir('test_dir')
+    print("디렉토리 삭제 완료")
+
+except Exception as e:
+    print("예외 발생:", e)
+
+else:
+    print("삭제 작업 성공!")</code></pre>
+<pre class="io"><code class="language-text">파일 이름 변경 완료
+파일 삭제 완료
+디렉토리 삭제 완료
+삭제 작업 성공!</code></pre>
+<ul><li>🤖 create.py 없이 delete.py 만 돌리면 첫 <code>os.rename</code> 에서 <code>FileNotFoundError</code> → <code>예외 발생: [Errno 2] No such file or directory: 'test_dir/pyfile.txt' -&gt; 'test_dir/파일수정삭제.txt'</code> (맥에서 확인)</li></ul>
+</section>
+<section class="card" id="s13">
+<h2>8. 객체지향 · 클래스와 객체 · 생성자 · self (14주차 21 ~ 23쪽)</h2>
+<ul><li><b>객체지향 프로그래밍</b>(OOP · Object-Oriented Programming) = 프로그램을 <b>객체</b> 중심으로 설계 · 객체 = <b>데이터 + 기능</b>을 하나로 묶은 단위 · 현실 세계 개념을 프로그램으로 모델링</li><li>의미: 복잡한 프로그램을 구조적으로 설계 · 유지보수와 확장이 쉬움 · 코드 재사용성 증가</li><li><b>클래스</b>(class) = 객체를 만드는 <b>설계도</b> · 속성과 동작을 정의하는 틀 = 붕어빵 틀 / <b>객체</b>(object) = 클래스에서 만든 <b>실체</b> · 메모리에 실제로 생긴 <b>인스턴스</b> = 붕어빵 1, 2, 3, …</li><li><b>생성자</b> <code>__init__</code> = 객체가 생길 때 <b>자동 실행</b> · 초기 상태 설정 (23쪽 「person 객체 생성하면 이름부터 짓는다」) · <b>메서드</b> = 클래스 안 함수 · 객체의 동작 · <b><code>self</code></b> = 「자기 자신 객체」 (메서드 첫 매개변수)</li></ul>
+<pre><code class="language-python">class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def introduce(self):
+        print(f"안녕하세요, 저는 {self.name}입니다.")
+
+p1 = Person("Jay")
+p1.introduce()</code></pre>
+<pre class="io"><code class="language-text">안녕하세요, 저는 Jay입니다.</code></pre>
+<ul><li>🤖 <code>p1.introduce()</code> 는 <code>Person.introduce(p1)</code> 과 같음 → <code>self</code> 자리에 <b>p1</b> 이 들어감 · 객체를 여러 개 만들면 <code>__init__</code> 도 그만큼 실행</li></ul>
+<pre><code class="language-python">class Person:
+    def __init__(self, name):
+        print("__init__ 실행:", name)
+        self.name = name
+
+    def introduce(self):
+        print(f"안녕하세요, 저는 {self.name}입니다.")
+
+p1 = Person("Jay")
+p2 = Person("Kim")
+p2.introduce()
+Person.introduce(p1)
+print(type(p1))
+print(p1 is p2)</code></pre>
+<pre class="io"><code class="language-text">__init__ 실행: Jay
+__init__ 실행: Kim
+안녕하세요, 저는 Kim입니다.
+안녕하세요, 저는 Jay입니다.
+&lt;class '__main__.Person'&gt;
+False</code></pre>
+</section>
+<section class="card" id="s14">
+<h2>9. 클래스 속성 · 인스턴스 속성 · 비공개 __ (14주차 24쪽)</h2>
+<ul><li><b>클래스 속성</b> = 클래스 안 · 메서드 밖에 적은 변수 · <b>모든 객체가 공유</b> (「모든 Student 의 school = ABC대학교」) / <b>인스턴스 속성</b> = <code>self.이름</code> · <b>객체마다 따로</b> (「각 인스턴스의 name 은 개별로」)</li><li>🤖 아래는 24쪽 두 그림(school · name)을 한 클래스로 합쳐 확인</li></ul>
+<pre><code class="language-python">class Student:
+    school = "ABC대학교"
+
+    def __init__(self, name):
+        self.name = name
+
+s1 = Student("Kim")
+s2 = Student("Lee")
+print(s1.name, s2.name)
+print(s1.school, s2.school, Student.school)
+
+Student.school = "OO대학교"
+print(s1.school, s2.school)
+
+s1.school = "XYZ"
+print(s1.school, s2.school, Student.school)</code></pre>
+<pre class="io"><code class="language-text">Kim Lee
+ABC대학교 ABC대학교 ABC대학교
+OO대학교 OO대학교
+XYZ OO대학교 OO대학교</code></pre>
+<ul><li>🤖 <code>Student.school</code> 을 바꾸면 <b>둘 다</b> 바뀜 (공유) · <code>s1.school = …</code> 은 s1 에만 <b>인스턴스 속성을 새로</b> 만듦 → s2 · 클래스는 그대로</li><li>접근 제어: 공개(public) = 기본 · <b>비공개</b>(private) = 이름 앞 <code>__</code> (<code>self.__age</code>) · 24쪽 「완벽 차단 X · 관례적 보호에 가까움」 → 🤖 밖에서 <code>p.__age</code> 는 오류지만 <code>p._Person__age</code> 로는 보임 (이름을 바꿔 숨긴 것)</li></ul>
+<pre><code class="language-python">class Person:
+    def __init__(self, age):
+        self.__age = age
+
+p = Person(20)
+print(p._Person__age)
+print(p.__age)</code></pre>
+<pre class="io"><code class="language-text">20
+Traceback (most recent call last):
+  File "private.py", line 7, in &lt;module&gt;
+    print(p.__age)
+AttributeError: 'Person' object has no attribute '__age'</code></pre>
+</section>
+<section class="card" id="s15">
+<h2>10. 매직 메서드 · __call__ · 11-04 clsinstattribute (14주차 25 ~ 26쪽)</h2>
+<ul><li><b>매직 메서드</b> = <code>__</code> 로 시작하고 끝나는 특별한 메서드 · 객체의 동작 방식을 정함 — <code>__init__</code> 생성자 · <code>__str__</code> 출력 형식(print · str) · <code>__len__</code> 길이(len) · <code>__call__</code> 객체를 <b>함수처럼 호출</b> (<code>객체()</code>)</li></ul>
+<pre><code class="language-python">class Hello:
+    def __call__(self):
+        print("안녕하세요")
+
+h = Hello()
+h()</code></pre>
+<pre class="io"><code class="language-text">안녕하세요</code></pre>
+<ul><li>🤖 <code>__str__</code> · <code>__len__</code> 도 직접 — <code>print(b)</code> 가 <code>__str__</code> 을 · <code>len(b)</code> 가 <code>__len__</code> 을 부름</li></ul>
+<pre><code class="language-python">class Box:
+    def __init__(self, items):
+        self.items = items
+
+    def __str__(self):
+        return f"상자 안: {self.items}"
+
+    def __len__(self):
+        return len(self.items)
+
+b = Box(["사과", "배"])
+print(b)
+print(len(b))</code></pre>
+<pre class="io"><code class="language-text">상자 안: ['사과', '배']
+2</code></pre>
+<ul><li>26쪽 11-04 clsinstattribute = 클래스 속성 <code>count</code>(만든 사각형 수) + 인스턴스 속성 <code>width</code> · <code>height</code> + <code>__str__</code> · 슬라이드 코드 그대로</li></ul>
+<pre><code class="language-python">class Rectangle:
+    ''' 사각형을 표현하는 클래스 정의 '''
+    count = 0 #클래스 속성(class attribute)
+
+    def __init__(self, width, height):
+        self.width = width #인스턴스 속성 참조
+        self.height = height #인스턴스 속성 참조
+        Rectangle.count += 1 #클래스 속성 참조
+
+    def __str__(self):
+        return f'사각형 가로: {self.width} 세로: {self.height}'
+
+    def area(self):
+        return self.width * self.height
+
+    def perimeter(self):
+        return 2 * (self.width + self.height)
+
+r1 = Rectangle(2.3, 3.2)
+print(r1, f'면적: {r1.area():.2f} 둘레: {r1.perimeter():.2f}')
+print(Rectangle.count, r1.count)
+
+r2 = Rectangle(1.4, 2.8)
+print(r2, f'면적: {r2.area():.2f} 둘레: {r2.perimeter():.2f}')
+print(Rectangle.count, r1.count, r2.count)</code></pre>
+<pre class="io"><code class="language-text">사각형 가로: 2.3 세로: 3.2 면적: 7.36 둘레: 11.00
+1 1
+사각형 가로: 1.4 세로: 2.8 면적: 3.92 둘레: 8.40
+2 2 2</code></pre>
+<ul><li><code>Rectangle.count += 1</code> = <b>클래스 이름</b>으로 고쳐야 공유 값이 늘어남 · <code>r1.count</code> · <code>r2.count</code> 는 클래스 속성을 읽기만 → 셋 다 2 · <code>print(r1, …)</code> 은 <code>__str__</code> 이 돌려준 문자열</li><li>⚠️ 내 파일 <code>clsinstattribute.py</code> = <code>perimter</code>(오타 · 파일 안에서 같은 이름이라 돌아는 감) · 24줄이 <code>r2</code> 가 아니라 <b>r1 을 또</b> 찍음</li></ul>
+<pre><code class="language-python">class Rectangle:
+    '''사각형을 표현하는 클래스 정의'''
+    count=0
+    
+    def __init__(self,width,height):
+        self.width=width
+        self.height=height
+        Rectangle.count+=1
+        
+    def __str__(self):
+        return f"사각형 가로: {self.width} 세로: {self.height}"
+    
+    def area(self):
+        return self.width*self.height
+    
+    def perimter(self):
+        return 2* (self.width+self.height)
+    
+r1=Rectangle(2.3,3.2)
+print(r1,f"면적: {r1.area():.2f} 둘레: {r1.perimter():.2f}")
+print(Rectangle.count,r1.count)
+
+r2=Rectangle(1.4,2.8)
+print(r1,f"면적: {r1.area():.2f} 둘레: {r1.perimter():.2f}")
+print(Rectangle.count,r1.count,r2.count)</code></pre>
+<pre class="io"><code class="language-text">사각형 가로: 2.3 세로: 3.2 면적: 7.36 둘레: 11.00
+1 1
+사각형 가로: 2.3 세로: 3.2 면적: 7.36 둘레: 11.00
+2 2 2</code></pre>
+</section>
+<section class="card" id="s16">
+<h2>11. 상속 · 오버라이딩 (14주차 27쪽)</h2>
+<ul><li><b>상속</b>(Inheritance) = 부모 클래스의 기능을 자식 클래스가 <b>물려받음</b> · <code>class 자식(부모):</code> · 코드 재사용 · 기능 확장 — 「공통 기능은 부모에, 특수 기능은 자식에」</li><li><b>오버라이딩</b>(Overriding) = 부모의 메서드를 자식에서 <b>재정의</b> · 같은 이름 · 다른 동작</li></ul>
+<pre><code class="language-python">class Animal:
+    def sound(self):
+        print("소리")
+
+class Dog(Animal):
+    def sound(self):
+        print("멍멍")
+
+Animal().sound()
+Dog().sound()</code></pre>
+<pre class="io"><code class="language-text">소리
+멍멍</code></pre>
+<ul><li>🤖 자식이 다시 안 쓴 메서드(<code>__init__</code> · <code>intro</code>)는 부모 것을 그대로 씀 · 다시 쓴 <code>sound</code> 만 자식 것</li></ul>
+<pre><code class="language-python">class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def sound(self):
+        print("소리")
+
+    def intro(self):
+        print("나는", self.name)
+
+class Dog(Animal):
+    def sound(self):
+        print("멍멍")
+
+d = Dog("바둑이")
+d.intro()
+d.sound()
+print(isinstance(d, Animal))</code></pre>
+<pre class="io"><code class="language-text">나는 바둑이
+멍멍
+True</code></pre>
+</section>
+<section class="card" id="s17">
+<h2>12. 추상 클래스 · 추상 메서드 — 11-15 abstractmethod (14주차 28 ~ 29쪽)</h2>
+<ul><li><b>추상 클래스</b> = 직접 객체를 <b>만들 수 없는</b> 클래스 · 설계 기준(틀) 제공 / <b>추상 메서드</b> = 자식 클래스가 <b>반드시 구현</b>해야 하는 메서드 → 구조 통일 · 실수 방지 · 대규모 프로그램 설계에 유리</li><li><code>from abc import ABC, abstractmethod</code> (abc = <b>A</b>bstract <b>B</b>ase <b>C</b>lasses) · <code>class Animal(ABC):</code> = 「추상 클래스다」 라고 파이썬에게 알림 · <code>@abstractmethod</code> = 「아래 sound() 는 추상 메서드」 (28쪽 「import * 해도 됨」)</li></ul>
+<pre><code class="language-python">from abc import ABC, abstractmethod
+
+class Animal(ABC):
+    @abstractmethod
+    def sound(self):
+        pass
+
+class Cat(Animal):
+    def sound(self):
+        print("야옹")
+
+Cat().sound()
+a = Animal()</code></pre>
+<pre class="io"><code class="language-text">야옹
+Traceback (most recent call last):
+  File "abstract.py", line 13, in &lt;module&gt;
+    a = Animal()
+TypeError: Can't instantiate abstract class Animal with abstract method sound</code></pre>
+<ul><li>🤖 추상 클래스 <code>Animal()</code> 은 만들 수 없음 → <code>TypeError</code> (파이썬 3.10 메시지) · 자식이 <code>sound</code> 를 <b>안 만들면</b> 자식도 못 만듦</li></ul>
+<pre><code class="language-python">from abc import ABC, abstractmethod
+
+class Animal(ABC):
+    @abstractmethod
+    def sound(self):
+        pass
+
+class Fish(Animal):
+    pass
+
+f = Fish()</code></pre>
+<pre class="io"><code class="language-text">Traceback (most recent call last):
+  File "abstract.py", line 11, in &lt;module&gt;
+    f = Fish()
+TypeError: Can't instantiate abstract class Fish with abstract method sound</code></pre>
+<ul><li>29쪽 11-15abstractmethod — <code>class Polygon(metaclass = ABCMeta):</code> = <code>ABC</code> 를 상속하는 것과 같은 뜻 (<code>from abc import *</code> 로 <code>ABCMeta</code> · <code>abstractmethod</code> 를 가져옴)</li></ul>
+<pre><code class="language-python">from abc import *
+
+class Polygon(metaclass = ABCMeta):
+    @abstractmethod
+    def area(self): #추상 메소드
+        pass
+
+class Triangle(Polygon):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self): #부모 클래스의 추상 메소드 구현
+        return self.width * self.height / 2
+
+tri = Triangle(2.4, 4.3)
+print('삼각형 면적: %.2f' % tri.area())</code></pre>
+<pre class="io"><code class="language-text">삼각형 면적: 5.16</code></pre>
+<ul><li><code>'… %.2f' % 값</code> = 옛 서식 (f-string 의 <code>{값:.2f}</code> 와 같음 · 소수 둘째 자리)</li></ul>
+</section>
+<section class="card" id="s18">
+<h2>13. 객체지향 요약 (14주차 30쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>용어</th><th>한마디</th><th>예</th></tr>
+<tr><td>클래스</td><td><b>설계도</b></td><td><code>class Car:</code> — 변수(자동차 색깔 · 가격 · 크기) + 메서드(달린다 · 멈춘다)</td></tr>
+<tr><td>객체</td><td><b>실체</b></td><td><code>c = Car()</code></td></tr>
+<tr><td>상속</td><td><b>확장</b></td><td><code>class Benz(Car):</code> — 부모 class Car · 자식 class Benz</td></tr>
+<tr><td>오버라이딩</td><td><b>재정의</b></td><td>자식에서 같은 이름 메서드를 다시 (메서드 재정의 가능)</td></tr>
+<tr><td>추상</td><td><b>규칙 강제</b></td><td><code>@abstractmethod</code> — 추상이면 자식이 반드시 구현</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s19">
+<h2>✏️ 문제로 확인하기</h2>
+<ul><li><a href="../파이썬프로그래밍.html#quiz">파이썬프로그래밍 과목 페이지 — 주차별 퀴즈</a></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="파이썬프로그래밍-13주차.html">‹ 이전 · <b>13주차</b><br><small>numpy 난수 · 구조적 패턴 match · 예외 처리 try (Chapter 9-1 · 9-2 · 10-1)</small></a><span></span></nav>
+
+    <p class="wk-src">「파이썬프로그래밍 · 14주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612132053"></script>
+</body>
+</html>
