@@ -2381,6 +2381,231 @@
   </g>
 </svg>
 
+<!-- ① 리스트 컴프리헨션 구조 (11주차 3 ~ 6쪽) -->
+<svg data-fig="listcomp" viewBox="0 0 600 330" role="img" aria-label="리스트 컴프리헨션이 항목을 꺼내 조건으로 거르고 식으로 담는 순서" hidden>
+  <rect x="12" y="34" width="150" height="32" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="87.0" y="55.5" text-anchor="middle" class="m" style="font-size:13px">i*(1-off_rate)</text>
+  <rect x="170" y="34" width="210" height="32" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="275.0" y="55.5" text-anchor="middle" class="m" style="font-size:13px">for i in org_grices</text>
+  <rect x="388" y="34" width="170" height="32" rx="6" style="fill:var(--fore);fill-opacity:0.16;stroke:var(--fore);stroke-width:2"/><text x="473.0" y="55.5" text-anchor="middle" class="m" style="font-size:13px">if i &gt;= 10000</text>
+  <text x="87" y="84" text-anchor="middle" class="s" style="fill:var(--te)">③ 식 (담을 값)</text>
+  <text x="275" y="84" text-anchor="middle" class="s" style="fill:var(--main)">① 하나씩 꺼냄</text>
+  <text x="473" y="84" text-anchor="middle" class="s" style="fill:var(--fore)">② 조건 (거르기)</text>
+  <text x="12" y="22" class="m" style="font-size:13px">[ 식  for 항목 in 반복  if 조건 ]</text>
+  <g data-s="1">
+    <rect x="12" y="110" width="90" height="30" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="57.0" y="130.5" text-anchor="middle" class="m" style="font-size:13px">3200</text>
+    <text x="120" y="130" class="m" style="font-size:13px">3200 &gt;= 10000 ?</text>
+    <text x="300" y="130" class="s b" style="fill:var(--ap)">False → 버림</text>
+  </g>
+  <g data-s="2">
+    <rect x="12" y="150" width="90" height="30" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="57.0" y="170.5" text-anchor="middle" class="m" style="font-size:13px">65000</text>
+    <text x="120" y="170" class="m" style="font-size:13px">65000 &gt;= 10000 ?</text>
+    <text x="300" y="170" class="s b" style="fill:var(--te)">True → 65000*0.8 = 52000.0</text>
+  </g>
+  <g data-s="3">
+    <rect x="12" y="190" width="90" height="30" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="57.0" y="210.5" text-anchor="middle" class="m" style="font-size:13px">43000</text>
+    <text x="120" y="210" class="m" style="font-size:13px">43000 &gt;= 10000 ?</text>
+    <text x="300" y="210" class="s b" style="fill:var(--te)">True → 43000*0.8 = 34400.0</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="256" class="m b" style="font-size:13px">final_prices</text>
+    <rect x="130" y="236" width="100" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="180.0" y="256.5" text-anchor="middle" class="m" style="font-size:13px">52000.0</text>
+    <rect x="238" y="236" width="100" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="288.0" y="256.5" text-anchor="middle" class="m" style="font-size:13px">34400.0</text>
+    <text x="350" y="256" class="s">원소 2개 (3200 빠짐)</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="296" class="m" style="font-size:13px">if 를 빼면 → [2560.0, 52000.0, 34400.0] (3개 모두)</text>
+    <text x="12" y="318" class="s">for 문으로: lst = [] → for i in …: if 조건: lst.append(식)</text>
+  </g>
+</svg>
+
+<!-- ② 삼항연산자 혼동 주의 (11주차 7 ~ 8 · 19쪽) -->
+<svg data-fig="ifelsecomp" viewBox="0 0 600 334" role="img" aria-label="컴프리헨션에서 for 앞의 if else 와 for 뒤의 if 비교" hidden>
+  <text x="12" y="22" class="m" style="font-size:13px">range(5) → 0 1 2 3 4</text>
+  <text x="12" y="52" class="m" style="font-size:12px">[x if x%2==0 else -x for x in range(5)]</text>
+  <text x="316" y="52" class="m" style="font-size:12px">[x for x in range(5) if x%2==0]</text>
+  <g data-s="1">
+    <rect x="12" y="70" width="40" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="32.0" y="89.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <path d="M56.0 84.0L79.0 84.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="88.0,84.0 79.0,89.0 79.0,79.0" style="fill:var(--ink2)"/>
+    <rect x="92" y="70" width="56" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="120.0" y="89.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <text x="160" y="89" class="s">짝 → 그대로</text>
+    <rect x="12" y="106" width="40" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="32.0" y="125.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <path d="M56.0 120.0L79.0 120.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="88.0,120.0 79.0,125.0 79.0,115.0" style="fill:var(--ink2)"/>
+    <rect x="92" y="106" width="56" height="28" rx="6" style="fill:var(--ap);fill-opacity:0.16;stroke:var(--ap);stroke-width:2"/><text x="120.0" y="125.5" text-anchor="middle" class="m" style="font-size:13px">-1</text>
+    <text x="160" y="125" class="s">홀 → -x</text>
+    <rect x="12" y="142" width="40" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="32.0" y="161.5" text-anchor="middle" class="m" style="font-size:13px">2</text>
+    <path d="M56.0 156.0L79.0 156.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="88.0,156.0 79.0,161.0 79.0,151.0" style="fill:var(--ink2)"/>
+    <rect x="92" y="142" width="56" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="120.0" y="161.5" text-anchor="middle" class="m" style="font-size:13px">2</text>
+    <text x="160" y="161" class="s">짝 → 그대로</text>
+    <rect x="12" y="178" width="40" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="32.0" y="197.5" text-anchor="middle" class="m" style="font-size:13px">3</text>
+    <path d="M56.0 192.0L79.0 192.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="88.0,192.0 79.0,197.0 79.0,187.0" style="fill:var(--ink2)"/>
+    <rect x="92" y="178" width="56" height="28" rx="6" style="fill:var(--ap);fill-opacity:0.16;stroke:var(--ap);stroke-width:2"/><text x="120.0" y="197.5" text-anchor="middle" class="m" style="font-size:13px">-3</text>
+    <text x="160" y="197" class="s">홀 → -x</text>
+    <rect x="12" y="214" width="40" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="32.0" y="233.5" text-anchor="middle" class="m" style="font-size:13px">4</text>
+    <path d="M56.0 228.0L79.0 228.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="88.0,228.0 79.0,233.0 79.0,223.0" style="fill:var(--ink2)"/>
+    <rect x="92" y="214" width="56" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="120.0" y="233.5" text-anchor="middle" class="m" style="font-size:13px">4</text>
+    <text x="160" y="233" class="s">짝 → 그대로</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="270" class="m" style="font-size:12px;fill:var(--te)">→ [0, -1, 2, -3, 4] · 5개 그대로</text>
+    <text x="12" y="290" class="s">모든 항목을 바꿈 (변형)</text>
+  </g>
+  <g data-s="3">
+    <rect x="316" y="70" width="40" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="336.0" y="89.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <path d="M360.0 84.0L383.0 84.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="392.0,84.0 383.0,89.0 383.0,79.0" style="fill:var(--ink2)"/>
+    <rect x="396" y="70" width="48" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="420.0" y="89.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="316" y="106" width="40" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="336.0" y="125.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <text x="368" y="125" class="s b" style="fill:var(--ap)">✕ 버림</text>
+    <rect x="316" y="142" width="40" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="336.0" y="161.5" text-anchor="middle" class="m" style="font-size:13px">2</text>
+    <path d="M360.0 156.0L383.0 156.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="392.0,156.0 383.0,161.0 383.0,151.0" style="fill:var(--ink2)"/>
+    <rect x="396" y="142" width="48" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="420.0" y="161.5" text-anchor="middle" class="m" style="font-size:13px">2</text>
+    <rect x="316" y="178" width="40" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="336.0" y="197.5" text-anchor="middle" class="m" style="font-size:13px">3</text>
+    <text x="368" y="197" class="s b" style="fill:var(--ap)">✕ 버림</text>
+    <rect x="316" y="214" width="40" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="336.0" y="233.5" text-anchor="middle" class="m" style="font-size:13px">4</text>
+    <path d="M360.0 228.0L383.0 228.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="392.0,228.0 383.0,233.0 383.0,223.0" style="fill:var(--ink2)"/>
+    <rect x="396" y="214" width="48" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="420.0" y="233.5" text-anchor="middle" class="m" style="font-size:13px">4</text>
+  </g>
+  <g data-s="4">
+    <text x="316" y="270" class="m" style="font-size:12px;fill:var(--te)">→ [0, 2, 4] · 개수 줄어듦</text>
+    <text x="316" y="290" class="s">맞는 것만 남김 (거르기)</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="322" class="s b" style="fill:var(--ap)">⚠️ [x for x in range(5) if x%2==0 else -x] → SyntaxError (for 뒤는 if 만)</text>
+  </g>
+</svg>
+
+<!-- ③ 중첩 컴프리헨션 (11주차 9 ~ 12쪽) -->
+<svg data-fig="nestedcomp" viewBox="0 0 600 364" role="img" aria-label="for 를 두 번 쓴 컴프리헨션과 컴프리헨션 안의 컴프리헨션" hidden>
+  <text x="12" y="22" class="m" style="font-size:13px">a = [i + j for i in range(3) for j in range(2)]</text>
+  <g data-s="1">
+    <text x="70" y="50" text-anchor="middle" class="s">j=0</text>
+    <text x="120" y="50" text-anchor="middle" class="s">j=1</text>
+    <text x="30" y="74" text-anchor="middle" class="s">i=0</text>
+    <text x="30" y="106" text-anchor="middle" class="s">i=1</text>
+    <text x="30" y="138" text-anchor="middle" class="s">i=2</text>
+    <rect x="48" y="56" width="44" height="28" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="70.0" y="75.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="98" y="56" width="44" height="28" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="120.0" y="75.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="48" y="88" width="44" height="28" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="70.0" y="107.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="98" y="88" width="44" height="28" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="120.0" y="107.5" text-anchor="middle" class="m" style="font-size:13px">2</text>
+    <rect x="48" y="120" width="44" height="28" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="70.0" y="139.5" text-anchor="middle" class="m" style="font-size:13px">2</text>
+    <rect x="98" y="120" width="44" height="28" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="120.0" y="139.5" text-anchor="middle" class="m" style="font-size:13px">3</text>
+    <text x="170" y="74" class="s">바깥 for i 한 번에</text>
+    <text x="170" y="94" class="s">안쪽 for j 를 다 돎</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="170" class="m" style="font-size:12px;fill:var(--te)">→ [0, 1, 1, 2, 2, 3]  (i=0 줄 → i=1 줄 → i=2 줄)</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="206" class="m" style="font-size:12px">[[col for col in range(row, row + 2)] for row in range(3)]</text>
+    <text x="34" y="238" text-anchor="middle" class="s">row=0</text>
+    <text x="34" y="268" text-anchor="middle" class="s">row=1</text>
+    <text x="34" y="298" text-anchor="middle" class="s">row=2</text>
+    <rect x="66" y="220" width="40" height="26" rx="6" style="fill:var(--fore);fill-opacity:0.16;stroke:var(--fore);stroke-width:2"/><text x="86.0" y="238.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="112" y="220" width="40" height="26" rx="6" style="fill:var(--fore);fill-opacity:0.16;stroke:var(--fore);stroke-width:2"/><text x="132.0" y="238.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="66" y="250" width="40" height="26" rx="6" style="fill:var(--fore);fill-opacity:0.16;stroke:var(--fore);stroke-width:2"/><text x="86.0" y="268.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="112" y="250" width="40" height="26" rx="6" style="fill:var(--fore);fill-opacity:0.16;stroke:var(--fore);stroke-width:2"/><text x="132.0" y="268.5" text-anchor="middle" class="m" style="font-size:13px">2</text>
+    <rect x="66" y="280" width="40" height="26" rx="6" style="fill:var(--fore);fill-opacity:0.16;stroke:var(--fore);stroke-width:2"/><text x="86.0" y="298.5" text-anchor="middle" class="m" style="font-size:13px">2</text>
+    <rect x="112" y="280" width="40" height="26" rx="6" style="fill:var(--fore);fill-opacity:0.16;stroke:var(--fore);stroke-width:2"/><text x="132.0" y="298.5" text-anchor="middle" class="m" style="font-size:13px">3</text>
+    <text x="170" y="238" class="m" style="font-size:12px">[0, 1]</text>
+    <text x="170" y="268" class="m" style="font-size:12px">[1, 2]</text>
+    <text x="170" y="298" class="m" style="font-size:12px">[2, 3]</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="326" class="m" style="font-size:12px;fill:var(--te)">→ [[0, 1], [1, 2], [2, 3]] · 안쪽 = 한 행 · 바깥 = 행 개수</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="352" class="m" style="font-size:11px">[[0 for col in range(3)] for row in range(2)] → [[0, 0, 0], [0, 0, 0]]</text>
+  </g>
+</svg>
+
+<!-- ④ 🔥 map (11주차 20 ~ 24쪽 · 기말 실기 2번) -->
+<svg data-fig="mapflow" viewBox="0 0 600 352" role="img" aria-label="map 이 모든 항목에 함수를 적용해 같은 개수의 결과를 만드는 과정" hidden>
+  <text x="12" y="22" class="s b">map(함수, 반복) → 모든 항목에 함수 → 개수 그대로</text>
+  <g data-s="1">
+    <text x="12" y="52" class="m" style="font-size:13px">wons = ["1,000", "200,000", "3,000,000"]</text>
+    <rect x="12" y="62" width="140" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="82.0" y="82.5" text-anchor="middle" class="m" style="font-size:13px">"1,000"</text>
+    <rect x="162" y="62" width="140" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="232.0" y="82.5" text-anchor="middle" class="m" style="font-size:13px">"200,000"</text>
+    <rect x="312" y="62" width="140" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="382.0" y="82.5" text-anchor="middle" class="m" style="font-size:13px">"3,000,000"</text>
+  </g>
+  <g data-s="2">
+    <path d="M82.0 96.0L82.0 115.0" style="fill:none;stroke:var(--main);stroke-width:1.8"/><polygon points="82.0,124.0 77.0,115.0 87.0,115.0" style="fill:var(--main)"/>
+    <path d="M232.0 96.0L232.0 115.0" style="fill:none;stroke:var(--main);stroke-width:1.8"/><polygon points="232.0,124.0 227.0,115.0 237.0,115.0" style="fill:var(--main)"/>
+    <path d="M382.0 96.0L382.0 115.0" style="fill:none;stroke:var(--main);stroke-width:1.8"/><polygon points="382.0,124.0 377.0,115.0 387.0,115.0" style="fill:var(--main)"/>
+    <text x="470" y="82" class="m b" style="font-size:13px;fill:var(--main)">to_int</text>
+  </g>
+  <g data-s="3">
+    <rect x="12" y="128" width="140" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="82.0" y="148.5" text-anchor="middle" class="m" style="font-size:13px">1000</text>
+    <rect x="162" y="128" width="140" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="232.0" y="148.5" text-anchor="middle" class="m" style="font-size:13px">200000</text>
+    <rect x="312" y="128" width="140" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="382.0" y="148.5" text-anchor="middle" class="m" style="font-size:13px">3000000</text>
+    <text x="470" y="148" class="s">list(…) 로 꺼냄</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="196" class="m" style="font-size:13px">words = 'Your submitted manuscript'.split()</text>
+    <rect x="12" y="206" width="120" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="72.0" y="226.5" text-anchor="middle" class="m" style="font-size:13px">Your</text>
+    <rect x="142" y="206" width="120" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="202.0" y="226.5" text-anchor="middle" class="m" style="font-size:13px">submitted</text>
+    <rect x="272" y="206" width="120" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="332.0" y="226.5" text-anchor="middle" class="m" style="font-size:13px">manuscript</text>
+    <path d="M72.0 240.0L72.0 249.0" style="fill:none;stroke:var(--main);stroke-width:1.8"/><polygon points="72.0,258.0 67.0,249.0 77.0,249.0" style="fill:var(--main)"/>
+    <path d="M202.0 240.0L202.0 249.0" style="fill:none;stroke:var(--main);stroke-width:1.8"/><polygon points="202.0,258.0 197.0,249.0 207.0,249.0" style="fill:var(--main)"/>
+    <path d="M332.0 240.0L332.0 249.0" style="fill:none;stroke:var(--main);stroke-width:1.8"/><polygon points="332.0,258.0 327.0,249.0 337.0,249.0" style="fill:var(--main)"/>
+    <rect x="12" y="262" width="120" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="72.0" y="282.5" text-anchor="middle" class="m" style="font-size:13px">4</text>
+    <rect x="142" y="262" width="120" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="202.0" y="282.5" text-anchor="middle" class="m" style="font-size:13px">9</text>
+    <rect x="272" y="262" width="120" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="332.0" y="282.5" text-anchor="middle" class="m" style="font-size:13px">10</text>
+    <text x="410" y="252" class="m" style="font-size:13px;fill:var(--main)">map(len, words)</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="318" class="m" style="font-size:12px;fill:var(--te)">zip(words, map(len, words)) → Your: 4글자 · submitted: 9글자 · …</text>
+    <text x="12" y="340" class="s b" style="fill:var(--ap)">🔥 기말 실기 2번 = 이 모양 (split → map(len) → zip)</text>
+  </g>
+</svg>
+
+<!-- ⑤ filter (11주차 25 ~ 29쪽) -->
+<svg data-fig="filterflow" viewBox="0 0 600 306" role="img" aria-label="filter 가 조건 함수가 True 인 글자만 남기는 과정" hidden>
+  <text x="12" y="22" class="m" style="font-size:13px">letters = list('python java')</text>
+  <rect x="12" y="32" width="42" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="33.0" y="52.5" text-anchor="middle" class="m" style="font-size:13px">p</text>
+  <rect x="60" y="32" width="42" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="81.0" y="52.5" text-anchor="middle" class="m" style="font-size:13px">y</text>
+  <rect x="108" y="32" width="42" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="129.0" y="52.5" text-anchor="middle" class="m" style="font-size:13px">t</text>
+  <rect x="156" y="32" width="42" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="177.0" y="52.5" text-anchor="middle" class="m" style="font-size:13px">h</text>
+  <rect x="204" y="32" width="42" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="225.0" y="52.5" text-anchor="middle" class="m" style="font-size:13px">o</text>
+  <rect x="252" y="32" width="42" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="273.0" y="52.5" text-anchor="middle" class="m" style="font-size:13px">n</text>
+  <rect x="300" y="32" width="42" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="321.0" y="52.5" text-anchor="middle" class="m" style="font-size:13px">␣</text>
+  <rect x="348" y="32" width="42" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="369.0" y="52.5" text-anchor="middle" class="m" style="font-size:13px">j</text>
+  <rect x="396" y="32" width="42" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="417.0" y="52.5" text-anchor="middle" class="m" style="font-size:13px">a</text>
+  <rect x="444" y="32" width="42" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="465.0" y="52.5" text-anchor="middle" class="m" style="font-size:13px">v</text>
+  <rect x="492" y="32" width="42" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="513.0" y="52.5" text-anchor="middle" class="m" style="font-size:13px">a</text>
+  <g data-s="1">
+    <text x="12" y="108" class="m" style="font-size:12px">filter_vowels(letter) → letter in [a, e, i, o, u]</text>
+  </g>
+  <g data-s="2">
+    <text x="33" y="80" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--ap)">F</text>
+    <text x="81" y="80" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--ap)">F</text>
+    <text x="129" y="80" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--ap)">F</text>
+    <text x="177" y="80" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--ap)">F</text>
+    <text x="225" y="80" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--te)">T</text>
+    <text x="273" y="80" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--ap)">F</text>
+    <text x="321" y="80" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--ap)">F</text>
+    <text x="369" y="80" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--ap)">F</text>
+    <text x="417" y="80" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--te)">T</text>
+    <text x="465" y="80" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--ap)">F</text>
+    <text x="513" y="80" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--te)">T</text>
+    <rect x="204" y="32" width="42" height="30" rx="8" style="fill:var(--te);fill-opacity:0.3;stroke:var(--te);stroke-width:0"/>
+    <rect x="396" y="32" width="42" height="30" rx="8" style="fill:var(--te);fill-opacity:0.3;stroke:var(--te);stroke-width:0"/>
+    <rect x="492" y="32" width="42" height="30" rx="8" style="fill:var(--te);fill-opacity:0.3;stroke:var(--te);stroke-width:0"/>
+  </g>
+  <g data-s="3">
+    <text x="12" y="144" class="m" style="font-size:13px">list(filter(filter_vowels, letters))</text>
+    <rect x="12" y="156" width="44" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="34.0" y="176.5" text-anchor="middle" class="m" style="font-size:13px">o</text>
+    <rect x="62" y="156" width="44" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="84.0" y="176.5" text-anchor="middle" class="m" style="font-size:13px">a</text>
+    <rect x="112" y="156" width="44" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="134.0" y="176.5" text-anchor="middle" class="m" style="font-size:13px">a</text>
+    <text x="170" y="176" class="m" style="font-size:12px;fill:var(--te)">→ ['o', 'a', 'a'] · 11개 → 3개</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="220" class="s b">map = 개수 그대로 (값 변환) · filter = 개수 ≤ 원래 (True 만)</text>
+    <text x="12" y="242" class="m" style="font-size:12px">[x for x in letters if x in vowels] = filter 와 같은 일</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="274" class="s b" style="fill:var(--ap)">filter(None, …) = 참인 값만 · '' 은 빠지고 ' ' (공백) 은 남음</text>
+    <text x="12" y="294" class="s">iterator 는 한 번 꺼내면 끝 → 두 번째 list() = []</text>
+  </g>
+</svg>
+
     </div>
     <div class="ctl">
         <button type="button" id="redraw" class="main" title="처음부터 다시 그리기">✏️ 다시 그리기</button>
@@ -2741,6 +2966,46 @@
             "기말.pptx: <code>bar()</code> → <b>세로</b> 막대 · <code>barh()</code> → <b>수평</b> 막대 (h = horizontal)",
             "⚠️ 내 <code>실습.py</code> 는 ylabel 자리에 <code>plt.title(\"Programming language\")</code> → 제목이 덮어써지고 y 축 이름 없음 (Agg 로 그려 get_title · get_ylabel 확인)" ],
           note: "🔥 기말.pptx 에 따로 있는 코드 — barh = 가로 막대 · bar = 세로 막대 · title · xlabel · ylabel" },
+        { id: "listcomp", week: 11, tab: "① 리스트 컴프리헨션", src: "11주차 3 ~ 6쪽 — 08-02 pricecomp (할인 가격 · 조건으로 거르기)",
+          steps: [
+            "<code>for i in org_grices</code> 로 3200 을 꺼냄 → 조건 <code>i >= 10000</code> 이 False → <b>담지 않음</b>",
+            "65000 → 조건 True → 식 <code>i*(1-off_rate)</code> = 65000 × 0.8 = <b>52000.0</b> 을 담음",
+            "43000 → True → <b>34400.0</b>",
+            "결과 <code>[52000.0, 34400.0]</code> — 조건에 맞는 2개만",
+            "<code>if</code> 를 빼면 3개 모두 할인 → <code>[2560.0, 52000.0, 34400.0]</code> · for + append 를 한 줄로 줄인 것" ],
+          note: "[식 for 항목 in 반복 if 조건] — 읽는 순서: for 로 꺼내고 → if 로 거르고 → 식으로 담음" },
+        { id: "ifelsecomp", week: 11, tab: "② if … else 앞 vs if 뒤", src: "11주차 7 ~ 8 · 19쪽 — 08-03 condcomp · 「삼항연산자 혼동 주의」",
+          steps: [
+            "<b>for 앞</b>의 <code>x if x%2==0 else -x</code> = 조건 연산식 → 항목마다 값을 <b>바꿈</b> (짝수 그대로 · 홀수 -x)",
+            "결과 <code>[0, -1, 2, -3, 4]</code> — 개수 5개 그대로",
+            "<b>for 뒤</b>의 <code>if x%2==0</code> = 조건이 False 인 항목은 <b>버림</b>",
+            "결과 <code>[0, 2, 4]</code> — 개수가 줄어듦",
+            "⚠️ for 뒤에 <code>else</code> 를 붙이면 <code>SyntaxError</code> — 바꾸려면 if … else 를 for 앞으로" ],
+          note: "if … else 가 for 앞 = 변형 (개수 그대로) · if 만 for 뒤 = 거르기 (개수 줄어듦)" },
+        { id: "nestedcomp", week: 11, tab: "③ 중첩 컴프리헨션", src: "11주차 9 ~ 12쪽 — 08-04 nestedlist · 08-05 nestedcomp",
+          steps: [
+            "<code>for i … for j …</code> — 앞의 for 가 <b>바깥</b> 반복 · 뒤의 for 가 <b>안쪽</b> 반복 → i 하나마다 j 가 0 · 1",
+            "꺼낸 순서대로 <code>i + j</code> → <b>[0, 1, 1, 2, 2, 3]</b> (2차원이 아니라 1차원 리스트)",
+            "컴프리헨션 <b>안에</b> 컴프리헨션 — 안쪽 <code>[col for col in range(row, row + 2)]</code> 가 한 행",
+            "바깥 <code>for row in range(3)</code> 가 행 3개 → <b>[[0, 1], [1, 2], [2, 3]]</b> (안쪽에서 바깥 row 를 씀)",
+            "같은 값으로 채우기: <code>[[0 for col in range(3)] for row in range(2)]</code> → 2행 3열 0" ],
+          note: "for 두 번 = 1차원 (순서: 바깥 → 안쪽) · [[…] for …] = 2차원 (안쪽 = 행 · 바깥 = 행 수)" },
+        { id: "mapflow", week: 11, tab: "④ 🔥 map", src: "11주차 20 ~ 24쪽 — 08-10 rmcomma · 기말 실기 2번 map(len, words)",
+          steps: [
+            "<code>wons</code> = 쉼표가 들어간 <b>문자열</b> 3개",
+            "<code>map(to_int, wons)</code> — 항목마다 <code>to_int</code> 에 넣음 (<code>replace(\",\", \"\")</code> → <code>int()</code>)",
+            "<code>list(…)</code> 로 꺼내면 <b>[1000, 200000, 3000000]</b> — 3개 → 3개 (개수 그대로)",
+            "🔥 <code>map(len, words)</code> — 내장 함수 <code>len</code> 을 단어마다 → <b>[4, 9, 10]</b>",
+            "🔥 기말 실기 2번 = <code>split()</code> 으로 단어 목록 → <code>map(len, words)</code> → <code>zip()</code> 으로 단어와 짝지어 <code>Your: 4글자</code> 처럼 출력" ],
+          note: "🔥 map(함수, 반복) = 모든 항목 변환 · 결과는 map 객체 → list() · 함수 이름에 () 를 붙이지 않음 (len · to_int)" },
+        { id: "filterflow", week: 11, tab: "⑤ filter", src: "11주차 25 ~ 29쪽 — 08-13 vowelfilter · map · filter 요약",
+          steps: [
+            "<code>filter_vowels(letter)</code> — 글자가 모음 목록에 있으면 True (<code>letter in vowels</code>)",
+            "11글자(공백 포함)에 하나씩 적용 → <b>o · a · a</b> 만 True",
+            "<code>list(filter(filter_vowels, letters))</code> → <b>['o', 'a', 'a']</b> — 11개 → 3개",
+            "29쪽 요약: map = 개수 그대로 (값 변환) · filter = 개수 ≤ 원래 (조건 True 만) · 둘 다 컴프리헨션으로 바꿔 쓸 수 있음",
+            "⚠️ <code>filter(None, …)</code> = 참인 값만 — 빈 문자열 <code>''</code> 은 빠지지만 <b>공백 <code>' '</code> 은 참</b>이라 남음 · map · filter 객체는 한 번 꺼내면 끝" ],
+          note: "filter(조건함수, 반복) = True 인 항목만 · 결과는 filter 객체 → list()" },
     ];
 
     var tabsBox = document.getElementById("tabs"), cap = document.getElementById("cap"), src = document.getElementById("src"),
