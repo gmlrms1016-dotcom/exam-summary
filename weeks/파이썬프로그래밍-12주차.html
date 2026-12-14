@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612132053"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>파이썬프로그래밍 12주차 · 이터레이터 · 제너레이터 · operator · defaultdict · random (Chapter 8-3 · 9-1)</title>
+    <meta name="description" content="파이썬프로그래밍 12주차 정리 — 이터레이터 · 제너레이터 · operator · defaultdict · random (Chapter 8-3 · 9-1)">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="파이썬프로그래밍 12주차 · 이터레이터 · 제너레이터 · operator · defaultdict · random (Chapter 8-3 · 9-1)">
+    <meta property="og:description" content="파이썬프로그래밍 12주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612132053">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../파이썬프로그래밍.html">← 파이썬프로그래밍 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🐍 파이썬프로그래밍 · 12주차</h1>
+        <p>이터레이터 · 제너레이터 · operator · defaultdict · random (Chapter 8-3 · 9-1)</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="파이썬프로그래밍-11주차.html">‹ 이전 · <b>11주차</b><br><small>컴프리헨션 · map · filter (Chapter 8)</small></a><span></span></nav>
+
+<div class="tip">자료: <code>파이썬프로그래밍 12주차 - iter, gen, random.pptx</code>(38장) · 내 파일 <code>실습.py</code>(08-15 evennumber · 09-01 calculator · 09-03 lottosimulation + Cursor AI tkinter 로또 GUI)</div>
+<div class="tip">📅 12주차 = 5/29(금) 수업 · 🔥 = <b>기말 실기 4번 사물함 번호가 <code>random.sample</code></b> (두 자리 자연수를 중복 없이) · <b>3번 별 위치가 <code>random.randint(-200, 200)</code></b> (15주차 폴더 기말 문제) → random 절 · 34쪽 <code>sample</code> 등번호 예제가 4번과 같은 모양</div>
+<section class="card" id="s1">
+<h2>🎨 12주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/파이썬프로그래밍-그림정리.html?week=12" title="12주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/파이썬프로그래밍-그림정리.html?week=12" target="_blank" rel="noopener">🎬 12주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<div class="wk-hot"><div class="wk-hot-h">🔥 기말고사 — 교수님이 찍어 준 문제</div>
+<section class="card wk-hot-sec" id="s2">
+<h2>11. 🔥 random — randint · randrange · sample · choice · choices (12주차 31 ~ 35쪽)</h2>
+<ul><li>난수 = 범위 안에서 예측할 수 없는 수 (주사위처럼) · 아래는 <code>random.seed(42)</code> 로 <b>매번 같은 결과</b>가 나오게 한 것 (그래서 슬라이드 숫자와는 다름)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ import random
+$ random.seed(42)  ## 35쪽: 시드 = 재현성
+$ random.randint(1, 6)  ## 1 이상 6 이하 (6 포함)
+6
+$ random.randrange(1, 7)  ## 1 이상 7 미만 (7 빠짐)
+1
+$ random.randrange(1, 10, 2)  ## 1 3 5 7 9 중 하나
+1
+$ random.sample(range(1, 46), 6)  ## 중복 없이 6개
+[18, 16, 15, 9, 7, 35]
+$ random.choice(range(1, 46))  ## 하나
+6
+$ sorted(random.choices(range(1, 46), k=6))  ## 중복 허용 6개
+[2, 5, 11, 26, 27, 28]
+$ random.random()  ## 0 이상 1 미만 실수
+0.7160196129224035
+$ random.uniform(10, 20)  ## 10 이상 20 이하 실수
+17.01324973590236
+$ mylist = [1, 2, 3, 4, 5]
+$ random.shuffle(mylist)  ## 제자리에서 섞음 → 돌려주는 값 None
+$ mylist
+[1, 3, 5, 2, 4]
+</script></div>
+<table class="ref">
+<tbody>
+<tr><th>함수 (35쪽)</th><th>결과</th><th>끝 값</th></tr>
+<tr><td><code>randint(a, b)</code></td><td>정수 하나</td><td><b>b 포함</b></td></tr>
+<tr><td><code>randrange(stop)</code> · <code>randrange(start, stop, step)</code></td><td>정수 하나</td><td><b>stop 미포함</b> (range 와 같음)</td></tr>
+<tr><td><code>random()</code></td><td>실수 0 ≤ x &lt; 1</td><td>1 미포함</td></tr>
+<tr><td><code>uniform(a, b)</code></td><td>실수 하나</td><td>b 까지 나올 수 있음</td></tr>
+<tr><td><code>choice(seq)</code></td><td>요소 하나</td><td></td></tr>
+<tr><td><code>choices(pop, weights=None, k=1)</code></td><td><b>리스트</b> k개 · <b>중복 허용</b> · 가중치</td><td></td></tr>
+<tr><td><code>sample(pop, k)</code></td><td><b>리스트</b> k개 · <b>중복 없음</b></td><td></td></tr>
+<tr><td><code>shuffle(seq)</code></td><td>리스트를 섞음 (반환 None)</td><td></td></tr>
+<tr><td><code>seed(a)</code></td><td>시드 고정 → 같은 순서 재현</td><td></td></tr>
+</tbody></table>
+<ul><li>32쪽: <code>randint(1, 45)</code> 를 6번 부르면 <b>같은 수가 또 나올 수 있음</b> → 로또처럼 중복이 없어야 하면 <code>sample</code></li><li>⚠️ 35쪽 표는 <code>uniform(a, b)</code> 를 “a 이상 b <b>미만</b>” 이라고 적었지만 파이썬 설명(<code>random.uniform.__doc__</code>)은 「반올림에 따라 <code>[a, b)</code> 또는 <code>[a, b]</code>」 — b 가 나올 수도 있다는 뜻 (🤖 딱 b 가 나오는 걸 실제로 보진 못함)</li><li>🔥 기말 실기 3번: <code>randint(-200, 200)</code> 으로 별 위치의 x · y 좌표 (-200 이상 <b>200 이하</b>)</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s3">
+<h2>12. 🔥 sample 로 번호 매기기 — 기말 실기 4번 모양 (12주차 34쪽)</h2>
+<pre><code class="language-python">import random
+
+players = ["A", "B", "C", "D", "E"]
+
+numbers = random.sample(range(1, 100), 5)
+
+for player, number in zip(players, numbers):
+    print(f"{player} 선수 번호: {number}")</code></pre>
+<pre class="io"><code class="language-text">A 선수 번호: 59
+B 선수 번호: 29
+C 선수 번호: 50
+D 선수 번호: 33
+E 선수 번호: 5</code></pre>
+<ul><li>🎲 실행할 때마다 번호가 다름 — 위는 한 번 돌려 본 결과 · 1 ~ 99 에서 <b>겹치지 않게</b> 5개 → <code>zip</code> 으로 선수와 짝지음</li><li>🔥 기말 실기 4번(사물함 배정)이 이 모양 — 두 자리 자연수 = 10 ~ 99 → <code>range(10, 100)</code> · 학생 수만큼 <code>random.sample(range(10, 100), 학생수)</code></li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ import random
+$ random.seed(42)
+$ random.sample(range(10, 100), 10)  ## 두 자리 자연수 10개 · 중복 없음
+[91, 24, 13, 45, 41, 38, 27, 23, 96, 79]
+$ len(set(random.sample(range(10, 100), 90)))  ## 90개를 뽑아도 모두 다름
+90
+</script></div>
+<ul><li>10 ~ 99 는 90개뿐 → <code>random.sample(range(10, 100), 91)</code> 처럼 더 많이 뽑으면 <code>ValueError: Sample larger than population or is negative</code> (🤖 확인)</li></ul>
+</section>
+</div>
+<section class="card" id="s4">
+<h2>1. 반복 가능(iterable)과 이터레이터 (12주차 2 ~ 3쪽)</h2>
+<ul><li><b>반복 가능(iterable)</b> = 항목을 한 번에 하나씩 돌려줄 수 있는 모임 객체 — 시퀀스(range · 리스트 · 문자열 · 튜플) · 시퀀스가 아닌 것(딕셔너리 · 집합 · 파일) · <code>for in</code> 에 쓸 수 있으면 반복 가능</li><li>함수 매개변수가 iterable 이면 반복 가능 객체를 바로 넣을 수 있음</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ sum([1, 2, 3], 10)  ## 두 번째 인자 10 = 시작값 → 10 + 1 + 2 + 3
+16
+$ list(map(max, [10, 20], (1, 300)))  ## max(10, 1) · max(20, 300)
+[10, 300]
+</script></div>
+<ul><li><b>이터레이터(iterator · 반복자)</b> = 항목을 하나씩 꺼내 주고 <b>어디까지 꺼냈는지 기억</b>하는 객체 · 특수 메서드 <code>__iter__()</code> 와 <code>__next__()</code> 두 개(반복자 프로토콜)를 갖춤 → <code>next(obj)</code> 로 다음 값</li><li>3쪽: <code>for</code> 문은 속으로 이렇게 돎 — <code>__iter__()</code> 로 이터레이터를 얻고 <code>__next__()</code> 를 부르다가 <code>StopIteration</code> 이 나면 멈춤</li></ul>
+<pre><code class="language-python">some_object = [10, 20, 30]
+it = some_object.__iter__()
+while True:
+    try:
+        value = it.__next__()
+        print(value)
+    except StopIteration:
+        break</code></pre>
+<pre class="io"><code class="language-text">10
+20
+30</code></pre>
+<ul><li>첫 줄 <code>some_object = [10, 20, 30]</code> 만 내가 넣은 것 (슬라이드는 <code>some_object</code> 를 정하지 않고 모양만) · <code>for x in some_object: print(x)</code> 와 같은 결과</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>2. iter() 로 이터레이터 만들기 · next() · StopIteration (12주차 4 ~ 5쪽)</h2>
+<ul><li>리스트 · 튜플 · 딕셔너리 · 집합 · range 는 반복 가능이지만 <b>이터레이터는 아님</b> → <code>iter(반복가능)</code> 으로 이터레이터를 만듦</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ iter_lst = iter([1, 2, 3])
+$ next(iter_lst)
+1
+$ next(iter_lst)
+2
+$ next(iter_lst)
+3
+$ next(iter_lst)  ## 다 꺼낸 뒤 또 부르면 예외
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+StopIteration
+</script></div>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ iter_lst = iter([1, 2, 3])
+$ iter_lst[0]  ## 4쪽: 인덱스로 참조 불가
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: 'list_iterator' object is not subscriptable
+$ lst = list(iter_lst)  ## 리스트로 바꾸면 인덱스 가능
+$ lst[0]
+1
+</script></div>
+<ul><li>4쪽 메모: 이터레이터는 <b>대용량 파일 · 데이터</b>에 씀 — <code>for line in f:</code> 처럼 파일을 한 줄씩 읽으면 파일 전체를 메모리에 올리지 않아 메모리 절약</li></ul>
+<pre><code class="language-python">itdt = iter({1: 1, 2: 4, 3: 9})
+for i in itdt:
+    print(i)
+for i in itdt:
+    print(i)
+print('끝')</code></pre>
+<pre class="io"><code class="language-text">1
+2
+3
+끝</code></pre>
+<ul><li>딕셔너리의 이터레이터 → <b>키</b>만 나옴 · 두 번째 <code>for</code> 는 아무것도 안 찍힘 — 이터레이터는 <b>한 번 다 돌면 끝</b> (다시 쓰려면 <code>iter()</code> 로 새로 만듦)</li></ul>
+<pre><code class="language-python">itdt = iter({1: 1, 2: 4, 3: 9})
+
+print(next(itdt))
+print(next(itdt))
+
+for i in itdt:
+    print("for문 내 :", i)</code></pre>
+<pre class="io"><code class="language-text">1
+2
+for문 내 : 3</code></pre>
+<ul><li><code>next()</code> 로 1 · 2 를 먼저 꺼냈으니 <code>for</code> 는 <b>남은 3 부터</b> · <code>for</code> 는 <code>StopIteration</code> 을 알아서 처리해서 오류가 안 남 (5쪽 화면과 같음)</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>3. 제너레이터 — yield (12주차 6 ~ 9쪽)</h2>
+<ul><li><b>제너레이터(generator)</b> = 이터레이터를 만들어 주는 함수 · <code>return</code> 대신 <b><code>yield</code></b> — 값을 돌려주고 함수 상태를 <b>저장한 채 멈춤</b> → 다음 <code>next()</code> 때 멈춘 곳부터 이어서</li><li>값을 한 번에 다 만들지 않고 필요할 때 하나씩 계산(늦은 계산 · lazy evaluation) → 메모리 · CPU 절약</li></ul>
+<pre><code class="language-python">def my_generator():
+    yield 1
+    yield 2
+
+for i in my_generator():
+    print(i)
+
+g = my_generator()
+print(next(g))
+print(next(g))
+print(next(g))</code></pre>
+<pre class="io"><code class="language-text">1
+2
+1
+2
+Traceback (most recent call last):
+  File "main.py", line 11, in &lt;module&gt;
+    print(next(g))
+StopIteration</code></pre>
+<ul><li><code>yield</code> 두 번 → 값 2개 · 세 번째 <code>next(g)</code> 는 더 줄 값이 없어 <code>StopIteration</code> (7쪽 화면과 같음)</li></ul>
+<pre><code class="language-python">def count_up_to(n):
+    i = 1
+    while i &lt;= n:
+        yield i
+        i += 1
+
+gen = count_up_to(5)
+print(next(gen))
+print(next(gen))
+for i in count_up_to(5):
+    print(i, end=' ')
+print()
+print(list(count_up_to(5)))
+print(tuple(count_up_to(4)))
+print(set(count_up_to(3)))</code></pre>
+<pre class="io"><code class="language-text">1
+2
+1 2 3 4 5 
+[1, 2, 3, 4, 5]
+(1, 2, 3, 4)
+{1, 2, 3}</code></pre>
+<ul><li>8 ~ 9쪽: <code>yield i</code> 에서 멈췄다가 다음 <code>next()</code> 때 <code>i += 1</code> 부터 이어서 · <code>list()</code> · <code>tuple()</code> · <code>set()</code> 에 제너레이터를 넣으면 바로 그 모임이 만들어짐</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>4. 08-15 evennumber — 끝없는 짝수 제너레이터 (12주차 9 ~ 10쪽)</h2>
+<pre><code class="language-python">def all_even():
+    n = 0
+    while True:
+        yield n
+        n += 2
+
+evens = all_even()
+for _ in range(1000):
+    next(evens)
+
+print(next(evens))
+print(next(evens))
+
+def add2(n):
+    for i in range(n):
+        i = 2 * i
+    print(i)
+
+add2(1001)</code></pre>
+<pre class="io"><code class="language-text">2000
+2002
+2000</code></pre>
+<ul><li><code>while True</code> 라도 <code>yield</code> 에서 멈추니 끝없이 돌지 않음 · 1000번 건너뛴 뒤 <code>next</code> → 1001번째 짝수 <b>2000</b> · 그다음 <b>2002</b> · 또 부르면 2004 (10쪽 메모)</li><li>일반 함수 <code>add2(1001)</code> 도 2000 을 찍지만, 다음 짝수를 보려고 <code>add2(1002)</code> 를 부르면 <b>0 부터 다시 계산</b> — 제너레이터는 멈춘 곳을 기억해서 이어서 줌</li><li><code>_</code> = 값을 안 쓸 반복 변수에 흔히 쓰는 이름 (관례 · 필수 아님)</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>5. 제너레이터 쓰는 곳 — 큰 로그 파일 (12주차 7 · 11쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>분야 (7쪽)</th><th>쓰는 곳</th></tr>
+<tr><td>서버 개발</td><td>로그 처리</td></tr>
+<tr><td>데이터 분석</td><td>대용량 CSV</td></tr>
+<tr><td>AI</td><td>데이터 로더</td></tr>
+<tr><td>IoT</td><td>센서 스트림</td></tr>
+</tbody></table>
+<ul><li>11쪽: <code>server.log</code> 가 5GB 라고 할 때 에러 줄만 보고 싶음 → <code>open("server.log").readlines()</code> 로 <b>리스트로 다 읽으면 메모리 폭발</b> · <code>yield</code> 로 한 줄씩 처리</li></ul>
+<pre><code class="language-python">with open("server.log", "w", encoding="utf-8") as f:
+    f.write("INFO 서버 시작\nERROR 디스크 부족\nINFO 요청 처리\nERROR 연결 끊김\n")
+
+def process(line):
+    if "ERROR" in line:
+        print("에러 발견:", line)
+
+def read_log(file):
+    with open(file, encoding="utf-8") as f:
+        for line in f:
+            yield line.strip()
+
+for line in read_log("server.log"):
+    process(line)</code></pre>
+<pre class="io"><code class="language-text">에러 발견: ERROR 디스크 부족
+에러 발견: ERROR 연결 끊김</code></pre>
+<ul><li>맨 위 두 줄(연습용 <code>server.log</code> 4줄 만들기)만 내가 넣은 것 — 파일이 없으면 <code>FileNotFoundError</code> · 아래가 11쪽 코드 그대로</li><li><code>line.strip()</code> = 줄 끝 줄바꿈(<code>\n</code>) 지우기 · 한 번에 <b>한 줄만</b> 메모리에 있음</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>6. 제너레이터 컴프리헨션 (12주차 12 ~ 15쪽)</h2>
+<ul><li>리스트 컴프리헨션의 대괄호 <code>[ ]</code> 대신 <b>소괄호 <code>( )</code></b> → 제너레이터 · ⚠️ 소괄호지만 <b>튜플이 아님</b> (12쪽)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ squares = (x ** 2 for x in range(1, 11))
+$ type(squares)
+<class 'generator'>
+$ next(squares)
+1
+$ next(squares)
+4
+$ list(squares)  ## 남은 것만 (1 · 4 는 이미 꺼냄)
+[9, 16, 25, 36, 49, 64, 81, 100]
+$ nums = (i for i in range(1, 11))
+$ sum(nums)
+55
+$ list(i ** 3 for i in range(10))  ## 함수 인자로 쓸 땐 괄호 하나로 충분
+[0, 1, 8, 27, 64, 125, 216, 343, 512, 729]
+$ ", ".join(str(i) for i in range(5))
+'0, 1, 2, 3, 4'
+$ ", ".join(i for i in range(5))  ## 14쪽 화면 — join 은 문자열만
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+TypeError: sequence item 0: expected str instance, int found
+$ tuple(x for x in range(3))  ## 튜플이 필요하면 tuple()
+(0, 1, 2)
+</script></div>
+<ul><li>14쪽 화면의 <code>TypeError: sequence item 0: expected str instance, int found</code> = 숫자 0 을 이어 붙일 수 없음 → <code>str(i)</code> 로 바꿔서</li><li>15쪽: 리스트 컴프리헨션은 값을 <b>한 번에 다 만들어 저장</b> · 제너레이터 컴프리헨션은 <b>필요할 때 하나씩</b> → 큰 데이터는 제너레이터</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ import sys
+$ sys.getsizeof([x ** 2 for x in range(10 ** 6)])  ## 리스트 (100만 칸)
+8448728
+$ sys.getsizeof((x ** 2 for x in range(10 ** 6)))  ## 제너레이터
+104
+</script></div>
+<ul><li>🤖 이 맥(파이썬 3.10)에서 잰 바이트 — 리스트는 약 8.4MB · 제너레이터는 104바이트 (안에 든 숫자 객체 크기는 빼고 잰 값 · 환경마다 조금 다름)</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>7. 이터레이터 · 제너레이터 요약 (12주차 16쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>구분</th><th>이터레이터</th><th>제너레이터</th></tr>
+<tr><td>뜻</td><td>값을 하나씩 꺼내는 객체</td><td>이터레이터를 만드는 가장 쉬운 방법</td></tr>
+<tr><td>구현 방식</td><td>클래스 직접 구현 (<code>__iter__</code> · <code>__next__</code>)</td><td>함수 + <code>yield</code></td></tr>
+<tr><td>사용 난이도</td><td>복잡</td><td>매우 간단</td></tr>
+<tr><td>목적</td><td>반복 객체</td><td>이터레이터 생성</td></tr>
+<tr><td>StopIteration</td><td>직접 발생</td><td>자동 발생</td></tr>
+</tbody></table>
+<ul><li>16쪽 확인 ✔: 제너레이터는 <code>yield</code> 를 씀 · 제너레이터는 이터레이터의 한 종류 · <code>for</code> 문은 속으로 <code>__iter__</code> · <code>__next__</code> 를 부름 · 이터레이터는 <b>인덱싱 불가</b></li></ul>
+</section>
+<section class="card" id="s11">
+<h2>8. operator 모듈 — 산술 연산자를 함수로 (12주차 17 ~ 19쪽)</h2>
+<table class="ref">
+<tbody style="min-width:699px;">
+<tr><th>연산자</th><th>뜻</th><th>operator 함수</th><th>내장 함수로</th></tr>
+<tr><td><code>+</code></td><td>더하기</td><td><code>operator.add(a, b)</code></td><td><code>sum([a, b])</code></td></tr>
+<tr><td><code>-</code></td><td>빼기</td><td><code>operator.sub(a, b)</code></td><td><code>eval('a - b')</code></td></tr>
+<tr><td><code>*</code></td><td>곱하기</td><td><code>operator.mul(a, b)</code></td><td><code>eval('a * b')</code></td></tr>
+<tr><td><code>/</code></td><td>나누기</td><td><code>operator.truediv(a, b)</code></td><td><code>eval('a / b')</code></td></tr>
+<tr><td><code>//</code></td><td>정수 나누기</td><td><code>operator.floordiv(a, b)</code></td><td><code>divmod(a, b)[0]</code></td></tr>
+<tr><td><code>%</code></td><td>나머지</td><td><code>operator.mod(a, b)</code></td><td><code>divmod(a, b)[1]</code></td></tr>
+<tr><td><code>**</code></td><td>거듭제곱</td><td><code>operator.pow(a, b)</code></td><td><code>pow(a, b)</code></td></tr>
+</tbody></table>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ import operator
+$ operator.add(7, 2), operator.sub(7, 2), operator.mul(7, 2)
+(9, 5, 14)
+$ operator.truediv(7, 2), operator.floordiv(7, 2), operator.mod(7, 2)
+(3.5, 3, 1)
+$ divmod(7, 2)  ## (몫, 나머지)
+(3, 1)
+$ divmode(7, 2)  ## 17쪽 표 그대로 — 이름 오타
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+NameError: name 'divmode' is not defined. Did you mean: 'divmod'?
+</script></div>
+<ul><li>⚠️ 17쪽 표의 <code>divmode</code> = 오타 → <code>NameError</code> · 맞는 이름은 <b><code>divmod</code></b></li><li>18쪽: operator 를 쓰는 까닭 = 연산자를 <b>값처럼 딕셔너리에 넣어 두고</b> 꺼내 부르려고 (if · elif 줄줄이 대신)</li></ul>
+<pre><code class="language-python">import operator
+
+ops = {
+    '+': operator.add,
+    '-': operator.sub,
+    '*': operator.mul,
+}
+
+result = ops['*'](3, 4)
+print(result)</code></pre>
+<pre class="io"><code class="language-text">12</code></pre>
+<ul><li><code>ops['*']</code> 로 꺼낸 것 = 함수 <code>operator.mul</code> → 뒤에 <code>(3, 4)</code> 를 붙여 바로 호출 · 18쪽 왼쪽(operator 미사용)은 <code>if op == '+': return a + b</code> 처럼 연산자마다 분기</li></ul>
+<pre><code class="language-python">import operator
+
+def calculate(num1, num2, operator_str):
+    operators = {
+        '+': operator.add,
+        '-': operator.sub,
+        '*': operator.mul,
+        '/': operator.truediv,
+        '**': operator.pow
+    }
+    if operator_str in operators:
+        result = operators[operator_str](num1, num2)
+        return result
+    else:
+        return "지원하지 않는 연산자"
+
+if __name__ == '__main__':
+    num1 = float(input("첫 번째 숫자 입력: "))
+    operator_str = input("사용할 연산자 입력 (+, -, *, /, **): ")
+    num2 = float(input("두 번째 숫자 입력: "))
+
+    result = calculate(num1, num2, operator_str)
+
+    if isinstance(result, float):
+        print(f"결과: {float(result):.2f}")
+    else:
+        print(result)</code></pre>
+<pre class="io"><code class="language-text">첫 번째 숫자 입력: 2
+사용할 연산자 입력 (+, -, *, /, **): **
+두 번째 숫자 입력: 10
+결과: 1024.00</code></pre>
+<ul><li>09-01 calculator (19쪽) · <code>float(input())</code> 이라 결과도 실수 → <code>:.2f</code> 로 소수 둘째 자리</li><li><code>%</code> 처럼 딕셔너리에 없는 연산자 → <code>"지원하지 않는 연산자"</code> (문자열이라 <code>isinstance(result, float)</code> 가 False → 그대로 출력)</li><li>내 <code>실습.py</code> 의 <code>[수정된 부분]</code> 주석 = 처음에 <code>operator_str in operator_str</code> 로 쳤던 것 — 문자열은 자기 안에 늘 있으니 <b>항상 True</b> → <code>%</code> 를 넣으면 <code>operators['%']</code> 에서 <code>KeyError: '%'</code> (🤖 확인함) · <code>in operators</code> 가 맞음</li><li>⚠️ 두 번째 숫자에 0 을 넣고 <code>/</code> 면 <code>ZeroDivisionError: float division by zero</code> 로 멈춤 — 이 코드엔 예외 처리가 없음 (🤖 확인함)</li></ul>
+</section>
+<section class="card" id="s12">
+<h2>9. operator — 비교 · 논리 · 비트 (12주차 20 ~ 24쪽)</h2>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ from operator import lt, le, gt, ge, eq, ne
+$ a, b = 10, 4
+$ lt(a, b), a < b, le(a, b), a <= b
+(False, False, False, False)
+$ gt(a, b), a > b, ge(a, b), a >= b
+(True, True, True, True)
+$ eq(a, b), a == b, ne(a, b), a != b
+(False, False, True, True)
+$ a < = b  ## 20쪽처럼 띄어 쓰면
+  File "<stdin>", line 1
+    a < = b
+        ^
+SyntaxError: invalid syntax
+</script></div>
+<ul><li>⚠️ 20 · 21쪽의 <code>&lt; =</code> · <code>&gt; =</code> · <code>! =</code> 는 글자 사이가 벌어진 것 — 실제로 띄어 치면 <code>SyntaxError</code> · 붙여서 <code>&lt;=</code> <code>&gt;=</code> <code>!=</code></li><li>이름 뜻: lt = less than(&lt;) · le = less or equal(&lt;=) · gt = greater than(&gt;) · ge(&gt;=) · eq = equal(==) · ne = not equal(!=) — 클래스에서는 <code>__lt__(self, other)</code> 같은 특수 메서드 (21쪽 표)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ from operator import truth, is_, is_not
+$ truth(''), bool('')  ## 빈 문자열 = 거짓
+(False, False)
+$ truth(' '), bool(' ')  ## 공백 한 칸 = 참
+(True, True)
+$ a, b = 'py', 'p' + 'y'
+$ is_(a, b), a is b
+(True, True)
+$ is_not(a, b), a is not b
+(False, False)
+$ c = ''.join(['p', 'y'])  ## 실행 중에 만든 'py'
+$ a == c, a is c
+(True, False)
+</script></div>
+<ul><li><code>is</code> = <b>같은 객체(메모리 위치)인지</b> · <code>==</code> = 값이 같은지 — <code>'p' + 'y'</code> 는 파이썬이 미리 <code>'py'</code> 로 계산해 같은 객체를 써서 True 지만, 실행 중에 만든 <code>c</code> 는 값만 같고 다른 객체 → <code>is</code> False (🤖 파이썬 3.10 결과 · 이런 동작은 구현에 따라 다름) → <b>문자열 비교는 <code>==</code></b></li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ from operator import inv, lshift, rshift
+$ a, b = 10, 2
+$ inv(a), ~10
+(-11, -11)
+$ lshift(a, b), a << b
+(40, 40)
+$ rshift(a, b), a >> b
+(2, 2)
+$ inv(True), inv(False)  ## True = 1 · False = 0
+(-2, -1)
+$ ~True, ~False
+(-2, -1)
+</script></div>
+<ul><li>23쪽 교수님 풀이 (비트로 펼쳐 자리값 더하기):<ul><li><code>10</code> = 0000 1010 → 2 + 8 = 10</li><li><code>~10</code> = 비트 뒤집기 → 1111 0101 · 맨 앞이 1 = 음수 → ① 뒤집고 0000 1010 ② +1 → 0000 1011 = 1 + 2 + 8 = 11 ③ 음수 부호 → <b>-11</b> (공식: <code>~a = -(a + 1)</code>)</li><li><code>10 &lt;&lt; 2</code> = 왼쪽으로 2칸 → 0010 1000 = 8 + 32 = <b>40</b> (× 2² 와 같음)</li><li><code>10 &gt;&gt; 2</code> = 오른쪽으로 2칸 → 0000 0010 = <b>2</b> (// 2² 와 같음)</li><li><code>inv(True)</code> = <code>~1</code> = -(1 + 1) = <b>-2</b> · <code>inv(False)</code> = <code>~0</code> = <b>-1</b></li></ul></li></ul>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>연산자</th><th>뜻</th><th>operator 함수</th><th>같은 식</th></tr>
+<tr><td><code>bool(a)</code></td><td>논리 평가</td><td><code>operator.truth(a)</code></td><td><code>bool(a)</code></td></tr>
+<tr><td><code>is</code> · <code>is not</code></td><td>같은 객체인지</td><td><code>operator.is_(a, b)</code> · <code>is_not(a, b)</code></td><td><code>a is b</code> · <code>a is not b</code></td></tr>
+<tr><td><code>&amp;</code></td><td>비트 and</td><td><code>operator.and_(a, b)</code></td><td><code>a &amp; b</code></td></tr>
+<tr><td><code>|</code></td><td>비트 or</td><td><code>operator.or_(a, b)</code></td><td><code>a | b</code></td></tr>
+<tr><td><code>^</code></td><td>비트 xor</td><td><code>operator.xor(a, b)</code></td><td><code>a ^ b</code></td></tr>
+<tr><td><code>~</code></td><td>비트 not (보수)</td><td><code>operator.inv(a)</code></td><td><code>~a</code></td></tr>
+<tr><td><code>&lt;&lt;</code> · <code>&gt;&gt;</code></td><td>비트 이동</td><td><code>operator.lshift(a, b)</code> · <code>rshift(a, b)</code></td><td><code>a &lt;&lt; b</code> · <code>a &gt;&gt; b</code></td></tr>
+</tbody></table>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ from operator import and_, or_, xor
+$ and_(12, 10), 12 & 10  ## 1100 & 1010 = 1000
+(8, 8)
+$ or_(12, 10), xor(12, 10)  ## 1110 · 0110
+(14, 6)
+$ 12 and 10  ## 논리 and — 둘 다 참이면 뒤의 값
+10
+</script></div>
+<ul><li>24쪽 메모 「논리 연산 <code>and</code> · <code>or</code> 과 헷갈리지 말기」 — <code>&amp;</code> = 비트끼리 계산(12 &amp; 10 = 1000 = <b>8</b>) · <code>and</code> = 참거짓 판단(12 and 10 → <b>10</b>) · 이름 끝 <code>_</code> (<code>and_</code> · <code>or_</code> · <code>is_</code>) = 파이썬 예약어와 겹치지 않게 붙인 것</li></ul>
+</section>
+<section class="card" id="s13">
+<h2>10. defaultdict — 기본값이 있는 딕셔너리 (12주차 25 ~ 30쪽)</h2>
+<ul><li><code>collections.defaultdict(기본값함수)</code> = 없는 키를 써도 <b>기본값으로 자동 생성</b> · <code>int</code> → 0 · <code>list</code> → <code>[]</code> · <code>set</code> → 빈 집합</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ from collections import defaultdict
+$ int_dict = defaultdict(int)
+$ print(int_dict)
+defaultdict(<class 'int'>, {})
+$ print(int_dict['a'])  ## 없는 키 → int() = 0
+0
+$ print(int_dict)  ## 참조만 했는데 'a': 0 이 생김
+defaultdict(<class 'int'>, {'a': 0})
+$ int_dict['a'] += 1
+$ int_dict['a'] += 1
+$ int_dict['b'] += 1  ## 처음 보는 키도 바로 += 1
+$ print(int_dict)
+defaultdict(<class 'int'>, {'a': 2, 'b': 1})
+$ d = {}
+$ d['x'] += 1  ## 일반 dict 는 없는 키 → KeyError
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+KeyError: 'x'
+</script></div>
+<table class="ref">
+<tbody>
+<tr><th>항목 (27쪽)</th><th>dict</th><th>defaultdict</th></tr>
+<tr><td>키 없을 때</td><td>KeyError</td><td>자동 기본값 생성</td></tr>
+<tr><td>초기화 코드</td><td>필요</td><td>불필요</td></tr>
+<tr><td>코드 길이</td><td>김</td><td>짧음</td></tr>
+<tr><td>실무 사용 빈도</td><td>기본</td><td>카운팅 · 그룹화에서 매우 높음</td></tr>
+</tbody></table>
+<pre><code class="language-python">from collections import defaultdict
+
+ips = ["192.168.0.1", "192.168.0.2", "192.168.0.1"]
+
+ip_count = {}
+for ip in ips:
+    if ip not in ip_count:
+        ip_count[ip] = 0
+    ip_count[ip] += 1
+print(ip_count)
+
+ip_count2 = defaultdict(int)
+for ip in ips:
+    ip_count2[ip] += 1
+print(ip_count2)</code></pre>
+<pre class="io"><code class="language-text">{'192.168.0.1': 2, '192.168.0.2': 1}
+defaultdict(&lt;class 'int'&gt;, {'192.168.0.1': 2, '192.168.0.2': 1})</code></pre>
+<ul><li>27쪽 두 코드를 한 파일로 — dict 는 <code>if ip not in …: = 0</code> 초기화가 필요 · defaultdict 는 없어도 됨 · 출력 모양만 <code>defaultdict(&lt;class 'int'&gt;, …)</code> 로 다름</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ from collections import defaultdict, Counter
+$ s = 'mississippi'
+$ d = defaultdict(int)
+$ for k in s: d[k] += 1
+$ print(d)
+defaultdict(<class 'int'>, {'m': 1, 'i': 4, 's': 4, 'p': 2})
+$ cnt = Counter(s)  ## 세기 전용 클래스
+$ print(cnt)
+Counter({'i': 4, 's': 4, 'p': 2, 'm': 1})
+$ sorted(d.values()), sorted(d.keys())
+([1, 2, 4, 4], ['i', 'm', 'p', 's'])
+$ sorted(d.items())
+[('i', 4), ('m', 1), ('p', 2), ('s', 4)]
+</script></div>
+<ul><li>⚠️ 28쪽 <code>&gt;&gt;&gt; for k in s</code> 는 콜론 <code>:</code> 이 빠짐 → <code>SyntaxError: expected ':'</code></li><li><code>Counter</code> 는 많이 나온 순으로 보여 줌 · defaultdict 도 일반 딕셔너리처럼 <code>values()</code> · <code>keys()</code> · <code>items()</code></li></ul>
+<pre><code class="language-python">words = ['강나루', '강가', '나비', '나침반', '파이썬', '파김치']
+
+by_letter = {}
+for word in words:
+    letter = word[0]
+    by_letter.setdefault(letter, []).append(word)
+print(by_letter)
+
+by_letter2 = {}
+for word in words:
+    if word[0] not in by_letter2:
+        by_letter2[word[0]] = [word]
+    else:
+        by_letter2[word[0]].append(word)
+print(by_letter2)</code></pre>
+<pre class="io"><code class="language-text">{'강': ['강나루', '강가'], '나': ['나비', '나침반'], '파': ['파이썬', '파김치']}
+{'강': ['강나루', '강가'], '나': ['나비', '나침반'], '파': ['파이썬', '파김치']}</code></pre>
+<ul><li>09-02 firstlettercount (29쪽) · <code>setdefault(키, 기본값)</code> = 키가 없으면 기본값을 넣고 <b>그 값을 돌려줌</b> → 바로 <code>.append()</code> · 아래 if · else 판과 결과 같음 (29쪽 메모 「소속 · 협업 팀마다 가독성 차이」 — 어느 쪽을 쓸지는 팀 스타일)</li></ul>
+<pre><code class="language-python">from collections import defaultdict
+
+words = ["apple", "banana", "apple", "orange", "banana", "apple"]
+count = defaultdict(int)
+for word in words:
+    count[word] += 1
+print(dict(count))
+
+students = [
+    ("민수", "서울"),
+    ("영희", "부산"),
+    ("철수", "서울")
+]
+group = defaultdict(list)
+for name, city in students:
+    group[city].append(name)
+print(dict(group))</code></pre>
+<pre class="io"><code class="language-text">{'apple': 3, 'banana': 2, 'orange': 1}
+{'서울': ['민수', '철수'], '부산': ['영희']}</code></pre>
+<ul><li>30쪽 요약 = <b>카운팅</b> <code>defaultdict(int)</code> · <b>그룹화</b> <code>defaultdict(list)</code> · <code>dict(…)</code> 로 감싸면 일반 딕셔너리 모양으로 출력</li></ul>
+</section>
+<section class="card" id="s14">
+<h2>13. 09-03 로또 시뮬레이션 (12주차 36쪽 · 내 실습.py)</h2>
+<pre><code class="language-python">import random
+
+def generate_lotto_numbers():
+    return random.sample(range(1, 46), 6)
+
+def check_lotto_numbers(user_numbers, winning_numbers):
+    return len(set(user_numbers) &amp; set(winning_numbers))
+
+def lotto_simulation():
+    user_input = input("로또 번호 6개를 띄어쓰기로 구분해서 입력하세요: ")
+    user_numbers = [int(num) for num in user_input.split()]
+
+    if len(user_numbers) != 6 or any(num &lt; 1 or num &gt; 45 for num in user_numbers):
+        print("올바른 번호를 입력하세요 (1에서 45까지의 숫자, 6개 입력).")
+        return
+    winning_numbers = generate_lotto_numbers()
+    matched_numbers = check_lotto_numbers(user_numbers, winning_numbers)
+    if matched_numbers == 6:
+        print("로또 1등에 당첨되었습니다! 축하합니다!")
+    elif matched_numbers &gt;= 3:
+        print(f"{matched_numbers}개의 번호를 맞추셨습니다. 당첨금을 수령하세요!")
+    else:
+        print("아쉽지만 아무 번호도 맞추지 못했습니다. 다음 기회에 다시 도전해보세요.")
+
+    print(f'로또 당첨번호: {sorted(winning_numbers)}')
+    print(f'로또 입력번호: {sorted(user_numbers)}')
+
+if __name__ == "__main__":
+    print("로또 복권 당첨 시뮬레이션을 시작합니다.")
+    lotto_simulation()</code></pre>
+<pre class="io"><code class="language-text">로또 복권 당첨 시뮬레이션을 시작합니다.
+로또 번호 6개를 띄어쓰기로 구분해서 입력하세요: 1 2 3 20 21 23
+아쉽지만 아무 번호도 맞추지 못했습니다. 다음 기회에 다시 도전해보세요.
+로또 당첨번호: [2, 6, 13, 37, 38, 45]
+로또 입력번호: [1, 2, 3, 20, 21, 23]</code></pre>
+<ul><li>36쪽 화면 그대로 (🎲 당첨번호는 실행할 때마다 다름) · <code>set(…) &amp; set(…)</code> = <b>교집합</b> → 맞힌 개수</li><li><code>any(조건 for …)</code> = 하나라도 참이면 True → 1 ~ 45 밖의 수가 있으면 다시 입력하라고 함</li><li>⚠️ 이 화면은 <b>2 를 맞혔는데도</b> “아무 번호도 맞추지 못했습니다” — <code>else</code> 가 0 ~ 2개를 다 받기 때문 (🤖 <code>len({1, 2, 3, 20, 21, 23} &amp; {2, 6, 13, 37, 38, 45})</code> = 1 확인)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>상황</th><th>36쪽 코드</th><th>내 <code>실습.py</code> (AI 로 고친 판)</th></tr>
+<tr><td>숫자가 아닌 입력 <code>a b c d e f</code></td><td><code>ValueError</code> 로 멈춤 (🤖 확인)</td><td><code>try</code> · <code>except ValueError</code> → “숫자만 입력해 주세요.”</td></tr>
+<tr><td>같은 번호 <code>1 1 2 3 4 5</code></td><td>그냥 통과 (🤖 확인)</td><td><code>len(set(user_numbers)) != 6</code> 으로 거부</td></tr>
+<tr><td>0 ~ 2개 맞힘</td><td>“아무 번호도 못 맞춤”</td><td>“낙첨 (맞춘 개수: N개)”</td></tr>
+<tr><td>이름</td><td>—</td><td>주석에 오타 고친 흔적 (<code>genrtate</code> → <code>generate</code> · <code>mathed</code> → <code>matched</code> 등)</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s15">
+<h2>14. Cursor AI 로 복습 — tkinter 로또 GUI (12주차 37쪽 · 내 실습.py 아래쪽)</h2>
+<ul><li>37쪽 프롬프트: 1 ~ 46 숫자 중 6개 · 터미널 말고 <b>GUI</b> 에서 번호를 클릭해 입력 · 미리 만든 random 번호와 비교해 당첨 여부</li><li>내 <code>실습.py</code> 의 <code>LottoApp</code> 은 <code>self.max_num = 45</code> — 주석 「실제 한국 로또는 45까지 (46을 원하면 바꾸기)」</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>코드 부분</th><th>하는 일</th></tr>
+<tr><td><code>sorted(random.sample(range(1, self.max_num + 1), 6))</code></td><td>시작할 때 당첨 번호 6개 (중복 없음 · 정렬)</td></tr>
+<tr><td><code>for i in range(1, 46)</code> · <code>row = (i - 1) // 9</code> · <code>col = (i - 1) % 9</code></td><td>버튼 45개를 <b>가로 9개씩</b> 격자로 (<code>grid</code>)</td></tr>
+<tr><td><code>command=lambda n=i: self.toggle_number(n)</code></td><td>버튼마다 자기 번호를 넘기는 함수</td></tr>
+<tr><td><code>toggle_number</code></td><td>누르면 선택 · 다시 누르면 해제 · 6개 넘으면 경고 창 (<code>messagebox</code>)</td></tr>
+<tr><td><code>set(my_nums) &amp; set(win_nums)</code></td><td>맞힌 번호 (교집합) → 3 ~ 6개면 5등 ~ 1등 (보너스 번호는 주석대로 뺌)</td></tr>
+<tr><td><code>reset_game</code></td><td>당첨 번호 새로 · 선택 · 색 초기화</td></tr>
+</tbody></table>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ fs = [lambda: i for i in range(3)]
+$ [f() for f in fs]  ## 모두 마지막 i
+[2, 2, 2]
+$ fs = [lambda n=i: n for i in range(3)]
+$ [f() for f in fs]  ## n=i 로 그때 값을 저장
+[0, 1, 2]
+</script></div>
+<ul><li><code>lambda n=i:</code> 가 필요한 까닭 — 그냥 <code>lambda: …(i)</code> 면 버튼을 <b>누를 때</b> i 를 찾아서 45개 버튼이 모두 마지막 값 45 를 넘김 · 기본값 <code>n=i</code> 는 함수를 <b>만들 때</b> 값을 저장</li><li>🤖 GUI 창은 이 맥에서 띄워 보지 않음 — 위 표는 코드를 읽고 정리한 것 · <code>bg="SystemButtonFace"</code> 는 윈도우의 기본 버튼 색 이름</li></ul>
+</section>
+<section class="card" id="s16">
+<h2>✏️ 문제로 확인하기</h2>
+<ul><li><a href="../파이썬프로그래밍.html#quiz">파이썬프로그래밍 과목 페이지 — 주차별 퀴즈</a></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="파이썬프로그래밍-11주차.html">‹ 이전 · <b>11주차</b><br><small>컴프리헨션 · map · filter (Chapter 8)</small></a><span></span></nav>
+
+    <p class="wk-src">「파이썬프로그래밍 · 12주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612132053"></script>
+</body>
+</html>

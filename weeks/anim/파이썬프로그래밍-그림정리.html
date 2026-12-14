@@ -2606,6 +2606,263 @@
   </g>
 </svg>
 
+<!-- ① 이터레이터 (12주차 2 ~ 5쪽) -->
+<svg data-fig="iterproto" viewBox="0 0 600 322" role="img" aria-label="for 문이 iter 로 이터레이터를 만들고 next 를 부르다 StopIteration 에서 멈추는 과정" hidden>
+  <text x="12" y="22" class="s b">for x in [10, 20, 30]: print(x) 의 속 동작</text>
+  <rect x="12" y="34" width="52" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="38.0" y="54.5" text-anchor="middle" class="m" style="font-size:13px">10</text>
+  <rect x="72" y="34" width="52" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="98.0" y="54.5" text-anchor="middle" class="m" style="font-size:13px">20</text>
+  <rect x="132" y="34" width="52" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="158.0" y="54.5" text-anchor="middle" class="m" style="font-size:13px">30</text>
+  <text x="200" y="54" class="s">← 리스트 = 반복 가능 (이터레이터 X)</text>
+  <g data-s="1">
+    <path d="M38.0 82.0L38.0 77.0" style="fill:none;stroke:var(--main);stroke-width:1.8"/><polygon points="38.0,68.0 43.0,77.0 33.0,77.0" style="fill:var(--main)"/>
+    <text x="12" y="100" class="m" style="font-size:13px;fill:var(--main)">it = iter([10, 20, 30])</text>
+    <text x="250" y="100" class="s">이터레이터 = 어디까지 꺼냈는지 기억</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="134" class="m" style="font-size:13px">next(it)  → 10</text>
+    <text x="12" y="160" class="m" style="font-size:13px">next(it)  → 20</text>
+    <text x="12" y="186" class="m" style="font-size:13px">next(it)  → 30</text>
+    <text x="250" y="160" class="s">한 번에 하나씩 · 위치를 기억</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="218" class="m" style="font-size:13px;fill:var(--ap)">next(it)  → StopIteration</text>
+    <text x="250" y="218" class="s b" style="fill:var(--ap)">더 없음 → for 는 여기서 멈춤</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="254" class="s">같은 it 로 for 를 또 돌리면 → 아무것도 안 나옴</text>
+    <text x="12" y="276" class="s">다 돈 이터레이터는 끝 → iter() 로 새로 만듦</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="310" class="s b">it[0] → TypeError (인덱스 X) · list(it) 로 바꾸면 O</text>
+  </g>
+</svg>
+
+<!-- ② 제너레이터 yield (12주차 6 ~ 10쪽) -->
+<svg data-fig="genyield" viewBox="0 0 600 360" role="img" aria-label="제너레이터가 yield 에서 멈췄다가 다음 next 때 이어서 실행되는 과정" hidden>
+  <text x="12.0" y="24" class="m" style="font-size:12px">def count_up_to(n):</text>
+  <text x="40.8" y="46" class="m" style="font-size:12px">i = 1</text>
+  <text x="40.8" y="68" class="m" style="font-size:12px">while i &lt;= n:</text>
+  <text x="69.6" y="90" class="m" style="font-size:12px">yield i</text>
+  <text x="69.6" y="112" class="m" style="font-size:12px">i += 1</text>
+  <text x="12" y="144" class="m" style="font-size:12px;fill:var(--main)">gen = count_up_to(3)</text>
+  <text x="330" y="24" class="s b">오른쪽 = next(gen) 를 부를 때마다</text>
+  <g data-s="1">
+    <text x="330" y="52" class="s">gen 을 만들기만 하면</text>
+    <text x="330" y="74" class="s">→ 몸통은 아직 한 줄도 안 돎</text>
+  </g>
+  <g data-s="2">
+    <rect x="64" y="77" width="64" height="22" rx="8" style="fill:var(--fore);fill-opacity:0.22;stroke:var(--fore);stroke-width:0"/>
+    <text x="142" y="93" class="s b" style="fill:var(--fore)">⏸ 여기서 멈춤</text>
+    <text x="330" y="108" class="m b" style="font-size:13px;fill:var(--te)">next(gen) → 1</text>
+    <text x="330" y="130" class="s">i = 1 → yield 1 → ⏸ (i 기억)</text>
+  </g>
+  <g data-s="3">
+    <text x="142" y="115" class="s b" style="fill:var(--main)">▶ 다음엔 여기부터</text>
+    <text x="330" y="164" class="m b" style="font-size:13px;fill:var(--te)">next(gen) → 2</text>
+    <text x="330" y="186" class="s">i += 1 → i = 2 → yield 2 ⏸</text>
+  </g>
+  <g data-s="4">
+    <text x="330" y="220" class="m b" style="font-size:13px;fill:var(--te)">next(gen) → 3</text>
+    <text x="330" y="246" class="m" style="font-size:12px;fill:var(--ap)">next(gen) → StopIteration</text>
+    <text x="330" y="268" class="s">i = 4 → while 거짓 → 함수 끝</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="304" class="s b">08-15: 1000번 next 로 건너뛴 뒤 → 2000 · 2002 · 2004 …</text>
+    <text x="12" y="326" class="s" style="fill:var(--te)">멈춘 곳을 기억 → 이어서 다음 짝수 (0 부터 다시 X)</text>
+    <text x="12" y="348" class="s" style="fill:var(--ap)">add2(1002) 같은 일반 함수 = 부를 때마다 0 부터 다시</text>
+  </g>
+</svg>
+
+<!-- ③ 제너레이터 컴프리헨션 (12주차 12 ~ 15쪽) -->
+<svg data-fig="genexp" viewBox="0 0 600 332" role="img" aria-label="리스트 컴프리헨션은 값을 한 번에 저장하고 제너레이터 컴프리헨션은 하나씩 만드는 비교" hidden>
+  <text x="12" y="22" class="s b">[ ] = 리스트 컴프리헨션 · ( ) = 제너레이터 컴프리헨션</text>
+  <g data-s="1">
+    <text x="12" y="52" class="m" style="font-size:13px">[x**2 for x in range(10**6)]</text>
+    <rect x="12" y="62" width="38" height="26" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="31.0" y="80.5" text-anchor="middle" class="m" style="font-size:12px">0</text>
+    <rect x="56" y="62" width="38" height="26" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="75.0" y="80.5" text-anchor="middle" class="m" style="font-size:12px">1</text>
+    <rect x="100" y="62" width="38" height="26" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="119.0" y="80.5" text-anchor="middle" class="m" style="font-size:12px">4</text>
+    <rect x="144" y="62" width="38" height="26" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="163.0" y="80.5" text-anchor="middle" class="m" style="font-size:12px">9</text>
+    <rect x="188" y="62" width="38" height="26" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="207.0" y="80.5" text-anchor="middle" class="m" style="font-size:12px">16</text>
+    <rect x="232" y="62" width="38" height="26" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="251.0" y="80.5" text-anchor="middle" class="m" style="font-size:12px">25</text>
+    <rect x="276" y="62" width="38" height="26" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="295.0" y="80.5" text-anchor="middle" class="m" style="font-size:12px">36</text>
+    <text x="326" y="80" class="s">… 100만 칸을 한 번에</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="114" class="s b" style="fill:var(--ap)">→ 리스트만 8,448,728 바이트 (약 8.4MB)</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="150" class="m" style="font-size:13px">(x**2 for x in range(10**6))</text>
+    <rect x="12" y="160" width="112" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="68.0" y="180.5" text-anchor="middle" style="font-size:13px">제너레이터</text>
+    <path d="M128.0 175.0L157.0 175.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="166.0,175.0 157.0,180.0 157.0,170.0" style="fill:var(--te)"/>
+    <rect x="170" y="160" width="40" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="190.0" y="180.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <text x="222" y="180" class="s">next 때마다 하나씩 → 0, 1, 4, …</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="218" class="s b" style="fill:var(--te)">→ 104 바이트 (값을 쌓아 두지 않음)</text>
+    <text x="12" y="240" class="s">🤖 sys.getsizeof · 파이썬 3.10 · 숫자 객체 크기는 뺀 값</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="274" class="m" style="font-size:12px">", ".join(str(i) for i in range(5)) → '0, 1, 2, 3, 4'</text>
+    <text x="12" y="296" class="m" style="font-size:12px;fill:var(--ap)">", ".join(i for i in range(5)) → TypeError</text>
+    <text x="12" y="320" class="s">( ) 지만 튜플 X — type 은 generator · 튜플은 tuple(…)</text>
+  </g>
+</svg>
+
+<!-- ④ operator 비트 연산 (12주차 22 ~ 24쪽) -->
+<svg data-fig="bitops" viewBox="0 0 600 358" role="img" aria-label="10 을 비트로 펼쳐 inv lshift rshift 결과를 자리값으로 계산" hidden>
+  <text x="12" y="22" class="s b">비트로 펼쳐 자리값 더하기 (8비트로 그림)</text>
+  <text x="115" y="44" text-anchor="middle" class="s" style="font-size:11px">128</text>
+  <text x="149" y="44" text-anchor="middle" class="s" style="font-size:11px">64</text>
+  <text x="183" y="44" text-anchor="middle" class="s" style="font-size:11px">32</text>
+  <text x="217" y="44" text-anchor="middle" class="s" style="font-size:11px">16</text>
+  <text x="251" y="44" text-anchor="middle" class="s" style="font-size:11px">8</text>
+  <text x="285" y="44" text-anchor="middle" class="s" style="font-size:11px">4</text>
+  <text x="319" y="44" text-anchor="middle" class="s" style="font-size:11px">2</text>
+  <text x="353" y="44" text-anchor="middle" class="s" style="font-size:11px">1</text>
+  <g data-s="1">
+    <text x="12" y="72" class="m" style="font-size:13px">10</text>
+    <rect x="100" y="52" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="115.0" y="71.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="134" y="52" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="149.0" y="71.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="168" y="52" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="183.0" y="71.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="202" y="52" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="217.0" y="71.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="236" y="52" width="30" height="28" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="251.0" y="71.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="270" y="52" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="285.0" y="71.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="304" y="52" width="30" height="28" rx="6" style="fill:var(--main);fill-opacity:0.16;stroke:var(--main);stroke-width:2"/><text x="319.0" y="71.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="338" y="52" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="353.0" y="71.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <text x="384" y="72" class="s b">8 + 2 = 10</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="112" class="m" style="font-size:13px">~10</text>
+    <rect x="100" y="92" width="30" height="28" rx="6" style="fill:var(--ap);fill-opacity:0.16;stroke:var(--ap);stroke-width:2"/><text x="115.0" y="111.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="134" y="92" width="30" height="28" rx="6" style="fill:var(--ap);fill-opacity:0.16;stroke:var(--ap);stroke-width:2"/><text x="149.0" y="111.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="168" y="92" width="30" height="28" rx="6" style="fill:var(--ap);fill-opacity:0.16;stroke:var(--ap);stroke-width:2"/><text x="183.0" y="111.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="202" y="92" width="30" height="28" rx="6" style="fill:var(--ap);fill-opacity:0.16;stroke:var(--ap);stroke-width:2"/><text x="217.0" y="111.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="236" y="92" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="251.0" y="111.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="270" y="92" width="30" height="28" rx="6" style="fill:var(--ap);fill-opacity:0.16;stroke:var(--ap);stroke-width:2"/><text x="285.0" y="111.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="304" y="92" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="319.0" y="111.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="338" y="92" width="30" height="28" rx="6" style="fill:var(--ap);fill-opacity:0.16;stroke:var(--ap);stroke-width:2"/><text x="353.0" y="111.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <text x="384" y="112" class="s b" style="fill:var(--ap)">맨 앞 1 = 음수</text>
+    <text x="100" y="146" class="m" style="font-size:12px">① 뒤집기 → 0000 1010</text>
+    <text x="100" y="168" class="m" style="font-size:12px">② +1 → 0000 1011 = 11</text>
+    <text x="100" y="190" class="m" style="font-size:12px;fill:var(--ap)">③ 음수 부호 → -11</text>
+    <text x="384" y="168" class="s">~a = -(a + 1)</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="224" class="m" style="font-size:13px">10&lt;&lt;2</text>
+    <rect x="100" y="204" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="115.0" y="223.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="134" y="204" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="149.0" y="223.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="168" y="204" width="30" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="183.0" y="223.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="202" y="204" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="217.0" y="223.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="236" y="204" width="30" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="251.0" y="223.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="270" y="204" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="285.0" y="223.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="304" y="204" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="319.0" y="223.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="338" y="204" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="353.0" y="223.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <text x="384" y="224" class="s b" style="fill:var(--te)">32 + 8 = 40</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="264" class="m" style="font-size:13px">10&gt;&gt;2</text>
+    <rect x="100" y="244" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="115.0" y="263.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="134" y="244" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="149.0" y="263.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="168" y="244" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="183.0" y="263.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="202" y="244" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="217.0" y="263.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="236" y="244" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="251.0" y="263.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="270" y="244" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="285.0" y="263.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <rect x="304" y="244" width="30" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="319.0" y="263.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="338" y="244" width="30" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="353.0" y="263.5" text-anchor="middle" class="m" style="font-size:13px">0</text>
+    <text x="384" y="264" class="s b" style="fill:var(--te)">= 2</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="300" class="m" style="font-size:12px">12 &amp; 10 → 1100 &amp; 1010 = 1000 = 8 (비트 and)</text>
+    <text x="12" y="322" class="m" style="font-size:12px;fill:var(--fore)">12 and 10 → 10 (논리 and · 둘 다 참 → 뒤 값)</text>
+    <text x="12" y="346" class="m" style="font-size:12px">inv(True) = ~1 = -2 · inv(False) = ~0 = -1</text>
+  </g>
+</svg>
+
+<!-- ⑤ defaultdict (12주차 25 ~ 30쪽) -->
+<svg data-fig="defdict" viewBox="0 0 600 334" role="img" aria-label="defaultdict 가 없는 키를 기본값 0 으로 만들어 글자 수를 세는 과정" hidden>
+  <text x="12" y="22" class="m" style="font-size:12px">d = defaultdict(int) · for k in 'mississippi': d[k] += 1</text>
+  <rect x="12" y="34" width="34" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="29.0" y="53.5" text-anchor="middle" class="m" style="font-size:13px">m</text>
+  <rect x="52" y="34" width="34" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="69.0" y="53.5" text-anchor="middle" class="m" style="font-size:13px">i</text>
+  <rect x="92" y="34" width="34" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="109.0" y="53.5" text-anchor="middle" class="m" style="font-size:13px">s</text>
+  <rect x="132" y="34" width="34" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="149.0" y="53.5" text-anchor="middle" class="m" style="font-size:13px">s</text>
+  <rect x="172" y="34" width="34" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="189.0" y="53.5" text-anchor="middle" class="m" style="font-size:13px">i</text>
+  <rect x="212" y="34" width="34" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="229.0" y="53.5" text-anchor="middle" class="m" style="font-size:13px">s</text>
+  <rect x="252" y="34" width="34" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="269.0" y="53.5" text-anchor="middle" class="m" style="font-size:13px">s</text>
+  <rect x="292" y="34" width="34" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="309.0" y="53.5" text-anchor="middle" class="m" style="font-size:13px">i</text>
+  <rect x="332" y="34" width="34" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="349.0" y="53.5" text-anchor="middle" class="m" style="font-size:13px">p</text>
+  <rect x="372" y="34" width="34" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="389.0" y="53.5" text-anchor="middle" class="m" style="font-size:13px">p</text>
+  <rect x="412" y="34" width="34" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="429.0" y="53.5" text-anchor="middle" class="m" style="font-size:13px">i</text>
+  <g data-s="1">
+    <text x="12" y="90" class="s">d['m'] → 없는 키 → int() = 0 을 먼저 넣고 → +1</text>
+  </g>
+  <g data-s="2">
+    <text x="24" y="119" class="m" style="font-size:13px">m</text>
+    <rect x="44" y="104" width="40" height="20" rx="8" style="fill:var(--te);fill-opacity:0.3;stroke:var(--te);stroke-width:1.2"/>
+    <text x="90" y="119" class="s b">1</text>
+    <text x="24" y="145" class="m" style="font-size:13px">i</text>
+    <rect x="44" y="130" width="160" height="20" rx="8" style="fill:var(--te);fill-opacity:0.3;stroke:var(--te);stroke-width:1.2"/>
+    <text x="210" y="145" class="s b">4</text>
+    <text x="24" y="171" class="m" style="font-size:13px">s</text>
+    <rect x="44" y="156" width="160" height="20" rx="8" style="fill:var(--te);fill-opacity:0.3;stroke:var(--te);stroke-width:1.2"/>
+    <text x="210" y="171" class="s b">4</text>
+    <text x="24" y="197" class="m" style="font-size:13px">p</text>
+    <rect x="44" y="182" width="80" height="20" rx="8" style="fill:var(--te);fill-opacity:0.3;stroke:var(--te);stroke-width:1.2"/>
+    <text x="130" y="197" class="s b">2</text>
+    <text x="300" y="150" class="m" style="font-size:12px;fill:var(--te)">→ {'m': 1, 'i': 4, 's': 4, 'p': 2}</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="232" class="m" style="font-size:12px;fill:var(--ap)">일반 dict: d = {} → d['x'] += 1 → KeyError: 'x'</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="266" class="s b">defaultdict(list) = 그룹화 → 없는 키는 [] 로 시작</text>
+    <text x="12" y="288" class="m" style="font-size:12px;fill:var(--te)">→ {'서울': ['민수', '철수'], '부산': ['영희']}</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="322" class="s">setdefault(키, []).append(값) = 일반 dict 로 같은 일 (09-02)</text>
+  </g>
+</svg>
+
+<!-- ⑥ 🔥 random (12주차 31 ~ 35쪽 · 기말 실기 3 · 4번) -->
+<svg data-fig="randrange" viewBox="0 0 600 330" role="img" aria-label="random 함수마다 끝 값 포함 여부와 중복 여부 비교" hidden>
+  <text x="12" y="22" class="s b" style="fill:var(--ap)">🔥 random — 끝 값이 들어가나? (기말 실기 3 · 4번)</text>
+  <g data-s="1">
+    <text x="12" y="58" class="m" style="font-size:13px">randint(1, 6)</text>
+    <rect x="150" y="38" width="34" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="167.0" y="57.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="190" y="38" width="34" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="207.0" y="57.5" text-anchor="middle" class="m" style="font-size:13px">2</text>
+    <rect x="230" y="38" width="34" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="247.0" y="57.5" text-anchor="middle" class="m" style="font-size:13px">3</text>
+    <rect x="270" y="38" width="34" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="287.0" y="57.5" text-anchor="middle" class="m" style="font-size:13px">4</text>
+    <rect x="310" y="38" width="34" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="327.0" y="57.5" text-anchor="middle" class="m" style="font-size:13px">5</text>
+    <rect x="350" y="38" width="34" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="367.0" y="57.5" text-anchor="middle" class="m" style="font-size:13px">6</text>
+    <text x="400" y="58" class="s b" style="fill:var(--te)">6 포함</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="98" class="m" style="font-size:13px">randrange(1, 7)</text>
+    <rect x="150" y="78" width="34" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="167.0" y="97.5" text-anchor="middle" class="m" style="font-size:13px">1</text>
+    <rect x="190" y="78" width="34" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="207.0" y="97.5" text-anchor="middle" class="m" style="font-size:13px">2</text>
+    <rect x="230" y="78" width="34" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="247.0" y="97.5" text-anchor="middle" class="m" style="font-size:13px">3</text>
+    <rect x="270" y="78" width="34" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="287.0" y="97.5" text-anchor="middle" class="m" style="font-size:13px">4</text>
+    <rect x="310" y="78" width="34" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="327.0" y="97.5" text-anchor="middle" class="m" style="font-size:13px">5</text>
+    <rect x="350" y="78" width="34" height="28" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="367.0" y="97.5" text-anchor="middle" class="m" style="font-size:13px">6</text>
+    <rect x="390" y="78" width="34" height="28" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4;stroke-dasharray:5 4"/><text x="407.0" y="97.5" text-anchor="middle" class="m" style="font-size:13px">7</text>
+    <text x="436" y="98" class="s b" style="fill:var(--ap)">7 빠짐 (range 처럼)</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="142" class="m" style="font-size:13px">sample(range(1, 46), 6)</text>
+    <text x="250" y="142" class="s b" style="fill:var(--te)">중복 X → 로또 · 등번호</text>
+    <text x="12" y="166" class="m" style="font-size:13px">choices(range(1, 46), k=6)</text>
+    <text x="250" y="166" class="s b" style="fill:var(--fore)">중복 O → 33쪽 예 [8, 11, 11, …]</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="206" class="m" style="font-size:12px;fill:var(--ap)">🔥 4번 사물함: random.sample(range(10, 100), n)</text>
+    <text x="12" y="228" class="s">두 자리 자연수 = 10 ~ 99 (90개) · 중복 없이 n개</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="264" class="m" style="font-size:12px;fill:var(--ap)">🔥 3번 별 위치: random.randint(-200, 200)</text>
+    <text x="12" y="286" class="s">-200 이상 200 이하 (끝 포함) · y 좌표도 같게</text>
+    <text x="12" y="318" class="s">random.seed(42) → 매번 같은 결과 (재현)</text>
+  </g>
+</svg>
+
     </div>
     <div class="ctl">
         <button type="button" id="redraw" class="main" title="처음부터 다시 그리기">✏️ 다시 그리기</button>
@@ -3006,6 +3263,54 @@
             "29쪽 요약: map = 개수 그대로 (값 변환) · filter = 개수 ≤ 원래 (조건 True 만) · 둘 다 컴프리헨션으로 바꿔 쓸 수 있음",
             "⚠️ <code>filter(None, …)</code> = 참인 값만 — 빈 문자열 <code>''</code> 은 빠지지만 <b>공백 <code>' '</code> 은 참</b>이라 남음 · map · filter 객체는 한 번 꺼내면 끝" ],
           note: "filter(조건함수, 반복) = True 인 항목만 · 결과는 filter 객체 → list()" },
+        { id: "iterproto", week: 12, tab: "① iter · next", src: "12주차 2 ~ 5쪽 — 반복 가능 · 이터레이터 · StopIteration",
+          steps: [
+            "리스트는 <b>반복 가능</b>이지만 이터레이터는 아님 → <code>iter([10, 20, 30])</code> 로 이터레이터를 만듦 (처음 칸을 가리킴)",
+            "<code>next(it)</code> 를 부를 때마다 값 하나 → 10 · 20 · 30 · <b>어디까지 꺼냈는지 기억</b>",
+            "더 줄 값이 없는데 또 <code>next</code> → <code>StopIteration</code> · <code>for</code> 문은 이 예외를 받아 조용히 멈춤 (3쪽 <code>while True</code> + <code>try</code> 모양)",
+            "한 번 다 돈 이터레이터로 <code>for</code> 를 또 돌리면 아무것도 안 나옴 (5쪽) → 다시 쓰려면 <code>iter()</code> 로 새로",
+            "이터레이터는 <code>it[0]</code> 처럼 인덱스 불가 (<code>TypeError: 'list_iterator' object is not subscriptable</code>) → <code>list(it)</code> 로 바꾸면 가능" ],
+          note: "반복 가능 → iter() → 이터레이터 → next() 로 하나씩 → 끝나면 StopIteration" },
+        { id: "genyield", week: 12, tab: "② yield 멈춤 · 이어서", src: "12주차 6 ~ 10쪽 — count_up_to · 08-15 evennumber",
+          steps: [
+            "<code>gen = count_up_to(3)</code> — 제너레이터 함수를 부르면 <b>제너레이터 객체만</b> 생기고 몸통은 아직 안 돎",
+            "첫 <code>next(gen)</code> → <code>i = 1</code> → <code>yield i</code> 에서 <b>1 을 주고 멈춤</b> (i 값을 기억)",
+            "다음 <code>next</code> → 멈춘 바로 뒤 <code>i += 1</code> 부터 이어서 → <code>yield 2</code>",
+            "<code>yield 3</code> 다음 <code>next</code> → i = 4 → <code>while</code> 조건 거짓 → 함수 끝 → <b>StopIteration</b> (자동 발생)",
+            "08-15: <code>while True</code> 라도 yield 에서 멈추니 무한 반복 X · 1000번 건너뛰고 <b>2000 · 2002</b> · 일반 함수 <code>add2</code> 는 부를 때마다 0 부터 다시" ],
+          note: "yield = 값을 주고 그 자리에서 멈춤 → 다음 next 때 이어서 · return 은 함수를 끝냄" },
+        { id: "genexp", week: 12, tab: "③ ( ) 컴프리헨션", src: "12주차 12 ~ 15쪽 — 제너레이터 컴프리헨션 · 메모리",
+          steps: [
+            "<code>[x**2 for …]</code> = 리스트 컴프리헨션 → 100만 개 값을 <b>한 번에 다 만들어 저장</b>",
+            "리스트 칸만 재도 <b>8,448,728 바이트</b> (약 8.4MB · 🤖 이 맥 파이썬 3.10 <code>sys.getsizeof</code>)",
+            "대괄호를 소괄호로 <code>(x**2 for …)</code> → 제너레이터 · <code>next</code> 할 때마다 <b>하나씩</b> 계산",
+            "제너레이터 객체는 <b>104 바이트</b> — 값을 쌓아 두지 않아서 · 큰 데이터는 제너레이터 (15쪽)",
+            "함수 인자로 바로: <code>sum(…)</code> · <code>list(…)</code> · <code>\", \".join(str(i) for …)</code> — join 은 문자열만이라 <code>str(i)</code> 없으면 <code>TypeError</code> (14쪽 화면) · ( ) 라도 튜플 X" ],
+          note: "( 식 for 변수 in 반복 ) = 제너레이터 전용 문법 · 튜플이 아님 · 필요할 때 하나씩" },
+        { id: "bitops", week: 12, tab: "④ inv · lshift · rshift", src: "12주차 22 ~ 24쪽 — operator 논리 · 비트 연산 (23쪽 교수님 풀이)",
+          steps: [
+            "<code>10</code> = 0000 1010 → 켜진 자리 8 + 2 = <b>10</b>",
+            "<code>inv(10)</code> = <code>~10</code> = 비트 뒤집기 → 1111 0101 · 맨 앞이 1 = 음수 → ① 뒤집고 ② +1 → 0000 1011 = 1 + 2 + 8 = 11 ③ 음수 → <b>-11</b>",
+            "<code>lshift(10, 2)</code> = <code>10 << 2</code> = 왼쪽으로 2칸 → 0010 1000 = 32 + 8 = <b>40</b> (× 4)",
+            "<code>rshift(10, 2)</code> = <code>10 >> 2</code> = 오른쪽으로 2칸 → 0000 0010 = <b>2</b> (// 4)",
+            "24쪽 「and · or 과 헷갈리지 말기」: <code>12 & 10</code> = 비트끼리 = <b>8</b> · <code>12 and 10</code> = 논리 = <b>10</b> · True = 1 이라 <code>inv(True)</code> = -2" ],
+          note: "~a = -(a + 1) · a << b = a × 2^b · a >> b = a // 2^b (양수일 때)" },
+        { id: "defdict", week: 12, tab: "⑤ defaultdict", src: "12주차 25 ~ 30쪽 — defaultdict · Counter · setdefault",
+          steps: [
+            "처음 보는 키 <code>d['m']</code> → <code>defaultdict(int)</code> 가 <code>int()</code> = <b>0</b> 을 먼저 넣음 → <code>+= 1</code> 이 바로 됨",
+            "11글자를 다 돌면 <b>m 1 · i 4 · s 4 · p 2</b> (처음 나온 순서대로 키가 생김 · <code>Counter(s)</code> 도 같은 수를 많이 나온 순으로)",
+            "일반 dict 는 없는 키에 <code>+=</code> → <code>KeyError</code> → <code>if k not in d: d[k] = 0</code> 초기화가 필요 (27쪽 표)",
+            "<code>defaultdict(list)</code> = 그룹화 → 없는 키는 빈 리스트로 시작 → <code>group[city].append(name)</code> (30쪽)",
+            "일반 dict 로는 <code>setdefault(키, [])</code> 가 같은 일 — 키가 없으면 [] 를 넣고 그 리스트를 돌려줌 → <code>.append(word)</code> (09-02)" ],
+          note: "카운팅 = defaultdict(int) · 그룹화 = defaultdict(list) · 없는 키도 기본값으로 바로" },
+        { id: "randrange", week: 12, tab: "⑥ 🔥 random", src: "12주차 31 ~ 35쪽 — randint · randrange · sample · choices · 기말 실기 3 · 4번",
+          steps: [
+            "<code>randint(1, 6)</code> = 1 이상 <b>6 이하</b> — 끝 값 포함 (주사위)",
+            "<code>randrange(1, 7)</code> = 1 이상 <b>7 미만</b> — <code>range</code> 처럼 끝 값 빠짐 · 같은 1 ~ 6",
+            "<code>sample(모집단, k)</code> = <b>중복 없이</b> k개 · <code>choices(모집단, k=6)</code> = <b>중복 허용</b> (33쪽 예 <code>[8, 11, 11, 12, 13, 34]</code>) · <code>randint</code> 를 6번 불러도 중복 가능 (32쪽)",
+            "🔥 기말 실기 4번 사물함: 두 자리 자연수 10 ~ 99 → <code>random.sample(range(10, 100), 학생수)</code> · 90개뿐이라 91개 이상은 <code>ValueError</code>",
+            "🔥 기말 실기 3번 별 위치: <code>random.randint(-200, 200)</code> = -200 이상 200 이하 · <code>random.seed(42)</code> 를 먼저 하면 매번 같은 결과" ],
+          note: "🔥 randint = 끝 포함 · randrange = 끝 빠짐 · sample = 중복 X · choices = 중복 O" },
     ];
 
     var tabsBox = document.getElementById("tabs"), cap = document.getElementById("cap"), src = document.getElementById("src"),
