@@ -1534,6 +1534,278 @@ def page_name(subject, week):
     return "%s-%d주차" % (subject, week)
 
 
+# ---------------------------------------------------------------------------
+# 과목 페이지 '완전 정리' — weeks/src/<과목>-완전정리.md 가 있는 과목만 (1학기 · 2026-12-14)
+#   주차 원고의 절을 골라(@pick) 과목 페이지에 넣고 · 키워드 칩 · 퀴즈 · 출력 맞히기를 만든다
+#   (고른 절 = 주차 페이지와 같은 렌더러 · 같은 내용 → 원고만 고치면 둘 다 바뀜)
+#   <과목>.html 안의 표시 사이만 바꿈 (표시가 없는 과목 · 2학기 과목은 그대로):
+#     <!-- @완전정리 --> … <!-- /@완전정리 -->   고른 절 (section.card#sN · h2 끝 <span class="week">N주차</span>)
+#     <!-- @키워드 --> … <!-- /@키워드 -->       nav.toc 칩 (@pick · @chip 순서 + 퀴즈 · 출력 맞히기)
+#     <!-- @퀴즈 --> … <!-- /@퀴즈 -->           #quiz (객관식 · 주관식 · quiz.js) · #output (출력 맞히기 · outquiz.js)
+#     /* @주차css */ … /* /@주차css */           주차 페이지 CSS (고른 절이 주차 페이지와 똑같이 보이게)
+#   원고 문법 (한 줄에 하나):
+#     @pick 5 22 🔥딕셔너리요약   = 5주차 원고 「## 22.」 절 · 칩 이름
+#     @pick 5 24 🔥update | 그림 dictflow   = … + 절 끝에 그림 정리의 그 그림 (2학기처럼 .wk-anim iframe · 여러 개면 띄어 쓰기)
+#     @chip #p1 grade(학점)       = 손으로 쓴 칸으로 가는 칩
+#     :::mcq 5  (Q: · A: · B: · C: · D: · 정답: · 해설:)  :::      객관식
+#     :::sa 5   (Q: · 답: 정답|다른 표현 · 해설:)  :::              주관식 (Q 안에 ```python 코드``` 가능)
+#     @oq 6 21 1 제목            = 6주차 「## 21.」 절 1번째 python 코드 + 바로 뒤 출력 (주석은 빼고 · 정답 = 원고의 실제 실행 결과)
+# ---------------------------------------------------------------------------
+SUM_MARKS = {"body": ("<!-- @완전정리 -->", "<!-- /@완전정리 -->"),
+             "toc": ("<!-- @키워드 -->", "<!-- /@키워드 -->"),
+             "quiz": ("<!-- @퀴즈 -->", "<!-- /@퀴즈 -->"),
+             "css": ("/* @주차css */", "/* /@주차css */")}
+ANIM_SIZE = re.compile(r"<script data-wk-anim-size>.*?</script>", re.S)
+
+
+def _sections(body):
+    """render_md 결과 → [(id, h2 글자, 절 html)] (맨 바깥 section.card 만)"""
+    out, pos = [], 0
+    for m in re.finditer(r'<section class="card" id="(s\d+)">', body):
+        if m.start() < pos:
+            continue
+        depth, end = 0, len(body)
+        for t in re.finditer(r"<section\b|</section>", body[m.start():]):
+            depth += 1 if t.group(0) == "<section" else -1
+            if depth == 0:
+                end = m.start() + t.end()
+                break
+        sec = body[m.start():end]
+        h = re.search(r"<h2>(.*?)</h2>", sec, re.S)
+        out.append((m.group(1), h.group(1) if h else "", sec))
+        pos = end
+    return out
+
+
+def _to_root(sec, subject, week):
+    """주차 페이지(weeks/) 기준 주소 → 과목 페이지(루트) 기준"""
+    page = "weeks/%s.html" % page_name(subject, week)
+
+    def fix(m):
+        attr, url = m.group(1), html.unescape(m.group(2))
+        if url.startswith("#"):
+            new = page + url
+        elif re.match(r"(?:[a-zA-Z][a-zA-Z0-9+.-]*:|/)", url):
+            return m.group(0)
+        elif url.startswith("../"):
+            new = url[3:]
+            if new.split("#")[0] == subject + ".html" and "#" in new:
+                new = "#" + new.split("#", 1)[1]
+        else:
+            new = "weeks/" + url
+        return '%s="%s"' % (attr, html.escape(new, quote=True))
+    return re.sub(r'\b(href|src)="([^"]*)"', fix, sec)
+
+
+def _strip_py_comments(code):
+    """파이썬 주석(# …)만 빼기 — 출력 맞히기에서 주석의 답이 보이지 않게 (문자열 안의 # 는 그대로)"""
+    import io
+    import tokenize
+    cuts = {}
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(code).readline):
+            if tok.type == tokenize.COMMENT:
+                cuts[tok.start[0] - 1] = tok.start[1]
+    except (tokenize.TokenError, IndentationError, SyntaxError):
+        return code
+    out = []
+    for i, line in enumerate(code.split("\n")):
+        if i in cuts:
+            line = line[:cuts[i]].rstrip()
+            if not line.strip():
+                continue
+        out.append(line.rstrip())
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(out))
+    return text.strip("\n")
+
+
+def _py_pairs(sec_md):
+    """절 원고 → [(코드, 출력)] — ```python 바로 뒤 ```output 짝만"""
+    body = r"((?:(?!\n```)[\s\S])*)"                 # 코드 칸 하나 안에서만 (다음 칸으로 넘어가지 않게)
+    pairs = re.findall(r"```python[^\n]*\n" + body + r"\n```\n```output[^\n]*\n" + body + r"\n```", sec_md)
+    return pairs
+
+
+def _sum_blocks(md):
+    items = []
+    lines = md.split("\n")
+    i = 0
+    while i < len(lines):
+        line = lines[i].rstrip()
+        m = re.match(r"^@pick\s+(\d+)\s+(\d+)\s+(.+?)(?:\s*\|\s*그림\s+(.+))?$", line)
+        if m:
+            items.append(("pick", int(m.group(1)), int(m.group(2)), m.group(3).strip(), (m.group(4) or "").split()))
+        m2 = re.match(r"^@chip\s+(#\S+)\s+(.+)$", line)
+        if m2:
+            items.append(("chip", m2.group(1), m2.group(2).strip()))
+        m3 = re.match(r"^@oq\s+(\d+)\s+(\d+)\s+(\d+)\s+(.+)$", line)
+        if m3:
+            items.append(("oq", int(m3.group(1)), int(m3.group(2)), int(m3.group(3)), m3.group(4).strip()))
+        m4 = re.match(r"^:::(mcq|sa)\s+(\d+)\s*$", line)
+        if m4:
+            fields, key, code, fence = {}, None, [], False
+            i += 1
+            while i < len(lines) and (fence or lines[i].strip() != ":::"):
+                raw = lines[i]
+                if raw.startswith("```"):
+                    fence = not fence
+                    if not fence:
+                        fields.setdefault("_code", []).append("\n".join(code))
+                        code = []
+                elif fence:
+                    code.append(raw)
+                else:
+                    k = re.match(r"^(Q|A|B|C|D|정답|해설|답|보기답):\s?(.*)$", raw)
+                    if k:
+                        key = k.group(1)
+                        fields[key] = k.group(2)
+                    elif key and raw.strip():
+                        fields[key] += " " + raw.strip()
+                i += 1
+            items.append((m4.group(1), int(m4.group(2)), fields))
+        i += 1
+    return items
+
+
+def build_summary(base, subject, SRC):
+    src = os.path.join(SRC, subject + "-완전정리.md")
+    page_path = os.path.join(base, subject + ".html")
+    if not (os.path.exists(src) and os.path.exists(page_path)):
+        return None
+    items = _sum_blocks(open(src, encoding="utf-8").read())
+    cache = {}
+
+    def week(w):
+        if w not in cache:
+            raw = open(os.path.join(SRC, page_name(subject, w) + ".md"), encoding="utf-8").read()
+            secs = _sections(render_md(raw)[1])
+            num = {}
+            for sid, h2, sec in secs:
+                n = re.match(r"(\d+)\.\s", re.sub(r"<[^>]+>", "", h2))
+                if n:
+                    num[int(n.group(1))] = (sid, h2, sec)
+            mdsec = {}
+            for part in re.split(r"(?m)^(?=## )", raw):
+                n = re.match(r"## (\d+)\.\s", part)
+                if n:
+                    mdsec[int(n.group(1))] = part
+            cache[w] = (num, mdsec)
+        return cache[w]
+
+    body, chips, k, anim = [], [], 0, ""
+    anim_path = os.path.join(base, "weeks", "anim", subject + "-그림정리.html")
+    fig_week = dict((a, int(b)) for a, b in re.findall(r'\{ id: "([^"]+)", week: (\d+)',
+                    open(anim_path, encoding="utf-8").read())) if os.path.exists(anim_path) else {}
+    for it in items:
+        if it[0] == "pick":
+            _, w, n, chip, figs = it
+            num, _ = week(w)
+            assert n in num, "%s %d주차 원고에 「## %d.」 절이 없습니다" % (subject, w, n)
+            sid, h2, sec = num[n]
+            k += 1
+            got = ANIM_SIZE.search(sec)
+            if got:
+                anim = got.group(0)
+            sec = ANIM_SIZE.sub("", sec)
+            sec = _to_root(sec, subject, w)
+            sec = re.sub(r'<section class="card" id="s\d+">', '<section class="card" id="s%d">' % k, sec, count=1)
+            sec = re.sub(r"<h2>\s*\d+\.\s*(.*?)</h2>",
+                         lambda m: '<h2>%d. %s<span class="week">%d주차</span></h2>' % (k, m.group(1), w), sec, count=1, flags=re.S)
+            for fid in figs:                           # 2학기 과목 페이지처럼 절 끝에 그 주제 그림
+                assert fid in fig_week, "%s 그림 정리에 「%s」 그림이 없습니다" % (subject, fid)
+                fig = ('        <div class="wk-anim" style="margin:12px 0 4px;"><iframe src="weeks/anim/%s-그림정리.html?week=%d#%s" title="그림 — %s" '
+                       'loading="lazy" style="display:block;width:100%%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);'
+                       'border-radius:14px;background:var(--card);"></iframe></div>\n'
+                       % (html.escape(subject, quote=True), fig_week[fid], fid, html.escape(re.sub(r"^🔥", "", chip), quote=True)))
+                sec = sec[:sec.rindex("</section>")] + fig + "</section>"
+            body.append(sec)
+            chips.append('<a href="#s%d">%d.%s</a>' % (k, k, html.escape(chip, quote=False)))
+        elif it[0] == "chip":
+            chips.append('<a href="%s">%s</a>' % (html.escape(it[1], quote=True), html.escape(it[2], quote=False)))
+    if "wk-anim" in "".join(body):
+        anim = anim or ('<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;'
+                        'if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)'
+                        'f.style.height=h+"px";});});</script>')
+        body.append(anim)
+
+    def code_html(fields):
+        return "".join('<pre><code class="language-python">%s</code></pre>' % html.escape(c, quote=False)
+                       for c in fields.get("_code", []))
+
+    mcqs, sas, oqs = [], [], []
+    weeks_used = set()
+    for it in items:
+        if it[0] == "mcq":
+            _, w, f = it
+            weeks_used.add(w)
+            no = len(mcqs) + 1
+            opts = "".join('\n            <button class="opt" type="button" data-opt="%s"><b>%s.</b> %s</button>' % (x, x, inline(f[x]))
+                           for x in "ABCD" if x in f)
+            mcqs.append('        <div class="mcq" data-correct="%s">\n            <p class="mcq-q"><span class="mcq-no">%d</span>%d주차 — %s</p>%s%s'
+                        '\n            <div class="mcq-exp"><b>정답 %s</b> — %s</div>\n        </div>'
+                        % (f["정답"].strip(), no, w, inline(f["Q"]), code_html(f), opts, f["정답"].strip(), inline(f.get("해설", ""))))
+        elif it[0] == "sa":
+            _, w, f = it
+            weeks_used.add(w)
+            no = len(sas) + 1
+            full = (' data-full="%s"' % html.escape(f["보기답"], quote=True)) if f.get("보기답") else ""
+            sas.append('        <div class="quiz-item" data-answers="%s"%s data-explain="%s">\n'
+                       '            <p class="quiz-q"><span class="quiz-cat">주관식 %d</span>%d주차 — %s</p>%s\n'
+                       '            <input type="text" placeholder="답 입력" spellcheck="false" autocomplete="off">\n'
+                       '            <div class="quiz-btns"><button class="quiz-btn check" type="button">확인</button><button class="quiz-btn ghost show" type="button">정답 보기</button></div>\n'
+                       '            <div class="quiz-feedback"></div>\n        </div>'
+                       % (html.escape(f["답"], quote=True), full, html.escape(f.get("해설", ""), quote=True), no, w, inline(f["Q"]), code_html(f)))
+        elif it[0] == "oq":
+            _, w, n, j, title = it
+            num, mdsec = week(w)
+            assert n in mdsec, "%s %d주차 원고에 「## %d.」 절이 없습니다" % (subject, w, n)
+            pairs = _py_pairs(mdsec[n])
+            assert 1 <= j <= len(pairs), "%s %d주차 %d절: python + output 짝이 %d개뿐" % (subject, w, n, len(pairs))
+            code, out = pairs[j - 1]
+            assert "</script" not in out.lower()
+            sid, h2, _ = num[n]
+            name = re.sub(r"^\d+\.\s*", "", re.sub(r"<[^>]+>", "", html.unescape(h2))).strip()
+            oqs.append('        <div class="oq" id="oq-w%d-%d-%d">\n'
+                       '            <p class="oq-q"><span class="oq-no">%d</span>%s<span class="oq-tag">%d주차 · %d절</span></p>\n'
+                       '            <pre><code class="language-python">%s</code></pre>\n'
+                       '            <script type="text/plain" class="oq-expect">\n%s\n</script>\n'
+                       '            <div class="oq-why">💡 코드 줄마다 설명 · 그림 = <a href="weeks/%s.html#%s" target="_blank" rel="noopener">%d주차 「%s」</a></div>\n'
+                       '        </div>'
+                       % (w, n, j, len(oqs) + 1, html.escape(title, quote=False), w, n,
+                          html.escape(_strip_py_comments(code), quote=False), out,
+                          html.escape(page_name(subject, w), quote=True), sid, w, html.escape(name, quote=False)))
+    span = (lambda ws: ("%d~%d주차" % (min(ws), max(ws))) if ws else "")
+    quiz = []
+    if mcqs or sas:
+        quiz.append('    <section class="card" id="quiz">\n'
+                    '        <h2>✏️ 퀴즈 — 객관식 %d · 주관식 %d<span class="week">%s</span></h2>\n'
+                    '        <div class="tip">📝 <b>객관식</b>은 보기를 누르면 바로 채점 · <b>주관식</b>은 답을 입력하고 <b>Enter</b> 또는 <b>확인</b> '
+                    '(띄어쓰기·대소문자·괄호·따옴표는 채점에서 무시)<br>틀린 문제는 오른쪽 아래 <b>📋 틀린 문제 복사</b>로 모아 볼 수 있어요.</div>\n'
+                    '        <div class="quiz-score" id="quiz-score"></div>\n'
+                    '        <h3>객관식</h3>\n%s\n        <h3>주관식</h3>\n%s\n    </section>'
+                    % (len(mcqs), len(sas), span(weeks_used), "\n".join(mcqs), "\n".join(sas)))
+        chips.append('<a href="#quiz">✏️퀴즈</a>')
+    if oqs:
+        ows = sorted({it[1] for it in items if it[0] == "oq"})
+        quiz.append('    <section class="card" id="output">\n'
+                    '        <h2>🖥️ 출력 결과 맞히기 — 코드를 읽고 실행 결과 쓰기<span class="week">%s</span></h2>\n'
+                    '        <div class="tip">📝 시험의 <b>“실행결과를 쓰시오”</b> 대비 — 코드를 눈으로 따라가며 화면에 찍힐 결과를 적고 <b>확인</b>을 누르세요. '
+                    '줄마다 <b>Enter</b> · 띄어쓰기 개수 · 빈 줄은 채점에서 무시하고 <b>글자 · 숫자 · 기호</b>는 그대로 봅니다. '
+                    '코드 = 주차 정리의 예제에서 주석만 뺀 것 · 정답 = 실제로 실행한 결과</div>\n'
+                    '        <div id="oq-score"></div>\n%s\n    </section>'
+                    % (span(ows), "\n".join(oqs)))
+        chips.append('<a href="#output">🖥️출력맞히기</a>')
+
+    text = open(page_path, encoding="utf-8").read()
+    parts = {"body": "\n".join(body), "toc": "\n        ".join(chips), "quiz": "\n".join(quiz), "css": PAGE_CSS}
+    for key, (a, b) in SUM_MARKS.items():
+        pat = re.compile(re.escape(a) + r".*?" + re.escape(b), re.S)
+        assert len(pat.findall(text)) == 1, "%s.html 에 %s … %s 표시가 하나여야 합니다" % (subject, a, b)
+        text = pat.sub(lambda m: a + "\n" + parts[key] + "\n" + b, text)
+    open(page_path, "w", encoding="utf-8").write(text)
+    return "%s 완전 정리 — 절 %d · 객관식 %d · 주관식 %d · 출력 맞히기 %d" % (subject, k, len(mcqs), len(sas), len(oqs))
+
+
 def main(site_key=""):
     site = SITES[site_key]
     base = os.path.join(ROOT, site["dir"])
@@ -1602,6 +1874,10 @@ def main(site_key=""):
     assert n == 1, "weeks.js 에 DATA:BEGIN / DATA:END 표시가 없습니다"
     open(WEEKS_JS, "w", encoding="utf-8").write(new_js)
     print("주차 페이지 %d개 생성 · weeks.js 데이터 갱신" % len(written))
+    for subject, _ in SUBJECTS:                     # 1학기: 과목 페이지 「완전 정리」 (원고가 있는 과목만)
+        got = build_summary(base, subject, SRC)
+        if got:
+            print("  " + got)
     for subject, _ in SUBJECTS:
         print("  %-10s %s" % (subject, ", ".join("%d주차" % w for w in sorted(data[subject]))))
 
