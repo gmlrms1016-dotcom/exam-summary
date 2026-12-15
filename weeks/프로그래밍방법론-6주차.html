@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프로그래밍방법론 6주차 · 프로그래밍의 원리 이해(1) — 문제해결과정 · 3가지 논리 · 예제 1 ~ 5 · 논리연습(승차권 · 비만도 · 구구단)</title>
+    <meta name="description" content="프로그래밍방법론 6주차 정리 — 프로그래밍의 원리 이해(1) — 문제해결과정 · 3가지 논리 · 예제 1 ~ 5 · 논리연습(승차권 · 비만도 · 구구단)">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="프로그래밍방법론 6주차 · 프로그래밍의 원리 이해(1) — 문제해결과정 · 3가지 논리 · 예제 1 ~ 5 · 논리연습(승차권 · 비만도 · 구구단)">
+    <meta property="og:description" content="프로그래밍방법론 6주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../프로그래밍방법론.html">← 프로그래밍방법론 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🧭 프로그래밍방법론 · 6주차</h1>
+        <p>프로그래밍의 원리 이해(1) — 문제해결과정 · 3가지 논리 · 예제 1 ~ 5 · 논리연습(승차권 · 비만도 · 구구단)</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="프로그래밍방법론-5주차.html">‹ 이전 · <b>5주차</b><br><small>Flowgorithm 실습 — 선택(if · 중첩 if) · 반복(Do · For) · 짝홀 · 0으로 나누기</small></a><span></span></nav>
+
+<div class="tip">자료: <code>8주차_중간고사/6주차 수업자료.pdf</code>(21쪽 · 목차 = 강의 리뷰 · 프로그램의원리 · 알고리즘의 3가지 제어 논리 · 알고리즘의 표현 · Flowgorithm을 이용한 알고리즘 논리연습) · 6주차 폴더 <code>과제/</code> = 수업 시간에 만든 Flowgorithm 9개(저장 시각 4/13 10:26 ~ 12:26 · 승차권발급2 만 4/15) + 과제 PDF 9쪽(실행 화면 · ✍️ 빨간 펜 필기)</div>
+<div class="tip">📅 4/13(월) 수업 · 수업자료 4쪽 계획: 5주 알고리즘과 프로그래밍 → <b>6주 프로그래밍의 원리이해(1)</b> → 7주 (2) + 중간고사 준비 → 8주 중간고사 · 도구 = Flowgorithm · Python IDLE · Visual Studio (3쪽)</div>
+<section class="card" id="s1">
+<h2>🎨 6주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/프로그래밍방법론-그림정리.html?week=6" title="6주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/프로그래밍방법론-그림정리.html?week=6" target="_blank" rel="noopener">🎬 6주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 이날 만든 순서도 9개 (파일 저장 시각 순)</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>저장 시각</th><th>파일</th><th>하는 일</th><th>논리</th><th>수업자료</th></tr>
+<tr><td>10:26</td><td><code>성적평균(반복문X)</code></td><td>5과목 점수를 하나씩 입력 → 합 · 평균</td><td>순서</td><td>17쪽 [예제 4] 를 반복 없이</td></tr>
+<tr><td>10:40</td><td><code>성적평균(반복문O)</code></td><td>같은 일을 while count &lt; 5 로</td><td>반복 (While)</td><td>17쪽 [예제 4]</td></tr>
+<tr><td>11:12</td><td><code>짝수합,홀수합</code></td><td>10개 입력 → 짝수 · 홀수 개수와 합</td><td>반복 + 선택</td><td>18쪽 [예제 5] + 합</td></tr>
+<tr><td>11:32</td><td><code>승차권발급</code></td><td>나이 2번 입력 → 65세 이상 경로 우대 / 일반 → 감사 인사</td><td>반복 (For) + 선택</td><td>19쪽 논리연습(1)</td></tr>
+<tr><td>11:45</td><td><code>구구단</code></td><td>2단 ~ 9단</td><td>반복 안에 반복 (중첩 For)</td><td>21쪽 논리연습(3) 주제</td></tr>
+<tr><td>11:53</td><td><code>구구단2</code></td><td>단마다 계속할지 물음 → n 이면 중단점</td><td>중첩 For + 선택</td><td></td></tr>
+<tr><td>12:15</td><td><code>합</code></td><td>n 입력 → 1 + (1+2) + … + (1+…+n)</td><td>중첩 For</td><td></td></tr>
+<tr><td>12:26</td><td><code>평균</code></td><td>0 이하가 들어올 때까지 입력 → 평균</td><td>반복 (While) + 선택</td><td></td></tr>
+<tr><td>4/15</td><td><code>승차권발급2</code></td><td>승차권발급을 while count &lt; 2 로</td><td>반복 (While) + 선택</td><td>19쪽 논리연습(1)</td></tr>
+</tbody></table>
+<ul><li>과제 PDF 9쪽 = 쪽마다 Flowgorithm 화면 한 장 (왼쪽 = 파이썬 보기 + 콘솔 · 오른쪽 = 한글 순서도) — 1쪽 구구단2 · 3쪽 성적평균(반복문O) 에 ✍️ 빨간 펜 필기</li><li>수업자료 13쪽 <b>알고리즘 작성연습 (5주차 복습)</b> = 1) 문제 이해(입력데이터, 출력데이터) 2) 알고리즘을 단순하게 슈도코드로 정리 3) Flowgorithm으로 작성하고 실행결과 확인 — 14 ~ 18쪽 예제 1 ~ 5 가 모두 이 순서 (문제 → 의사코드 → 순서도)</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>2. 프로그램의 원리 · 문제해결과정 (5 · 6 · 7 · 9쪽)</h2>
+<ul><li><b>프로그램 = 데이터(구조) + 알고리즘</b> ↔ 요리 = 재료 + 요리방법 (5쪽)<ul><li>데이터 = 상수와 변수 (data type)</li><li>알고리즘 = 입력데이터를 이용하여 출력데이터를 만들어 내는 명령어들의 집합 — 순서논리 · 선택논리 · 반복논리</li><li>알고리즘을 표현하는 가장 쉬운 방법 = 순서도 · Flowgorithm = 순서도 작성도구 + 인터프리터</li></ul></li><li><b>알고리즘의 형식</b>(6쪽 그림) = 입력 → 문제를 해결하는 단계적인 절차(알고리즘) → 출력</li></ul>
+<table class="ref">
+<tbody style="min-width:478px;">
+<tr><th>문제</th><th>입력</th><th>알고리즘</th><th>출력</th></tr>
+<tr><td>음식 만들기 문제</td><td>재료, 도구</td><td>요리 레시피</td><td>음식</td></tr>
+<tr><td>최단거리 찾기 문제</td><td>지점, 거리</td><td>길 찾기 순서</td><td>가장 빠른 길</td></tr>
+</tbody></table>
+<ul><li><b>문제해결과정 6단계</b>(6쪽 오른쪽) = 문제 분석 → 입출력 설계 → 순서도 작성 → 프로그램 작성 → 컴파일 및 오류 수정 → 테스트와 실행<ul><li>노란 칸(순서도 작성 ~ 테스트와 실행) = “컴퓨터 프로그램에서 순서도로 할 수 있는 코딩의 범위”</li></ul></li><li><b>알고리즘</b>(7쪽) = 어떠한 문제를 해결하기 위한 일련의 절차를 공식화한 형태로 표현한 것 · 컴퓨터 과학 분야에서는 어떤 일을 수행할 수 있는 일련의 명령어 또는 규칙의 집합<ul><li>7쪽 그림: 알고리즘 = 문제해결을 위한 단계적 절차 = 특정한 일을 수행하는 명령어들의 집합</li><li>생활 속 알고리즘: 최단경로를 찾는 일 · 맛있는 요리를 만드는 과정 · 전자레인지 사용법 · 여러 엘리베이터 운행법 · 엘리베이터 가동이 중단된 상황에서 대처하는 방법 · 화재 발생 시 비상구로 탈출하는 매뉴얼</li></ul></li><li><b>알고리즘 표현 방법</b>(9쪽) = 자연어 · 순서도 · 의사코드 · 프로그래밍 언어</li></ul>
+<ul><li>그림 ‘① 문제해결과정 — 입력 → 알고리즘 → 출력’</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 가우스의 덧셈법 (8쪽)</h2>
+<ul><li>1 ~ 100 = (1+100) + (2+99) + … + (50+51) = 101 × 50 = <b>5050</b></li><li>1 ~ 1000 = 1001 × 500 = <b>500,500</b></li><li>같은 답을 내는 알고리즘도 여러 가지 — 하나씩 100번 더하기 ↔ 짝을 지어 곱셈 한 번</li></ul>
+<pre><code class="language-python">total = 0                        # 하나씩 더할 합 → 0 에서 시작
+for i in range(1, 101):          # i = 1, 2, …, 100 (101 바로 앞까지)
+    total = total + i            # 1 → 3 → 6 → 10 → … 차례로 더함
+print(total)                     # 100번 더한 결과 → 5050
+print((1 + 100) * 50)            # 가우스: 합이 101 인 짝이 50개 → 101 × 50 → 5050
+print((1 + 1000) * 500)          # 1 ~ 1000: 합이 1001 인 짝이 500개 → 1001 × 500 → 500500</code></pre>
+<pre class="io"><code class="language-text">5050
+5050
+500500</code></pre>
+</section>
+<section class="card" id="s5">
+<h2>4. 알고리즘의 3가지 논리 · 명령의 2가지 식 (10 · 11 · 12쪽)</h2>
+<ul><li>컴퓨터 과학 분야에서 알고리즘 수행을 정의할 때 정해진 흐름 제어 방식을 사용 → 이것을 <b>알고리즘의 구조</b> · 세 가지 기본 제어구조 (10쪽)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>구조</th><th>흐름 (10 · 11쪽 그림)</th><th>이날 순서도</th></tr>
+<tr><td><b>순차구조</b></td><td>문장1 → 문장2 → 문장3 위에서 아래로 한 번씩</td><td>성적평균(반복문X)</td></tr>
+<tr><td><b>선택구조</b></td><td>조건 → 예 = 문장1 · 아니오 = 문장2 → 다시 한 줄로</td><td>승차권 · 짝홀 판단</td></tr>
+<tr><td><b>반복구조</b></td><td>조건 → 예 = 문장 → 다시 조건으로 · 아니오 = 빠져나감</td><td>성적평균(반복문O) · 구구단</td></tr>
+</tbody></table>
+<ul><li>명령(statement)의 2가지 식 (12쪽) = 1) <b>산술식</b> <code>cel = (fah - 32) * 5 / 9</code> 2) <b>조건식</b> <code>data &gt; 0</code> — 마름모(선택 · 반복) 안에 들어가는 것이 조건식 (5주차 1절과 같은 내용)</li></ul>
+<ul><li>그림 ‘② 3가지 논리 — 순차 · 선택 · 반복’</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. [예제 1] 사칙연산 · cannot divide (14쪽)</h2>
+<ul><li>문제: 두 수를 입력 받고, 사칙연산값을 출력 하시오 (나누기의 경우 분모가 0이면 “cannot divide” 를 출력 하시오) · 변수 num1, num2</li></ul>
+<table class="ref">
+<tbody>
+<tr><th></th><th>의사코드 (14쪽 왼쪽)</th><th>순서도 (14쪽 오른쪽)</th></tr>
+<tr><td>입력</td><td><code>input(num1, num2)</code></td><td>출력 "두 정수 입력: " → 입력 num1 → 입력 num2</td></tr>
+<tr><td>+ − ×</td><td><code>print(num1+num2)</code> …</td><td>출력 num1&amp;"+"&amp;num2&amp;"="&amp;(num1+num2) …</td></tr>
+<tr><td>나누기 조건</td><td><code>if ((num1/num2) = 0)</code></td><td>마름모 <b><code>num2 == 0</code></b></td></tr>
+<tr><td>참</td><td><code>print( “cannot divide” )</code></td><td>출력 "cannot dvide~~"</td></tr>
+<tr><td>거짓</td><td><code>print(num1/num2)</code></td><td>출력 num1&amp;"/"&amp;num2&amp;"="&amp;(num1/num2)</td></tr>
+</tbody></table>
+<ul><li>의사코드의 <code>=</code> 는 대입이 아니라 <b>같은지 비교</b> (파이썬 <code>==</code>)</li><li>⚠️ 의사코드 조건 <code>(num1/num2) = 0</code> 은 순서도와 다름 — 0 인지 봐야 할 것은 <b>분모 num2</b> · 몫을 먼저 계산하면 두 군데서 틀어짐 (아래 실행)<ul><li>num2 = 0 → 조건을 계산하는 순간 0 으로 나누기 → 파이썬은 ZeroDivisionError 로 멈춤</li><li>num1 = 0 · num2 = 5 → 몫 0.0 == 0 참 → 나눌 수 있는데도 cannot divide</li></ul></li><li>⚠️ 순서도 출력 글자 <code>cannot dvide~~</code> 는 철자 실수 (문제 = cannot divide)</li><li>순서도처럼 <code>num2 == 0</code> 을 먼저 보면 오류 없음 → 5주차 5절에서 10 · 0 → cannot divide · 10 · 4 → 2.5 실행</li></ul>
+<p>의사코드 조건을 그대로 파이썬으로 (🤖 직접 실행)</p>
+<pre><code class="language-python">num1 = 0                         # 나뉘는 수 0
+num2 = 5                         # 나누는 수 5 → 0 이 아니라서 나눌 수 있음
+if (num1 / num2) == 0:           # 0 / 5 = 0.0 → 0.0 == 0 → 참
+    print("cannot divide")       # → cannot divide (나눌 수 있는데도 나옴)
+num1 = 10                        # 이번엔 나뉘는 수 10
+num2 = 0                         # 나누는 수 0
+if (num1 / num2) == 0:           # 10 / 0 을 먼저 계산 → 여기서 오류로 멈춤
+    print("cannot divide")       # 실행되지 못함</code></pre>
+<pre class="io"><code class="language-text">cannot divide
+Traceback (most recent call last):
+  File "예제1.py", line 7, in &lt;module&gt;
+    if (num1 / num2) == 0:           # 10 / 0 을 먼저 계산 → 여기서 오류로 멈춤
+ZeroDivisionError: division by zero</code></pre>
+<ul><li>그림 ‘③ 예제 1 — 몫이 0? vs 분모가 0?’</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. [예제 2] 짝수 · 홀수 판단 (15쪽)</h2>
+<ul><li>문제: 데이터(data)를 입력 받아 짝수인지 홀수인지 판단하여 출력 하시오 — data is an even number/odd number</li><li>의사코드: <code>input(data)</code> → <code>if ((data % 2) = 0)</code> → <code>print(data, “ is a even number.” )</code> / else <code>print(data, “ is a odd number.” )</code></li><li>순서도: 입력 data → 마름모 <b><code>(data % 2) == 0</code></b> → 참 = 출력 data&amp;" is an even number" · 거짓 = 출력 data&amp;" is an odd number"</li><li>🤖 영어로는 an even · an odd 가 맞음 (순서도 쪽) · 의사코드는 a even · a odd</li><li>🤖 순서도의 <code>&amp;</code> 는 칸 없이 이어 붙임 → 7 is an odd number · 파이썬 <code>print(data, "…")</code> 의 쉼표는 칸 하나를 넣음 → 문장 앞 칸까지 <b>두 칸</b></li><li>5주차 6절 <code>date</code> 순서도와 같은 문제 (나머지 <code>%</code> 로 짝홀)</li></ul>
+<pre><code class="language-python">data = int(input())                    # 7 입력 → data = 7
+if (data % 2) == 0:                    # 7 % 2 = 1 → 1 == 0 → 거짓 → else 로
+    print(data, " is a even number.")  # 짝수일 때만
+else:                                  # 홀수
+    print(data, " is a odd number.")   # 7 + 쉼표 칸 + " is …" 앞 칸 → 7  is a odd number.</code></pre>
+<pre class="io"><code class="language-text">7
+7  is a odd number.</code></pre>
+</section>
+<section class="card" id="s8">
+<h2>7. [예제 3] 1부터 100까지 홀수의 합 — 변수값 trace (16쪽)</h2>
+<ul><li>의사코드 = <b>While</b>: <code>digit = 1, osum = 0</code> → <code>while (digit &lt;= 100)</code> → <code>osum = osum + digit</code> · <code>digit = digit + 2</code> → <code>endwhile</code> → <code>print(osum)</code></li><li>순서도 = <b>For</b>: 정수 digit, osum → digit ← 1 → osum ← 0 → <code>digit = 1부터 100까지 2씩 증가</code> [osum ← osum + digit] → 출력 "1부터 100까지의 홀수의 합 = "&amp;osum</li><li>파란 글씨 <code>osum = 0+1+3. . .+99</code> → <b>2500</b></li><li>trace 표 · For 를 파이썬으로 옮길 때의 2601 함정은 5주차 7절 (같은 문제를 5주차에 Flowgorithm 으로 만들었음)</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>8. [예제 4] 5과목 성적 평균 (17쪽)</h2>
+<ul><li>문제: 5개 과목의 성적을 입력 받고 성적의 평균을 출력 하시오 · 변수 jumsu, count, total, avg</li><li>의사코드: <code>count = 0, total = 0</code> → <code>while (count &lt; 5)</code> [<code>input(jumsu)</code> · <code>total = total + jumsu</code> · <code>count = count + 1</code>] → <code>endwhile</code> → <code>avg = total / 5</code> → <code>print(total)</code></li><li>순서도: 정수 count, total, jumsu → count ← 0 → total ← 0 → <b>While count &lt; 5</b> [입력 jumsu → total ← total + jumsu → count ← count + 1] → 출력 "평균 = "&amp;total/5</li><li>⚠️ 의사코드 마지막 <code>print(total)</code> 은 <b>합</b>을 출력 — 문제는 평균 → <code>print(avg)</code> 라야 맞음 · 순서도는 total/5 를 바로 출력해서 avg 변수가 없음</li></ul>
+<p>100 · 90 · 80 · 70 · 60 을 넣었을 때 trace</p>
+<table class="ref">
+<tbody style="min-width:500px;">
+<tr><th>반복</th><th>count (전)</th><th>jumsu</th><th>total</th><th>count (후)</th></tr>
+<tr><td>1</td><td>0</td><td>100</td><td>100</td><td>1</td></tr>
+<tr><td>2</td><td>1</td><td>90</td><td>190</td><td>2</td></tr>
+<tr><td>3</td><td>2</td><td>80</td><td>270</td><td>3</td></tr>
+<tr><td>4</td><td>3</td><td>70</td><td>340</td><td>4</td></tr>
+<tr><td>5</td><td>4</td><td>60</td><td><b>400</b></td><td>5</td></tr>
+</tbody></table>
+<ul><li>count 5 → <code>5 &lt; 5</code> 거짓 → 반복 끝 → avg = 400 / 5 = <b>80</b></li></ul>
+<p>의사코드 그대로 파이썬으로 (🤖 직접 실행)</p>
+<pre><code class="language-python">count = 0                        # 입력한 과목 수 → 0 에서 시작
+total = 0                        # 점수 합 → 0 에서 시작
+while count &lt; 5:                 # count 0 · 1 · 2 · 3 · 4 → 5번 · 5 가 되면 끝
+    jumsu = int(input())         # 100 → 90 → 80 → 70 → 60 차례로 입력
+    total = total + jumsu        # 100 → 190 → 270 → 340 → 400
+    count = count + 1            # 1 → 2 → 3 → 4 → 5
+avg = total / 5                  # 400 / 5 → 80.0
+print(total)                     # 의사코드 그대로 → 400 (평균이 아니라 합)
+print(avg)                       # 평균은 avg → 80.0</code></pre>
+<pre class="io"><code class="language-text">100
+90
+80
+70
+60
+400
+80.0</code></pre>
+<h3>내 순서도 — 성적평균(반복문O) · (반복문X)</h3>
+<ul><li><b>반복문O</b> (10:40) = 실수 jumsu, count, total, avg, count2 · count ← 0 · count2 ← 1 · total ← 0 → While count &lt; 5 [출력 count2&amp;"번째 점수를 입력 하세요." → 입력 jumsu → total ← total + jumsu → count ← count + 1 → count2 ← count2 + 1] → avg ← total/5 → 출력<ul><li>count2 = 화면에 보여 줄 번호 (1번째 ~ 5번째) · count = 반복 횟수 (0 ~ 4)</li></ul></li><li><b>반복문X</b> (10:26) = 실수 a, b, c, d, e 에 출력 · 입력을 5번 그대로 나열 (순서 논리만) → 같은 결과 · 과목이 늘면 칸도 늘어남 ↔ 반복문O 는 칸 수 그대로</li><li>과제 그림 결과 (100 · 90 · 80 · 70 · 60) = <code>학생의 5과목 점수의 합은 400점 이고,학생의 5과목 점수의 평균은 80점 입니다.</code></li><li>✍️ 펜 필기(과제 PDF 3쪽): count 위 <code>0 1 2 3 4 5</code> · <code>total=100+90+80+70…</code> · “1번째 점수를 입력하세요 … <b>5번 반복</b>” · 칸 옆 <code>total+=jumsu</code> · <code>count+=1</code> · <code>count2+=1</code></li></ul>
+<p>Flowgorithm 이 만든 파이썬 그대로 (과제 그림)</p>
+<pre><code class="language-python">count = 0                        # 반복 횟수 → 0
+count2 = 1                       # 화면에 보여 줄 번호 → 1번째부터
+total = 0                        # 점수 합 → 0
+while count &lt; 5:                 # count 0 ~ 4 → 5번 반복
+    print("" + str(count2) + "번째 점수를 입력 하세요.")   # 1번째 … 5번째 안내
+    jumsu = float(input())       # 실수(Real)로 입력 → 100.0, 90.0, …
+    total = total + jumsu        # 100.0 → 190.0 → 270.0 → 340.0 → 400.0
+    count = count + 1            # 1 → … → 5 (5 가 되면 반복 끝)
+    count2 = count2 + 1          # 다음 번호 2 → … → 6
+avg = total / 5                  # 400.0 / 5 → 80.0
+print("학생의 5과목 점수의 합은 " + str(total) + "점 이고,학생의 5과목 점수의 평균은 " + str(avg) + "점 입니다.")   # 합 · 평균을 글자로 이어 붙여 출력</code></pre>
+<pre class="io"><code class="language-text">1번째 점수를 입력 하세요.
+100
+2번째 점수를 입력 하세요.
+90
+3번째 점수를 입력 하세요.
+80
+4번째 점수를 입력 하세요.
+70
+5번째 점수를 입력 하세요.
+60
+학생의 5과목 점수의 합은 400.0점 이고,학생의 5과목 점수의 평균은 80.0점 입니다.</code></pre>
+<ul><li>Flowgorithm 화면 = <b>400점 · 80점</b> ↔ 파이썬 = <b>400.0점 · 80.0점</b> — jumsu 를 실수(float)로 받아서 total 도 실수 → <code>str()</code> 로 바꾸면 <code>.0</code> 이 붙음 (Flowgorithm 은 과제 그림처럼 400 · 80 으로 보여 줌)</li></ul>
+<ul><li>그림 ‘④ 예제 4 — 5과목 평균 While trace’</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>9. [예제 5] 10개 데이터의 짝수 · 홀수 개수 (18쪽)</h2>
+<ul><li>문제: 10개의 데이터(num)를 입력 받고 짝수 데이터의 개수와 홀수데이터의 개수를 출력 하시오 · 변수 num, count, evenCount, oddCount</li><li>의사코드: <code>count = 0, evenCount=0, oddCount=0</code> → <code>while (count &lt; 10)</code> [<code>input(num)</code> · <code>r = num % 2</code> · <code>if (r=0) evenCount = evenCount + 1</code> · <code>else oddCount = oddCount + 1</code> · <code>count = count + 1</code>] → <code>endwhile</code> → <code>print(evenCount, oddCount)</code></li><li>18쪽 trace 표 = num 23 15 17 20 33 28 77 10 90 55 · evenCount · oddCount 칸은 비어 있음 → 🤖 채운 표 (아래 실행 결과와 같음)</li></ul>
+<table class="ref">
+<tbody style="min-width:645px;">
+<tr><th>count (그때)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+<tr><td>num</td><td>23</td><td>15</td><td>17</td><td>20</td><td>33</td><td>28</td><td>77</td><td>10</td><td>90</td><td>55</td></tr>
+<tr><td>r = num % 2</td><td>1</td><td>1</td><td>1</td><td><b>0</b></td><td>1</td><td><b>0</b></td><td>1</td><td><b>0</b></td><td><b>0</b></td><td>1</td></tr>
+<tr><td>evenCount</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td><b>4</b></td></tr>
+<tr><td>oddCount</td><td>1</td><td>2</td><td>3</td><td>3</td><td>4</td><td>4</td><td>5</td><td>5</td><td>5</td><td><b>6</b></td></tr>
+</tbody></table>
+<ul><li>10번째 뒤 count 10 → <code>10 &lt; 10</code> 거짓 → 반복 끝 → 짝수 <b>4</b>개 (20 · 28 · 10 · 90) · 홀수 <b>6</b>개</li></ul>
+<pre><code class="language-python">count = 0                        # 입력한 개수 → 0
+evenCount = 0                    # 짝수 개수 → 0
+oddCount = 0                     # 홀수 개수 → 0
+while count &lt; 10:                # count 0 ~ 9 → 10번 반복
+    num = int(input())           # 23 → 15 → 17 → 20 → … → 55
+    r = num % 2                  # 2로 나눈 나머지 → 짝수 0 · 홀수 1
+    if r == 0:                   # 나머지 0 → 짝수
+        evenCount = evenCount + 1    # 20 · 28 · 10 · 90 → 4번 더해짐
+    else:                        # 나머지 1 → 홀수
+        oddCount = oddCount + 1      # 23 · 15 · 17 · 33 · 77 · 55 → 6번 더해짐
+    count = count + 1            # 1 → … → 10 (10 이 되면 반복 끝)
+print(evenCount, oddCount)       # 짝수 개수 · 홀수 개수 → 4 6</code></pre>
+<pre class="io"><code class="language-text">23
+15
+17
+20
+33
+28
+77
+10
+90
+55
+4 6</code></pre>
+<h3>내 순서도 — 짝수합,홀수합 (11:12)</h3>
+<ul><li>예제 5 에 <b>합</b>까지: 짝수면 evencount + 1 · evencountsum + num / 홀수면 oddcount + 1 · oddcountsum + num</li><li>과제 그림 결과 = <code>짝수의 갯수는 5개이고 합은 30입니다.홀수의 갯수는 5개이고 합은 25입니다.</code> · 🤖 1 ~ 10 을 넣으면 같은 개수 · 합 (짝수 2+4+6+8+10 = 30 · 홀수 1+3+5+7+9 = 25)</li></ul>
+<p>Flowgorithm 이 만든 파이썬 그대로 (과제 그림 · 1 ~ 10 입력)</p>
+<pre><code class="language-python">count = 0                        # 입력한 개수
+evencount = 0                    # 짝수 개수
+oddcount = 0                     # 홀수 개수
+evencountsum = 0                 # 짝수 합
+oddcountsum = 0                  # 홀수 합
+while count &lt; 10:                # 10번 반복
+    print("아무 숫자나 입력하세요.")      # 안내
+    num = float(input())         # 실수로 입력 → 1.0, 2.0, …, 10.0
+    r = num % 2                  # 짝수 0.0 · 홀수 1.0
+    if r == 0:                   # 0.0 == 0 → 참 → 짝수
+        evencount = evencount + 1              # 짝수 개수 1 → … → 5
+        evencountsum = evencountsum + num      # 2 + 4 + 6 + 8 + 10 → 30.0
+    else:                        # 홀수
+        oddcount = oddcount + 1                # 홀수 개수 1 → … → 5
+        oddcountsum = oddcountsum + num        # 1 + 3 + 5 + 7 + 9 → 25.0
+    count = count + 1            # 다음 입력으로 (10 이 되면 끝)
+print("짝수의 갯수는 " + str(evencount) + "개이고 합은 " + str(evencountsum) + "입니다.홀수의 갯수는 " + str(oddcount) + "개이고 합은 " + str(oddcountsum) + "입니다.")   # 개수 · 합 출력</code></pre>
+<pre class="io"><code class="language-text">아무 숫자나 입력하세요.
+1
+아무 숫자나 입력하세요.
+2
+아무 숫자나 입력하세요.
+3
+아무 숫자나 입력하세요.
+4
+아무 숫자나 입력하세요.
+5
+아무 숫자나 입력하세요.
+6
+아무 숫자나 입력하세요.
+7
+아무 숫자나 입력하세요.
+8
+아무 숫자나 입력하세요.
+9
+아무 숫자나 입력하세요.
+10
+짝수의 갯수는 5개이고 합은 30.0입니다.홀수의 갯수는 5개이고 합은 25.0입니다.</code></pre>
+<ul><li>개수는 <code>0 + 1</code> 을 되풀이해서 정수 → 5 · 합은 실수 num 을 더해서 실수 → 30.0 (Flowgorithm 화면은 30)</li></ul>
+<ul><li>그림 ‘⑤ 예제 5 — 짝수 · 홀수 개수 trace’</li></ul>
+</section>
+<section class="card" id="s11">
+<h2>10. 논리연습(1) 승차권 발급 (19쪽)</h2>
+<ul><li>문제: 나이를 입력받아 65세 이상이면 “경로 우대 승차권 발급 가능” 그렇지 않으면 “일반 승차권 발급 가능”을 출력하고, 프로그램의 마지막에 나이와 상관없이 “이용해주셔서 감사 합니다”를 출력하는 프로그램을 작성하시오.</li><li>실행결과 (2번 실행): <code>나이를 입력하세요 : 67</code> → <code>경로 우대 승차권 발급 가능</code> → <code>이용해주셔서 감사합니다</code> / <code>나이를 입력하세요 : 62</code> → <code>일반 승차권 발급 가능</code> → <code>이용해주셔서 감사합니다</code></li><li>코딩 힌트: 문제로부터 조건을 추출하는 것이 우선 → 추출될 수 있는 조건은 <b>(age &gt;= 65)</b></li><li>“나이와 상관없이” = 감사 인사는 if 밖 (참 · 거짓 두 길이 다시 만난 뒤)</li></ul>
+<h3>내 순서도 — 승차권발급 (For) · 승차권발급2 (While)</h3>
+<ul><li><b>승차권발급</b> (11:32) = For count = 0 to 1 → count 0 · 1 → <b>2번</b> 실행 (실행결과 2번)</li><li><b>승차권발급2</b> (4/15) = count ← 0 → While count &lt; 2 → 몸통 끝에 count ← count + 1 → 같은 2번</li><li>과제 그림 = 둘 다 <code>나이를 입력하세요 :</code> → 경로 우대 승차권 발급 가능 → 이용해주셔서 감사합니다 → <code>나이를 입력하세요 :</code> → 일반 승차권 발급 가능 → 이용해주셔서 감사합니다</li></ul>
+<p>Flowgorithm 이 만든 파이썬 그대로 (승차권발급 · 67 · 62 입력)</p>
+<pre><code class="language-python">for count in range(0, 1 + 1, 1):         # count 0 · 1 → 2번 반복 (For count = 0 to 1)
+    print("나이를 입력하세요 :")           # 안내
+    age = int(input())                   # 67 → 62
+    if age &gt;= 65:                        # 67 &gt;= 65 참 · 62 &gt;= 65 거짓
+        print("경로 우대 승차권 발급 가능")  # 67 일 때
+    else:                                # 62 일 때
+        print("일반 승차권 발급 가능")
+    print("이용해주셔서 감사합니다")         # if 밖 → 나이와 상관없이 매번</code></pre>
+<pre class="io"><code class="language-text">나이를 입력하세요 :
+67
+경로 우대 승차권 발급 가능
+이용해주셔서 감사합니다
+나이를 입력하세요 :
+62
+일반 승차권 발급 가능
+이용해주셔서 감사합니다</code></pre>
+<p>While 로 바꾼 승차권발급2 — 경계값 65 · 64 를 넣어 봄 (🤖 직접 실행)</p>
+<pre><code class="language-python">count = 0                                # 반복 횟수 → 0
+while count &lt; 2:                         # count 0 · 1 → 2번
+    print("나이를 입력하세요 :")           # 안내
+    age = int(input())                   # 65 → 64
+    if age &gt;= 65:                        # 65 &gt;= 65 → 참 (같아도 참) · 64 &gt;= 65 → 거짓
+        print("경로 우대 승차권 발급 가능")  # 65 일 때
+    else:                                # 64 일 때
+        print("일반 승차권 발급 가능")
+    print("이용해주셔서 감사합니다")         # 매번
+    count = count + 1                    # 0 → 1 → 2 (2 가 되면 끝)</code></pre>
+<pre class="io"><code class="language-text">나이를 입력하세요 :
+65
+경로 우대 승차권 발급 가능
+이용해주셔서 감사합니다
+나이를 입력하세요 :
+64
+일반 승차권 발급 가능
+이용해주셔서 감사합니다</code></pre>
+<ul><li><code>&gt;=</code> 는 같을 때도 참 → <b>65세는 경로 우대</b> · <code>&gt;</code> 로 쓰면 65세가 일반이 됨</li></ul>
+</section>
+<section class="card" id="s12">
+<h2>11. 논리연습(2) 비만도 (20쪽)</h2>
+<ul><li>문제: 체중과 키, 성별을 입력받아 표준 체중, 비만, 약체를 출력하는 프로그램을 작성하시오. 기준 값을 중심으로 체중이 +5~-5 범위 내에 있으면 표준, +5 보다 크면 비만, -5 미만이면 약체로 구분합니다. 기준 값은 남자의 경우 (키-100)으로 하고, 여자의 경우는 (키-105)로 지정합니다.</li><li>실행결과: <code>몸무게 입력 : 55</code> → <code>키 입력 : 170</code> → <code>성별 입력(m or f) : f</code> → <code>몸무게 : 55kg, 키 : 170cm, 성별 : f</code> → <code>당신은 약체입니다</code></li><li>코딩 힌트: 가장 중요한 조건이 무엇인지 판단 → 남녀에 따라 기준 값이 달라지므로 <b>성별에 따라 기준 값을 정하는 선택문을 먼저</b> 사용하고, 나머지 선택문을 수행 · <code>(gender == "m"), (base &lt; weight-5), (base &gt; weight+5)</code></li><li>🤖 힌트 조건 읽기: <code>base &lt; weight-5</code> = 체중이 기준보다 5 넘게 무거움 → 비만 · <code>base &gt; weight+5</code> = 체중이 기준보다 5 넘게 가벼움 → 약체 · 둘 다 아니면 표준</li><li>내 과제 폴더엔 비만도 순서도 없음 → 아래는 🤖 힌트대로 짠 풀이 (비만 · 표준 문장은 실행결과에 없어서 🤖 지어 넣음)</li></ul>
+<pre><code class="language-python">weight = int(input("몸무게 입력 : "))      # 55
+height = int(input("키 입력 : "))          # 170
+gender = input("성별 입력(m or f) : ")     # f
+print("몸무게 : " + str(weight) + "kg, 키 : " + str(height) + "cm, 성별 : " + gender)   # 입력값 다시 보여 줌
+if gender == "m":                         # 1) 성별로 기준 값 먼저 → "f" == "m" 거짓
+    base = height - 100                   # 남자: 키 - 100
+else:                                     # 여자
+    base = height - 105                   # 170 - 105 → 65
+if base &lt; weight - 5:                     # 2) 65 &lt; 55 - 5 = 50 → 거짓
+    print("당신은 비만입니다")
+elif base &gt; weight + 5:                   # 3) 65 &gt; 55 + 5 = 60 → 참
+    print("당신은 약체입니다")              # → 당신은 약체입니다
+else:                                     # 기준 ± 5 안
+    print("당신은 표준 체중입니다")</code></pre>
+<pre class="io"><code class="language-text">몸무게 입력 : 55
+키 입력 : 170
+성별 입력(m or f) : f
+몸무게 : 55kg, 키 : 170cm, 성별 : f
+당신은 약체입니다</code></pre>
+<ul><li>🤖 다른 입력도 실행: 80 · 175 · m → 기준 75 · 75 &lt; 75 거짓 · 75 &gt; 85 거짓 → 표준 / 90 · 175 · m → 75 &lt; 85 참 → 비만</li></ul>
+<ul><li>그림 ‘⑥ 비만도 — 기준 값 ± 5’</li></ul>
+</section>
+<section class="card" id="s13">
+<h2>12. 논리연습(3) 구구단 (21쪽)</h2>
+<ul><li>문제: 사용자로부터 하나의 숫자를 입력받아 그 숫자에 해당하는 구구단을 다음과 같이 출력하는 프로그램을 <b>while 반복문</b>을 사용하여 작성하시오(사용자가 12를 입력한 경우).</li><li>실행결과: <code>원하는 단을 입력 : 12</code> → <code>*** 12단 ***</code> → <code>12 * 1 = 12</code> … <code>12 * 9 = 108</code></li><li>내 과제 폴더엔 while 판이 없음 → 🤖 실행결과 모양 그대로 짠 풀이</li></ul>
+<pre><code class="language-python">dan = int(input("원하는 단을 입력 : "))    # 12
+print("*** " + str(dan) + "단 ***")       # → *** 12단 ***
+i = 1                                      # 곱할 수 1 부터
+while i &lt;= 9:                              # i 1 ~ 9 → 9번 (10 이 되면 끝)
+    print(str(dan) + " * " + str(i) + " = " + str(dan * i))   # 12 * 1 = 12 … 12 * 9 = 108
+    i = i + 1                              # 다음 곱할 수</code></pre>
+<pre class="io"><code class="language-text">원하는 단을 입력 : 12
+*** 12단 ***
+12 * 1 = 12
+12 * 2 = 24
+12 * 3 = 36
+12 * 4 = 48
+12 * 5 = 60
+12 * 6 = 72
+12 * 7 = 84
+12 * 8 = 96
+12 * 9 = 108</code></pre>
+<h3>내 순서도 — 구구단 · 구구단2 (반복 안의 반복)</h3>
+<ul><li><b>구구단</b> (11:45) = 정수 dan, k → For <b>dan = 2부터 9까지</b> [출력 "<b>*"&amp;dan&amp;"단</b>*" → For <b>k = 1부터 9까지</b> [출력 dan&amp;"*"&amp;k&amp;"="&amp;dan*k]] — 바깥 반복 한 번마다 안쪽 반복 9번 → 8 × 9 = 72줄</li><li><b>구구단2</b> (11:53) = 단이 끝날 때마다 출력 "Coutinue?(y/n)" → 입력 go → 마름모 go=="n" → 참 = 초록 팔각형 <b>“부서지다”</b><ul><li>이 칸은 반복을 끝내는 break 가 아니라 실행을 잠깐 멈추는 <b>중단점(Breakpoint)</b> — 파일 안 이름 <code>breakpoint</code> · 한글 화면 “부서지다” · 과제 그림 콘솔 = 2단 뒤 n → <code>중단점: 프로그램이 일시 중지되었습니다.</code></li><li>⚠️ <code>Coutinue</code> 는 철자 실수 (Continue)</li></ul></li><li>✍️ 펜 필기(과제 PDF 1쪽): <code>dan 2 3 4 5 6 7 8 9</code> 마다 화살표 → <code>1 2 3 4 5 6 7 8 9</code> (단마다 k 가 1 ~ 9) · <code>dan*k=(dan*k)</code> · <code>2*1=2</code> · <code>if input=="n": break</code> / <code>else</code> · 2쪽 = 같은 실행 화면 + ✍️ “결과는 같음”</li></ul>
+<p>Flowgorithm 파이썬 보기(과제 그림)는 <code>if go == "n":</code> 아래가 <b>비어 있음</b> → 그대로 돌리면 (🤖 직접 실행)</p>
+<pre><code class="language-python">for dan in range(2, 9 + 1, 1):             # dan 2 ~ 9
+    print("***" + str(dan) + "단***")      # 단 제목
+    for k in range(1, 9 + 1, 1):           # k 1 ~ 9
+        print("" + str(dan) + "*" + str(k) + "=" + str(dan * k) + "")   # 2*1=2 …
+    print("Coutinue?(y/n)")                # 계속할지 물음
+    go = input()                           # y 또는 n
+    if go == "n":                          # n 이면 … (아래 줄이 없음)</code></pre>
+<pre class="io"><code class="language-text">  File "구구단2.py", line 7
+    if go == "n":                          # n 이면 … (아래 줄이 없음)
+IndentationError: expected an indented block after 'if' statement on line 7</code></pre>
+<ul><li>실행 전에 문법 검사에서 멈춤 — <code>if</code> 아래엔 들여 쓴 문장이 꼭 하나 있어야 함 (중단점 칸은 파이썬 문장으로 안 옮겨짐)</li><li>✍️ 필기처럼 파이썬은 <code>break</code> → 바깥 for 를 빠져나가 프로그램 끝</li></ul>
+<pre><code class="language-python">for dan in range(2, 9 + 1, 1):             # dan 2 ~ 9
+    print("***" + str(dan) + "단***")      # 단 제목 → ***2단*** · ***3단***
+    for k in range(1, 9 + 1, 1):           # k 1 ~ 9 (단마다 9번)
+        print("" + str(dan) + "*" + str(k) + "=" + str(dan * k) + "")   # 2*1=2 … 3*9=27
+    print("Coutinue?(y/n)")                # 한 단이 끝날 때마다 물음
+    go = input()                           # 2단 뒤 y → 계속 · 3단 뒤 n
+    if go == "n":                          # n 이면
+        break                              # 바깥 for 를 빠져나감 → 4단부터 안 함</code></pre>
+<pre class="io"><code class="language-text">***2단***
+2*1=2
+2*2=4
+2*3=6
+2*4=8
+2*5=10
+2*6=12
+2*7=14
+2*8=16
+2*9=18
+Coutinue?(y/n)
+y
+***3단***
+3*1=3
+3*2=6
+3*3=9
+3*4=12
+3*5=15
+3*6=18
+3*7=21
+3*8=24
+3*9=27
+Coutinue?(y/n)
+n</code></pre>
+<ul><li>그림 ‘⑦ 구구단 — 반복 안의 반복 · 중단점’</li></ul>
+</section>
+<section class="card" id="s14">
+<h2>13. 내 순서도 더 — 합 (중첩 For) · 평균 (0 이 들어오면 끝)</h2>
+<ul><li><b>합</b> (12:15) = 입력 n → sum ← 0 → For j = 1 to n [tmp ← 0 → For k = 1 to j [tmp ← tmp + k] → sum ← sum + tmp] → 출력 "sum="&amp;sum<ul><li>j 마다 tmp = 1 + 2 + … + j → 1 · 3 · 6 · 10 · … · 55 → sum = 1 + 3 + 6 + … + 55</li><li>과제 그림 결과 (10 입력) = <code>sum=220</code></li></ul></li></ul>
+<pre><code class="language-python">n = int(input())                 # 10
+sum = 0                          # 전체 합 → 0
+for j in range(1, n + 1, 1):     # j 1 ~ 10
+    tmp = 0                      # j 마다 새로 0 에서 시작
+    for k in range(1, j + 1, 1): # k 1 ~ j
+        tmp = tmp + k            # 1 + 2 + … + j → 1, 3, 6, 10, …, 55
+    sum = sum + tmp              # 1 → 4 → 10 → 20 → … → 220
+print("sum=" + str(sum))         # → sum=220</code></pre>
+<pre class="io"><code class="language-text">10
+sum=220</code></pre>
+<ul><li><b>평균</b> (12:26) = 입력 date → While date &gt; 0 [psum ← psum + date → dnum ← dnum + 1 → 입력 date] → dnum == 0 ? 참 = "No date" · 거짓 = "평균은 "&amp;psum/dnum<ul><li>반복 <b>전에</b> 한 번 먼저 입력 · 몸통 <b>끝에서</b> 다음 값 입력 → 0 이하가 들어오면 끝 (0 은 합에 안 들어감)</li><li>과제 그림 결과 = <code>평균은 7.5</code></li></ul></li></ul>
+<pre><code class="language-python">psum = 0                         # 합 → 0
+dnum = 0                         # 개수 → 0
+date = int(input())              # 첫 값 10 (반복 전에 먼저 한 번)
+while date &gt; 0:                  # 양수인 동안 반복 · 0 이하면 끝
+    psum = psum + date           # 10 → 15
+    dnum = dnum + 1              # 1 → 2
+    date = int(input())          # 다음 값 5 → 0
+if dnum == 0:                    # 하나도 못 받았으면
+    print("No date")
+else:                            # 2개 받음
+    print("평균은 " + str(psum / dnum) + "")   # 15 / 2 → 7.5</code></pre>
+<pre class="io"><code class="language-text">10
+5
+0
+평균은 7.5</code></pre>
+<ul><li>🤖 처음부터 0 을 넣으면 반복을 한 번도 안 하고 dnum 0 → <code>No date</code> (직접 실행) · dnum == 0 을 먼저 보는 것 = 예제 1 의 분모 0 확인과 같은 생각</li></ul>
+</section>
+<section class="card" id="s15">
+<h2>✏️ 문제로 확인하기</h2>
+<ul><li><a href="../프로그래밍방법론.html#quiz">프로그래밍방법론 과목 페이지 — 주차별 퀴즈</a></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="프로그래밍방법론-5주차.html">‹ 이전 · <b>5주차</b><br><small>Flowgorithm 실습 — 선택(if · 중첩 if) · 반복(Do · For) · 짝홀 · 0으로 나누기</small></a><span></span></nav>
+
+    <p class="wk-src">「프로그래밍방법론 · 6주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
