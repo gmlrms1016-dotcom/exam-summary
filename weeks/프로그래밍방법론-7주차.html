@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프로그래밍방법론 7주차 · Flowgorithm 실습 — 비만도(중첩 if) · 교수님 버전과 비교 · 구구단 For ↔ While</title>
+    <meta name="description" content="프로그래밍방법론 7주차 정리 — Flowgorithm 실습 — 비만도(중첩 if) · 교수님 버전과 비교 · 구구단 For ↔ While">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="프로그래밍방법론 7주차 · Flowgorithm 실습 — 비만도(중첩 if) · 교수님 버전과 비교 · 구구단 For ↔ While">
+    <meta property="og:description" content="프로그래밍방법론 7주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../프로그래밍방법론.html">← 프로그래밍방법론 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🧭 프로그래밍방법론 · 7주차</h1>
+        <p>Flowgorithm 실습 — 비만도(중첩 if) · 교수님 버전과 비교 · 구구단 For ↔ While</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="프로그래밍방법론-6주차.html">‹ 이전 · <b>6주차</b><br><small>프로그래밍의 원리 이해(1) — 문제해결과정 · 3가지 논리 · 예제 1 ~ 5 · 논리연습(승차권 · 비만도 · 구구단)</small></a><span></span></nav>
+
+<div class="tip">자료: 7주차 폴더 <code>실습.zip</code> = 수업 시간에 만든 순서도 3개(bmi · 구구단for문 · 구구단while문 — 저장 시각 4/20 10:47 ~ 11:20) · bmi.pdf · 구구단.pdf(1쪽씩 그림 한 장) · bmi(교수님버전).jpeg(11:29 · 수업 화면을 찍은 사진) · 7주차 과제 워드(11:38 · 그림 6장 + 비교 문장 한 줄)</div>
+<div class="tip">📅 4/20(월) 수업 · 6주차 수업자료 4쪽 계획: 7주 = 프로그래밍의 원리이해(2) + 중간고사 준비 → 8주 중간고사(4/27) · 문제는 6주차 수업자료 20쪽 논리연습(2) 비만도 · 21쪽 논리연습(3) 구구단 (6주차 11 · 12절에 문제 · 힌트 원문)</div>
+<section class="card" id="s1">
+<h2>🎨 7주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/프로그래밍방법론-그림정리.html?week=7" title="7주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/프로그래밍방법론-그림정리.html?week=7" target="_blank" rel="noopener">🎬 7주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 이날 만든 것 (파일 저장 시각 순)</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>저장 시각</th><th>파일</th><th>하는 일</th><th>논리</th></tr>
+<tr><td>10:47</td><td><code>bmi</code></td><td>몸무게 · 키 · 성별 → 비만 / 표준 / 약체</td><td>선택 (if 안에 if)</td></tr>
+<tr><td>10:53</td><td><code>구구단for문</code></td><td>단 입력 → 그 단 1 ~ 9</td><td>반복 (For)</td></tr>
+<tr><td>11:20</td><td><code>구구단while문</code></td><td>같은 일을 While 로</td><td>반복 (While)</td></tr>
+<tr><td>11:29</td><td><code>bmi(교수님버전).jpeg</code></td><td>교수님 비만도 순서도 화면 사진</td><td>선택</td></tr>
+<tr><td>11:38</td><td>7주차 과제 워드</td><td>내 bmi 순서도 · 파이썬 보기 · 실행 화면 · 교수님 버전 사진 · 구구단 실행 2장 + 비교 문장</td><td></td></tr>
+</tbody></table>
+<ul><li>과제 워드의 비교 문장 (그대로): “교수님은 공통 변수를 활용해 판별 로직을 간결하게 압축했고, 본인은 입출력 과정과 개별 판별 조건을 세밀하게 나열해 절차적 완성도를 높였습니다.”</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>2. 내 비만도 순서도 — bmi (10:47)</h2>
+<ul><li>정수 a(몸무게), b(키) · 문자열 c(성별) → 출력 "몸무게 입력 :" → 입력 a → 출력 "키 입력 :" → 입력 b → 출력 "성별 입력 (남자=m,여자=f):" → 입력 c → 출력 "몸무게 : "&amp;a&amp;"kg, 키 : "&amp;b&amp;"cm, 성별 : "&amp;c&amp;""</li><li>마름모 <b>c=="f"</b> → 참(여자) · 거짓(남자) 두 갈래에 똑같은 모양의 마름모 3개씩</li></ul>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>차례</th><th>여자 (기준 = 키 - 105)</th><th>남자 (기준 = 키 - 100)</th><th>참이면</th></tr>
+<tr><td>①</td><td><code>a&gt;(b-105)+5</code></td><td><code>a&gt;(b-100)+5</code></td><td>당신은 비만입니다</td></tr>
+<tr><td>② (①이 거짓일 때)</td><td><code>a&gt;=(b-105)-5 &amp;&amp; a&lt;=(b-105)+5</code></td><td><code>a&gt;=(b-100)-5 &amp;&amp; a&lt;=(b-100)+5</code></td><td>당신은 표준입니다</td></tr>
+<tr><td>③ (②도 거짓일 때)</td><td><code>a&lt;(b-105)-5</code></td><td><code>a&lt;(b-100)-5</code></td><td>당신은 약체입니다</td></tr>
+</tbody></table>
+<ul><li><code>&amp;&amp;</code> = 그리고(and) — 두 조건이 <b>둘 다</b> 참일 때만 참 (Flowgorithm 파이썬 보기에선 <code>and</code>)</li><li>🤖 ①, ② 가 둘 다 거짓이면 체중은 기준 - 5 보다 가벼울 수밖에 없음 → ③ 은 늘 참이라 없어도 결과는 같음 (6주차 a==b 의 "오류" 칸과 같은 모양)</li><li>과제 그림 실행: 입력 90 · 184 · m (결과 줄은 그림에서 잘림 → 아래에서 직접 실행)</li></ul>
+<p>Flowgorithm 이 만든 파이썬 그대로 (과제 그림 · 90 · 184 · m)</p>
+<pre><code class="language-python">print("몸무게 입력 :")                          # 안내
+a = int(input())                               # 몸무게 90
+print("키 입력 :")                              # 안내
+b = int(input())                               # 키 184
+print("성별 입력 (남자=m,여자=f):")               # 안내
+c = input()                                    # 성별 m
+print("몸무게 : " + str(a) + "kg, 키 : " + str(b) + "cm, 성별 : " + c + "")   # 입력값 다시 보여 줌
+if c == "f":                                   # "m" == "f" → 거짓 → 아래 else (남자) 로
+    if a &gt; b - 105 + 5:                        # 여자 ① 기준 + 5 보다 무거움
+        print("당신은 비만입니다")
+    else:
+        if a &gt;= b - 105 - 5 and a &lt;= b - 105 + 5:   # 여자 ② 기준 ± 5 안
+            print("당신은 표준입니다")
+        else:
+            if a &lt; b - 105 - 5:                # 여자 ③ 기준 - 5 보다 가벼움
+                print("당신은 약체입니다")
+else:                                          # 남자 → 기준 = 184 - 100 = 84
+    if a &gt; b - 100 + 5:                        # ① 90 &gt; 184 - 100 + 5 = 89 → 참
+        print("당신은 비만입니다")              # → 당신은 비만입니다
+    else:
+        if a &gt;= b - 100 - 5 and a &lt;= b - 100 + 5:   # ② (①이 거짓일 때만)
+            print("당신은 표준입니다")
+        else:
+            if a &lt; b - 100 - 5:                # ③ (②도 거짓일 때만)
+                print("당신은 약체입니다")</code></pre>
+<pre class="io"><code class="language-text">몸무게 입력 :
+90
+키 입력 :
+184
+성별 입력 (남자=m,여자=f):
+m
+몸무게 : 90kg, 키 : 184cm, 성별 : m
+당신은 비만입니다</code></pre>
+<ul><li>파이썬 보기에선 <code>(b-105)+5</code> 의 괄호가 빠져 <code>b - 105 + 5</code> — 왼쪽부터 계산하니 값은 같음 (184 - 100 + 5 = 89)</li><li>🤖 다른 입력도 실행: 55 · 170 · f → 약체 (20쪽 실행결과와 같음) · 65 · 170 · f → 표준 · 80 · 175 · m → 표준</li></ul>
+<ul><li>그림 ‘① 내 bmi — 성별마다 마름모 3개’</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 교수님 버전 — 공통 변수 base · p (사진 · 11:29)</h2>
+<ul><li>사진에 보이는 순서도 (확대해서 읽음 · 맨 위 입력 weight · tall 칸은 사진에서 잘림)<ul><li>입력 gender → 마름모 <b>gender=="f"</b> → 거짓 = <code>base ← tall-105</code> · 참 = <code>base ← tall-100</code></li><li>두 갈래 모두 마름모 <b>base&gt;(weight+5)</b> → 거짓 = <code>p ← "비만"</code> · 참 = 마름모 <b>base&lt;(weight-5)</b> → 거짓 = <code>p ← "약체"</code> · 참 = <code>p ← "표준"</code></li><li>두 갈래가 만난 뒤 출력 "몸무게:"&amp;weight&amp;",키:"&amp;tall&amp;",성별:"&amp;gender&amp;"" → 출력 <b>"당신은 "&amp;p&amp;"입니다"</b></li></ul></li><li>공통 변수 = <b>base</b>(기준 값을 한 번만 계산) · <b>p</b>(판정 글자를 담아 두고 마지막에 출력 한 번) → 내 순서도처럼 <code>(b-105)</code> 를 조건마다 되풀이하지 않고, 출력 칸도 하나 — 과제 문장의 “공통 변수를 활용해 판별 로직을 간결하게 압축”</li><li>6주차 20쪽 코딩 힌트 <code>(gender == "m"), (base &lt; weight-5), (base &gt; weight+5)</code> 의 base 를 그대로 쓴 모양</li><li>🤖 사진에 보이는 그대로 따라가 보면 (수업 중 화면 사진이라 고치기 전 화면인지는 모름)<ul><li>⚠️ gender=="f" 가 <b>참이면 tall-100</b> — 문제는 여자 = 키-105 · 남자 = 키-100 (두 칸이 바뀐 모양)</li><li>⚠️ base&gt;(weight+5) 가 참이면 base 가 weight 보다 5 넘게 큼 → 그 안에서 base&lt;(weight-5) 는 참이 될 수 없음 → <b>p ← "표준" 칸에는 갈 수 없음</b> · 첫 마름모가 거짓이면 표준 체중도 모두 "비만"</li><li>20쪽 예 55 · 170 · f 는 그래도 약체로 맞게 나옴 (base 70 → 70 &gt; 60 참 → 70 &lt; 50 거짓 → 약체)</li></ul></li></ul>
+<p>사진 그대로 파이썬으로 옮겨 65 · 170 · f 를 넣어 봄 (🤖 직접 실행 · 두 갈래의 같은 마름모는 한 번으로 합쳐 씀)</p>
+<pre><code class="language-python">weight = int(input())                  # 몸무게 65
+tall = int(input())                    # 키 170
+gender = input()                       # 성별 f
+if gender == "f":                      # "f" == "f" → 참 → 사진의 참 쪽
+    base = tall - 100                  # 사진: 참 쪽 = tall-100 → 70 (문제대로면 170 - 105 = 65)
+else:                                  # 거짓 쪽
+    base = tall - 105                  # 사진: 거짓 쪽 = tall-105
+if base &gt; (weight + 5):                # 70 &gt; 70 → 거짓 → 아래 else 로
+    if base &lt; (weight - 5):            # 위가 참일 때만 옴 → 이 조건은 참이 될 수 없음
+        p = "표준"                      # 실행될 일이 없는 칸
+    else:
+        p = "약체"                      # base 가 weight + 5 보다 클 때
+else:                                  # base 가 weight + 5 이하
+    p = "비만"                          # → 비만 (기준 65 로 보면 65kg 은 표준)
+print("몸무게:" + str(weight) + ",키:" + str(tall) + ",성별:" + gender + "")   # 입력값 다시 보여 줌
+print("당신은 " + p + "입니다")          # p 에 담긴 글자로 한 번만 출력</code></pre>
+<pre class="io"><code class="language-text">65
+170
+f
+몸무게:65,키:170,성별:f
+당신은 비만입니다</code></pre>
+<ul><li>🤖 30 ~ 149kg · 140 ~ 199cm · f / m 을 모두 넣어 돌려 봐도 "표준" 은 한 번도 안 나옴 (직접 실행) · 내 순서도는 65 · 170 · f → 표준</li><li>🤖 고치려면: 참 · 거짓 칸의 tall-100 / tall-105 를 서로 바꾸고, 판정 순서를 힌트대로 <code>base &lt; (weight - 5)</code> → 비만 · <code>base &gt; (weight + 5)</code> → 약체 · 둘 다 거짓 → 표준 (6주차 11절 풀이)</li></ul>
+<ul><li>그림 ‘② 교수님 버전(사진) — base · p 공통 변수’</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. 구구단 — For ↔ While (21쪽 논리연습(3))</h2>
+<ul><li>문제는 “while 반복문을 사용하여” — 나는 For 로 먼저(10:53) · While 로 다시(11:20) 만듦</li><li><b>구구단for문</b>: 정수 a, b → 출력 "원하는 단을 입력 :" → 입력 a → 출력 "<b>* "&amp;a&amp;"단 </b>*" → For <b>b = 1부터 9까지</b> [출력 a&amp;" * "&amp;b&amp;" = "&amp;a*b]</li><li><b>구구단while문</b>: 정수 a, b → <b>b ← 1</b> → 출력 · 입력 a → 출력 → While <b>b&lt;=9</b> [출력 → <b>b ← b+1</b>]</li><li>과제 그림 둘 다 12 입력 → <code>*** 12단 ***</code> → <code>12 * 1 = 12</code> … <code>12 * 9 = 108</code></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>반복의 세 부분</th><th>For (구구단for문)</th><th>While (구구단while문)</th></tr>
+<tr><td>① 시작값</td><td><code>b = 1</code> 이 For 칸 안에</td><td>반복 전에 <code>b ← 1</code> 칸을 따로</td></tr>
+<tr><td>② 조건</td><td><code>9까지</code> = b 가 9 이하인 동안</td><td>마름모 <code>b&lt;=9</code></td></tr>
+<tr><td>③ 증가</td><td>For 가 알아서 1씩</td><td>몸통 끝에 <code>b ← b+1</code> 칸을 따로</td></tr>
+</tbody></table>
+<p>Flowgorithm 이 만든 파이썬 그대로 — 구구단for문 (12 입력)</p>
+<pre><code class="language-python">print("원하는 단을 입력 :")                   # 안내
+a = int(input())                             # 단 12
+print("*** " + str(a) + "단 ***")            # → *** 12단 ***
+for b in range(1, 9 + 1, 1):                 # b = 1 ~ 9 (For b = 1 to 9 · 시작 · 끝 · 증가가 한 줄에)
+    print("" + str(a) + " * " + str(b) + " = " + str(a * b) + "")   # 12 * 1 = 12 … 12 * 9 = 108</code></pre>
+<pre class="io"><code class="language-text">원하는 단을 입력 :
+12
+*** 12단 ***
+12 * 1 = 12
+12 * 2 = 24
+12 * 3 = 36
+12 * 4 = 48
+12 * 5 = 60
+12 * 6 = 72
+12 * 7 = 84
+12 * 8 = 96
+12 * 9 = 108</code></pre>
+<p>Flowgorithm 이 만든 파이썬 그대로 — 구구단while문 (12 입력)</p>
+<pre><code class="language-python">b = 1                                        # ① 시작값: 반복 전에 직접 1
+print("원하는 단을 입력 :")                   # 안내
+a = int(input())                             # 단 12
+print("*** " + str(a) + "단 ***")            # → *** 12단 ***
+while b &lt;= 9:                                # ② 조건: b 가 9 이하인 동안 (10 이 되면 끝)
+    print("" + str(a) + " * " + str(b) + " = " + str(a * b) + "")   # 12 * 1 = 12 … 12 * 9 = 108
+    b = b + 1                                # ③ 증가: 직접 1씩 → 빠뜨리면 b 가 늘 1 이라 끝나지 않음</code></pre>
+<pre class="io"><code class="language-text">원하는 단을 입력 :
+12
+*** 12단 ***
+12 * 1 = 12
+12 * 2 = 24
+12 * 3 = 36
+12 * 4 = 48
+12 * 5 = 60
+12 * 6 = 72
+12 * 7 = 84
+12 * 8 = 96
+12 * 9 = 108</code></pre>
+<ul><li>두 결과가 같음 → 정해진 횟수(1 ~ 9)만큼 도는 반복은 For 가 짧고, While 은 시작값 · 증가를 따로 적어야 함 (6주차 승차권발급 For ↔ 승차권발급2 While 도 같은 관계)</li></ul>
+<ul><li>그림 ‘③ 구구단 For ↔ While — 시작값 · 조건 · 증가’</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>✏️ 문제로 확인하기</h2>
+<ul><li><a href="../프로그래밍방법론.html#quiz">프로그래밍방법론 과목 페이지 — 주차별 퀴즈</a></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="프로그래밍방법론-6주차.html">‹ 이전 · <b>6주차</b><br><small>프로그래밍의 원리 이해(1) — 문제해결과정 · 3가지 논리 · 예제 1 ~ 5 · 논리연습(승차권 · 비만도 · 구구단)</small></a><span></span></nav>
+
+    <p class="wk-src">「프로그래밍방법론 · 7주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
