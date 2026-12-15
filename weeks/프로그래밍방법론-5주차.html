@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프로그래밍방법론 5주차 · Flowgorithm 실습 — 선택(if · 중첩 if) · 반복(Do · For) · 짝홀 · 0으로 나누기</title>
+    <meta name="description" content="프로그래밍방법론 5주차 정리 — Flowgorithm 실습 — 선택(if · 중첩 if) · 반복(Do · For) · 짝홀 · 0으로 나누기">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="프로그래밍방법론 5주차 · Flowgorithm 실습 — 선택(if · 중첩 if) · 반복(Do · For) · 짝홀 · 0으로 나누기">
+    <meta property="og:description" content="프로그래밍방법론 5주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../프로그래밍방법론.html">← 프로그래밍방법론 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🧭 프로그래밍방법론 · 5주차</h1>
+        <p>Flowgorithm 실습 — 선택(if · 중첩 if) · 반복(Do · For) · 짝홀 · 0으로 나누기</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="프로그래밍방법론-4주차.html">‹ 이전 · <b>4주차</b><br><small>문제해결절차와 표현 — 분석 도구 · Step by Step · 축소 표현 · 이진수 · 변수</small></a><span></span></nav>
+
+<div class="tip">자료: 5주차 폴더 <code>Flowgorithm/</code> = 수업 시간에 만든 순서도 7개(a==b · lightscolor · lightscolor2 · num2==0 · num2!=0 · date · while — 저장 시각 4/6 10:35 ~ 12:32) · 그중 5개의 순서도 · 파이썬 보기 · 실행 결과 그림 16장 = 내 5주차 과제(한글 · 문제 문장 없이 그림만) · 강의자료 PDF 는 5주차 폴더에 없음 → 같은 문제가 6주차 수업자료 14 ~ 16쪽 [예제 1] ~ [예제 3] 으로 다시 나옴</div>
+<div class="tip">📅 4/6(월) 수업 · 중간고사(4/27) 범위 공지 원문 없음 (8주차 폴더 = 2 · 4 · 6주차 수업자료 PDF 3개)</div>
+<section class="card" id="s1">
+<h2>🎨 5주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/프로그래밍방법론-그림정리.html?week=5" title="5주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/프로그래밍방법론-그림정리.html?week=5" target="_blank" rel="noopener">🎬 5주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 이날 만든 순서도 7개 (파일 저장 시각 순)</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>저장 시각</th><th>파일</th><th>하는 일</th><th>논리</th><th>과제 그림</th></tr>
+<tr><td>10:35</td><td><code>a==b</code></td><td>a = 100 · b = 100 비교 → 누가 큰지 / 같은지 출력</td><td>선택 (if 안에 if)</td><td>✅</td></tr>
+<tr><td>11:09</td><td><code>lightscolor</code></td><td>신호등 색 입력 → green 이면 walking · 아니면 waiting</td><td>선택</td><td></td></tr>
+<tr><td>11:19</td><td><code>lightscolor2</code></td><td>green 이 들어올 때까지 계속 물어봄 → walk</td><td>반복 (Do)</td><td></td></tr>
+<tr><td>11:48</td><td><code>num2==0</code></td><td>두 수의 + · − · × 출력 → 나누기는 num2 가 0 이면 cannot divide</td><td>순서 + 선택</td><td>✅</td></tr>
+<tr><td>12:10</td><td><code>num2!=0</code></td><td>위와 같은 일 · 조건만 반대로</td><td>순서 + 선택</td><td>✅</td></tr>
+<tr><td>12:16</td><td><code>date</code></td><td>입력한 수가 짝수인지 홀수인지</td><td>선택</td><td>✅</td></tr>
+<tr><td>12:32</td><td><code>while</code></td><td>1부터 100까지 홀수의 합</td><td>반복 (For)</td><td>✅</td></tr>
+</tbody></table>
+<ul><li><b>알고리즘의 3가지 논리</b>(6주차 수업자료 5 · 12쪽) = 1) 순서논리 2) 선택논리 3) 반복논리 — 이날 순서도 7개가 모두 이 셋의 조합</li><li>알고리즘 명령(statement)의 2가지 식(12쪽) = 1) <b>산술식</b> <code>cel = (fah - 32) * 5 / 9</code> 2) <b>조건식</b> <code>data &gt; 0</code> — 순서도의 마름모(선택 · 반복) 안에 들어가는 것이 조건식</li><li>Flowgorithm 은 순서도 작성도구이며 <b>인터프리터</b>(실행 결과를 보여 줌) (5쪽)</li><li>내 과제 그림은 한글 Flowgorithm 화면 — 주프로그램 = Main · 정수 = Integer · 출력 = Output · 입력 = Input · 종료 = End (파일 안에는 영어 이름으로 저장됨)</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>2. 선택 논리 ① 중첩 if — a==b (10:35)</h2>
+<ul><li>순서도(과제 그림): 정수 a, b → a ← 100 → b ← 100 → <b>a&gt;b</b> ?<ul><li>참 → 출력 "a가 b보다 크다."</li><li>거짓 → <b>a&lt;b</b> ? 참 → "b가 a보다 크다." / 거짓 → <b>a==b</b> ? 참 → "a와b가 같다." / 거짓 → "오류"</li></ul></li><li>실행 결과(과제 그림) = <code>a와b가 같다.</code> — 100 &gt; 100 거짓 → 100 &lt; 100 거짓 → 100 == 100 참</li><li>Flowgorithm 화면은 거짓 쪽(왼쪽)으로 마름모가 계단처럼 내려감 — 거짓 칸 안에 if 가 또 들어 있는 모양 = <b>중첩 if</b></li><li>🤖 a, b 가 정수면 ‘크다 · 작다 · 같다’ 셋 중 하나 → a&gt;b · a&lt;b 가 둘 다 거짓이면 a==b 는 늘 참 → <b>"오류" 칸은 실행될 일이 없음</b></li></ul>
+<p>Flowgorithm 이 만든 파이썬 그대로 (과제 그림 · else 안에 if)</p>
+<pre><code class="language-python">a = 100                          # a 에 100 저장
+b = 100                          # b 에 100 저장
+if a &gt; b:                        # 100 &gt; 100 → 거짓 → else 로
+    print("a가 b보다 크다.")
+else:
+    if a &lt; b:                    # 100 &lt; 100 → 거짓 → 안쪽 else 로
+        print("b가 a보다 크다.")
+    else:
+        if a == b:               # 100 == 100 → 참 → 아래 줄 실행
+            print("a와b가 같다.")  # → a와b가 같다.
+        else:                    # 앞의 셋이 다 거짓일 때만 (정수면 없음)
+            print("오류")</code></pre>
+<pre class="io"><code class="language-text">a와b가 같다.</code></pre>
+<p>🤖 파이썬은 <code>else:</code> + <code>if</code> 를 <code>elif</code> 한 줄로 줄일 수 있음 (10주차 if · elif · else) — 들여쓰기가 깊어지지 않고 결과는 같음</p>
+<pre><code class="language-python">a = 100                          # a 에 100 저장
+b = 100                          # b 에 100 저장
+if a &gt; b:                        # 100 &gt; 100 → 거짓 → 다음 elif 로
+    print("a가 b보다 크다.")
+elif a &lt; b:                      # 100 &lt; 100 → 거짓 → 다음 elif 로
+    print("b가 a보다 크다.")
+elif a == b:                     # 100 == 100 → 참 → 아래 줄 실행 후 if 문 끝
+    print("a와b가 같다.")         # → a와b가 같다.
+else:                            # 위 셋이 다 거짓일 때만 (정수면 없음)
+    print("오류")</code></pre>
+<pre class="io"><code class="language-text">a와b가 같다.</code></pre>
+<ul><li>그림 ‘① 중첩 if — a==b’</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 선택 논리 ② 신호등 — lightscolor (11:09)</h2>
+<ul><li>문자열(String) 변수 <code>lightscolor</code> 선언 → <b>입력</b> → <code>lightscolor="green"</code> ? → 참 = 출력 "walking" / 거짓 = 출력 "waiting"</li><li>이 파일은 입력 안내(출력) 없이 바로 입력 칸 · 실행 결과 그림은 없음</li><li>Flowgorithm 마름모 안의 <code>=</code> 는 <b>비교</b>(같은가?) — 같은 날 <code>date</code> 순서도도 <code>date%2=0</code> 으로 실행돼 짝홀이 맞게 나옴(과제 그림) · 파이썬은 비교가 <code>==</code> (<code>=</code> 하나는 대입)</li></ul>
+<pre><code class="language-python">lightscolor = input()             # 신호등 색 글자를 입력 → green
+if lightscolor == "green":        # 'green' 과 글자가 똑같은가? (Flowgorithm: lightscolor="green") → 참
+    print("walking")              # → walking
+else:                             # 다른 글자면
+    print("waiting")              # → waiting</code></pre>
+<pre class="io"><code class="language-text">green
+walking</code></pre>
+<p>🤖 글자 비교는 <b>글자가 하나도 안 틀려야</b> 참 — 대문자 · 다른 색은 모두 waiting</p>
+<pre><code class="language-python">for lightscolor in ["green", "red", "Green"]:   # 입력 3가지를 차례로 넣어 봄
+    if lightscolor == "green":                   # 소문자 'green' 과 똑같을 때만 참
+        print(lightscolor, "→ walking")          # green → walking
+    else:                                        # red · Green(대문자 G) → 다른 글자
+        print(lightscolor, "→ waiting")          # → waiting</code></pre>
+<pre class="io"><code class="language-text">green → walking
+red → waiting
+Green → waiting</code></pre>
+<ul><li>그림 ‘② 신호등 — 선택’</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. 반복 논리 ① 신호등 — lightscolor2 (Do 반복 · 11:19)</h2>
+<ul><li>순서도: String lightscolor → <b>Do</b> [ 출력 "신호등은 무슨색?" → 입력 lightscolor ] → 조건 <code>lightscolor!="green"</code> 이 <b>참이면 다시 위로</b> · 거짓(= green)이면 빠져나와 → 출력 "walk"</li><li>Do 칸은 <b>몸통이 조건보다 위</b> → 조건을 보기 전에 몸통을 <b>최소 한 번</b> 실행 (처음에 한 번은 꼭 물어봄)</li><li><code>!=</code> = 같지 않다 → “green 이 아닌 동안 반복” = “green 이 나올 때까지 반복”</li><li>🤖 파이썬엔 Do(do-while) 문이 없음 → <code>while True:</code> 로 일단 들어가서 몸통 끝에 조건을 보고 <code>break</code></li></ul>
+<pre><code class="language-python">while True:                        # 일단 반복 안으로 (Do = 몸통 먼저)
+    print("신호등은 무슨색?")        # 물어보기
+    lightscolor = input()          # 색 입력 → red, yellow, green 차례로
+    if lightscolor == "green":     # Do 조건 lightscolor != "green" 이 거짓 = green 이 들어옴
+        break                      # → 반복 끝 (red · yellow 는 다시 위로)
+print("walk")                      # 반복을 빠져나온 뒤 → walk</code></pre>
+<pre class="io"><code class="language-text">신호등은 무슨색?
+red
+신호등은 무슨색?
+yellow
+신호등은 무슨색?
+green
+walk</code></pre>
+<ul><li>그림 ‘③ 신호등 — Do 반복’</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 순서 + 선택 — 사칙연산과 0으로 나누기 (num2==0 · num2!=0 · 11:48 · 12:10)</h2>
+<ul><li><b>[예제 1]</b>(6주차 14쪽) 두 수를 입력 받고, 사칙연산값을 출력 하시오 (나누기의 경우 분모가 0이면 “cannot divide”를 출력 하시오)</li><li>순서도(과제 그림): 정수 num1, num2 → 출력 "num1을 숫자로 입력하세요 : " → 입력 num1 → 출력 "num2를 숫자로 입력하세요 : " → 입력 num2 → 덧셈 · 뺄셈 · 곱셈 출력 3개(<b>순서논리</b>) → 나누기만 마름모(<b>선택논리</b>)</li><li>두 파일은 <b>조건만 반대</b> — 참 · 거짓 칸의 내용이 서로 바뀌었을 뿐이라 결과가 같음 (10, 0 입력 → 둘 다 마지막 줄 <code>cannot divide</code> · 과제 그림)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th></th><th><code>num2==0</code> 파일</th><th><code>num2!=0</code> 파일</th></tr>
+<tr><td>마름모 조건</td><td>num2==0 (0 이다)</td><td>num2!=0 (0 이 아니다)</td></tr>
+<tr><td>참 쪽</td><td>출력 "cannot divide"</td><td>나누기 결과 출력</td></tr>
+<tr><td>거짓 쪽</td><td>나누기 결과 출력</td><td>출력 "cannot divide"</td></tr>
+<tr><td>10, 0 입력</td><td>참 → cannot divide</td><td>거짓 → cannot divide</td></tr>
+</tbody></table>
+<ul><li>출력 칸 <code>"num1+num2 = "&amp;num1&amp;"+"&amp;num2&amp;" = "&amp;num1+num2&amp;""</code> — <code>&amp;</code> = 글자 이어 붙이기 → 화면에 <code>num1+num2 = 10+0 = 10</code> (과제 그림) · 🤖 맨 끝 <code>&amp;""</code> 는 빈 글자를 붙이는 것이라 결과가 그대로</li><li>Flowgorithm 이 만든 파이썬(과제 그림)은 숫자를 <code>str( )</code> 로 글자로 바꿔 <code>+</code> 로 붙이고 · 나누기는 <code>str(float(num1) / num2)</code></li></ul>
+<p><code>num2==0</code> 파일을 Flowgorithm 이 만든 파이썬 그대로 (과제 그림 · 10, 0 입력)</p>
+<pre><code class="language-python">print("num1을 숫자로 입력하세요 : ")                 # 안내 글자 출력
+num1 = int(input())                                 # 글자 '10' → 정수 10
+print("num2를 숫자로 입력하세요 : ")                 # 안내 글자 출력
+num2 = int(input())                                 # 글자 '0' → 정수 0
+print("num1+num2 = " + str(num1) + "+" + str(num2) + " = " + str(num1 + num2) + "")   # 10+0 → 10
+print("num1-num2 = " + str(num1) + "-" + str(num2) + " = " + str(num1 - num2) + "")   # 10-0 → 10
+print("num1*num2 = " + str(num1) + "*" + str(num2) + " = " + str(num1 * num2) + "")   # 10*0 → 0
+if num2 == 0:                                       # 0 == 0 → 참
+    print("cannot divide")                          # → cannot divide (나누지 않고 끝)
+else:                                               # 0 이 아닐 때만 나누기
+    print("num1/num2 = " + str(num1) + "/" + str(num2) + " = " + str(float(num1) / num2) + "")</code></pre>
+<pre class="io"><code class="language-text">num1을 숫자로 입력하세요 : 
+10
+num2를 숫자로 입력하세요 : 
+0
+num1+num2 = 10+0 = 10
+num1-num2 = 10-0 = 10
+num1*num2 = 10*0 = 0
+cannot divide</code></pre>
+<p>🤖 0 이 아니면 나누기 줄로 감 — 같은 코드에 10, 4 를 넣으면 (파이썬 결과 · Flowgorithm 화면의 자릿수는 안 해 봄)</p>
+<pre><code class="language-python">print("num1을 숫자로 입력하세요 : ")                 # 안내 글자 출력
+num1 = int(input())                                 # '10' → 10
+print("num2를 숫자로 입력하세요 : ")                 # 안내 글자 출력
+num2 = int(input())                                 # '4' → 4
+print("num1+num2 = " + str(num1) + "+" + str(num2) + " = " + str(num1 + num2) + "")   # 10+4 → 14
+print("num1-num2 = " + str(num1) + "-" + str(num2) + " = " + str(num1 - num2) + "")   # 10-4 → 6
+print("num1*num2 = " + str(num1) + "*" + str(num2) + " = " + str(num1 * num2) + "")   # 10*4 → 40
+if num2 == 0:                                       # 4 == 0 → 거짓 → else 로
+    print("cannot divide")
+else:
+    print("num1/num2 = " + str(num1) + "/" + str(num2) + " = " + str(float(num1) / num2) + "")   # 10.0 / 4 → 2.5</code></pre>
+<pre class="io"><code class="language-text">num1을 숫자로 입력하세요 : 
+10
+num2를 숫자로 입력하세요 : 
+4
+num1+num2 = 10+4 = 14
+num1-num2 = 10-4 = 6
+num1*num2 = 10*4 = 40
+num1/num2 = 10/4 = 2.5</code></pre>
+<p>🤖 왜 나누기 전에 검사하나 — 파이썬에서 0 으로 나누면 <b>오류로 프로그램이 멈춤</b></p>
+<pre><code class="language-python">print(10 / 4)     # 10 ÷ 4 → 2.5 (파이썬 / 는 소수까지)
+print(10 / 0)     # 0 으로 나누기 → ZeroDivisionError 로 멈춤 (아래 줄은 실행 안 됨)
+print("끝")        # 실행되지 않음</code></pre>
+<pre class="io"><code class="language-text">2.5
+Traceback (most recent call last):
+  File "zero.py", line 2, in &lt;module&gt;
+    print(10 / 0)     # 0 으로 나누기 → ZeroDivisionError 로 멈춤 (아래 줄은 실행 안 됨)
+ZeroDivisionError: division by zero</code></pre>
+<ul><li>그림 ‘④ 사칙연산 · 0으로 나누기’</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 선택 논리 ③ 짝수 · 홀수 — date (12:16)</h2>
+<ul><li><b>[예제 2]</b>(6주차 15쪽) 데이터(data)를 입력 받아 짝수인지 홀수인지 판단하여 출력 하시오 — 내 파일은 변수 이름이 <code>date</code></li><li>순서도(과제 그림): 정수 date → 출력 "date를 숫자로 입력하세요." → 입력 date → <b>date%2=0</b> ? → 참 = "date("&amp;date&amp;").is an even number." / 거짓 = "date("&amp;date&amp;").is an odd number."</li><li><code>%</code> = <b>나머지</b> — 2로 나눈 나머지가 0 이면 짝수(even) · 1 이면 홀수(odd)</li><li>실행(과제 그림): 1 입력 → <code>date(1).is an odd number.</code> · 2 입력 → <code>date(2).is an even number.</code></li></ul>
+<pre><code class="language-python">print("date를 숫자로 입력하세요.")                  # 안내 글자 출력
+date = int(input())                                 # 글자 '1' → 정수 1
+if date % 2 == 0:                                   # 1 % 2 → 나머지 1 → 1 == 0 거짓 → else 로
+    print("date(" + str(date) + ").is an even number.")
+else:
+    print("date(" + str(date) + ").is an odd number.")   # → date(1).is an odd number.</code></pre>
+<pre class="io"><code class="language-text">date를 숫자로 입력하세요.
+1
+date(1).is an odd number.</code></pre>
+<pre><code class="language-python">for date in [1, 2, 7, 10]:          # 여러 수를 차례로
+    print(date, date % 2)           # 2로 나눈 나머지 → 홀수는 1 · 짝수는 0</code></pre>
+<pre class="io"><code class="language-text">1 1
+2 0
+7 1
+10 0</code></pre>
+<ul><li>그림 ‘⑤ 짝수 · 홀수 — date’</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>7. 반복 논리 ② 1 ~ 100 홀수의 합 — while 파일 (For 반복 · 12:32)</h2>
+<ul><li><b>[예제 3]</b>(6주차 16쪽) 1부터 100까지의 홀수의 합을 구하시오 – 변수값 trace · 수업자료는 <b>While</b>: <code>digit = 1, osum = 0</code> → <code>while (digit &lt;= 100)</code> → <code>osum = osum + digit</code> · <code>digit = digit + 2</code> → <code>print(osum)</code></li><li>내 파일 이름은 <code>while</code> 이지만 안은 <b>For</b> 반복 — 정수 osum, digit → osum ← 0 → <b>digit = 1부터 100까지 2씩 증가</b> [ osum ← osum+digit ] → 출력 osum</li><li>For 칸 하나에 시작(1) · 끝(100) · 증가(2)가 다 들어 있음 → While 처럼 digit 를 따로 늘리는 칸이 없음</li><li>실행 결과(과제 그림) = <b>2500</b></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>반복</th><th>digit</th><th>osum ← osum + digit</th></tr>
+<tr><td>1</td><td>1</td><td>0 + 1 = 1</td></tr>
+<tr><td>2</td><td>3</td><td>1 + 3 = 4</td></tr>
+<tr><td>3</td><td>5</td><td>4 + 5 = 9</td></tr>
+<tr><td>4</td><td>7</td><td>9 + 7 = 16</td></tr>
+<tr><td>…</td><td>…</td><td>…</td></tr>
+<tr><td>49</td><td>97</td><td>2304 + 97 = 2401</td></tr>
+<tr><td>50</td><td>99</td><td>2401 + 99 = <b>2500</b></td></tr>
+</tbody></table>
+<ul><li>99 다음 값 101 은 끝(100)을 넘으므로 더하지 않음 → 더한 홀수는 1 ~ 99 의 50개</li><li>🤖 n번째 osum = n × n (1 · 4 · 9 · 16 …) → 홀수 50개의 합 = 50 × 50 = <b>2500</b></li><li>⚠️ <b>Flowgorithm 이 만든 파이썬</b>(과제 그림) <code>for digit in range(1, 100 + 2, 2):</code> 를 그대로 돌리면 <b>2601</b> — range 는 끝 값(102) <b>바로 앞까지</b>라 101 도 더함 → <code>range(1, 101, 2)</code>(= <code>range(1, 100 + 1, 2)</code>) 라야 순서도와 같은 2500 (아래 실행)</li></ul>
+<p>Flowgorithm 이 만든 파이썬 그대로 (⚠️ 2601)</p>
+<pre><code class="language-python">osum = 0                                  # 합을 모을 변수 0 에서 시작
+for digit in range(1, 100 + 2, 2):        # range(1, 102, 2) → 1, 3, …, 99, 101 (101 까지 들어감!)
+    osum = osum + digit                   # 홀수를 하나씩 더함
+print(osum)                               # → 2601 (2500 + 101)</code></pre>
+<pre class="io"><code class="language-text">2601</code></pre>
+<p>고친 것 — 끝을 101 로 (100 까지만)</p>
+<pre><code class="language-python">osum = 0                                  # 합을 모을 변수 0 에서 시작
+for digit in range(1, 100 + 1, 2):        # range(1, 101, 2) → 1, 3, …, 99 (101 은 안 들어감)
+    osum = osum + digit                   # 1 → 4 → 9 → … → 2500
+print(osum)                               # → 2500</code></pre>
+<pre class="io"><code class="language-text">2500</code></pre>
+<p>수업자료 16쪽 While 그대로</p>
+<pre><code class="language-python">digit = 1                                 # 첫 홀수 1
+osum = 0                                  # 합 0 에서 시작
+while digit &lt;= 100:                       # digit 가 100 이하인 동안 → 99 까지 들어가고 101 에서 멈춤
+    osum = osum + digit                   # 지금 digit 를 더함
+    digit = digit + 2                     # 다음 홀수 (2씩 증가)
+print(osum)                               # → 2500</code></pre>
+<pre class="io"><code class="language-text">2500</code></pre>
+<ul><li>그림 ‘⑥ 홀수의 합 — For 반복 trace’</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>✏️ 문제로 확인하기</h2>
+<ul><li><a href="../프로그래밍방법론.html#quiz">프로그래밍방법론 과목 페이지 — 주차별 퀴즈</a></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="프로그래밍방법론-4주차.html">‹ 이전 · <b>4주차</b><br><small>문제해결절차와 표현 — 분석 도구 · Step by Step · 축소 표현 · 이진수 · 변수</small></a><span></span></nav>
+
+    <p class="wk-src">「프로그래밍방법론 · 5주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
