@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>컴퓨터공학기초 2주차 · 컴퓨터 개요 — 정의 · 하드웨어 · 소프트웨어 · 컴퓨터의 기원 · 세대별 발전 · 컴퓨터의 종류 + 1장 연습문제</title>
+    <meta name="description" content="컴퓨터공학기초 2주차 정리 — 컴퓨터 개요 — 정의 · 하드웨어 · 소프트웨어 · 컴퓨터의 기원 · 세대별 발전 · 컴퓨터의 종류 + 1장 연습문제">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="컴퓨터공학기초 2주차 · 컴퓨터 개요 — 정의 · 하드웨어 · 소프트웨어 · 컴퓨터의 기원 · 세대별 발전 · 컴퓨터의 종류 + 1장 연습문제">
+    <meta property="og:description" content="컴퓨터공학기초 2주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../컴퓨터공학기초.html">← 컴퓨터공학기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>💻 컴퓨터공학기초 · 2주차</h1>
+        <p>컴퓨터 개요 — 정의 · 하드웨어 · 소프트웨어 · 컴퓨터의 기원 · 세대별 발전 · 컴퓨터의 종류 + 1장 연습문제</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="컴퓨터공학기초-1주차.html">‹ 이전 · <b>1주차</b><br><small>인공지능과 함께하는 우리 사회 — 메타버스 · VR · AR · MR · XR · 인공지능 · 인터넷 콘텐츠 · 제4차 산업혁명</small></a><span></span></nav>
+
+<div class="tip">자료: 2주차 폴더 <code>1-단원02 컴퓨터 개요.pptx</code>(46쪽) · <code>1페이지.jpeg</code> · <code>2페이지.jpeg</code>(1장 객관식 · 괄호 채우기 · 주관식 문제지 사진 — 빨간 펜 = 풀이 · 채점 표시)</div>
+<section class="card" id="s1">
+<h2>1. 단원 목차 · 학습목표 (1 · 2쪽)</h2>
+<ul><li>2.1 컴퓨터란 무엇인가? → 2.2 하드웨어란? → 2.3 소프트웨어란? → 2.4 컴퓨터의 기원 → 2.5 컴퓨터의 발전 → 2.6 컴퓨터의 종류</li><li>학습목표: 컴퓨터의 정의와 구성요소 · 하드웨어와 소프트웨어의 차이 · 기계식 계산기와 계산이론의 발전 · 전자식 컴퓨터의 세대별 발전 · 성능 · 크기 · 용도에 따른 종류</li></ul>
+</section>
+<section class="card" id="s2">
+<h2>2. 컴퓨터의 정의 · 구성요소 (4 · 5쪽)</h2>
+<ul><li>컴퓨터(computer) = <b>‘전자적으로 계산을 수행하는 장치’</b></li><li><b>4가지 기능 = 입력(input) · 처리(process) · 저장(store) · 출력(output)</b><ul><li>입력으로 데이터를 <b>0 과 1 의 디지털</b>로 바꿈 → 처리 · 저장 → 출력장치로 내보내는 전자적 장치</li></ul></li><li>컴퓨터 = <b>하드웨어</b>(물리적인 기계 장치) + <b>소프트웨어</b>(행동을 지시하는 프로그램)<ul><li>하드웨어 5가지 구성요소 = <b>중앙처리장치(CPU) · 주기억장치 · 보조기억장치 · 입력장치 · 출력장치</b> · CPU = <b>연산장치(ALU)</b> + <b>제어장치(control unit)</b></li><li>소프트웨어 = 컴퓨터가 수행할 작업을 지시하는 <b>전자적 명령어들의 집합(프로그램)</b> · 주로 파일로 처리 (파일 = 보조기억장치에서 논리적인 한 단위로 다루는 연관된 자료의 모음)</li></ul></li><li>✍️ 슬라이드에 덧붙어 있는 말: “레지스터” · “주기억장치(버퍼), 보조기억장치(클립보드)” · “소프트웨어 C, Python, C++, JAVA, HTML5”<ul><li>⚠️ 클립보드는 복사한 내용을 잠깐 두는 곳으로 보통 주기억장치(RAM)에 있음 — 보조기억장치가 아님 (괄호는 비유로만)</li></ul></li></ul>
+</section>
+<section class="card" id="s3">
+<h2>3. 하드웨어 (7 ~ 16쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>장치</th><th>핵심</th></tr>
+<tr><td><b>키오스크 · POS</b></td><td>키오스크 = 터치 패널이 달린 설치형 디지털 단말기 (무인 주문 · 교통 카드 충전기 · 무인 민원 발급기 · ATM) · POS(Point Of Sale) = 매장 결제 시스템 · 둘 다 입력 → 처리 → 출력을 갖춘 컴퓨터</td></tr>
+<tr><td><b>CPU</b> 중앙처리장치</td><td>소프트웨어의 명령어를 실행하는 장치 · <b>마이크로프로세서 = 프로세서</b> · 제어장치(입출력 제어) + 연산장치(산술 · 논리연산) · 인텔 · AMD</td></tr>
+<tr><td><b>메인보드</b> (마더보드 · 주기판)</td><td>CPU 소켓 · 메모리 슬롯 · 확장 슬롯(그래픽 · 사운드 · 네트워크 카드) · CPU 종류 · 기억장치 최대 용량 · 확장 슬롯 수 · 안정성을 정함</td></tr>
+<tr><td><b>GPU</b></td><td><b>1999년 엔비디아 지포스 256</b> 에서 처음 쓴 말 · 병렬처리로 행렬 · 벡터 연산 · 실수 · 벡터 연산은 CPU 보다 약 10배 이상 빠름 · 범용으로 쓰면 <b>GPGPU</b> · 게임 · 이미지 · 비트코인 채굴 · 빅데이터 · 딥러닝</td></tr>
+<tr><td><b>모바일 AP</b> (Application Processor)</td><td>스마트폰 · 태블릿의 CPU · 여러 기능(CPU · GPU · 카메라 · 무선통신 · DSP)을 한 칩에 = <b>시스템온칩(SoC)</b> · 퀄컴 스냅드래곤 · 삼성 엑시노스 · 엔비디아 테그라 · 애플 A 시리즈</td></tr>
+<tr><td><b>주기억장치 RAM</b></td><td>Random Access Memory = 아무 위치나 읽고 쓰기 · <b>휘발성</b> · CPU 가 처리 중인 프로그램 · 데이터를 임시로 저장 · 모듈 = <b>DIMM</b></td></tr>
+<tr><td><b>보조기억장치</b> (저장장치 · storage)</td><td>주기억장치보다 느리지만 싸서 넓게 씀 · USB 메모리 · <b>HDD</b> · <b>SSD</b>(빠름 · 전력 적음 · 충격에 강함 · 발열 · 소음 적음) → SSD 에 운영체제 · 자주 쓰는 프로그램 · HDD 에 영화 · 음악 같은 큰 자료</td></tr>
+<tr><td><b>출력장치</b></td><td>디스플레이 LCD(액정) · LED(발광 다이오드 — 다이오드 = 전류가 한쪽으로만 흐르는 소자) · <b>4K UHD = 3840 × 2160</b> (Full HD 1920 × 1080 의 4배) · 프린터 · 플로터(✍️ 현수막)</td></tr>
+<tr><td><b>3D 프린터</b></td><td>1984년 찰스 훌(3D 시스템즈) · 처음엔 빠른 모형 제작 RP(Rapid Prototyping) · CAD · 3차원 모델링으로 도면을 만들어야 출력</td></tr>
+<tr><td><b>홀로그램</b></td><td>3차원 영상 디스플레이의 대표 방법 · 마이크로소프트 <b>홀로렌즈(HoloLens)</b> = 허공의 3차원 영상을 손으로 조작하는 머리 착용 디스플레이</td></tr>
+</tbody></table>
+<ul><li>🧮 4K UHD 화소 수 = 3840 × 2160 = 8,294,400 · Full HD = 1920 × 1080 = 2,073,600 → 가로 2배 × 세로 2배 = <b>4배</b></li></ul>
+</section>
+<section class="card" id="s4">
+<h2>4. 소프트웨어 · 운영체제 (18 · 19쪽)</h2>
+<ul><li>소프트웨어 = 컴퓨터가 특정 작업을 하게 하는 전자적인 명령어 집합</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>분류</th><th>뜻</th><th>예</th></tr>
+<tr><td><b>시스템 소프트웨어</b></td><td>컴퓨터가 잘 작동하도록 도와주는 기본 소프트웨어</td><td>운영체제 · 유틸리티</td></tr>
+<tr><td><b>응용 소프트웨어</b></td><td>문서 작성 · 회계 같은 업무에 쓰는 소프트웨어</td><td>워드프로세서 · 스프레드시트 · ✍️ 프로그램 개발 도구(IDE) · 데이터베이스(오라클)</td></tr>
+</tbody></table>
+<ul><li><b>운영체제(OS)</b> = 컴퓨터 시스템의 전반적인 동작을 제어하고 조정하는 시스템 프로그램<ul><li>하드웨어 ↔ 응용프로그램 사이의 인터페이스 · CPU · 주기억장치 · 입출력장치 같은 <b>자원 관리</b> · 사람 ↔ 컴퓨터 상호작용 인터페이스 · <b>부팅(booting)</b> · 입출력 · 프로그램 실행 제어 · 데이터와 파일 저장 관리</li><li>종류: 유닉스 · 리눅스 · 윈도우즈 · 맥OS · 스마트 기기 운영체제</li></ul></li></ul>
+</section>
+<section class="card" id="s5">
+<h2>5. 컴퓨터의 기원 — 계산 도구 · 계산이론 (21 ~ 27쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>때</th><th>사람 · 기계</th><th>핵심</th></tr>
+<tr><td>기원전 30세기 무렵</td><td><b>주판</b> (바빌로니아)</td><td>계산 도구의 기원 · 현대식 주판은 중국 1300년경 · 우리나라 1400년경</td></tr>
+<tr><td>17세기</td><td><b>파스칼</b>의 계산기</td><td><b>세계 최초의 기계식 계산기</b> · 톱니바퀴 · 덧셈 · 뺄셈</td></tr>
+<tr><td>1812년 ~</td><td><b>찰스 배비지</b> — 미분기 → <b>분석엔진</b></td><td><b>컴퓨터의 아버지</b> · 제어 · 연산 · 저장 · 입출력 장치를 갖춘 설계 + 반복문 · 제어문 개념 → 지금 범용컴퓨터의 모체 · 당시 기술로는 못 만듦</td></tr>
+<tr><td>1842년</td><td><b>오거스타 에이다</b></td><td>분석엔진의 계산과정을 기술하는 프로그램 · <b>세계 최초의 프로그래머</b> · 언어 이름 <b>ADA</b> · 시인 바이런의 딸</td></tr>
+<tr><td>1887 · 1890년</td><td><b>홀러리스 천공카드기계(PCS)</b></td><td>전기와 기계를 쓴 최초의 계산기 · 1890년 미국 인구 조사 · 구멍 유무를 전기 신호로 · <b>일괄처리(Batch Processing)의 효시</b> · 1911년 회사 → 지금의 <b>IBM</b></td></tr>
+<tr><td>1936년</td><td><b>앨런 튜링 — 튜링 기계</b></td><td>컴퓨터의 실행 · 저장에 관한 추상적 모델 = 현대 컴퓨터의 모델 · <b>컴퓨터 과학의 아버지</b> · 봄베로 독일 <b>에니그마</b> 암호 해독 (영화 「이미테이션 게임」)</td></tr>
+<tr><td>1942년</td><td><b>ABC</b> (아타나소프 · 베리)</td><td><b>최초의 자동 전자식 디지털 컴퓨터</b></td></tr>
+<tr><td>1944년</td><td><b>하버드 마크 I</b> (에이킨 + IBM)</td><td><b>최초의 전기 기계식 자동 계산기</b></td></tr>
+</tbody></table>
+<ul><li>폰 노이만 = <b>“프로그램 내장 방식”</b> 컴퓨터 개념 제시 (슬라이드 25쪽 = 1942년)<ul><li>⚠️ 폰 노이만의 프로그램 내장 방식 개념은 보통 <b>1945년</b> EDVAC 보고서 초안으로 알려짐</li></ul></li></ul>
+</section>
+<section class="card" id="s6">
+<h2>6. 전자식 컴퓨터의 세대별 발전 (29 ~ 38쪽)</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>세대</th><th>기간</th><th>소자</th><th>핵심</th></tr>
+<tr><td><b>1세대</b></td><td>1946 ~ 1956</td><td><b>진공관</b></td><td>저장 = 자기 드럼 · 입출력 = 천공카드 · <b>기계어</b>로 프로그램 · 에니악 · 에드삭 · 에드박 · 유니박</td></tr>
+<tr><td><b>2세대</b></td><td>1956 ~ 1963</td><td><b>트랜지스터</b></td><td>크기가 백분의 일로 · 주기억 = 자기 코어 · 보조기억 = 자기 디스크 · <b>운영체제 · 고급 언어</b> 등장 (포트란 = 과학기술 · 코볼 = 사무처리)</td></tr>
+<tr><td><b>3세대</b></td><td>1964 ~ 1970</td><td><b>집적회로(IC)</b></td><td>메인프레임 IBM S/360 · DEC PDP-11 · <b>시분할(Time Sharing)</b> = 터미널로 여러 사용자가 대화식으로 · <b>다중프로그래밍</b></td></tr>
+<tr><td><b>4세대</b></td><td>1971 ~ 현재</td><td><b>LSI · VLSI</b> (고밀도 · 초고밀도 집적회로)</td><td>손톱만 한 칩에 수억 개의 트랜지스터 · <b>1971년 인텔 4004 마이크로프로세서</b> → 마이크로컴퓨터 · 1975 마이크로소프트 · 1976 애플</td></tr>
+<tr><td><b>5세대 · 양자</b></td><td>—</td><td>—</td><td>인공지능 · 병렬처리 · 신경망 · 양자 컴퓨터</td></tr>
+</tbody></table>
+<ul><li>⚠️ 슬라이드 35쪽 “1071년에 인텔” = <b>1971년</b> 오타 (같은 쪽 “1971년부터 현재까지”)</li><li><b>에니악(ENIAC)</b> = <b>1946년</b> 모클리 · 에커트 · <b>최초의 전자식 진공관 컴퓨터</b> · 대포 탄도 계산 · 사람이 20시간 걸릴 계산을 30초에 · 슬라이드 = 진공관 7천 개 · 스위치 6000개 · 140kW · 20톤<ul><li>⚠️ 에니악의 진공관은 보통 약 18,000개(17,468개) · 무게는 약 30톤으로 알려짐</li></ul></li><li><b>에드삭(EDSAC)</b> = <b>1949년</b> 영국 케임브리지 대학 윌크스 · <b>프로그램 내장 방식을 최초로 적용</b></li><li><b>에드박(EDVAC)</b> = 1950년 모클리 · 에커트 · 에니악을 개량 · 프로그램 내장 방식 · <b>이진법</b><ul><li>⚠️ 슬라이드끼리 다름 — 25 · 31쪽 = 최초 프로그램 내장 = <b>에드삭(1949)</b> · 32쪽 = “이를 적용한 최초 컴퓨터 에드박” → 슬라이드 연도로도 에드삭(1949)이 먼저</li></ul></li><li><b>유니박-I (UNIVAC-I)</b> = 1951년 · <b>세계 최초의 상업용 컴퓨터</b> · 흐름 = 에니악 → 에드삭 → 에드박 → 유니박</li><li><b>폰 노이만 방식</b> = 에니악은 일을 바꿀 때마다 스위치 수천 개를 다시 설정 → <b>프로그램과 자료를 모두 기억장치에 넣고 차례로 불러 해독 · 처리</b> (현대식 논리구조)</li><li>빌 게이츠 · 스티브 잡스 = 둘 다 <b>1955년생</b> · 게이츠 = 하버드 중퇴 · 베이직 인터프리터 · DOS · 마이크로소프트 / 잡스 = 리드 대학 중퇴 · 애플 · 넥스트 · 픽사 → 1997 애플 복귀 · 2001 아이팟 · 2007 아이폰 · 2011년 사망</li><li><b>양자 컴퓨터</b> = 중첩(superposition) · 얽힘(entanglement) · <b>큐비트(qubit)</b> = 0 · 1 · 0 과 1 의 조합을 동시에 (큐비트 2개 = 00 · 01 · 10 · 11 동시에) · 슬라이드 = 슈퍼컴퓨터보다 최소 1억배<ul><li>상용화: 2011 캐나다 D-웨이브 = 최초 상용 양자 컴퓨터 D-Wave 1 · 2019 구글 <b>시커모어</b>(큐비트 50개대) · 2019 IBM 20 큐비트 <b>Q시스템원</b> · 2021 127 · 433 큐비트 (🤖 2023년 ‘계획’ 같은 문장은 슬라이드가 만들어진 때 기준)</li></ul></li></ul>
+</section>
+<section class="card" id="s7">
+<h2>7. 컴퓨터의 종류 (40 ~ 46쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>종류</th><th>핵심</th></tr>
+<tr><td><b>슈퍼컴퓨터</b></td><td>과학 기술 계산 전용 · CPU 수천 개 이상을 연결해 벡터 · 행렬을 병렬 처리 · 기상 · 지진 · 천문 · 신약 · 금융 · 영화 특수효과 · 미국 크레이</td></tr>
+<tr><td><b>메인프레임</b></td><td><b>대형컴퓨터</b> · 다수의 사용자 · 많은 단말기 · 대기업 · ✍️ 은행</td></tr>
+<tr><td><b>미니컴퓨터</b></td><td><b>중형컴퓨터</b> · 메인프레임과 마이크로컴퓨터 사이 · 지금은 구분이 모호</td></tr>
+<tr><td><b>워크스테이션</b></td><td><b>강력한 개인용 컴퓨터</b> · 양질의 그래픽 · 설계 · 3차원 모델링 · 애니메이션</td></tr>
+<tr><td><b>마이크로컴퓨터</b></td><td><b>데스크탑</b> · 개인용 컴퓨터(PC) · 성능이 워크스테이션을 넘어 구분이 모호</td></tr>
+<tr><td><b>라즈베리 파이</b></td><td>개발 실험용 초소형 컴퓨터 · <b>ARM</b> 프로세서 · <b>리눅스</b> · 하드 디스크 없이 <b>SD 카드</b>로 부팅 · HDMI · USB · 2012년 컴퓨터 과학 교육용</td></tr>
+<tr><td><b>아두이노</b></td><td><b>오픈 소스 전자 플랫폼</b> · 마이크로컨트롤러를 내장한 기기 제어용 보드 · USB 로 PC 연결 → 전용 IDE 로 프로그램 · 표준 보드 = <b>아두이노 우노(UNO)</b></td></tr>
+<tr><td><b>센서</b></td><td>온도 · 빛 · 압력 · 습도 · 소리를 <b>전기 신호</b>로 바꾸는 입력장치 · <b>물리센서</b>(빛 · 전기 · 자기 · 열 · 역학) · <b>화학센서</b>(기체 · 액체 성분) · 자동차 한 대에 약 200 ~ 300개</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s8">
+<h2>8. 📝 1장 연습문제 — 문제지 사진 2장 (1장 = 1주차 내용)</h2>
+<ul><li>사진 = 2주차 폴더 <code>1페이지.jpeg</code> · <code>2페이지.jpeg</code> (객관식 p43 9문제 · 괄호 채우기 9문제 · 주관식 4문제) — 빨간 펜 표시를 그대로 옮김 · 🤖 교수님 정답지는 폴더에 없어 확인 못 함 · 내용 정리는 <a href="컴퓨터공학기초-1주차.html">1주차</a></li></ul>
+<h3>객관식 (p43)</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>문제지 표시</th><th>한 줄</th></tr>
+<tr><td>01</td><td>메타버스 설명으로 옳지 않은 것</td><td><b>D</b></td><td>ASF 는 메타버스를 <b>4가지</b>로 분류 (D 는 3가지라고 함 · 필기 “4가지임 · 가상 세계 있어야 함”)</td></tr>
+<tr><td>02</td><td>현실 영상에 가상 물체 · 정보를 합성해 실제처럼 표시</td><td><b>A 증강현실</b></td><td>가상현실 X — 현실 + 가상 = AR</td></tr>
+<tr><td>03</td><td>인공지능 설명으로 옳지 않은 것</td><td><b>A</b> (필기 “1956 년임”)</td><td>⚠️ 보기 D “인공지능은 2000년에 시작된 연구 분야” 도 슬라이드(1956 다트머스 · 70 ~ 80년대 암흑기)와 맞지 않음</td></tr>
+<tr><td>04</td><td>챗봇 설명으로 옳지 않은 것</td><td><b>B</b> (필기 “그래픽까지는 챗봇이 못하고 지능형 비서(2단계)”)</td><td>⚠️ 슬라이드 24쪽은 챗봇이 “텍스트, 그래픽, 음성을 이용해” 상호작용한다고 씀 · 보기 C “2단계에서는 미리 설정된 알고리즘 기반으로 답변” 은 슬라이드 26쪽의 <b>1단계</b> 설명</td></tr>
+<tr><td>05</td><td>챗봇 작동 순서</td><td><b>A</b> ①→②→③→④</td><td>문의 → 분석 · 파악 → 자연어처리로 응답 결정 → 응답 전달</td></tr>
+<tr><td>06</td><td>1969년 미국 국방부의 아파넷(ARPANET)이 모체</td><td><b>B 인터넷</b></td><td></td></tr>
+<tr><td>07</td><td>WWW 와 관련이 가장 적은 것</td><td><b>D AR</b></td><td>하이퍼미디어 · HTTP · 웹 브라우저 = WWW</td></tr>
+<tr><td>08</td><td>미디어 발전 순서</td><td><b>A</b></td><td>TV 출현 → 케이블 TV → 인공위성 TV → OTT</td></tr>
+<tr><td>09</td><td>관련성이 가장 적은 짝</td><td><b>D EV – Netflix</b></td><td>UCC – YouTube · SNS – Facebook · OTT – Wavve</td></tr>
+</tbody></table>
+<h3>괄호 채우기</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>빈칸</th><th>답 (빨간 펜)</th></tr>
+<tr><td>01</td><td>ASF 의 메타버스 4가지 = 일상기록 · 거울 세계 · 증강현실 · ( )</td><td><b>가상 세계</b> (Virtual World)</td></tr>
+<tr><td>02</td><td>( ) = 사람 지능 수준의 지적 능력을 하드웨어 · 소프트웨어로 구현하는 기술</td><td><b>인공지능</b></td></tr>
+<tr><td>03</td><td>구글의 ( ) = 데이터 분석 · 딥러닝용 칩 · 벡터 · 행렬 연산의 병렬처리에 특화된 프로세서</td><td><b>TPU</b> (텐서 처리장치)</td></tr>
+<tr><td>04</td><td>( ) 라고도 부르는 음성인식 = 말하는 자연어를 분석해 문자 · 명령어로 변환</td><td><b>STT</b> (Speech To Text)</td></tr>
+<tr><td>05</td><td>( ) = 인터넷으로 PC · 스마트폰 · TV 에서 보는 영화 등의 미디어 콘텐츠 서비스</td><td><b>OTT</b></td></tr>
+<tr><td>06</td><td>( ) = 아날로그 시절 데이터보다 규모가 방대하고 생성 주기가 빠르며 문자 · 영상까지 포함한 대규모 데이터</td><td><b>빅데이터</b></td></tr>
+<tr><td>07</td><td>2015년 이코노미스트 — 스마트폰을 쓰는 인간</td><td>문제지 글자 = <b>호모 모빌리쿠스(Homo Mobilicus)</b></td></tr>
+<tr><td>08</td><td>( ) = IoT 에 연결된 가정용 기기를 인터넷으로 원격 제어 · 관리 · 자동화</td><td><b>스마트 홈</b> (smart home)</td></tr>
+<tr><td>09</td><td>1969년 미국 국방부에서 시작된 ( ) 이 인터넷의 모체</td><td><b>아파넷</b> (ARPANET)</td></tr>
+</tbody></table>
+<ul><li>⚠️ 07번: 1주차 슬라이드 38쪽은 2015년 이코노미스트의 말을 <b>포노 사피엔스(Phono sapiens)</b> 로 적음 — 문제지 글자와 다름 (시험엔 슬라이드 말이 안전 · 🤖 정답 확인 못 함)</li></ul>
+<h3>주관식 (내 답 요약)</h3>
+<ul><li>01 제페토로 메타버스 체험 → 아바타를 만들고 가상 공간에서 다른 사용자와 소통 · 월드 참여</li><li>02 활용도가 높은 앱 추천 → 카카오톡 (메시지 · 사진 공유 · 음성 · 영상 통화 · 일정 공유)</li><li>03 챗봇 만들기 → 챗봇 제작 사이트에서 질문 · 답변을 설정 → 미리 설정한 답변이 자동으로 나옴 (= 챗봇 1단계 시나리오 방식)</li><li>04 서울 열린데이터 광장의 지하철 빅데이터 → 지하철 승하차 인원으로 시간대별 승객 수 · 혼잡도 분석 → 교통 정책 · 운영 효율화</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>9. 용어 한눈에</h2>
+<table class="ref">
+<tbody>
+<tr><th>용어</th><th>한 줄</th></tr>
+<tr><td>컴퓨터 4기능</td><td>입력 · 처리 · 저장 · 출력</td></tr>
+<tr><td>CPU</td><td>제어장치 + 연산장치(ALU) · 마이크로프로세서</td></tr>
+<tr><td>SoC · AP</td><td>여러 기능을 한 칩에 · 모바일 기기의 CPU</td></tr>
+<tr><td>RAM</td><td>아무 위치나 읽고 쓰는 휘발성 주기억장치</td></tr>
+<tr><td>SSD ↔ HDD</td><td>빠르고 조용 ↔ 싸고 큼</td></tr>
+<tr><td>시스템 ↔ 응용 소프트웨어</td><td>운영체제 · 유틸리티 ↔ 워드 · 스프레드시트</td></tr>
+<tr><td>파스칼 · 배비지 · 에이다 · 홀러리스 · 튜링</td><td>최초 기계식 계산기 · 컴퓨터의 아버지 · 최초 프로그래머 · 천공카드(IBM) · 컴퓨터 과학의 아버지</td></tr>
+<tr><td>에니악 · 에드삭 · 유니박</td><td>최초 전자식 진공관 · 최초 프로그램 내장 · 최초 상업용</td></tr>
+<tr><td>세대</td><td>진공관 → 트랜지스터 → IC → LSI · VLSI</td></tr>
+<tr><td>큐비트</td><td>0 · 1 · 둘의 조합을 동시에</td></tr>
+<tr><td>라즈베리 파이 · 아두이노</td><td>ARM + 리눅스 + SD 카드 · 오픈 소스 마이크로컨트롤러 보드</td></tr>
+</tbody></table>
+<p>✏️ 문제로 확인 → <a href="../컴퓨터공학기초.html#quiz">컴퓨터공학기초 퀴즈</a></p>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="컴퓨터공학기초-1주차.html">‹ 이전 · <b>1주차</b><br><small>인공지능과 함께하는 우리 사회 — 메타버스 · VR · AR · MR · XR · 인공지능 · 인터넷 콘텐츠 · 제4차 산업혁명</small></a><span></span></nav>
+
+    <p class="wk-src">「컴퓨터공학기초 · 2주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
