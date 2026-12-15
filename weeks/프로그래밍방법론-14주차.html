@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프로그래밍방법론 14주차 · 클래스 — 객체 · class · __init__ · self · 속성 · 메서드 · 자동차 Cars · 계산기 Calculate · 학생 성적 Student</title>
+    <meta name="description" content="프로그래밍방법론 14주차 정리 — 클래스 — 객체 · class · __init__ · self · 속성 · 메서드 · 자동차 Cars · 계산기 Calculate · 학생 성적 Student">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="프로그래밍방법론 14주차 · 클래스 — 객체 · class · __init__ · self · 속성 · 메서드 · 자동차 Cars · 계산기 Calculate · 학생 성적 Student">
+    <meta property="og:description" content="프로그래밍방법론 14주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../프로그래밍방법론.html">← 프로그래밍방법론 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🧭 프로그래밍방법론 · 14주차</h1>
+        <p>클래스 — 객체 · class · __init__ · self · 속성 · 메서드 · 자동차 Cars · 계산기 Calculate · 학생 성적 Student</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="프로그래밍방법론-13주차.html">‹ 이전 · <b>13주차</b><br><small>함수 — def · 매개변수 · 인수 · return · 재귀 함수 · 피보나치 · 팩토리얼 · 최댓값 · 최솟값 · 성적 판정 · 윤년 · 순서도 함수</small></a><span></span></nav>
+
+<div class="tip">자료: 14주차 수업자료 <code>프14_클래스.pdf</code> (10쪽 · 객체지향 → 클래스의 기본 구조 → 자동차 클래스 → 활동 11-1 · 11-2) · <code>실습</code> 폴더 = 6/15 월 수업 10:32 ~ 10:55 (파이썬 3개) · 14주차 과제 워드 (6/15 11:05 · 글 없이 캡처 3장 = 왼쪽 IDLE 셸 결과 · 오른쪽 코드 · Python 3.9.13) · 정리 워드 · PDF 펜 필기 없음</div>
+<div class="tip">📅 6/15(월) 수업 · 강의계획서 14주 = “n차산업혁명과 인공지능시대 그리고 프로그래밍(코딩)” (지방선거 보강 6/3 → 6/10) 인데 14주차 폴더는 클래스 → 🤖 실제 수업은 계획서와 다르게 진행된 것으로 보임 (확인 못 함) · 15주 = 기말고사 (6/16 ~ 6/22)</div>
+<section class="card" id="s1">
+<h2>🎨 14주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/프로그래밍방법론-그림정리.html?week=14" title="14주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/프로그래밍방법론-그림정리.html?week=14" target="_blank" rel="noopener">🎬 14주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 이날 만든 것 (파일 저장 시각 순)</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>저장 시각</th><th>파일</th><th>하는 일</th><th>결과 (캡처)</th></tr>
+<tr><td>10:32</td><td><code>Cars.py</code></td><td>자동차 클래스 · 객체 2개</td><td>메서드마다 한 줄씩 찍힘</td></tr>
+<tr><td>10:42</td><td><code>calculate.py</code></td><td>활동 11-1 max · min 클래스</td><td>1 · 2 → max : 2 · min : 1</td></tr>
+<tr><td>10:55</td><td><code>Student.py</code></td><td>활동 11-2 학생 총점 · 평균</td><td>400 100.0 … 200 50.0</td></tr>
+<tr><td>11:05</td><td>과제 워드</td><td>캡처 3장</td><td>위 3개</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s3">
+<h2>2. 객체지향 — 붕어빵 틀 · 붕어빵 (슬라이드 3)</h2>
+<ul><li><b>객체(object)</b> = 프로그램 안에 있는 독립된 개체 · GUI 화면의 버튼 · 텍스트박스도 하나하나가 객체</li><li><b>붕어빵 틀 = 클래스(class)</b> · <b>틀에서 나온 붕어빵 = 객체</b> → 틀 하나로 붕어빵을 여러 개 찍어 냄</li><li>슬라이드 3 그림 = 자동차 설계도(클래스) → 클래스 속성 선언 (색상 빨강 · 승객 2명 · 속도 300km/h / 색상 파랑 · 승객 10명 · 속도 150km/h) → 객체 생성 (빨간 차 · 파란 차) = 같은 설계도에서 속성 값만 다른 차 두 대</li><li>객체지향(Object Oriented) = 이렇게 객체를 만들어 쓰는 방식 · 🤖 객체를 인스턴스(instance) 라고도 부름</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 클래스의 기본 구조 — 속성 · 메서드 · __init__ · self (슬라이드 4)</h2>
+<pre><code class="language-python">class 클래스이름:                    # class + 이름 + 콜론
+    def __init__(self, 매개변수):     # 생성자 · 객체를 만들 때 저절로 한 번 실행
+        self.변수1 = 매개변수          # self.이름 = 그 객체의 속성 (값)
+    def method1(self):              # 메서드 = 클래스 안의 함수 · 첫 매개변수는 self
+        self.변수2 = 0                # 메서드 안에서도 속성을 만들거나 바꿈
+    def method2(self):              # 메서드 하나 더
+        self.method1()              # 같은 객체의 다른 메서드는 self. 으로 부름</code></pre>
+<ul><li><b>속성</b> = 변수에 들어 있는 값 (<code>self.model</code> · <code>self.color</code> …) · <b>기능</b> = 클래스 안 함수(메서드)의 동작 (슬라이드 4)</li><li><code>__init__</code> = 객체를 만들 때(<code>Cars(…)</code>) 저절로 한 번 실행되는 메서드 → 받은 값으로 속성을 채움 (init 앞뒤로 밑줄 두 개씩)</li><li><code>self</code> = 지금 만들어지는(또는 메서드를 부른) <b>그 객체 자기 자신</b> · 부를 때는 안 쓰고 파이썬이 알아서 넣음 → <code>mycar.forward()</code> 는 <code>Cars.forward(mycar)</code> 와 같음</li><li>⚠️ 슬라이드 4 구조 그림의 <code>def method1():</code> · <code>def method2():</code> 는 괄호 안에 self 가 없음 → 객체로 부르면 오류 ↓ (돌려 봄) → 메서드의 첫 매개변수 자리는 꼭 있어야 함 · 그 이름을 self 로 쓰는 건 관례 (🤖 <code>this</code> 로 써도 돌아감 · 돌려 봄)</li></ul>
+<pre><code class="language-python">class A:                       # 클래스 A
+    def __init__(self, x):     # 생성자
+        self.x = x             # 속성 x
+    def method1():             # self 를 빠뜨림
+        print('hi')            # 여기까지 못 옴
+a = A(1)                       # 객체 만들기 (x = 1)
+a.method1()                    # → TypeError</code></pre>
+<pre class="io"><code class="language-text">Traceback (most recent call last):
+  File "self_빠뜨림.py", line 7, in &lt;module&gt;
+    a.method1()                    # → TypeError
+TypeError: A.method1() takes 0 positional arguments but 1 was given</code></pre>
+</section>
+<section class="card" id="s5">
+<h2>4. 자동차 클래스 Cars (슬라이드 5)</h2>
+<p><code>Cars.py</code> (10:32) — 슬라이드 5 클래스를 f-string 으로 바꾸고 객체를 두 개 만듦</p>
+<pre><code class="language-python">class Cars:                                            # 자동차 설계도(클래스)
+    def __init__(self,model,color,number,weight):      # 생성자 · 값 4개를 받음
+        self.model=model                               # 속성 model (모델 이름)
+        self.color=color                               # 속성 color (색상)
+        self.number=number                             # 속성 number (번호)
+        self.weight=weight                             # 속성 weight (무게)
+
+    def modelname(self):                               # 메서드 · 모델 이름 찍기
+        print(f"모델 이름은 {self.model} 입니다.")         # self = 부른 객체 → 그 객체의 model
+
+    def setcolor(self,color):                          # 메서드 · 색 바꾸기 (이 파일에선 안 부름)
+        self.color=color                               # 받은 색으로 속성을 바꿈
+
+    def getcolor(self):                                # 메서드 · 색 찍기
+        print(f"이 차의 색상은 {self.color} 입니다.")     # 그 객체의 color
+
+    def forward(self):                                 # 메서드 · 앞으로
+        print("앞으로 갑니다.")                          # 늘 같은 글
+
+    def backward(self):                                # 메서드 · 뒤로
+        print("뒤로 갑니다.")                            # 늘 같은 글
+
+    def stop(self):                                    # 메서드 · 멈춤
+        print("멈춥니다.")                               # 늘 같은 글
+
+mycar=Cars("DYU","red",2,"2Ton")                       # 객체 1 · __init__ 이 저절로 → model DYU · color red …
+mycar1=Cars("DDU","blue",5,"5Ton")                     # 객체 2 · 같은 틀 · 다른 값
+print(f"Car의 모델명은 {mycar.model}, 색상은 {mycar.color} 이며,모델명은 {mycar.number}, 현재 {mycar.weight} 입니다")   # 객체.속성 으로 바로 읽기
+
+mycar.forward()                                        # 객체.메서드() → self = mycar
+mycar.backward()                                       # 뒤로 갑니다.
+mycar.modelname()                                      # DYU
+mycar.getcolor()                                       # red
+mycar.stop()                                           # 멈춥니다.
+mycar.modelname()                                      # 같은 메서드를 또 불러도 됨
+mycar.getcolor()                                       # red
+mycar.forward()                                        # 앞으로 갑니다.
+mycar.backward()                                       # 뒤로 갑니다.
+print("----------다음 자동차를 소개합니다.----------")     # 구분 줄
+mycar1.forward()                                       # 이번엔 self = mycar1
+mycar1.backward()                                      # 뒤로 갑니다.
+mycar1.modelname()                                     # DDU
+mycar1.getcolor()                                      # blue
+mycar1.stop()                                          # 멈춥니다.
+mycar1.modelname()                                     # DDU
+mycar1.getcolor()                                      # blue
+mycar1.forward()                                       # 앞으로 갑니다.
+mycar1.backward()                                      # 뒤로 갑니다.</code></pre>
+<pre class="io"><code class="language-text">Car의 모델명은 DYU, 색상은 red 이며,모델명은 2, 현재 2Ton 입니다
+앞으로 갑니다.
+뒤로 갑니다.
+모델 이름은 DYU 입니다.
+이 차의 색상은 red 입니다.
+멈춥니다.
+모델 이름은 DYU 입니다.
+이 차의 색상은 red 입니다.
+앞으로 갑니다.
+뒤로 갑니다.
+----------다음 자동차를 소개합니다.----------
+앞으로 갑니다.
+뒤로 갑니다.
+모델 이름은 DDU 입니다.
+이 차의 색상은 blue 입니다.
+멈춥니다.
+모델 이름은 DDU 입니다.
+이 차의 색상은 blue 입니다.
+앞으로 갑니다.
+뒤로 갑니다.</code></pre>
+<ul><li>같은 메서드 <code>modelname()</code> 인데 mycar 가 부르면 DYU · mycar1 이 부르면 DDU → <b>self 가 부른 객체</b>라서</li><li>슬라이드 5 그림 = 클래스 안 <code>__init__</code> 부분 = <b>속성</b> · <code>def</code> 메서드들 = <b>메서드</b> → <code>mycar = cars("DYU", "red", 2, "2000kg")</code> 로 빨간 차 객체 하나</li><li>슬라이드 5 코드는 <code>print("모델 이름은", self.model, "입니다.")</code> 처럼 쉼표 · stop 글은 “멈춥니다” (마침표 없음) · 파일은 f-string 과 “멈춥니다.”</li><li>🤖 print 줄의 “모델명은 {mycar.number}” 는 number(번호)를 찍음 → 글자만 ‘모델명’ (원래 코드 그대로 둠)</li></ul>
+<p><code>setcolor</code> 를 불러 보면 (🤖 예제 · 돌려 봄) — 객체마다 속성이 따로</p>
+<pre><code class="language-python">class Cars:                                            # 위와 같은 틀 (필요한 것만)
+    def __init__(self, model, color, number, weight):  # 생성자
+        self.model = model                             # 모델
+        self.color = color                             # 색상
+        self.number = number                           # 번호
+        self.weight = weight                           # 무게
+    def setcolor(self, color):                         # 색 바꾸기
+        self.color = color                             # 부른 객체의 color 만 바뀜
+    def getcolor(self):                                # 색 찍기
+        print(f"이 차의 색상은 {self.color} 입니다.")     # 그 객체의 color
+
+mycar = Cars("DYU", "red", 2, "2Ton")                  # 객체 1 (red)
+mycar1 = Cars("DDU", "blue", 5, "5Ton")                # 객체 2 (blue)
+mycar.setcolor("black")                                # mycar 의 색만 black 으로
+mycar.getcolor()                                       # → black
+mycar1.getcolor()                                      # → blue 그대로 (다른 객체)
+print(mycar.model, mycar1.model)                       # 객체.속성 → DYU DDU</code></pre>
+<pre class="io"><code class="language-text">이 차의 색상은 black 입니다.
+이 차의 색상은 blue 입니다.
+DYU DDU</code></pre>
+<p>슬라이드 5 그대로 <code>cars(…)</code> (소문자 c) 로 만들면 (돌려 봄)</p>
+<pre><code class="language-python">class Cars:                                            # 클래스 이름은 대문자 C
+    def __init__(self, model, color, number, weight):  # 생성자
+        self.model = model                             # 속성 하나만 (오류 확인용)
+mycar = cars("DYU", "red", 2, "2000kg")                 # 소문자 → NameError</code></pre>
+<pre class="io"><code class="language-text">Traceback (most recent call last):
+  File "슬라이드5_cars.py", line 4, in &lt;module&gt;
+    mycar = cars("DYU", "red", 2, "2000kg")                 # 소문자 → NameError
+NameError: name 'cars' is not defined. Did you mean: 'Cars'?</code></pre>
+<ul><li>⚠️ 파이썬은 <b>대소문자를 구분</b> → <code>cars</code> ≠ <code>Cars</code> → NameError · 파일처럼 <code>Cars(…)</code> 로</li><li>🤖 <code>Did you mean</code> 줄 같은 오류 글은 이 맥 파이썬 3.10 으로 돌린 것 · 수업 IDLE 은 3.9.13 이라 조금 다를 수 있음 (3.9 로는 확인 못 함)</li><li>값을 빠뜨리고 만들면 → <code>__init__</code> 이 받을 값이 모자라 TypeError ↓ (돌려 봄)</li></ul>
+<pre><code class="language-python">class Cars:                                            # 클래스
+    def __init__(self, model, color, number, weight):  # 값 4개가 필요
+        self.model = model                             # 속성
+mycar = Cars()                                         # 값 X → TypeError</code></pre>
+<pre class="io"><code class="language-text">Traceback (most recent call last):
+  File "값_빠뜨림.py", line 4, in &lt;module&gt;
+    mycar = Cars()                                         # 값 X → TypeError
+TypeError: Cars.__init__() missing 4 required positional arguments: 'model', 'color', 'number', and 'weight'</code></pre>
+</section>
+<section class="card" id="s6">
+<h2>5. 활동 11-1 — max · min 을 가진 Calculate 클래스 (슬라이드 6 · 7)</h2>
+<div class="tip">큰 수를 구하는 max(), 작은 수를 구하는 min() 을 포함하는 클래스 · ① 필요한 변수 ② 두 정수를 입력 ③ max 는 큰 수 · min 은 작은 수를 반환 ④ 각각 출력</div>
+<p>슬라이드 7 답 코드 (돌려 봄)</p>
+<pre><code class="language-python">class Calculate:                 # 생성자(__init__) 없는 클래스
+    def max(self,a,b):           # 메서드 · self 다음에 값 2개
+        result=0                 # 결과 칸
+        if a&gt;b:                  # a 가 크면
+            result=a             # a
+        else:                    # 아니면
+            result =b            # b
+        return result            # 큰 값을 돌려줌
+    def min(self,a,b):           # 메서드 · 작은 값
+        result =0                # 결과 칸
+        if a&lt;b:                  # a 가 작으면
+            result=a             # a
+        else:                    # 아니면
+            result=b             # b
+        return result            # 작은 값을 돌려줌
+cal = Calculate()                # 객체 만들기 (넘길 값 없음)
+print(cal.max(30,15))            # self = cal · a = 30 · b = 15 → 30
+print(cal.min(30,15))            # → 15
+print(Calculate.max(cal, 3, 9))  # 🤖 이렇게 써도 같음 → self 자리에 cal → 9</code></pre>
+<pre class="io"><code class="language-text">30
+15
+9</code></pre>
+<p><code>calculate.py</code> (10:42) — 값을 <b>생성자에서 입력받아 속성에 저장</b> · 메서드는 self 만</p>
+<pre><code class="language-python">class Calculate:                                             # 계산 클래스
+    def __init__(self):                                      # 객체를 만들 때 저절로
+        self.num1=int(input("첫번째 숫자를 입력하세요"))       # 1 → 속성 num1
+        self.num2=int(input("두번째 숫자를 입력하세요"))       # 2 → 속성 num2
+    def max(self):                                           # 매개변수는 self 만
+        if self.num1&gt;self.num2:                              # 1 &gt; 2 거짓
+            return self.num1                                 # (여기는 안 옴)
+        elif self.num2&gt;self.num1:                            # 2 &gt; 1 참
+            return self.num2                                 # → 2
+        elif self.num1==self.num2:                           # 같으면
+            return "same"                                    # 글자 same
+    def min(self):                                           # 작은 값
+        if self.num1&lt;self.num2:                              # 1 &lt; 2 참
+            return self.num1                                 # → 1
+        elif self.num2&lt;self.num1:                            # 아니고 num2 가 작으면
+            return self.num2                                 # num2
+        elif self.num1==self.num2:                           # 같으면
+            return "same"                                    # same
+
+c = Calculate()                                              # 여기서 input 두 번 (생성자)
+print(f"max : {c.max()}")                                    # 괄호 안에 값 없이 → 2
+print(f"min : {c.min()}")                                    # → 1</code></pre>
+<pre class="io"><code class="language-text">첫번째 숫자를 입력하세요1
+두번째 숫자를 입력하세요2
+max : 2
+min : 1</code></pre>
+<ul><li>두 방법 차이 = 슬라이드는 값을 <b>메서드에 넘김</b> (<code>cal.max(30,15)</code>) · 파일은 값을 <b>객체 속성에 넣어 두고</b> 메서드가 꺼내 씀 (<code>c.max()</code>)</li><li>🤖 5 · 5 를 넣으면 <code>max : same</code> · <code>min : same</code> (돌려 봄) · 내장 함수 max · min 과 이름이 같아도 <code>c.max()</code> 처럼 객체에 붙여 부르니 서로 안 섞임</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 활동 11-2 — 학생 총점 · 평균 Student 클래스 (슬라이드 8 · 9)</h2>
+<div class="tip">학생들의 이름을 출력하고 각각의 총점 평균을 출력하시오</div>
+<p>슬라이드 8 답 코드 (돌려 봄 · 슬라이드 9 출력 결과와 같음)</p>
+<pre><code class="language-python">class Student:                                       # 학생 한 명의 설계도
+    def __init__(self,name,korean,math,english,science):   # 이름 + 네 과목 점수
+        self.name=name                               # 속성 name
+        self.korean=korean                           # 국어
+        self.math=math                               # 수학
+        self.english=english                         # 영어
+        self.science=science                         # 과학
+
+    def get_sum(self):                               # 총점 메서드 (아래 두 줄이 한 문장)
+        return self.korean +self.math +\
+            self.english +self.science               # 줄 끝 \ = 다음 줄과 이어서 한 문장
+
+    def get_average(self):                           # 평균 메서드
+        return self.get_sum()/4                      # 같은 객체의 get_sum() 을 불러 4 로 나눔 → 실수
+
+    def to_string(self):                             # 한 줄 글로 만들기 (아래 네 줄이 한 문장)
+        return "{}\t{}\t{}".format(\
+            self.name,\
+            self.get_sum(),\
+            self.get_average())                      # {} 자리에 순서대로 · \t = 탭
+
+students=[                                           # 객체 6개를 담은 리스트
+    Student("이수경",100,100,100,100),               # 400 · 100.0
+    Student("김소연",99,98,97,96),                   # 390 · 97.5
+    Student("이은정",89,88,87,86),                   # 350 · 87.5
+    Student("김성현",79,78,77,76),                   # 310 · 77.5
+    Student("이유석",69,68,67,66),                   # 270 · 67.5
+    Student("김재욱",59,58,57,56)                    # 230 · 57.5
+]                                                    # 리스트 끝
+print("이름","총점","평균",sep="\t")                  # sep="\t" → 사이를 탭으로
+for student in students:                             # 객체를 하나씩 꺼내
+    print(student.to_string())                       # 그 객체의 to_string() → 한 줄</code></pre>
+<pre class="io"><code class="language-text">이름	총점	평균
+이수경	400	100.0
+김소연	390	97.5
+이은정	350	87.5
+김성현	310	77.5
+이유석	270	67.5
+김재욱	230	57.5</code></pre>
+<p><code>Student.py</code> (10:55) — 슬라이드 코드와 같고 점수만 90 · 80 … 으로 바꿈 · <code>\</code> 없이 한 줄씩</p>
+<pre><code class="language-python">class Student:                                                       # 학생 설계도
+    def __init__(self,name,korean,math,english,science):             # 생성자
+        self.name=name                                               # 이름
+        self.korean=korean                                           # 국어
+        self.math=math                                               # 수학
+        self.english=english                                         # 영어
+        self.science=science                                         # 과학
+
+    def get_sum(self):                                               # 총점
+        return self.korean+self.math+self.english+self.science       # 네 과목 더하기
+
+    def get_average(self):                                           # 평균
+        return self.get_sum()/4                                      # 총점 ÷ 4 → 실수 (90.0)
+
+    def to_string(self):                                             # 이름 · 총점 · 평균을 탭으로
+        return "{}\t{}\t{}".format(self.name,self.get_sum(),self.get_average())   # 한 줄 글
+
+students=[                                                           # 객체 리스트
+    Student("이수경",100,100,100,100),                               # 400 · 100.0
+    Student("김소연",90,90,90,90),                                   # 360 · 90.0
+    Student("이은정",80,80,80,80),                                   # 320 · 80.0
+    Student("김성현",70,70,70,70),                                   # 280 · 70.0
+    Student("이유석",60,60,60,60),                                   # 240 · 60.0
+    Student("김재욱",50,50,50,50)                                    # 200 · 50.0
+]                                                                    # 리스트 끝
+print("이름","총점","평균",sep="\t")                                  # 머리 줄
+for student in students:                                             # 6번 반복
+    print(student.to_string())                                       # 한 명씩 한 줄</code></pre>
+<pre class="io"><code class="language-text">이름	총점	평균
+이수경	400	100.0
+김소연	360	90.0
+이은정	320	80.0
+김성현	280	70.0
+이유석	240	60.0
+김재욱	200	50.0</code></pre>
+<ul><li><code>Student(…)</code> 6번 = 같은 틀로 객체 6개 → 리스트에 담고 for 로 하나씩 꺼내 메서드를 부름</li><li>메서드 안에서 같은 객체의 다른 메서드 = <code>self.get_sum()</code> (슬라이드 4 <code>self.method1()</code>)</li><li><code>/</code> 나누기는 늘 실수 → 400/4 = <b>100.0</b> (정수로 나눠떨어져도 .0 · 돌려 봄)</li><li><code>"{}\t{}\t{}".format(a, b, c)</code> = <code>{}</code> 자리에 a · b · c 를 차례로 · <code>\t</code> = 탭 (칸 맞춤) · <code>sep="\t"</code> = print 의 값 사이를 탭으로</li><li>줄 끝 <code>\</code> = 다음 줄과 이어서 한 문장 · 🤖 괄호 <code>( )</code> 안에서는 <code>\</code> 없이 줄을 나눠도 됨 (돌려 봄) · <code>\</code> 뒤에는 주석도 못 씀 (그래서 위 코드는 다음 줄에 주석)</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>7. 용어 한눈에</h2>
+<table class="ref">
+<tbody>
+<tr><th>말</th><th>뜻</th><th>이번 주 예</th></tr>
+<tr><td>클래스</td><td>객체를 만드는 틀 (붕어빵 틀)</td><td><code>class Cars:</code></td></tr>
+<tr><td>객체</td><td>틀로 만든 것 하나 (붕어빵)</td><td><code>mycar = Cars("DYU","red",2,"2Ton")</code></td></tr>
+<tr><td>속성</td><td>객체가 가진 값</td><td><code>self.color</code> → <code>mycar.color</code></td></tr>
+<tr><td>메서드</td><td>클래스 안의 함수 (기능)</td><td><code>def getcolor(self):</code> → <code>mycar.getcolor()</code></td></tr>
+<tr><td>생성자</td><td>객체를 만들 때 저절로 실행</td><td><code>def __init__(self, …):</code></td></tr>
+<tr><td>self</td><td>그 메서드를 부른 객체 자기 자신</td><td><code>mycar.forward()</code> → self = mycar</td></tr>
+<tr><td>점(.)</td><td>객체 안의 속성 · 메서드에 닿기</td><td><code>mycar.model</code> · <code>c.max()</code></td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s9">
+<h2>✏️ 문제로 확인하기</h2>
+<p><a href="../프로그래밍방법론.html#quiz">프로그래밍방법론 과목 페이지 — 주차별 퀴즈</a></p>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="프로그래밍방법론-13주차.html">‹ 이전 · <b>13주차</b><br><small>함수 — def · 매개변수 · 인수 · return · 재귀 함수 · 피보나치 · 팩토리얼 · 최댓값 · 최솟값 · 성적 판정 · 윤년 · 순서도 함수</small></a><span></span></nav>
+
+    <p class="wk-src">「프로그래밍방법론 · 14주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
