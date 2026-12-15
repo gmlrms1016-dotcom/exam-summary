@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프로그래밍방법론 13주차 · 함수 — def · 매개변수 · 인수 · return · 재귀 함수 · 피보나치 · 팩토리얼 · 최댓값 · 최솟값 · 성적 판정 · 윤년 · 순서도 함수</title>
+    <meta name="description" content="프로그래밍방법론 13주차 정리 — 함수 — def · 매개변수 · 인수 · return · 재귀 함수 · 피보나치 · 팩토리얼 · 최댓값 · 최솟값 · 성적 판정 · 윤년 · 순서도 함수">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="프로그래밍방법론 13주차 · 함수 — def · 매개변수 · 인수 · return · 재귀 함수 · 피보나치 · 팩토리얼 · 최댓값 · 최솟값 · 성적 판정 · 윤년 · 순서도 함수">
+    <meta property="og:description" content="프로그래밍방법론 13주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../프로그래밍방법론.html">← 프로그래밍방법론 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🧭 프로그래밍방법론 · 13주차</h1>
+        <p>함수 — def · 매개변수 · 인수 · return · 재귀 함수 · 피보나치 · 팩토리얼 · 최댓값 · 최솟값 · 성적 판정 · 윤년 · 순서도 함수</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="프로그래밍방법론-12주차.html">‹ 이전 · <b>12주차</b><br><small>자료형 — 리스트 · 튜플 · 세트 · 딕셔너리 · 문자열 · 리스트 함수 · 세트 연산 · 문자열 함수 · 형 변환</small></a><span></span></nav>
+
+<div class="tip">자료: 13주차 수업자료 <code>프13_함수0.pdf</code> (28쪽 · 10.1 함수 → 10.2 재귀함수 · 예제 10-1 ~ 10-3 · 활동 10-1 ~ 10-4) · <code>실습</code> 폴더 = 6/8 월 수업 10:34 ~ 12:45 (파이썬 9개 + Flowgorithm 순서도 8개 · 같은 문제를 둘 다로) · 13주차 과제 워드 (6/8 16:28 · 글 없이 캡처 8장 = 위 순서도 + 콘솔 · 아래 IDLE 코드 + 셸 · Python 3.9.13) · 정리 워드 · PDF 펜 필기 없음</div>
+<div class="tip">📅 6/8(월) 수업 · 강의계획서 13주 = “렛츠스타트 텍스트 코딩(3)” (함수 활용 텍스트코딩(파이썬) · 함수의 개념과 적용) · 🤖 과제 = 예제 · 활동 8개를 순서도와 파이썬으로 하나씩 만들어 돌린 캡처로 보임 (문제 문장은 수업자료 11 · 12 · 16 ~ 25쪽)</div>
+<section class="card" id="s1">
+<h2>🎨 13주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/프로그래밍방법론-그림정리.html?week=13" title="13주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/프로그래밍방법론-그림정리.html?week=13" target="_blank" rel="noopener">🎬 13주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 이날 만든 것 (파일 저장 시각 순)</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>저장 시각</th><th>파일</th><th>하는 일</th><th>결과 (캡처)</th></tr>
+<tr><td>10:34 · 11:38</td><td><code>circle.fprg</code> · <code>circle.py</code></td><td>예제 10-2 원의 넓이</td><td>5 → 78.5</td></tr>
+<tr><td>10:48 · 10:55</td><td><code>fibonacci.fprg</code> · <code>fibonacci.py</code></td><td>예제 10-3 피보나치 (재귀)</td><td>7 → 13</td></tr>
+<tr><td>11:06 · 12:32</td><td><code>factorial.py</code> · <code>factorial.fprg</code></td><td>활동 10-2 팩토리얼 (재귀)</td><td>5 → 120</td></tr>
+<tr><td>11:13 · 16:26</td><td><code>max.fprg</code> · <code>max.py</code></td><td>예제 10-1 큰 수 max</td><td>10 · 20 → 20</td></tr>
+<tr><td>11:23 · 12:32</td><td><code>max_min.py</code> · <code>max_min.fprg</code></td><td>활동 10-1 세 수의 최댓값 · 최솟값</td><td>4 · 6 · 2 → 6 · 2</td></tr>
+<tr><td>11:27 · 12:33</td><td><code>recursive_sum.py</code> · <code>recursive_sum.fprg</code></td><td>재귀로 1 ~ n 합</td><td>5 → 15</td></tr>
+<tr><td>12:09 · 12:12</td><td><code>leap_year.py</code> · <code>leap_year.fprg</code></td><td>활동 10-4 윤년</td><td>2004 → 윤년</td></tr>
+<tr><td>12:14 · 12:45</td><td><code>score.py</code> · <code>score.fprg</code></td><td>활동 10-3 성적 합격 판정</td><td>100 · 100 · 40 · 10 → 240점 · 불합격 (과락)</td></tr>
+<tr><td>16:28</td><td>과제 워드</td><td>캡처 8장</td><td>위 8개</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s3">
+<h2>2. 함수란 — 후렴구 · 자판기 · def (슬라이드 3 ~ 7)</h2>
+<ul><li>실생활의 반복되는 일 = 자판기 (동전 → 버튼 → 음료) · 노래에서 반복되는 부분 = “후렴구” → 반복되는 문장을 묶은 것이 함수 (슬라이드 3 · 4)</li><li>함수 = 해결할 문제를 작게 나눠 반복해서 일을 시키는 단위 · 함수(모듈) = 특정한 작업을 하려고 서로 관련된 코드를 모은 것 (슬라이드 3 · 6)</li><li>쓰는 이유 (슬라이드 7): ① 중복 코드를 함수로 빼면 코드가 줄고 읽기 쉬움 ② 간결해서 전체 기능을 이해하기 쉬움 ③ 흐름이 잘 보여 관리하기 쉬움 ④ 다른 프로그램 · 다른 사람이 다시 씀 (재사용)</li><li>종류: <b>내장 함수</b> = <code>print()</code> 처럼 이미 있는 함수 · <b>사용자 정의 함수</b> = 내가 <code>def</code> 로 만든 함수</li></ul>
+<pre><code class="language-python">def 함수이름(매개변수1, 매개변수2):   # def + 이름 + (매개변수) + 콜론
+    문장1                            # 들여 쓴 줄 = 함수 몸통
+    return 결과값                     # 결과를 부른 곳으로 돌려줌</code></pre>
+<ul><li>함수는 <b>정의만 하면 아무 일도 안 함</b> → <code>함수이름(값)</code> 으로 <b>호출</b>(function call) 해야 실행 (슬라이드 9 <code>order()</code>)</li></ul>
+<p>슬라이드 9 자판기의 order 함수 (로봇 말풍선처럼 <code>4번</code> 을 입력해 봄)</p>
+<pre><code class="language-python">def order():                               # 매개변수 없는 함수 · 괄호는 비워 둠
+    print('주문하실 음료 번호를 알려주세요')   # ① 안내
+    drink = input()                        # ② 입력 → drink = '4번'
+    print(drink, '주문하셨습니다.')          # ③ 쉼표 → 사이에 공백 하나
+
+order()                                    # 호출해야 위 세 줄이 실행됨</code></pre>
+<pre class="io"><code class="language-text">주문하실 음료 번호를 알려주세요
+4번
+4번 주문하셨습니다.</code></pre>
+</section>
+<section class="card" id="s4">
+<h2>3. 함수 이름 · 인수 · 매개변수 · 반환 값 (슬라이드 9 · 10)</h2>
+<ul><li>이름 규칙 (슬라이드 9): 알파벳 · 숫자 · 언더바(_) · 첫 글자는 알파벳 또는 언더바 · 공백 X · 예약어 X · 뜻이 보이게 동사 또는 명사+동사 (order · calc_score)</li><li><b>인수(argument)</b> = 호출할 때 넘기는 값 (<code>max(num1, num2)</code> 의 num1 · num2) · <b>매개변수(parameter)</b> = 함수 안에서 그 값을 받아 두는 변수 (<code>def max(input1, input2)</code> 의 input1 · input2) · <b>반환 값(return value)</b> = 처리한 결과 (<code>return bigger</code>) (슬라이드 10)</li></ul>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ import keyword
+$ keyword.iskeyword('def')  ## def 는 예약어(키워드)
+True
+$ keyword.iskeyword('print')  ## print 는?
+False
+$ def 1abc(): pass  ## 숫자로 시작
+  File "<stdin>", line 1
+    def 1abc(): pass
+        ^
+SyntaxError: invalid decimal literal
+$ def my func(): pass  ## 공백
+  File "<stdin>", line 1
+    def my func(): pass
+           ^^^^
+SyntaxError: invalid syntax
+$ def def(): pass  ## 예약어
+  File "<stdin>", line 1
+    def def(): pass
+        ^^^
+SyntaxError: invalid syntax
+</script></div>
+<ul><li>⚠️ 슬라이드 9 “예약어(print, def 등) 사용 불가” → <b>def 는 예약어 · print 는 예약어가 아니라 내장 함수</b> → <code>def print():</code> 도 문법 오류 없이 만들어짐 (돌려 봄) · 대신 그 파일에서는 진짜 print 를 가려서 못 씀 → 관례 = 내장 함수 이름은 피하기 (필수 아님)</li><li>⚠️ “알파벳 · 숫자 · 언더바만” → 파이썬 3 은 <b>한글 이름도 됨</b> ↓ (돌려 봄) · 수업 · 시험은 슬라이드 규칙대로 영어로 쓰는 게 안전</li></ul>
+<pre><code class="language-python">def 합계(a, b):     # 이름이 한글 → 파이썬 3 은 OK
+    return a + b    # a + b 를 돌려줌
+print(합계(2, 3))    # 2 + 3 → 5</code></pre>
+<pre class="io"><code class="language-text">5</code></pre>
+</section>
+<section class="card" id="s5">
+<h2>4. 예제 10-1 — 큰 수를 고르는 max 함수 (슬라이드 8 · 11)</h2>
+<div class="tip">① 함수명이 max() 인 함수를 정의 (input1 이 크면 input1 · input2 가 크면 input2 를 반환) ② num1 에 10 ③ num2 에 20 ④ max 함수를 호출하고 그 값을 출력</div>
+<p>슬라이드 8 · 11 코드 (돌려 봄)</p>
+<pre><code class="language-python">def max(input1, input2):                     # Max 함수 · 매개변수 2개
+    if input1 &gt; input2:                      # 첫 값이 더 크면
+        return input1                        # 바로 input1 을 돌려주고 끝
+    else:                                    # 아니면
+        return input2                        # input2 를 돌려주고 끝
+
+# Main
+num1 = 10                                    # 주 프로그램 시작
+num2 = 20                                    # num2 = 20
+print("x와 y중 큰 수는! ", max(num1, num2))    # Max 함수 호출 → 20 · 쉼표라 공백 하나 더</code></pre>
+<pre class="io"><code class="language-text">x와 y중 큰 수는!  20</code></pre>
+<ul><li>슬라이드 8 “max함수 호출 순서” 그림 = ① 주 프로그램이 <code>max(num1, num2)</code> 를 만나 호출 → ② 인수를 들고 함수 max 로 → ③ 함수 몸통 실행 → ④ return 값을 들고 돌아옴 → ⑤ 주 프로그램 이어서 (print)</li><li>슬라이드 11 “max함수의 인수와 매개변수” 그림 = 주 프로그램의 num1(10) · num2(20) = <b>인수</b> (인수를 전달하고 함수를 호출) → max 의 input1 · input2 = <b>매개변수</b> (받은 값을 가공 · 처리) → return</li></ul>
+<p><code>max.py</code> (16:26 · 순서도 <code>max.fprg</code> 11:13) — 슬라이드 11 순서도처럼 bigger 변수에 담았다가 한 번만 return</p>
+<pre><code class="language-python">def max(input1, input2):        # 매개변수 input1 · input2 = 넘어온 두 값을 받는 변수
+    if input1 &gt; input2:         # 첫 값이 더 크면
+        bigger = input1         # bigger ← input1
+    else:                       # 아니면 (같거나 작으면)
+        bigger = input2         # bigger ← input2
+    return bigger               # 큰 값을 부른 곳으로 돌려줌
+
+num1 = 10                       # 주 프로그램 · num1 = 10
+num2 = 20                       # num2 = 20
+print(f"num1과 num2중 큰수는 {max(num1, num2)} 입니다.")   # 인수 10 · 20 → input1=10 · input2=20 → 20 반환 → 찍힘</code></pre>
+<pre class="io"><code class="language-text">num1과 num2중 큰수는 20 입니다.</code></pre>
+<ul><li>실행 순서: <code>def</code> 줄은 함수를 만들어 두기만 함 → num1 · num2 → <code>max(num1, num2)</code> 호출 → 함수 안으로 → <code>return bigger</code> → 돌아와서 f-string 에 20</li><li>두 코드 차이 = 슬라이드는 <code>return</code> 을 두 군데 (만나는 즉시 끝) · 파일은 bigger 에 넣고 끝에서 한 번 → 결과는 같음</li><li>🤖 <code>max</code> 는 원래 내장 함수 이름 → 이 파일에서 내가 만든 max 로 바뀜 (가림) · 오류는 아님 (돌려 봄)</li><li>순서도 콘솔 (캡처) = “num1와 num2중 큰수는 20 입니다.” (순서도 쪽 글자는 ‘와’)</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 예제 10-2 — 원의 넓이 circle 함수 (슬라이드 12)</h2>
+<div class="tip">① 함수명이 circle() 인 함수를 정의 (area = 3.14 * radius **2) ② x 에 반지름을 입력 받음 ③ 함수를 호출하고 그 값을 출력</div>
+<p><code>circle.py</code> (11:38 · 순서도 <code>circle.fprg</code> 10:34) — 파일은 탭으로 들여 씀 (여기선 4칸 · 돌아가는 건 같음)</p>
+<pre><code class="language-python">def circls(radius):                # 함수 이름 circls (circle 오타 · 이름만 같게 부르면 됨) · 매개변수 radius
+    area=3.14*radius**2            # ** = 거듭제곱 → 3.14 × 반지름²
+    return area                    # 넓이를 돌려줌
+
+x=int(input("입력"))                # 5 입력 → x = 5
+print(f"원의 너비는 {circls(x)}")    # circls(5) → 3.14 × 25 = 78.5</code></pre>
+<pre class="io"><code class="language-text">입력5
+원의 너비는 78.5</code></pre>
+<p>슬라이드 12 코드 (돌려 봄)</p>
+<pre><code class="language-python">def circle(radius):                         # 함수 이름 circle
+    area = 3.14 * radius ** 2               # 3.14 × 반지름²
+    return area                             # 넓이를 돌려줌
+
+# Main
+x = int(input("반지름을 입력하세요"))         # 5
+print("원의 너비는 ", circle(x))             # 쉼표 → "원의 너비는 " 뒤에 공백 하나 더 → 78.5</code></pre>
+<pre class="io"><code class="language-text">반지름을 입력하세요5
+원의 너비는  78.5</code></pre>
+<ul><li>⚠️ 슬라이드 12 ③ “max함수를 호출하고” → 이 예제는 <b>circle 함수</b> (오타)</li><li>순서도 콘솔 (캡처) = “반지름 입력” → 5 → “원의 너비는78.5” · 순서도 함수 이름은 <code>circle</code> · 매개변수 <code>Radius</code> · 식 <code>3.14*radius^2</code> (순서도는 거듭제곱이 <code>^</code> · 파이썬은 <code>**</code>)</li><li>슬라이드 12 순서도도 똑같이 <code>circle(실수 Radius)</code> · <code>area ← 3.14 * radius ^ 2</code> → 파일은 이걸 따라 그린 것</li><li>🤖 순서도는 매개변수를 <code>Radius</code> 로 만들고 식에는 <code>radius</code> 로 씀 → 캡처에선 78.5 가 나옴 (Flowgorithm 은 대소문자를 같게 보는 것으로 보임 · 확인 못 함) · 파이썬은 <b>대소문자를 구분</b>해서 그대로 옮기면 NameError (돌려 봄)</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 재귀 함수 — 자기 자신을 부르는 함수 (슬라이드 14)</h2>
+<ul><li>재귀 함수(recursive function) = 함수 안에서 <b>자기 자신을 다시 호출</b> · 마트로시카 인형 (큰 인형 안에 작은 인형 → 또 작은 인형) (슬라이드 14 · 원문 철자 funciton 은 오타)</li><li>꼭 필요한 것 = <b>멈추는 조건</b> (더 안 부르고 값을 바로 돌려주는 경우) + 부를 때마다 문제가 작아지기 (a → a-1)</li><li>슬라이드 14 “재귀함수” 그림 = sum(10) 호출 → 10 + sum(9) → 9 + sum(8) → … → 1 + sum(0) → return 0 → 10+9+ … +2+1+0 (그림의 sum 은 0 에서 멈춤)</li></ul>
+<p><code>recursive_sum.py</code> (11:27 · 순서도 <code>recursive_sum.fprg</code> 12:33) — 1 부터 n 까지 합 · 슬라이드 20 (순서도 · s(a) · a&lt;=1 이면 r=1 · 아니면 r=a+s(a-1)) · 21 (IDLE 화면 · 재귀함수를 이용해서 1부터 입력 받은 수까지의 합) 을 주석만 빼고 그대로</p>
+<pre><code class="language-python">def s(a):              # a 까지의 합
+    if a&lt;= 1:          # 멈추는 조건 · a 가 1 이하이면
+        return 1       # 더 안 부르고 1
+    return a+s(a-1)    # 아니면 a + (a-1 까지의 합) → 자기 자신을 다시 부름
+
+n=int(input("정수: "))   # 5 입력
+result=s(n)            # s(5) = 5+s(4) = 5+4+s(3) = … = 5+4+3+2+1 = 15
+print(result)          # → 15</code></pre>
+<pre class="io"><code class="language-text">정수: 5
+15</code></pre>
+<ul><li>s(5) → s(4) → s(3) → s(2) → s(1) 까지 내려간 뒤 1 부터 거꾸로 더하며 돌아옴 (1 → 3 → 6 → 10 → 15)</li><li>슬라이드 21 실행 화면 = 정수: 10 → 55 · 정수: 100 → 5050 (🤖 둘 다 같게 나옴 · 돌려 봄)</li><li>🤖 <code>s(0)</code> · <code>s(-3)</code> → 1 (a ≤ 1 이면 무조건 1 이라서 · 0 까지의 합 0 이 아님) (돌려 봄)</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>7. 예제 10-3 — 피보나치 수열 (슬라이드 15 · 16)</h2>
+<ul><li>피보나치 수열 = 앞의 두 수를 더해 나가는 수열 · <code>f(n) = f(n-2) + f(n-1)</code> · 처음 두 값은 정해 줘야 함 (f(0) = 0 · f(1) = 1) (슬라이드 15)</li><li>⚠️ 슬라이드 15 “0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, <b>84</b>…” → 34 + 55 = <b>89</b> (돌려 봄)</li></ul>
+<div class="tip">① 함수명이 fibonacci 인 함수를 정의 ② 매개변수 input 이 2 이하면 1 을 반환 ③ 2 보다 크면 input-1 과 input-2 에 대한 fibonacci 를 호출해 더한 값을 result 로 반환 ④ number 에 정수를 입력 ⑤ 호출 ⑥ answer 에 저장된 number 번째 피보나치 수를 출력</div>
+<p><code>fibonacci.py</code> (10:55 · 순서도 <code>fibonacci.fprg</code> 10:48) — 탭 들여쓰기 (여기선 4칸)</p>
+<pre><code class="language-python">def fibonacci(input):                                  # 매개변수 이름이 input (아래 설명)
+    if input &lt;= 2:                                     # 1번째 · 2번째는
+        result=1                                       # 1
+    else:                                              # 3번째부터는
+        result=fibonacci(input-1)+fibonacci(input-2)   # 바로 앞 두 개를 더함 (자기 자신을 두 번 부름)
+
+    return result                                      # 결과를 돌려줌
+
+number=int(input())                                    # 7 입력 (안내 글 없음)
+answer=fibonacci(number)                               # 1 1 2 3 5 8 13 → 7번째 = 13
+print(f"피보나치 수열의 결과는 : {answer}")              # → 13</code></pre>
+<pre class="io"><code class="language-text">7
+피보나치 수열의 결과는 : 13</code></pre>
+<ul><li>이 함수는 f(1) = f(2) = 1 로 시작 (슬라이드 16 ② “2 이하면 1”) → 1번째 ~ 10번째 = 1, 1, 2, 3, 5, 8, 13, 21, 34, 55 (돌려 봄)</li><li>슬라이드 15 “피보나치 수열 호출과정” 그림 = fibonacci(5) → f(4) + f(3) → f(3) + f(2) + f(2) + f(1) → f(2) + f(1) + 1 + 1 + 1 → 1 + 1 + 1 + 1 + 1 =&gt; 5</li><li>🤖 그래서 <code>fibonacci(5)</code> 하나에 함수가 <b>9번</b> 불림 (f(5) 1 · f(4) 1 · f(3) 2 · f(2) 3 · f(1) 2 · 세어 봄) · <code>fibonacci(7)</code> 은 25번 → 같은 값을 여러 번 다시 계산해서 커질수록 느려짐</li><li>슬라이드 16 코드 = 이 파일과 같고 마지막 줄만 <code>print("피보나치 수열의 결과는 :" , answer)</code> (쉼표) · 실행 화면 = 5 → “피보나치 수열의 결과는 : 5”</li><li>🤖 매개변수 이름 <code>input</code> 이 내장 <code>input()</code> 을 <b>함수 안에서만</b> 가림 → 함수 밖 <code>int(input())</code> 은 그대로 됨 (돌려 봄) · 관례 = 내장 함수 이름은 피하기</li><li>순서도 콘솔 (캡처) = 7 → “피보나지 수열의 결과는:13” (순서도 쪽 글자 오타 ‘지’)</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>8. 활동 10-1 — 세 수의 최댓값 · 최솟값 (슬라이드 17)</h2>
+<div class="tip">① 필요한 변수 ② 세 정수 입력 ③ 함수 max = 가장 큰 수 · min = 가장 작은 수를 반환 ④ 각각 출력</div>
+<p><code>max_min.py</code> (11:23 · 순서도 <code>max_min.fprg</code> 12:32)</p>
+<pre><code class="language-python">def max(a, b, c):                                # 세 값 중 가장 큰 수
+    if a &gt;= b and a &gt;= c: return a               # a 가 둘 다보다 크거나 같으면 a (한 줄 if)
+    elif b &gt;= a and b &gt;= c: return b             # b 가 그렇다면 b
+    else: return c                               # 아니면 c
+
+def min(a, b, c):                                # 세 값 중 가장 작은 수
+    if a &lt;= b and a &lt;= c: return a               # a 가 둘 다보다 작거나 같으면 a
+    elif b &lt;= a and b &lt;= c: return b             # b 가 그렇다면 b
+    else: return c                               # 아니면 c
+
+a = int(input("첫번째 숫자 입력:"))               # 4
+b = int(input("두번째 숫자 입력:"))               # 6
+c = int(input("세번째 숫자 입력:"))               # 2
+
+print(f"최댓값: {max(a, b, c)}, 최솟값: {min(a, b, c)}")   # max → 6 · min → 2</code></pre>
+<pre class="io"><code class="language-text">첫번째 숫자 입력:4
+두번째 숫자 입력:6
+세번째 숫자 입력:2
+최댓값: 6, 최솟값: 2</code></pre>
+<ul><li><code>if 조건: return a</code> = 콜론 뒤에 한 줄로 이어 쓴 것 (문장이 하나면 됨 · 들여 쓴 두 줄과 같음)</li><li><code>&gt;=</code> 로 써서 같은 값이 있어도 하나는 꼭 고름 (🤖 5 · 5 · 1 → 최댓값 5) · 이 파일도 내장 max · min 을 가림</li><li>순서도 콘솔 (캡처) = 4 · 6 · 2 → “최대값:6     최소값:2”</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>9. 활동 10-2 — 재귀 팩토리얼 (슬라이드 18 · 19)</h2>
+<div class="tip">재귀함수를 사용하여 팩토리얼을 계산하시오 (5! = 5 × 4 × 3 × 2 × 1 = 120)</div>
+<p><code>factorial.py</code> (11:06 · 순서도 <code>factorial.fprg</code> 12:32)</p>
+<pre><code class="language-python">def fac(n):                                   # n! 을 구하는 재귀 함수
+    if n==1:                                  # 멈추는 조건 · 1! = 1
+        return 1                              # 1
+    else:                                     # 아니면
+        return n*fac(n-1)                     # n × (n-1)! → 자기 자신을 다시 부름
+number=int(input("숫자를 입력하세요:"))         # 5
+print(f"팩토리얼 값은 {fac(number)} 입니다.")   # 5×4×3×2×1 = 120</code></pre>
+<pre class="io"><code class="language-text">숫자를 입력하세요:5
+팩토리얼 값은 120 입니다.</code></pre>
+<p>슬라이드 19 코드를 그대로 친 것 (돌려 봄)</p>
+<pre><code class="language-python">def fac(n) :                                    # 콜론 앞 공백은 있어도 됨
+    if n == 1 :                                 # 멈추는 조건
+        return  1                               # return 뒤 공백 두 칸도 됨
+    else :                                      # 아니면
+        return n * fac(n-1)                     # n × (n-1)!
+#main
+number = int(input("숫자를 입력하세요 : "))        # 5
+print("팩토리얼 값은? ", fac(number))             # 쉼표로 두 값 → 사이에 공백 하나 더</code></pre>
+<pre class="io"><code class="language-text">숫자를 입력하세요 : 5
+팩토리얼 값은?  120</code></pre>
+<ul><li>⚠️ 슬라이드 19 출력 결과 “팩토리얼의 결과는 : 120” → 이 코드로는 <b>“팩토리얼 값은?  120”</b> 이 찍힘 (글자가 다르고 ? 뒤 공백이 두 칸 = 문자열 끝 공백 + print 의 쉼표 공백 · 돌려 봄)</li><li>🤖 <code>fac(0)</code> → 멈추는 조건(n == 1)에 영영 안 걸려서 RecursionError: maximum recursion depth exceeded in comparison (돌려 봄)</li><li>순서도 콘솔 (캡처) = “숫자 입력” → 5 → “팩토리얼 값은 120 입니다.”</li></ul>
+</section>
+<section class="card" id="s11">
+<h2>10. 활동 10-3 — 성적 합격 판정 (슬라이드 22 ~ 24)</h2>
+<div class="tip">3과목 성적의 총합과 평균 · 프로그래밍방법론 ‘합격’ / ‘불합격’ 판별 · 중간 · 기말 · 과제물 100점 만점 · 출결 16점 만점 · 세 점수 합이 300점이 넘으면 합격 · 세 점수 중 하나라도 50점 미만이면 불합격 · 출석이 12 미만이면 불합격 · 어떤 함수가 필요한가?</div>
+<p><code>score.py</code> (12:14 · 순서도 <code>score.fprg</code> 12:45) — 변수 이름 = 한글을 영어 자판으로 친 것 (wndrks = 중간 · rlakf = 기말 · rhkwp = 과제 · cnftjr = 출석)</p>
+<pre><code class="language-python">def calc_score(wndrks, rlakf, rhkwp):                        # 총합 · 평균을 구하는 함수
+    s = wndrks + rlakf + rhkwp                               # 세 점수 합
+    return s, s / 3                                          # 두 값을 쉼표로 → 튜플 (합, 평균) 로 돌려줌
+
+def pass_or_fail(wndrks, rlakf, rhkwp, cnftjr):              # 합격 · 불합격을 정하는 함수
+    if wndrks &lt; 50 or rlakf &lt; 50 or rhkwp &lt; 50: return "불합격 (50점 미만 과락)"   # 하나라도 50 미만
+    if cnftjr &lt; 12: return "불합격 (출석 미달)"                # 출석 12 미만
+    if (wndrks + rlakf + rhkwp) &gt; 200: return "합격"          # 합이 200 초과
+    return "불합격 (총점 200점 이하)"                          # 위에서 안 걸리면 여기
+
+wndrks = int(input("중간고사"))                               # 100
+rlakf = int(input("기말고사"))                                # 100
+rhkwp = int(input("과제물"))                                  # 40
+cnftjr = int(input("출석"))                                   # 10
+sum = wndrks + rlakf + rhkwp                                 # 100 + 100 + 40 = 240
+
+total, avg = calc_score(wndrks, rlakf, rhkwp)                # 튜플을 두 변수로 나눠 받음 → total 240 · avg 80.0
+result = pass_or_fail(wndrks, rlakf, rhkwp, cnftjr)          # 40 &lt; 50 → 첫 if 에서 바로 반환
+
+print(f"3과목 총합: {sum}점, 평균: {avg:.2f}점")               # :.2f = 소수 둘째 자리까지 → 80.00
+print(f"프로그래밍방법론 평가 결과: {result}")                  # → 불합격 (50점 미만 과락)</code></pre>
+<pre class="io"><code class="language-text">중간고사100
+기말고사100
+과제물40
+출석10
+3과목 총합: 240점, 평균: 80.00점
+프로그래밍방법론 평가 결과: 불합격 (50점 미만 과락)</code></pre>
+<ul><li>함수 안 <code>return</code> 은 <b>만나는 즉시 함수가 끝남</b> → 과락이면 출석 · 총점은 보지도 않음 (그래서 <code>if</code> 를 이어 써도 elif 처럼 동작)</li><li><code>return s, s / 3</code> = 값 두 개 → 튜플 하나 → <code>total, avg = …</code> 로 나눠 받음 (12주차 튜플)</li><li>⚠️ 슬라이드 22 글 = “300점이 <b>넘으면</b> 합격” · 슬라이드 24 답 코드 = <code>sum &gt;= 200</code> · 이 파일 = <code>&gt; 200</code> → 기준이 서로 다름 (🤖 세 과목 100점 만점이라 300점이 넘는 경우는 없음 → 글의 300 은 오타로 보임 · 확인 못 함) · “출력이 12번 미만” 도 출석 오타로 보임</li></ul>
+<p>슬라이드 24 답 코드 (함수 없이 if 안에 if · 돌려 봄 · 슬라이드 23 순서도와 같은 모양)</p>
+<pre><code class="language-python">mid = int(input("중간고사 점수를 입력 하세요. : "))        # 49
+final = int(input("기말고사 점수를 입력 하세요. : "))      # 100
+homework = int(input("과제점수 점수를 입력 하세요. : "))   # 100
+attend = int(input("출석 점수를 입력 하세요. : "))         # 16
+sum = mid + final + homework                             # 249
+if attend &lt; 12:                                          # ① 출석 먼저 · 16 &lt; 12 거짓
+    print("불합격")                                       #    출석 미달이면 여기서 불합격
+else:                                                    # 출석 통과 →
+    if sum &gt;= 200:                                       # ② 249 &gt;= 200 참
+        if mid &lt; 50 or final &lt; 50 or homework &lt; 50:      # ③ 49 &lt; 50 참 (하나라도 50 미만)
+            print("불합격")                               # → 불합격
+        else:                                            # 셋 다 50 이상이면
+            print("합격")                                 #    합격
+    else:                                                # 총점 200 미만이면
+        print("불합격")                                   #    불합격</code></pre>
+<pre class="io"><code class="language-text">중간고사 점수를 입력 하세요. : 49
+기말고사 점수를 입력 하세요. : 100
+과제점수 점수를 입력 하세요. : 100
+출석 점수를 입력 하세요. : 16
+불합격</code></pre>
+<ul><li>🤖 같은 입력 49 · 100 · 100 · 16 → <code>score.py</code> = “3과목 총합: 249점, 평균: 83.00점” · “불합격 (50점 미만 과락)” (돌려 봄 · 둘 다 불합격 · 검사 순서만 다름 = 슬라이드는 출석 → 총점 → 과락 · 파일은 과락 → 출석 → 총점)</li><li>🤖 <code>total</code> 은 받아 두고 안 씀 (총합은 sum 으로 찍음) · <code>sum</code> 이 내장 sum() 을 가림 (12주차)</li><li>순서도 (캡처) = 함수 getsum (합) · passfail (if 안에 if) · 콘솔 = “3과목 총합: 240점, 평균: 80점” · “불합격 (50점 미만 과락)” (순서도는 80.0 을 80 으로 찍음)</li></ul>
+</section>
+<section class="card" id="s12">
+<h2>11. 활동 10-4 — 윤년 (슬라이드 25 ~ 27)</h2>
+<div class="tip">year 를 입력 받아 윤년인지 평년인지 · 4의 배수 = 윤년 · 그중 100의 배수 = 평년 · 그중 400의 배수 = 윤년 · 힌트 <code>(year%4 == 0) and (year%100 != 0) or (year%400 ==0</code></div>
+<p><code>leap_year.py</code> (12:09 · 순서도 <code>leap_year.fprg</code> 12:12)</p>
+<pre><code class="language-python">year=int(input("년도 입력"))                               # 2004
+if year%4==0 and year%100!=0 or year%400==0:               # (4의 배수 그리고 100의 배수 아님) 또는 400의 배수
+    print(f"{year}년은 윤년입니다.")                         # 2004 → 4의 배수 · 100의 배수 아님 → 참
+else:                                                      # 아니면
+    print(f"{year}년은 평년입니다.")                         # 평년</code></pre>
+<pre class="io"><code class="language-text">년도 입력2004
+2004년은 윤년입니다.</code></pre>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ y = 2000
+$ y%4==0 and y%100!=0 or y%400==0  ## 400의 배수 → 윤년
+True
+$ y = 1900
+$ y%4==0 and y%100!=0 or y%400==0  ## 100의 배수 → 평년
+False
+$ y = 2001
+$ y%4==0 and y%100!=0 or y%400==0  ## 4의 배수 아님 → 평년
+False
+</script></div>
+<ul><li><code>and</code> 가 <code>or</code> 보다 먼저 계산 → 괄호 없이도 (A and B) or C (돌려 봄 · 헷갈리면 괄호를 치는 게 읽기 쉬움 · 관례)</li><li>⚠️ 슬라이드 25 힌트는 마지막 괄호 <code>)</code> 가 빠져 있음 → 그대로 치면 SyntaxError · <code>(year%400 == 0)</code> 으로 닫기</li></ul>
+<p>슬라이드 27 답 코드 (돌려 봄)</p>
+<pre><code class="language-python">year = int(input("년도를 입력하세요 : "))         # 2001
+if year % 4 != 0 : print("평년입니다.")            # ① 4의 배수가 아니면 평년 · 2001 → 여기서 끝
+elif year % 100 != 0 : print("윤년입니다.")        # ② 4의 배수인데 100의 배수가 아니면 윤년
+elif(year % 400 != 0): print("평년입니다.")        # ③ 100의 배수인데 400의 배수가 아니면 평년
+else : print("윤년입니다.");                       # ④ 400의 배수면 윤년 · 끝의 ; 는 있어도 됨</code></pre>
+<pre class="io"><code class="language-text">년도를 입력하세요 : 2001
+평년입니다.</code></pre>
+<ul><li>슬라이드 26 순서도 = 같은 순서로 마름모 3개 (year % 4 != 0 → year % 100 != 0 → year % 400 != 0) · 출력 A. 평년 · B. 윤년 · C. 평년 · D. 윤년</li><li>거르는 방법(elif 사슬) 🤖 1 ~ 4000년 모두 이 파일(and · or 한 줄)과 같은 답 (돌려 봄) · <code>elif(…)</code> 처럼 조건을 괄호로 싸도 됨 · <code>;</code> = 문장 구분 기호 (줄 끝에 있어도 오류 아님)</li><li>⚠️ 슬라이드 27 출력 결과 상자 두 개가 모두 2001 → 평년 (같은 것 두 번)</li><li>순서도 콘솔 (캡처) = “년도 입력” → 2004 → “2004년은 윤년입니다.” (순서도는 함수 없이 Main 만)</li></ul>
+</section>
+<section class="card" id="s13">
+<h2>12. 순서도(Flowgorithm)로 만든 함수</h2>
+<ul><li>Flowgorithm 은 <b>Main 과 함수를 따로</b> 그림 (함수 = 이름 · 매개변수 · 반환 변수) · 함수 안에서는 반환 변수에 값을 넣으면 끝에서 그 값을 돌려줌 → 파이썬의 <code>return</code> 자리</li><li>이번 순서도 8개의 함수 (파일에서 읽음)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>순서도</th><th>함수 (매개변수) → 반환 변수</th><th>콘솔 (캡처)</th></tr>
+<tr><td><code>max.fprg</code></td><td>max(input1, input2) → bigger</td><td>num1와 num2중 큰수는 20 입니다.</td></tr>
+<tr><td><code>circle.fprg</code></td><td>circle(Radius 실수) → area</td><td>반지름 입력 · 5 · 원의 너비는78.5</td></tr>
+<tr><td><code>fibonacci.fprg</code></td><td>fibonacci(input) → result</td><td>7 · 피보나지 수열의 결과는:13</td></tr>
+<tr><td><code>factorial.fprg</code></td><td>fac(n) → result</td><td>숫자 입력 · 5 · 팩토리얼 값은 120 입니다.</td></tr>
+<tr><td><code>max_min.fprg</code></td><td>max(a, b, c) · min(a, b, c) → result</td><td>4 · 6 · 2 · 최대값:6 최소값:2</td></tr>
+<tr><td><code>recursive_sum.fprg</code></td><td>s(a) → sresult</td><td>5 · 15</td></tr>
+<tr><td><code>score.fprg</code></td><td>getsum(a, b, c) → s · passfail(…) → res</td><td>240점 · 평균 80점 · 불합격 (50점 미만 과락)</td></tr>
+<tr><td><code>leap_year.fprg</code></td><td>(함수 없음 · Main 만)</td><td>년도 입력 · 2004 · 2004년은 윤년입니다.</td></tr>
+</tbody></table>
+<ul><li>순서도 식 ↔ 파이썬 (파일에서 읽음): 거듭제곱 <code>radius^2</code> ↔ <code>radius**2</code> · 글자 잇기 <code>"원의 너비는"&amp;circle(x)</code> ↔ f-string · 그리고 · 또는 <code>year%4==0 &amp;&amp; year%100!=0 || year%400==0</code> ↔ <code>and</code> · <code>or</code></li><li>🤖 파이썬은 <code>return</code> 을 만나면 바로 끝나지만 순서도는 반환 변수 하나에 넣고 끝까지 간 뒤 돌려줌 → 순서도 max_min · score 는 if 안에 if 로 그림 (파이썬은 elif · 한 줄 return)</li></ul>
+</section>
+<section class="card" id="s14">
+<h2>✏️ 문제로 확인하기</h2>
+<p><a href="../프로그래밍방법론.html#quiz">프로그래밍방법론 과목 페이지 — 주차별 퀴즈</a></p>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="프로그래밍방법론-12주차.html">‹ 이전 · <b>12주차</b><br><small>자료형 — 리스트 · 튜플 · 세트 · 딕셔너리 · 문자열 · 리스트 함수 · 세트 연산 · 문자열 함수 · 형 변환</small></a><span></span></nav>
+
+    <p class="wk-src">「프로그래밍방법론 · 13주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
