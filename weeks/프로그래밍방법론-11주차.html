@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프로그래밍방법론 11주차 · 반복구조 실습 — while · for · range · break · continue · 중첩 반복 · 구구단 · 별 찍기 · 이름 중복 검사</title>
+    <meta name="description" content="프로그래밍방법론 11주차 정리 — 반복구조 실습 — while · for · range · break · continue · 중첩 반복 · 구구단 · 별 찍기 · 이름 중복 검사">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="프로그래밍방법론 11주차 · 반복구조 실습 — while · for · range · break · continue · 중첩 반복 · 구구단 · 별 찍기 · 이름 중복 검사">
+    <meta property="og:description" content="프로그래밍방법론 11주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../프로그래밍방법론.html">← 프로그래밍방법론 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🧭 프로그래밍방법론 · 11주차</h1>
+        <p>반복구조 실습 — while · for · range · break · continue · 중첩 반복 · 구구단 · 별 찍기 · 이름 중복 검사</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="프로그래밍방법론-10주차.html">‹ 이전 · <b>10주차</b><br><small>선택구조 실습 — 관계 · 논리 연산 · if~else · 중첩 if · 입장료 · 학점 · 계산기 · 합격 조건 · 가위바위보</small></a><span></span></nav>
+
+<div class="tip">자료: 11주차 수업자료 <code>프11_반복구조.pdf</code> (29쪽 · 9.1 while → 9.2 for → 9.3 break · continue → 9.4 중첩 반복 · 예제 9-1 ~ 9-9 · 활동 9-1) · <code>실습</code> 폴더 = 5/18 월 수업 10:22 ~ 12:16 (파이썬 12개 · Flowgorithm 순서도 7개 · 학교 PC 의 IDLE · Python 3.9.13) + 5/20 집 00:34 ~ 02:21 (별3 · 이름받기 다시 저장 · 별2 · 별3 순서도 · Python 3.14.5) · 정리 워드 (5/18 12:36 · 글 없이 IDLE · Flowgorithm 화면 캡처 22장) · 11주차 과제 워드 (5/20 · 글 없이 그림 6장)</div>
+<div class="tip">📅 5/18(월) 수업 · 강의계획서 11주 = “렛츠스타트 텍스트 코딩(1)” (파이썬으로 데이터타입 · 입출력문 · 조건문 · 반복문 연습) — 실제 수업 = 반복구조 수업자료 + 실습 · 과제 그림 6장 = 별2 · 별3 · 이름받기 를 파이썬(IDLE) · 순서도(Flowgorithm) 로 → 🤖 과제 = 예제 9-9 · 활동 9-1 · 예제 9-3 을 두 가지로 만든 것으로 보임 (문제 문장은 폴더에 없음)</div>
+<section class="card" id="s1">
+<h2>🎨 11주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/프로그래밍방법론-그림정리.html?week=11" title="11주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/프로그래밍방법론-그림정리.html?week=11" target="_blank" rel="noopener">🎬 11주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 이날 만든 것 (파일 저장 시각 순)</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>저장 시각</th><th>파일</th><th>하는 일</th><th>결과 (정리 · 과제 캡처)</th></tr>
+<tr><td>10:22</td><td><code>무한반복.py</code></td><td>a 를 안 늘리는 while</td><td>무한루프 가 끝없이 → Ctrl + C (KeyboardInterrupt)</td></tr>
+<tr><td>10:25</td><td><code>유한반복.py</code></td><td><code>a+=1</code> 로 5번만</td><td>다섯번만 반복 · a=1 ~ a=5 · while문 다음 코드</td></tr>
+<tr><td>10:29 · 10:30</td><td><code>for.py</code> · <code>while.py</code></td><td>1 ~ 99 홀수를 더하며 한 줄씩</td><td>마지막 줄 = 99번째(while 은 101번째):합은 2500입니다.</td></tr>
+<tr><td>10:32</td><td><code>리스트반복.py</code></td><td>range(5) · range(3,5) · 리스트</td><td>0 ~ 4 · 3 · 4 · 사과 바나나 딸기</td></tr>
+<tr><td>10:54</td><td><code>while&amp;continue.py</code></td><td>quit 이면 break · 5자 미만이면 continue</td><td>한둘셋넷 → 5자 이상을 입력해주세요</td></tr>
+<tr><td>11:09</td><td><code>100번 반복.fprg</code></td><td>For 1 ~ 100 · 2씩 · 홀수 합</td><td>2500</td></tr>
+<tr><td>11:14</td><td><code>0이아닌수의합.fprg</code></td><td>0 · 0 이면 중단점 · 아니면 더해서 출력</td><td>1 · 2 → 3</td></tr>
+<tr><td>11:17 (캡처)</td><td><code>이름받기.py</code> 수업판</td><td>for range(10) + in 으로 중복 검사</td><td>이름 10개 리스트 (파일은 5/20 집판으로 덮어씀)</td></tr>
+<tr><td>11:24 · 11:26</td><td><code>중첩반복while.fprg</code> · <code>중첩반복for.fprg</code></td><td>반복 안의 반복</td><td>i · j 출력</td></tr>
+<tr><td>11:32 · 11:34</td><td><code>중첩반복while.py</code> · <code>중첩반복for.py</code></td><td>같은 걸 파이썬으로</td><td>i = 0 ~ 5 마다 j = 0 ~ 5</td></tr>
+<tr><td>11:36 · 11:38 · 11:42</td><td><code>구구단.fprg</code> · <code>구구단.py</code> · <code>구구단while.py</code></td><td>2 ~ 9단</td><td>2 * 1 = 2 … 9 * 9 = 81</td></tr>
+<tr><td>11:48 · 11:59</td><td><code>별.fprg</code> · <code>별.py</code></td><td>5 × 5 별</td><td><b>*</b> 다섯 줄</td></tr>
+<tr><td>12:05</td><td><code>별2.py</code></td><td>줄마다 별 하나씩 더 (예제 9-9)</td><td>* ~ <b>*</b></td></tr>
+<tr><td>12:16</td><td><code>구구단while.fprg</code></td><td>구구단을 while 순서도로</td><td>2 * 1 = 2 …</td></tr>
+<tr><td>12:32 (캡처)</td><td><code>별3.py</code></td><td>오른쪽에 맞춘 삼각형 (활동 9-1)</td><td>공백 + 별 (파일은 5/20 00:34 다시 저장)</td></tr>
+<tr><td>12:36 (캡처)</td><td><code>이름받기.fprg</code> 수업판</td><td>j 반복으로 하나씩 비교</td><td>names[0] ~ [9] 10개 (파일은 5/20 01:04 다시 저장)</td></tr>
+<tr><td>5/20 집</td><td><code>이름받기.py</code> 01:14 · <code>별2.fprg</code> 02:20 · <code>별3.fprg</code> 02:21 → 과제 워드 02:25</td><td>과제 그림 6장</td><td>별2 · 별3 · 이름받기 × 파이썬 · 순서도</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s3">
+<h2>2. while — 조건이 참인 동안 반복 (슬라이드 3 ~ 9 · 무한반복 · 유한반복)</h2>
+<ul><li>같은 문장을 여러 번 써야 할 때 복사해 붙이는 대신 반복구조 (슬라이드 3)</li><li><code>while 조건문:</code> 아래 <b>들여 쓴 문장들</b>이 한 덩어리 → ① 조건 확인 → 참이면 ② 덩어리 실행 → ③ 다 하면 다시 ① · 거짓이면 덩어리를 건너뛰고 while 다음 줄로 (슬라이드 7)</li><li>끝나려면 조건이 언젠가 거짓이 돼야 함 → 반복할 때마다 값이 바뀌어야 (슬라이드 4 = 초기값 2 · 종료 값 10 · 2씩 증가)</li></ul>
+<p><code>무한반복.py</code> (10:22) — a 를 안 늘림</p>
+<pre><code class="language-python">a=0                          # a = 0
+while a&lt;5:                   # 0 &lt; 5 참 → 들어감 · a 가 안 바뀌니 다음에도 참 …
+    print("무한루프")         # → 무한루프 (끝없이)
+print("while문 다음 코드")     # 조건이 거짓이 될 일이 없어 여기까지 못 옴</code></pre>
+<pre class="io"><code class="language-text">무한루프
+무한루프
+무한루프
+⋮ (끝없이 · Ctrl + C 로 멈추면 KeyboardInterrupt)</code></pre>
+<ul><li>⚠️ 슬라이드 8 “#a의 제한값이 증가되지 않기 때문” → a 가 계속 0 → <code>a&lt;5</code> 가 영원히 참 · 정리 캡처 = 무한루프 줄이 이어지다 Ctrl + C → KeyboardInterrupt</li></ul>
+<p><code>유한반복.py</code> (10:25) — <code>a+=1</code> 한 줄을 넣어 5번만</p>
+<pre><code class="language-python">a=0                          # a = 0
+while a&lt;5:                   # 0&lt;5 · 1&lt;5 … 4&lt;5 참 → 5번 · 5&lt;5 거짓 → 끝
+    print("다섯번만 반복")     # → 다섯번만 반복
+    a+=1                     # a = a + 1 → 1, 2, 3, 4, 5
+    print(f"a={a}")          # → a=1 … a=5
+
+print("while문 다음 코드")     # 반복이 끝난 뒤 한 번 → while문 다음 코드</code></pre>
+<pre class="io"><code class="language-text">다섯번만 반복
+a=1
+다섯번만 반복
+a=2
+다섯번만 반복
+a=3
+다섯번만 반복
+a=4
+다섯번만 반복
+a=5
+while문 다음 코드</code></pre>
+<ul><li><code>a+=1</code> = <code>a = a + 1</code> · 슬라이드 9 는 <code>a = a+1</code> 과 <code>print("a=",a)</code> (쉼표 → a= 1 처럼 공백 하나) · 그림 ‘① while — 조건 확인 → 실행 → 다시 확인’</li></ul>
+<p>🤖 슬라이드 4 순서도 (1부터 10까지 짝수 합)를 파이썬으로 옮긴 것 — 짝수합 시작 값은 순서도에 없어서 0 으로</p>
+<pre><code class="language-python">이번수 = 2                   # 초기값 2
+짝수합 = 0                   # 순서도엔 없음 → 0 으로 시작
+while 10 &gt; 이번수:            # 10&gt;2 · 10&gt;4 · 10&gt;6 · 10&gt;8 참 · 10&gt;10 거짓 → 끝
+    짝수합 = 이번수 + 짝수합    # 2 → 6 → 12 → 20
+    이번수 = 이번수 + 2        # 4 → 6 → 8 → 10
+print(짝수합)                 # → 20 (10 은 안 더해짐)</code></pre>
+<pre class="io"><code class="language-text">20</code></pre>
+<ul><li>⚠️ 팩트체크: 수직선은 10 까지 동그라미인데 조건이 <code>10&gt;이번수</code> 라서 10 은 안 더함 → 20 · 1 ~ 10 짝수 합 2 + 4 + 6 + 8 + 10 = 30 을 구하려면 <code>10&gt;=이번수</code> (🤖 바꿔 돌리면 30)</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 1부터 100까지 홀수의 합 — while · for · 순서도 (예제 9-1 · 9-2 · for.py · while.py)</h2>
+<p>예제 9-1 (while · 슬라이드 10)</p>
+<pre><code class="language-python">oddsum = 0               # ① 합을 담을 변수 0
+i = 1                    # 1 부터
+while i &lt; 100 :          # ② i 가 100 미만인 동안 → 1, 3 … 99
+    oddsum = oddsum + i  #   1) 합에 i 더하기 → 1, 4, 9 …
+    i = i + 2            #   2) i 를 2 늘리기 → 3, 5 … 101 (101&lt;100 거짓 → 끝)
+print(oddsum)            # ③ 반복이 끝난 뒤 한 번 → 2500</code></pre>
+<pre class="io"><code class="language-text">2500</code></pre>
+<p>예제 9-2 (for · 슬라이드 14)</p>
+<pre><code class="language-python">oddsum = 0                    # ① 합 0
+for i in range(1, 100, 2):    # ② i = 1, 3, 5 … 99 (2씩 · 100 은 안 들어감)
+    oddsum = oddsum + i       #   1) 합에 i 더하기
+print(oddsum)                 # ③ → 2500</code></pre>
+<pre class="io"><code class="language-text">2500</code></pre>
+<p><code>for.py</code> (10:29) — 더할 때마다 찍기</p>
+<pre><code class="language-python">j = 0                                  # 합 0
+for i in range(1, 100,2):              # i = 1, 3 … 99 → 50번
+    j += i                             # 먼저 더하고
+    print(f"{i}번째:합은 {j}입니다.")    # 방금 더한 i 로 찍기 → 1번째:합은 1입니다. …</code></pre>
+<pre class="io"><code class="language-text">1번째:합은 1입니다.
+3번째:합은 4입니다.
+5번째:합은 9입니다.
+7번째:합은 16입니다.
+9번째:합은 25입니다.
+11번째:합은 36입니다.
+13번째:합은 49입니다.
+15번째:합은 64입니다.
+17번째:합은 81입니다.
+19번째:합은 100입니다.
+21번째:합은 121입니다.
+23번째:합은 144입니다.
+25번째:합은 169입니다.
+27번째:합은 196입니다.
+29번째:합은 225입니다.
+31번째:합은 256입니다.
+33번째:합은 289입니다.
+35번째:합은 324입니다.
+37번째:합은 361입니다.
+39번째:합은 400입니다.
+41번째:합은 441입니다.
+43번째:합은 484입니다.
+45번째:합은 529입니다.
+47번째:합은 576입니다.
+49번째:합은 625입니다.
+51번째:합은 676입니다.
+53번째:합은 729입니다.
+55번째:합은 784입니다.
+57번째:합은 841입니다.
+59번째:합은 900입니다.
+61번째:합은 961입니다.
+63번째:합은 1024입니다.
+65번째:합은 1089입니다.
+67번째:합은 1156입니다.
+69번째:합은 1225입니다.
+71번째:합은 1296입니다.
+73번째:합은 1369입니다.
+75번째:합은 1444입니다.
+77번째:합은 1521입니다.
+79번째:합은 1600입니다.
+81번째:합은 1681입니다.
+83번째:합은 1764입니다.
+85번째:합은 1849입니다.
+87번째:합은 1936입니다.
+89번째:합은 2025입니다.
+91번째:합은 2116입니다.
+93번째:합은 2209입니다.
+95번째:합은 2304입니다.
+97번째:합은 2401입니다.
+99번째:합은 2500입니다.</code></pre>
+<p><code>while.py</code> (10:30) — 같은 걸 while 로</p>
+<pre><code class="language-python">i=1                                    # 1 부터
+j=0                                    # 합 0
+while i&lt;100:                           # 1 … 99 → 50번
+    j+=i                               # 더하고
+    i+=2                               # ⚠️ i 를 먼저 2 늘린 뒤
+    print(f"{i}번째:합은 {j}입니다.")    # 늘린 i 로 찍기 → 3번째:합은 1입니다. …</code></pre>
+<pre class="io"><code class="language-text">3번째:합은 1입니다.
+5번째:합은 4입니다.
+7번째:합은 9입니다.
+9번째:합은 16입니다.
+11번째:합은 25입니다.
+13번째:합은 36입니다.
+15번째:합은 49입니다.
+17번째:합은 64입니다.
+19번째:합은 81입니다.
+21번째:합은 100입니다.
+23번째:합은 121입니다.
+25번째:합은 144입니다.
+27번째:합은 169입니다.
+29번째:합은 196입니다.
+31번째:합은 225입니다.
+33번째:합은 256입니다.
+35번째:합은 289입니다.
+37번째:합은 324입니다.
+39번째:합은 361입니다.
+41번째:합은 400입니다.
+43번째:합은 441입니다.
+45번째:합은 484입니다.
+47번째:합은 529입니다.
+49번째:합은 576입니다.
+51번째:합은 625입니다.
+53번째:합은 676입니다.
+55번째:합은 729입니다.
+57번째:합은 784입니다.
+59번째:합은 841입니다.
+61번째:합은 900입니다.
+63번째:합은 961입니다.
+65번째:합은 1024입니다.
+67번째:합은 1089입니다.
+69번째:합은 1156입니다.
+71번째:합은 1225입니다.
+73번째:합은 1296입니다.
+75번째:합은 1369입니다.
+77번째:합은 1444입니다.
+79번째:합은 1521입니다.
+81번째:합은 1600입니다.
+83번째:합은 1681입니다.
+85번째:합은 1764입니다.
+87번째:합은 1849입니다.
+89번째:합은 1936입니다.
+91번째:합은 2025입니다.
+93번째:합은 2116입니다.
+95번째:합은 2209입니다.
+97번째:합은 2304입니다.
+99번째:합은 2401입니다.
+101번째:합은 2500입니다.</code></pre>
+<ul><li>합은 둘 다 마지막 2500 · 라벨만 다름 — for.py 는 더한 i (1 → 99) · while.py 는 <code>i+=2</code> 를 <b>먼저</b> 해서 한 칸 뒤 (3 → 101) · <code>번째</code> 는 순서가 아니라 i 값 (1번째 · 3번째 …) · 그림 ‘② 홀수 합 — 찍는 자리에 따라 라벨이 밀림’</li><li>순서도 <code>100번 반복.fprg</code> (11:09) = 정수 oddsum, i → oddsum ← 0 → <b>For i = 1부터 100까지 2씩 증가</b> → oddsum ← oddsum + i → 출력 oddsum · 정리 캡처 = 2500</li><li>Flowgorithm For 는 <b>끝 값까지</b> 돎 (공식 문서 예: 1부터 100까지 = 100번) → 2씩이면 1, 3 … 99 · 다음 101 은 100 을 넘어서 멈춤</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. for 와 range — 정한 횟수만큼 (슬라이드 12 ~ 13 · 리스트반복.py)</h2>
+<ul><li>while = 조건이 참일 때 반복 · <b>for = 정의한 횟수만큼</b> 반복 (슬라이드 12)</li><li><code>for 변수 in range(…)</code> · 리스트 · 튜플 · 문자열 → 앞에서부터 하나씩 꺼내 변수에 넣고 덩어리 실행</li></ul>
+<p>🤖 셸로 range 속 보기</p>
+<div class="tclick" data-prompt="&gt;&gt;&gt;"><script type="text/plain" class="tc-src">
+$ list(range(5))  ## 0 부터 5 앞까지
+[0, 1, 2, 3, 4]
+$ list(range(3,5))  ## 3 부터 5 앞까지
+[3, 4]
+$ list(range(1,10,2))  ## 1 부터 2씩 · 10 앞까지
+[1, 3, 5, 7, 9]
+$ len(range(1,100,2))  ## 1 ~ 99 홀수 → 몇 번?
+50
+</script></div>
+<p><code>리스트반복.py</code> (10:32) — 슬라이드 13 “For문의 다양한 범위”</p>
+<pre><code class="language-python">for i in range(5):                    # 0, 1, 2, 3, 4 (5 는 안 들어감)
+    print(i)                          # → 0 … 4
+
+print("="*6)                          # 문자열 * 6 → ======
+
+for i in range(3,5):                  # 3, 4
+    print(i)                          # → 3 · 4
+print("="*6)                          # → ======
+
+fruits=["사과","바나나","딸기"]          # 리스트
+for i in fruits:                      # 앞에서부터 하나씩 → 사과 · 바나나 · 딸기
+    print(i)</code></pre>
+<pre class="io"><code class="language-text">0
+1
+2
+3
+4
+======
+3
+4
+======
+사과
+바나나
+딸기</code></pre>
+<ul><li>⚠️ range 의 <b>끝 값은 안 들어감</b> — range(5) = 0 ~ 4 (슬라이드 15 “range(10) ###0부터 9까지”) ↔ 순서도 For “1부터 5까지” 는 5 도 들어감 → 같은 횟수면 파이썬은 <code>range(1, 6)</code> · 그림 ‘③ range ↔ 순서도 For — 끝 값’</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. break · continue (슬라이드 7 · 17 · while&amp;continue.py)</h2>
+<ul><li><b>break</b> = 그 아래 문장을 실행하지 않고 반복을 강제로 끝냄 · <b>continue</b> = 이번 차례의 나머지(뒷부분)를 건너뛰고 반복의 처음으로 (슬라이드 17)</li><li><code>while True:</code> = 조건이 늘 참 → break 를 만나야만 끝남</li></ul>
+<p><code>while&amp;continue.py</code> (10:54) — 정리 캡처: 한둘셋넷 → 한둘셋넷다섯 (🤖 마지막에 quit)</p>
+<pre><code class="language-python">while True:                          # 늘 참 → break 전까지 계속
+    s=input("아무거나 입력")            # 한둘셋넷 → 한둘셋넷다섯 → quit
+    if s=="quit":                    # quit 이면
+        break                        #   반복 끝 → 프로그램 끝
+    if len(s)&lt;5:                     # 글자 수 4 &lt; 5 참
+        print("5자 이상을 입력해주세요")  #   → 5자 이상을 입력해주세요
+        continue                     #   아래 print 건너뛰고 처음으로
+    print("종료합니다")                # 6글자 → 종료합니다 (그래도 반복은 계속)</code></pre>
+<pre class="io"><code class="language-text">아무거나 입력한둘셋넷
+5자 이상을 입력해주세요
+아무거나 입력한둘셋넷다섯
+종료합니다
+아무거나 입력quit</code></pre>
+<ul><li>⚠️ “종료합니다” 를 찍어도 반복은 안 끝남 → 다시 “아무거나 입력” · 진짜로 끝나는 건 quit → break 뿐 (슬라이드 17 실행 화면도 12345 → 종료합니다. → 다시 아무거나 입력하세요)</li><li><code>len(s)</code> = 글자 수 · 한글 한 글자도 1 → 한둘셋넷 = 4 · 한둘셋넷다섯 = 6</li><li>슬라이드 17 코드 = 변수 <code>str</code> · <code>print ("다시 입력하세요")</code> · <code>print ("종료합니다.")</code> — 🤖 <code>str</code> 은 파이썬 내장 이름이라 <code>str=input()</code> 뒤에 <code>str(5)</code> 를 쓰면 TypeError: 'str' object is not callable (돌려 봄) → <code>s</code> 같은 이름이 안전 (관례)</li><li>그림 ‘④ break · continue — 어디로 가나’</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 0 두 개를 넣을 때까지 더하기 (예제 9-6 · 0이아닌수의합.fprg)</h2>
+<p>예제 9-6 (슬라이드 18) — 🤖 1 · 2 → 3 · 4 → 0 · 0 으로 실행</p>
+<pre><code class="language-python">sum = 0                                          # ① 합 0
+while True:                                      # ② 늘 참 → break 전까지
+    num1 = int(input("첫번째 숫자를 입력하세요."))   #   1) 1 → 3 → 0
+    num2 = int(input("두번째 숫자를 입력하세요."))   #   2) 2 → 4 → 0
+    if num1 == 0 and num2 == 0:                  #   3) 둘 다 0 이면
+        break                                    #      반복을 빠져나옴
+    else:                                        #   4) 아니면
+        sum = sum + num1 + num2                  #      0+1+2 = 3 → 3+3+4 = 10
+        print(sum)                               #      → 3 · 10</code></pre>
+<pre class="io"><code class="language-text">첫번째 숫자를 입력하세요.1
+두번째 숫자를 입력하세요.2
+3
+첫번째 숫자를 입력하세요.3
+두번째 숫자를 입력하세요.4
+10
+첫번째 숫자를 입력하세요.0
+두번째 숫자를 입력하세요.0</code></pre>
+<ul><li>순서도 <code>0이아닌수의합.fprg</code> (11:14) = sum ← 0 → <b>While true</b> → 입력 num1 · num2 → <code>num1==0&amp;&amp;num2==0</code> 참 → 빨간 동그라미 <b>중단점</b> · 거짓 → sum ← sum+num1+num2 → 출력 sum · 정리 캡처 = 1 · 2 → 3 다음 num1 을 기다림 (<code>&amp;&amp;</code> = and · Flowgorithm 은 &amp;&amp; · and 둘 다 됨 — 공식 연산자 표)</li><li>⚠️ 팩트체크: Flowgorithm <b>중단점(Breakpoint) = 실행을 잠깐 멈추는 디버깅용 도형</b> · 계속 실행하면 다음 도형으로 감 (Flowgorithm 공식 문서) → 파이썬 <code>break</code> 처럼 반복을 빠져나가는 도형은 아님 · 슬라이드 18 순서도도 같은 빨간 중단점 · 🤖 Flowgorithm 에서 0 · 0 을 넣어 직접 돌려 보진 않음</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>7. 중복 없이 이름 받기 (예제 9-3 · 이름받기.py · 이름받기.fprg)</h2>
+<p>예제 9-3 (슬라이드 15) — names 리스트 → for 10번 → 입력받은 name 이 names 에 있으면 “같은 이름이 이미 존재합니다.” · 없으면 맨 끝에 추가 (<code>range(10)</code> = 0 ~ 9)</p>
+<p>수업판 <code>이름받기.py</code> (11:17 정리 캡처 · 🤖 가 를 두 번 넣어 실행)</p>
+<pre><code class="language-python">names=[]                         # 빈 리스트
+for i in range(10):              # 0 ~ 9 → 무조건 10번
+    name=input("이름입력:")        # 가 · 나 · 가 …
+    if name in names:            # 이미 있나? (in = 9주차)
+        print("중복")             # → 중복 (이번 차례는 버려짐)
+    else:
+        names.append(name)       # 없으면 맨 끝에 추가
+print(f"{names}")                # 중복 1번 → 9개만 모임</code></pre>
+<pre class="io"><code class="language-text">이름입력:가
+이름입력:나
+이름입력:가
+중복
+이름입력:다
+이름입력:라
+이름입력:마
+이름입력:바
+이름입력:사
+이름입력:아
+이름입력:자
+['가', '나', '다', '라', '마', '바', '사', '아', '자']</code></pre>
+<ul><li>for 는 횟수가 정해져 있어서 중복이 나와도 10번에서 끝 → 중복만큼 이름이 덜 모임 (정리 캡처는 중복 없이 10개)</li></ul>
+<p>집판 <code>이름받기.py</code> (5/20 01:14 · 과제 그림 5)</p>
+<pre><code class="language-python">i=1                                                # 몇 번째인지 1 부터
+names=[]
+while i&lt;=10:                                       # 10개가 찰 때까지
+    name=input(f"{i}번째의 이름을 입력 하세요:\n")     # \n → 입력은 다음 줄에
+    if name in names:                              # 중복이면
+        print("같은 이름이 이미 존재합니다.\n")         #   → 메시지 + 빈 줄 · i 그대로 → 같은 번호 다시
+    else:
+        names.append(name)                         # 없으면 추가하고
+        i+=1                                       #   그때만 다음 번호로
+print(names)                                       # 늘 10개</code></pre>
+<pre class="io"><code class="language-text">1번째의 이름을 입력 하세요:
+가나다
+2번째의 이름을 입력 하세요:
+라마바
+3번째의 이름을 입력 하세요:
+사아자
+4번째의 이름을 입력 하세요:
+차카타
+5번째의 이름을 입력 하세요:
+파하가
+6번째의 이름을 입력 하세요:
+파하가
+같은 이름이 이미 존재합니다.
+
+6번째의 이름을 입력 하세요:
+나다라
+7번째의 이름을 입력 하세요:
+마바사
+8번째의 이름을 입력 하세요:
+아자차
+9번째의 이름을 입력 하세요:
+카타파
+10번째의 이름을 입력 하세요:
+하가나
+['가나다', '라마바', '사아자', '차카타', '파하가', '나다라', '마바사', '아자차', '카타파', '하가나']</code></pre>
+<ul><li>while + <code>i+=1</code> 을 else 안에만 → 중복이면 i 가 안 늘어 “6번째” 를 다시 물음 → 언제나 10개 (과제 그림 5 와 같은 입력 · 같은 결과)</li></ul>
+<p>순서도 <code>이름받기.fprg</code> 수업판 (12:36 정리 캡처 · 과제 그림 6)</p>
+<ul><li>문자열 배열 names[10] · 정수 i, j · 논리값 same ← True → <b>For i = 0부터 9까지</b> → 문자열 name · 입력 name → <b>For j = 0부터 i-1까지</b> (이미 받은 칸만) → <code>name==names[j]</code> 참 → 출력 “같은 이름이 이미 존재합니다” → same ← False · 거짓 → same ← True → j 반복이 끝나면 <code>same</code> 참 → names[i] ← name · 거짓 → <b>i ← i-1</b></li><li>Flowgorithm 연산자에는 파이썬의 <code>in</code> 이 없음 (공식 연산자 표) → j 반복으로 하나씩 비교 · 슬라이드 15 순서도의 <code>name in names</code> 마름모는 파이썬 식으로 적은 것</li><li>i ← i-1 → For 가 다시 1 늘려서 <b>같은 칸을 다시</b> 받음 — 캡처의 변수 감시: 아자차 두 번 → 메시지 · names[0] ~ [9] = 가나다 · 라마바 · 사아자 · 차카타 · 파하가 · 나다라 · 마바사 · 아자차 · 카타파 · 하가나 · i = 10 · j = 9 · same = false</li></ul>
+<p>🤖 이 순서도를 파이썬으로 그대로 옮긴 것 — 캡처와 같은 입력이면 변수 감시와 같은 10개 · 아래는 가 를 떨어뜨려 두 번 · 다 를 붙여 두 번 넣은 실행</p>
+<pre><code class="language-python">names = [""] * 10             # 문자열 배열 names[10] → 칸 0 ~ 9
+same = True                   # 논리값 same ← True
+i = 0
+while i &lt;= 9:                 # For i = 0부터 9까지 (끝 포함 · i 를 바꾸면 그 값에서 이어 감)
+    name = input()            # 입력 name
+    j = 0
+    while j &lt;= i - 1:         # For j = 0부터 i-1까지 → 이미 받은 칸만 비교
+        if name == names[j]:  # 같은 이름?
+            print("같은 이름이 이미 존재합니다")
+            same = False      # 찾았다 → 거짓
+        else:
+            same = True       # ⚠️ 다르면 다시 참 → 앞에서 찾은 중복을 덮어씀
+        j = j + 1
+    if same:                  # 마지막 비교 결과만 남음
+        names[i] = name       # 참 → 그 칸에 저장
+    else:
+        i = i - 1             # 거짓 → 한 칸 뒤로 → 아래 +1 로 같은 칸을 다시
+    i = i + 1                 # For 가 하는 +1
+print(names)                  # 순서도엔 없음 — 변수 감시 창 대신 찍어 봄</code></pre>
+<pre class="io"><code class="language-text">가
+나
+가
+같은 이름이 이미 존재합니다
+다
+다
+같은 이름이 이미 존재합니다
+라
+마
+바
+사
+아
+자
+['가', '나', '가', '다', '라', '마', '바', '사', '아', '자']</code></pre>
+<ul><li>⚠️ same 은 j 반복의 <b>마지막 비교</b>로 덮임 → 바로 앞 이름과 겹칠 때(다 · 다)만 막히고 · 떨어진 중복(가 · 나 · 가)은 메시지만 나오고 저장됨 (🤖 옮긴 파이썬 실행 · Flowgorithm 에서는 안 돌려 봄)</li><li>🤖 고치려면 j 반복 <b>전에</b> same ← True · 같으면 same ← False 만 (거짓 쪽 same ← True 지우기) → 가나다 · 라마바 · 가나다 · 사아자 를 넣으면 세 번째 가나다 도 막히고 가나다 · 라마바 · 사아자 만 (옮긴 파이썬으로 확인)</li><li>실습 폴더의 <code>이름받기.fprg</code> 는 5/20 01:04 에 다시 저장한 것 = For i = <b>1부터 10까지</b> (names 칸은 0 ~ 9) · 이 파일은 Flowgorithm 에서 안 돌려 봄</li><li>그림 ‘⑥ 이름 중복 — for · while · 순서도’</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>8. 중첩 반복 — 반복 안의 반복 (슬라이드 19 ~ 22 · 중첩반복while · for)</h2>
+<ul><li>바깥 반복 <b>한 번</b> 돌 때 안쪽 반복은 <b>처음부터 끝까지</b> (슬라이드 19 = 1회 i 0 → j 0 ~ 5 · 2회 i 1 → j 0 ~ 5 …)</li></ul>
+<p><code>중첩반복while.py</code> (11:32)</p>
+<pre><code class="language-python">i = 0                      # 바깥 i 0 부터
+while i &lt; 6:               # 0 ~ 5 → 6번
+    print(f"i = {i}")      # → i = 0
+
+    j = 0                  # 안쪽 j 는 바깥이 돌 때마다 0 으로 다시
+    while j &lt; 6:           # 0 ~ 5 → 6번
+        print(f"j = {j}")  # → j = 0 … j = 5
+        j += 1
+
+    print("")              # 빈 줄 하나
+    i += 1                 # 바깥 다음 차례</code></pre>
+<pre class="io"><code class="language-text">i = 0
+j = 0
+j = 1
+j = 2
+j = 3
+j = 4
+j = 5
+
+i = 1
+j = 0
+j = 1
+j = 2
+j = 3
+j = 4
+j = 5
+
+i = 2
+j = 0
+j = 1
+j = 2
+j = 3
+j = 4
+j = 5
+
+i = 3
+j = 0
+j = 1
+j = 2
+j = 3
+j = 4
+j = 5
+
+i = 4
+j = 0
+j = 1
+j = 2
+j = 3
+j = 4
+j = 5
+
+i = 5
+j = 0
+j = 1
+j = 2
+j = 3
+j = 4
+j = 5</code></pre>
+<p><code>중첩반복for.py</code> (11:34) — 출력은 위와 똑같음 (🤖 두 파일 결과를 비교)</p>
+<pre><code class="language-python">for i in range(0, 6, 1):       # 0 ~ 5
+    print(f"i = {i}")
+    for j in range(0, 6, 1):   # 바깥 한 번에 0 ~ 5 전부
+        print(f"j = {j}")
+    print("")                  # 빈 줄</code></pre>
+<ul><li>6 × (i 한 줄 + j 6줄 + 빈 줄) = 48줄 · <code>j = 0</code> 을 안쪽 while <b>앞</b>에 둬야 매번 0 부터 (밖에 한 번만 두면 두 번째 i 부터 안쪽이 안 돎 — 🤖)</li><li>순서도 <code>중첩반복while.fprg</code> (11:24) = i ← 0 · While i &lt;= 5 → j ← 0 · While j &lt;= 5 → 파이썬과 같은 0 ~ 5 · <code>중첩반복for.fprg</code> (11:26) = For i = 1부터 5까지 · j = 1부터 5까지 → 1 ~ 5 (정리 캡처 j = 1 ~ 5) · 슬라이드 22 순서도도 1부터 5까지인데 옆 파이썬은 range(0, 6, 1) = 0 ~ 5</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>9. 구구단 (예제 9-7 · 구구단.py · 구구단while.py)</h2>
+<p>예제 9-7 (슬라이드 23 ~ 24) — <code>end=" "</code> 로 한 단을 한 줄에</p>
+<pre><code class="language-python">for i in range(2, 9 + 1, 1):            # 단 i = 2 ~ 9 (9+1 = 10 앞까지)
+    for j in range(1, 9 + 1, 1):        # 곱하는 수 j = 1 ~ 9
+        print(i,"*",j,"=",i*j, end=" ") # 쉼표 사이 공백 · 끝은 줄바꿈 대신 공백
+    print()                             # 한 단이 끝나면 줄바꿈만</code></pre>
+<pre class="io"><code class="language-text">2 * 1 = 2 2 * 2 = 4 2 * 3 = 6 2 * 4 = 8 2 * 5 = 10 2 * 6 = 12 2 * 7 = 14 2 * 8 = 16 2 * 9 = 18 
+3 * 1 = 3 3 * 2 = 6 3 * 3 = 9 3 * 4 = 12 3 * 5 = 15 3 * 6 = 18 3 * 7 = 21 3 * 8 = 24 3 * 9 = 27 
+4 * 1 = 4 4 * 2 = 8 4 * 3 = 12 4 * 4 = 16 4 * 5 = 20 4 * 6 = 24 4 * 7 = 28 4 * 8 = 32 4 * 9 = 36 
+5 * 1 = 5 5 * 2 = 10 5 * 3 = 15 5 * 4 = 20 5 * 5 = 25 5 * 6 = 30 5 * 7 = 35 5 * 8 = 40 5 * 9 = 45 
+6 * 1 = 6 6 * 2 = 12 6 * 3 = 18 6 * 4 = 24 6 * 5 = 30 6 * 6 = 36 6 * 7 = 42 6 * 8 = 48 6 * 9 = 54 
+7 * 1 = 7 7 * 2 = 14 7 * 3 = 21 7 * 4 = 28 7 * 5 = 35 7 * 6 = 42 7 * 7 = 49 7 * 8 = 56 7 * 9 = 63 
+8 * 1 = 8 8 * 2 = 16 8 * 3 = 24 8 * 4 = 32 8 * 5 = 40 8 * 6 = 48 8 * 7 = 56 8 * 8 = 64 8 * 9 = 72 
+9 * 1 = 9 9 * 2 = 18 9 * 3 = 27 9 * 4 = 36 9 * 5 = 45 9 * 6 = 54 9 * 7 = 63 9 * 8 = 72 9 * 9 = 81 </code></pre>
+<ul><li>print 의 기본은 끝에 줄바꿈 · <code>end=" "</code> 를 쓰면 줄바꿈 대신 공백 → 연속해서 한 줄에 (슬라이드 23) · 쉼표로 여러 값 → 사이에 공백 하나씩 (2 * 1 = 2)</li></ul>
+<p><code>구구단.py</code> (11:38) — f-string 으로 한 줄에 하나</p>
+<pre><code class="language-python">for i in range(2,10):                 # 2 ~ 9 단
+    for j in range(1,10):             # 1 ~ 9
+        print(f"{i} * {j} = {i*j}")   # 쓴 그대로 → 2 * 1 = 2 … 9 * 9 = 81</code></pre>
+<pre class="io"><code class="language-text">2 * 1 = 2
+2 * 2 = 4
+2 * 3 = 6
+2 * 4 = 8
+2 * 5 = 10
+2 * 6 = 12
+2 * 7 = 14
+2 * 8 = 16
+2 * 9 = 18
+3 * 1 = 3
+3 * 2 = 6
+3 * 3 = 9
+3 * 4 = 12
+3 * 5 = 15
+3 * 6 = 18
+3 * 7 = 21
+3 * 8 = 24
+3 * 9 = 27
+4 * 1 = 4
+4 * 2 = 8
+4 * 3 = 12
+4 * 4 = 16
+4 * 5 = 20
+4 * 6 = 24
+4 * 7 = 28
+4 * 8 = 32
+4 * 9 = 36
+5 * 1 = 5
+5 * 2 = 10
+5 * 3 = 15
+5 * 4 = 20
+5 * 5 = 25
+5 * 6 = 30
+5 * 7 = 35
+5 * 8 = 40
+5 * 9 = 45
+6 * 1 = 6
+6 * 2 = 12
+6 * 3 = 18
+6 * 4 = 24
+6 * 5 = 30
+6 * 6 = 36
+6 * 7 = 42
+6 * 8 = 48
+6 * 9 = 54
+7 * 1 = 7
+7 * 2 = 14
+7 * 3 = 21
+7 * 4 = 28
+7 * 5 = 35
+7 * 6 = 42
+7 * 7 = 49
+7 * 8 = 56
+7 * 9 = 63
+8 * 1 = 8
+8 * 2 = 16
+8 * 3 = 24
+8 * 4 = 32
+8 * 5 = 40
+8 * 6 = 48
+8 * 7 = 56
+8 * 8 = 64
+8 * 9 = 72
+9 * 1 = 9
+9 * 2 = 18
+9 * 3 = 27
+9 * 4 = 36
+9 * 5 = 45
+9 * 6 = 54
+9 * 7 = 63
+9 * 8 = 72
+9 * 9 = 81</code></pre>
+<p><code>구구단while.py</code> (11:42) — while 두 개 · 단마다 빈 줄 (80줄 · 빈 줄을 빼면 위 72줄과 똑같음 🤖)</p>
+<pre><code class="language-python">i = 2                                 # 2 단부터
+while i &lt; 10:                         # 2 ~ 9
+    j = 1                             # 단마다 1 부터 다시
+    while j &lt; 10:                     # 1 ~ 9
+        print(f"{i} * {j} = {i*j}")
+        j += 1
+    print("")                         # 단 사이 빈 줄
+    i += 1</code></pre>
+<ul><li>순서도 <code>구구단.fprg</code> (11:36) = For i = 2부터 9까지 · j = 1부터 9까지 · 출력 <code>i&amp;"*"&amp;j&amp;"="&amp;i*j</code> → 2*1=2 처럼 공백 없음 (<code>&amp;</code> = 그대로 이어 붙이기 · 공식 문서) · <code>구구단while.fprg</code> (12:16) 는 <code>" * "</code> · <code>" = "</code> 처럼 공백을 글자로 넣음</li><li>그림 ‘⑤ 중첩 반복 — 구구단 · 별’</li></ul>
+</section>
+<section class="card" id="s11">
+<h2>10. 별 찍기 (슬라이드 25 ~ 28 · 예제 9-8 · 9-9 · 활동 9-1)</h2>
+<ul><li>규칙 찾기 (슬라이드 25): 줄 하나마다 별 5개 · 줄 5개 → 25개 · Hint = line 1 ~ 5 마다 star = 12345 → <b>line = 바깥 반복 · star = 안쪽 반복</b></li></ul>
+<p><code>별.py</code> (11:59 · 예제 9-8)</p>
+<pre><code class="language-python">for line in range(1,6,1):        # 줄 1 ~ 5
+    for star in range(1,6,1):    # 별 1 ~ 5 → 줄마다 5개
+        print("*",end="")        # 줄바꿈 없이 * 이어 찍기
+    print(" ")                   # 공백 하나 찍고 줄바꿈 → 다음 줄</code></pre>
+<pre class="io"><code class="language-text">***** 
+***** 
+***** 
+***** 
+***** </code></pre>
+<ul><li>⚠️ 팩트체크: 슬라이드 26 설명은 <code>end=' '</code> = “공백 문자 하나” 인데 코드는 <code>end=''</code> (빈 문자열 → 아무것도 안 붙음) → 출력은 공백 없는 <b>*</b> · 🤖 <code>end=" "</code> 로 바꾸면</li></ul>
+<pre><code class="language-python">for star in range(1,6,1):        # 5번
+    print("*",end=" ")           # 별 뒤에 공백 하나
+print("")                        # 줄바꿈</code></pre>
+<pre class="io"><code class="language-text">* * * * * </code></pre>
+<ul><li>끝 <code>print(" ")</code> = 공백 하나 + 줄바꿈 → 줄 끝에 안 보이는 공백이 붙음 · 별3.py 는 <code>print("")</code> (줄바꿈만)</li></ul>
+<p><code>별2.py</code> (12:05 · 예제 9-9) — 안쪽 끝을 line 에 맞춤</p>
+<pre><code class="language-python">for line in range(1,6,1):            # 줄 1 ~ 5
+    for star in range(1,line+1,1):   # 별 1 ~ line → 1, 2, 3, 4, 5개
+        print("*",end="")
+    print(" ")</code></pre>
+<pre class="io"><code class="language-text">* 
+** 
+*** 
+**** 
+***** </code></pre>
+<p><code>별3.py</code> (12:32 정리 캡처 · 5/20 다시 저장 · 활동 9-1) — 공백을 먼저 찍어 오른쪽에 맞춤</p>
+<pre><code class="language-python">for line in range(1, 6):            # 줄 1 ~ 5
+    for space in range(5 - line):   # 공백 5-line 칸 → 4, 3, 2, 1, 0
+        print(" ", end="")
+    for star in range(line):        # 별 line 개 → 1 ~ 5
+        print("*", end="")
+    print("")                       # 줄바꿈</code></pre>
+<pre class="io"><code class="language-text">    *
+   **
+  ***
+ ****
+*****</code></pre>
+<ul><li>활동 9-1 (슬라이드 28) Hint = line 1 → space 1234 · star 1 … line 4 → space 1 · star 1234 · line 5 → space 0 · star 12345 → 공백 = 5 − line · 별 = line</li><li>순서도 <code>별2.fprg</code> (5/20 02:20) = For line = 1부터 5까지 → For star = 1부터 line까지 → 출력 "*" (줄바꿈 X) → 출력 "" (과제 그림 2)</li><li>순서도 <code>별3.fprg</code> (5/20 02:21) = For line → <b>For space = 0부터 5-line까지</b> → 출력 " " → For star = 1부터 line까지 → 출력 "*" → 출력 "" (과제 그림 4)</li></ul>
+<p>🤖 별3.fprg 의 범위 그대로 옮긴 것 — For 는 끝 값까지라 0 ~ 5-line = 6-line 번</p>
+<pre><code class="language-python">for line in range(1, 6):                # For line = 1부터 5까지
+    for space in range(0, 5 - line + 1):  # For space = 0부터 5-line까지 → 5, 4, 3, 2, 1칸
+        print(" ", end="")
+    for star in range(1, line + 1):     # For star = 1부터 line까지
+        print("*", end="")
+    print("")</code></pre>
+<pre class="io"><code class="language-text">     *
+    **
+   ***
+  ****
+ *****</code></pre>
+<ul><li>별3.fprg 는 줄마다 공백이 파이썬판보다 1칸 많음 (5 ~ 1칸) → 모양은 같은 오른쪽 삼각형이 한 칸 오른쪽으로 (과제 그림 4 콘솔도 오른쪽 삼각형)</li><li>그림 ‘⑤ 중첩 반복 — 구구단 · 별’</li></ul>
+</section>
+<section class="card" id="s12">
+<h2>✏️ 문제로 확인하기</h2>
+<ul><li><a href="../프로그래밍방법론.html#quiz">프로그래밍방법론 과목 페이지 — 주차별 퀴즈</a></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="프로그래밍방법론-10주차.html">‹ 이전 · <b>10주차</b><br><small>선택구조 실습 — 관계 · 논리 연산 · if~else · 중첩 if · 입장료 · 학점 · 계산기 · 합격 조건 · 가위바위보</small></a><span></span></nav>
+
+    <p class="wk-src">「프로그래밍방법론 · 11주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
