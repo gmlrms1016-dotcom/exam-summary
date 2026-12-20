@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>컴퓨터공학기초 7주차 · 컴퓨터 구조 — 프로그램 내장 방식 · 명령어 · 주소 · 버스 · RAM / ROM · 캐시 · 기억장치 계층 · CPU · 레지스터 · 기계주기 · 32 + (−18) · CISC ↔ RISC + 4장 · 운영체제 문제지</title>
+    <meta name="description" content="컴퓨터공학기초 7주차 정리 — 컴퓨터 구조 — 프로그램 내장 방식 · 명령어 · 주소 · 버스 · RAM / ROM · 캐시 · 기억장치 계층 · CPU · 레지스터 · 기계주기 · 32 + (−18) · CISC ↔ RISC + 4장 · 운영체제 문제지">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="컴퓨터공학기초 7주차 · 컴퓨터 구조 — 프로그램 내장 방식 · 명령어 · 주소 · 버스 · RAM / ROM · 캐시 · 기억장치 계층 · CPU · 레지스터 · 기계주기 · 32 + (−18) · CISC ↔ RISC + 4장 · 운영체제 문제지">
+    <meta property="og:description" content="컴퓨터공학기초 7주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../컴퓨터공학기초.html">← 컴퓨터공학기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>💻 컴퓨터공학기초 · 7주차</h1>
+        <p>컴퓨터 구조 — 프로그램 내장 방식 · 명령어 · 주소 · 버스 · RAM / ROM · 캐시 · 기억장치 계층 · CPU · 레지스터 · 기계주기 · 32 + (−18) · CISC ↔ RISC + 4장 · 운영체제 문제지</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="컴퓨터공학기초-6주차.html">‹ 이전 · <b>6주차</b><br><small>운영체제와 활용 — 정의 · CLI ↔ GUI · 관리자 4가지 · 프로세스 상태 · 시스템 7가지 · 세대 · DOS · 윈도우 · 맥 · 리눅스 · 유닉스 + 3장 문제지 뒷부분</small></a><span></span></nav>
+
+<div class="tip">자료: 7주차 폴더 <code>1-단원04 컴퓨터 구조.pptx</code>(39쪽) + 슬라이드에 덧붙여 친 메모(14 ~ 16쪽) · 문제지 사진 6장 <code>컴퓨터구조(1 ~ 3page).jpeg</code> · <code>운영체제(1 ~ 3page).jpeg</code> (4/24 새벽 · 중간고사 당일 푼 것)</div>
+<section class="card" id="s1">
+<h2>🎨 7주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/컴퓨터공학기초-그림정리.html?week=7" title="7주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/컴퓨터공학기초-그림정리.html?week=7" target="_blank" rel="noopener">🎬 7주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<div class="wk-hot"><div class="wk-hot-h">🔥 중간고사 — 교수님이 찍어 준 문제</div>
+<section class="card wk-hot-sec" id="s2">
+<h2>1. 🔥 4장 컴퓨터구조 문제지 — 중간고사 당일 새벽에 푼 것</h2>
+<ul><li>🤖 정답지는 폴더에 없음 → 강의자료 쪽과 대조 · <b>★</b> = 문제지에 별표한 것 · <b>✖</b> = 문제지에 X 표시한 것 (🤖 뜻은 확인 못 함 · 별표와 반대로 보임)</li></ul>
+<h3>객관식 01 ~ 20</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>답</th><th>근거</th></tr>
+<tr><td>01</td><td>명령어 형식으로 옳지 <b>않은</b> 것</td><td><b>B</b> 피연산자는 <b>꼭</b> 있어야 한다</td><td>피연산자는 <b>없거나</b> 1 ~ 3개 (5쪽) · HLT 는 피연산자가 없음</td></tr>
+<tr><td>02</td><td>프로그램 내장 방식으로 옳지 <b>않은</b> 것</td><td><b>C</b> 스위치나 배선을 조정하여 실행</td><td>그건 에니악 같은 <b>이전</b> 방식 (4쪽)</td></tr>
+<tr><td>03</td><td>기계어 · 어셈블리어로 옳지 <b>않은</b> 것</td><td><b>D</b> CPU 종류에 관계없이 모두 같다</td><td>프로세서마다 <b>고유한</b> 명령어 집합 (38쪽)</td></tr>
+<tr><td>04</td><td>버스로 옳지 <b>않은</b> 것</td><td><b>B</b> 주소 버스 = 외부 버스</td><td>버스 = 주소 · 자료 · 제어 (10쪽)</td></tr>
+<tr><td>05</td><td>전원이 꺼지면 사라지고 읽기 · 쓰기가 되는 것</td><td><b>B</b> RAM</td><td>소멸성(volatile) (11쪽)</td></tr>
+<tr><td>06</td><td>ROM 으로 옳지 <b>않은</b> 것</td><td><b>D</b> Dynamic ROM 과 Static ROM 으로 나뉜다</td><td>Dynamic · Static 은 <b>RAM</b> 의 종류 (11쪽) · ROM = Mask · PROM · EPROM (12쪽)</td></tr>
+<tr><td>07</td><td>캐시 메모리로 옳지 <b>않은</b> 것</td><td><b>C</b> 메인 메모리보다 느리다</td><td>약 <b>10배 빠름</b> (14쪽)</td></tr>
+<tr><td>08 ★</td><td>속도가 <b>빠른</b> 것부터</td><td><b>D</b> 레지스터 &gt; 캐시 &gt; 주기억장치 &gt; 보조기억장치</td><td>그림 4.20 (19쪽)</td></tr>
+<tr><td>09 ★</td><td>작업을 연속적으로 수행하는 <b>신호</b>를 보내 명령을 수행하게 하는 장치</td><td><b>D</b> 제어장치</td><td>23쪽</td></tr>
+<tr><td>10</td><td>중앙처리장치의 구성요소만</td><td><b>A</b> 연산장치 · 제어장치 · 레지스터</td><td>21쪽</td></tr>
+<tr><td>11</td><td>기계주기로 옳지 <b>않은</b> 것</td><td><b>C</b> <b>동시에</b> 여러 명령을 인출 · 해독 · 실행</td><td>명령어 <b>하나</b>를 세 과정으로 (26쪽)</td></tr>
+<tr><td>12 ✖</td><td>레지스터와 기능이 <b>잘못</b> 짝지어진 것</td><td><b>D</b> TR: 접근할 기억장소의 주소</td><td>그건 <b>AR</b> · TR = 임시 레지스터 (24쪽 표 4.2)</td></tr>
+<tr><td>13</td><td>메모리 X 의 내용을 AC 에 저장</td><td><b>A</b> LDA X</td><td>29쪽 표 4.3</td></tr>
+<tr><td>14</td><td>CPU 처리 속도에 가장 <b>적은</b> 영향</td><td><b>D</b> 하드디스크 크기</td><td>레지스터 크기 · 버스 폭 · 캐시가 영향 (34쪽)</td></tr>
+<tr><td>15</td><td>클럭으로 옳지 <b>않은</b> 것</td><td><b>D</b> 연산 속도와 반비례</td><td><b>비례</b> (34쪽)</td></tr>
+<tr><td>16</td><td>CISC · RISC 로 옳지 <b>않은</b> 것</td><td><b>C</b> CISC 가 RISC 보다 빠르다</td><td>전체적으로 <b>RISC 가 빠름</b> (39쪽)</td></tr>
+<tr><td>17</td><td>연산에 필요한 자료를 잠시 저장하는 임시 기억장소</td><td><b>D</b> 레지스터</td><td>24쪽</td></tr>
+<tr><td>18</td><td>명령어와 의미가 <b>바르게</b> 짝지어진 것</td><td><b>B</b> STA: AC 의 값을 메모리에 저장</td><td>A 는 ADD 의 설명 · C 는 LDA 의 설명 · HLT = 종료</td></tr>
+<tr><td>19</td><td>연산장치(ALU)로 <b>옳은</b> 것</td><td><b>C</b> 제어장치의 신호를 받아 실행</td><td>22쪽 · A 논리연산<b>만</b> ✕ · D 다른 연산에도 이용됨</td></tr>
+<tr><td>20</td><td>명령어로 <b>옳은</b> 것</td><td><b>B</b> 연산 부분 = 수행할 <b>기능</b>을 뜻하는 코드</td><td>5쪽 · C ✕ 연산 부분은 <b>왼쪽</b>(15 ~ 12비트)</td></tr>
+</tbody></table>
+<h3>괄호 채우기 01 ~ 10</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>문제</th><th>답</th></tr>
+<tr><td>01</td><td>명령어는 ( ) 와 ( ) 으로 구성</td><td><b>연산 부분 · 피연산 부분</b></td></tr>
+<tr><td>02</td><td>0과 1로 나타낸 컴퓨터 고유 명령 형식 언어</td><td><b>기계어</b></td></tr>
+<tr><td>03</td><td>메모리 저장소를 바이트 단위로 식별하는 것</td><td><b>주소(address)</b></td></tr>
+<tr><td>04</td><td>플래시 메모리 + 컨트롤러로 된 차세대 대용량 저장장치</td><td><b>SSD</b></td></tr>
+<tr><td>05 ✖</td><td>시간적 · 공간적으로 곧 다시 사용할 가능성이 높다는 원리</td><td>🤖 <b>참조의 지역성</b>(locality) — 강의자료에는 없음</td></tr>
+<tr><td>06</td><td>CPU 와 주기억장치의 속도 차이를 해결</td><td><b>캐시 메모리</b></td></tr>
+<tr><td>07</td><td>제어장치는 ( ) 와 ( ) 으로 구성</td><td><b>해독기(decoder) · 제어기</b> ⚠️</td></tr>
+<tr><td>08</td><td>명령 실행을 위해 반복하는 세 과정</td><td><b>인출 · 해독 · 실행</b></td></tr>
+<tr><td>09</td><td>수정 진동자의 진동을 일정하게 유지해 연산 처리 시간을 조절</td><td><b>클럭(clock)</b></td></tr>
+<tr><td>10</td><td>“18개월마다 두 배로 증대된다” 에서 유래한 <b>법칙</b></td><td><b>무어의 법칙</b> ⚠️</td></tr>
+</tbody></table>
+<ul><li>⚠️ 07: 빨간 펜 답은 “명령 레지스터 · 명령 해독기” → 강의자료 23쪽은 “여러 개의 <b>해독기(decoder)와 제어기</b>로 구성” (그림 4.25 도 같음)</li><li>⚠️ 10: 빨간 펜 답은 “고든 무어” → 문장이 “( )은 … <b>법칙이다</b>” 라서 <b>무어의 법칙</b> · 말한 사람이 고든 무어</li></ul>
+<h3>주관식 01 ~ 10</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>문제</th><th>답</th></tr>
+<tr><td>01</td><td>프로그램 내장 방식에서 메모리에 저장되는 것</td><td><b>프로그램(실행될 명령어) + 자료(연산에 필요한 데이터)</b></td></tr>
+<tr><td>02</td><td>RAM 과 ROM 의 차이</td><td>RAM = 휘발성 · 읽기 + 쓰기 ↔ ROM = 비휘발성 · 읽기만</td></tr>
+<tr><td>03</td><td>개인용 컴퓨터의 ROM 은 어디에 쓰나</td><td><b>시스템 부팅</b> (BIOS 가 들어 있음)</td></tr>
+<tr><td>04</td><td>중앙처리장치의 주요 요소 3가지</td><td>연산장치 · 제어장치 · 레지스터</td></tr>
+<tr><td>05</td><td>캐시가 필요한 이유와 종류</td><td>CPU 와 주기억장치의 <b>속도 차이</b> 해결 · 종류 = 수준1(L1) · 수준2(L2) · 디스크 캐시</td></tr>
+<tr><td>06 ✖</td><td>레지스터의 종류와 기능</td><td>DR · AR · AC · IR · PC · TR → 6절 표</td></tr>
+<tr><td>07</td><td>기억장치의 계층 구조</td><td>레지스터 &gt; 캐시 메모리 &gt; 주기억장치 &gt; 보조기억장치 (빠름 · 비쌈 → 느림 · 쌈)</td></tr>
+<tr><td>08</td><td>LDA A 로 명령어 실행 과정 설명</td><td>인출: LDA A 를 IR 로 → 해독: 연산 LDA · 주소 A 를 AR 로 → 실행: M[A] → DR → AC (“A 의 데이터를 가져와라”)</td></tr>
+<tr><td>09</td><td>마이크로프로세서의 성능을 결정하는 요인</td><td><b>클럭 속도 · 버스 폭 · 캐시 메모리</b> · 레지스터의 수와 크기 · 병렬 처리</td></tr>
+<tr><td>10</td><td>RISC 와 CISC 비교</td><td>기준 = <b>명령어 집합</b> · RISC = 단순 · 적음 · 고정 길이 · 빠름 ↔ CISC = 복잡 · 많음 · 다양한 길이 · 상대적으로 느림</td></tr>
+</tbody></table>
+</section>
+<section class="card wk-hot-sec" id="s3">
+<h2>2. 🔥 운영체제 문제지 — 중간고사 당일 새벽에 푼 것 (내용은 <a href="컴퓨터공학기초-6주차.html">6주차</a> 5장)</h2>
+<h3>객관식 01 ~ 20</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>답</th><th>근거</th></tr>
+<tr><td>01</td><td>커널과 셸로 옳지 <b>않은</b> 것</td><td><b>D</b> 셸은 하드웨어를 제어한다</td><td>하드웨어 제어 = <b>커널</b> · 셸 = 명령 해석</td></tr>
+<tr><td>02</td><td>운영체제의 기능이 <b>아닌</b> 것</td><td><b>C</b> XML 웹 서비스를 요청하고 응답</td><td>표 5.2 에 없음</td></tr>
+<tr><td>03</td><td>운영체제로 옳지 <b>않은</b> 것</td><td><b>D</b> 종류로 오라클 · SQL 서버가 있다</td><td>그건 <b>데이터베이스 관리 시스템</b></td></tr>
+<tr><td>04</td><td>개인용 컴퓨터 운영체제로 보기 <b>어려운</b> 것</td><td><b>B</b> Unix 계열</td><td>표 5.1 중대형 컴퓨터</td></tr>
+<tr><td>05</td><td>CLI · GUI 로 옳지 <b>않은</b> 것</td><td><b>D</b> 명령형은 현재 사용되지 않는다</td><td>지금도 명령 프롬프트 · 쉘</td></tr>
+<tr><td>06</td><td>운영체제의 목적</td><td><b>C</b> 자원을 효율적으로 관리해 성능을 최적화</td><td>6쪽</td></tr>
+<tr><td>07</td><td><b>2개 이상의 중앙처리장치</b>로 나눠 동시에</td><td><b>C</b> 다중 처리 시스템</td><td>16쪽</td></tr>
+<tr><td>08</td><td>FIFO</td><td><b>A</b> First In First Out</td><td>먼저 들어온 것이 먼저 나감</td></tr>
+<tr><td>09</td><td><b>지정된 짧은 시간</b> 안에 응답을 보장</td><td><b>A</b> 실시간 처리 시스템</td><td>18쪽</td></tr>
+<tr><td>10</td><td>파일 관리자의 기능이 <b>아닌</b> 것</td><td><b>D</b> 저장 위치를 임의로 변경</td><td>11쪽</td></tr>
+<tr><td>11</td><td><b>한 사용자</b>가 <b>한 대</b>로 2가지 이상의 작업</td><td><b>D</b> 다중작업</td><td>17쪽</td></tr>
+<tr><td>12</td><td>다중 프로그래밍으로 옳지 <b>않은</b> 것</td><td><b>B</b> 2개 이상의 <b>CPU</b> 로 실행</td><td>그건 다중 <b>처리</b></td></tr>
+<tr><td>13</td><td>멀티태스킹의 의미</td><td><b>D</b> 한 사용자가 한 대로 2가지 이상 작업</td><td>= 다중작업</td></tr>
+<tr><td>14</td><td>리눅스로 옳지 <b>않은</b> 것</td><td><b>C</b> GUI 환경을 지원해 급속히 확산</td><td>확산 이유 = <b>소스 공개</b> (31쪽)</td></tr>
+<tr><td>15</td><td>운영체제로 옳지 <b>않은</b> 것</td><td><b>B</b> IBM 과 MS 가 <b>우분투</b>를 개발</td><td>80286 용 16비트 = <b>OS/2</b> (26쪽)</td></tr>
+<tr><td>16</td><td>유닉스로 옳지 <b>않은</b> 것</td><td><b>B</b> 다른 시스템에는 쉽게 적용할 수 <b>없다</b> ⚠️</td><td>C 언어로 작성 → <b>이식성이 좋음</b> (32쪽)</td></tr>
+<tr><td>17</td><td>MS 윈도우로 옳지 <b>않은</b> 것</td><td><b>B</b> GUI 를 채택한 <b>최초의</b> 운영체제</td><td>제록스 · 애플 리사가 먼저 (28쪽)</td></tr>
+<tr><td>18</td><td>옳지 <b>않은</b> 것</td><td><b>C</b> 유닉스는 어셈블리어와 <b>포트란</b>으로 작성</td><td>어셈블리어 + <b>C 언어</b></td></tr>
+<tr><td>19</td><td>여러 개의 바탕화면을 독립적으로</td><td><b>A</b> 가상 데스크톱</td><td>36쪽</td></tr>
+<tr><td>20</td><td>탐색기에서 자주 쓰는 문서 · 파일을 연결</td><td><b>D</b> 바로 가기</td><td>39쪽</td></tr>
+</tbody></table>
+<ul><li>⚠️ <b>16번</b>: 빨간 펜은 C(소스코드가 공개되어 수정 이용할 수 있다)를 골랐는데, C 는 33쪽 “벨 연구소는 유닉스의 소스 코드를 <b>공개</b>” 그대로 <b>맞는 말</b> → 틀린 말은 <b>B</b> (32쪽 “이식성이 좋은 운영체제”)</li></ul>
+<h3>괄호 채우기 01 ~ 10 (08번은 문제지에 없음)</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>문제</th><th>답</th></tr>
+<tr><td>01</td><td>주기억장치에 상주하면서 하드웨어를 제어하는 핵심</td><td><b>커널</b></td></tr>
+<tr><td>02</td><td>그래픽 사용자 인터페이스의 영어 약자</td><td><b>GUI</b></td></tr>
+<tr><td>03</td><td>입출력 장치의 할당과 회수를 관리</td><td><b>장치 관리자</b></td></tr>
+<tr><td>04</td><td>여러 프로그램을 동시에 주기억장치에 적재해 실행</td><td><b>다중 프로그래밍</b></td></tr>
+<tr><td>05</td><td>메모리에 적재되어 CPU 의 처리를 기다리거나 처리 중인 프로그램</td><td><b>프로세스</b></td></tr>
+<tr><td>06</td><td>특정한 일이 생겼을 때 운영체제에게 서비스를 하도록 알리는 이벤트</td><td><b>인터럽트</b></td></tr>
+<tr><td>07</td><td>하나의 시스템을 여러 사용자가 단말기로</td><td><b>시분할</b></td></tr>
+<tr><td>09</td><td>지정된 짧은 시간 안에 처리해 응답 시간을 보장</td><td><b>실시간 처리</b></td></tr>
+<tr><td>10</td><td>네트워크로 연결된 여러 시스템에 작업과 자원을 나눔</td><td><b>분산 처리</b></td></tr>
+</tbody></table>
+<h3>주관식 01 ~ 10</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>문제</th><th>답 (✍️ 빨간 펜 + 보충)</th></tr>
+<tr><td>01</td><td>운영체제의 정의와 관리자</td><td>하드웨어와 사용자 사이의 인터페이스 · 자원 관리 / <b>메모리 · 프로세스 · 장치 · 파일</b> 관리자</td></tr>
+<tr><td>02</td><td>사용자 인터페이스의 종류</td><td>CLI = 텍스트 기반의 명령어 형식 ↔ GUI = 그래픽 기반 · 아이콘 · 마우스 이용</td></tr>
+<tr><td>03</td><td>배치(일괄) ↔ 시분할</td><td>배치 = 모아서 <b>한꺼번에</b> ↔ 시분할 = 시간을 <b>쪼개서 번갈아</b></td></tr>
+<tr><td>04</td><td>다중 프로그래밍 ↔ 다중 처리</td><td><b>CPU 1개</b>가 번갈아 ↔ <b>CPU 2개 이상</b>이 동시에</td></tr>
+<tr><td>05</td><td>1 ~ 5세대의 특징</td><td><b>배치 → 시분할 → 다중모드 → 데스크톱(GUI · 개인용) → 분산 처리</b></td></tr>
+<tr><td>06</td><td>GUI 의 효과와 발전</td><td>사용하기 편하고 보기 쉬움 · 제록스(1970년대) → 리사 · 매킨토시 → 윈도우</td></tr>
+<tr><td>07</td><td>애플 매킨토시 운영체제의 특징</td><td>macOS = 강력한 보안 · 애플 기기와의 연동성</td></tr>
+<tr><td>08</td><td>윈도우즈란</td><td>마이크로소프트가 만든 가장 많이 쓰는 개인용 <b>GUI</b> 운영체제</td></tr>
+<tr><td>09</td><td>유닉스 명령어 10개</td><td>(문제지는 빈칸) 🤖 <code>ls</code> 목록 · <code>cd</code> 이동 · <code>pwd</code> 현재 위치 · <code>cp</code> 복사 · <code>mv</code> 이동 · <code>rm</code> 삭제 · <code>mkdir</code> 폴더 만들기 · <code>cat</code> 내용 보기 · <code>chmod</code> 권한 · <code>man</code> 설명서</td></tr>
+<tr><td>10</td><td>가상 데스크톱 확장 소프트웨어 설치</td><td>(문제지는 빈칸 · 실습 문제)</td></tr>
+</tbody></table>
+</section>
+</div>
+<section class="card" id="s4">
+<h2>3. 프로그램 내장 방식과 명령어 (4 ~ 7쪽)</h2>
+<ul><li><b>프로그램 내장 방식 (Stored Program)</b> = <b>폰 노이만</b>이 고안 · 메모리에 <b>자료와 프로그램을 함께</b> 저장 → CPU 가 명령어를 <b>순차적으로</b> 실행<ul><li>이전(에니악)은 작업마다 전기회로를 바꿔야 했음 → 이제 주기억장치의 프로그램만 바꾸면 됨</li></ul></li><li><b>명령어(instruction)</b> = <b>연산 부분</b>(operation · opcode = 무엇을 할지) + <b>피연산 부분</b>(operand = 무엇으로 할지)<ul><li>16비트 명령어 예 (그림 4.2): 앞 4비트(15 ~ 12) = opcode · 뒤 12비트(11 ~ 0) = 메모리 주소</li><li>4비트 → 2⁴ = 연산 16가지 · 12비트 → 2¹² = 주소 4096개</li><li>피연산자 수는 없거나 1 · 2 · 3개 (그림 4.3) · 메모리 주소 또는 레지스터</li></ul></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>명령어 (표 4.1)</th><th>쓰는 모양</th><th>하는 일</th></tr>
+<tr><td><b>ADD</b></td><td><code>ADD A</code></td><td>A 의 자료와 레지스터의 자료를 <b>더함</b></td></tr>
+<tr><td><b>LDA</b></td><td><code>LDA B</code></td><td>B 의 자료를 레지스터로 <b>가져옴</b></td></tr>
+<tr><td><b>STA</b></td><td><code>STA C</code></td><td>레지스터의 내용을 C 에 <b>저장</b></td></tr>
+<tr><td><b>HLT</b></td><td><code>HLT</code></td><td><b>종료</b> (피연산자 없음)</td></tr>
+</tbody></table>
+<ul><li>🤖 외우기: LDA = <b>L</b>oa<b>D A</b>C · STA = <b>ST</b>ore <b>A</b>C → A 가 누산 레지스터(AC)</li><li><b>저급 언어</b> 2가지<ul><li><b>기계어</b> = 0과 1로 된 컴퓨터 <b>고유</b> 명령 언어</li><li><b>어셈블리어</b> = 기계어를 몇 개의 문자로 <b>기호화</b> · 예: <code>ADD</code> ↔ <code>0111</code> (그림 4.5)</li></ul></li><li>⚠️ 그림 4.5 의 “LAD A” 는 <b>LDA</b> A 의 오타</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. 주기억장치 — 주소 · 버스 · RAM · ROM · BIOS (9 ~ 13쪽)</h2>
+<ul><li><b>주소(address)</b>: 메모리를 <b>바이트 단위</b>로 고유하게 식별 · 1바이트마다 1씩 증가 · 16진수로 표시 (그림 4.6)</li><li><b>워드</b> = 컴퓨터가 한 번에 작업할 수 있는 데이터 단위 (32 또는 64비트)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>버스 = 자료가 다니는 길</th><th>나르는 것</th></tr>
+<tr><td><b>주소 버스</b> (address)</td><td>메모리 <b>위치</b></td></tr>
+<tr><td><b>자료 버스</b> (data)</td><td><b>자료</b></td></tr>
+<tr><td><b>제어 버스</b> (control)</td><td>읽기 · 쓰기 같은 <b>신호</b></td></tr>
+</tbody></table>
+<table class="ref">
+<tbody>
+<tr><th></th><th><b>RAM</b></th><th><b>ROM</b></th></tr>
+<tr><td>이름</td><td>Random Access Memory (임의 접근)</td><td>Read Only Memory (읽기 전용)</td></tr>
+<tr><td>전원이 꺼지면</td><td>사라짐 = <b>소멸성(volatile)</b></td><td>남음 = <b>비소멸성(nonvolatile)</b></td></tr>
+<tr><td>읽기 · 쓰기</td><td>둘 다</td><td>읽기만</td></tr>
+<tr><td>종류</td><td><b>DRAM</b> · <b>SRAM</b></td><td>Mask ROM · PROM · EPROM</td></tr>
+<tr><td>쓰임</td><td>주기억장치 · 캐시</td><td><b>BIOS</b> (부팅)</td></tr>
+</tbody></table>
+<table class="ref">
+<tbody>
+<tr><th></th><th><b>DRAM</b></th><th><b>SRAM</b></th></tr>
+<tr><td>재충전</td><td>일정한 주기마다 <b>필요</b></td><td>전원만 있으면 됨 (필요 없음)</td></tr>
+<tr><td>쓰임</td><td><b>주기억장치</b> (SDRAM = 시스템 클럭과 동기)</td><td><b>캐시 메모리</b></td></tr>
+<tr><td>속도 · 가격</td><td>느림 · 쌈</td><td>빠름 · 비쌈</td></tr>
+</tbody></table>
+<ul><li><b>ROM 의 종류</b>: <b>Mask ROM</b> = 바꿀 수 없음 · <b>PROM</b> = 임의의 프로그램을 기억 · <b>EPROM</b> = <b>자외선 · X선</b>으로 지우고 다시 씀</li><li><b>BIOS</b> (Basic Input/Output System) = 부팅을 위한 <b>펌웨어</b> · 전원 → <b>POST</b>(Power-On Self Test · 하드웨어 점검 · 초기화) → 이상 없으면 운영체제를 <b>RAM 에 로드</b></li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 캐시 · 버퍼 · 보조기억장치 · 계층 (14 ~ 19쪽)</h2>
+<ul><li><b>캐시 메모리</b> = CPU 와 주기억장치의 <b>속도 차이</b>를 해결 · 빠르고 비싼 <b>SRAM</b> · 메인 메모리보다 약 <b>10배</b> 빠름<ul><li>종류: <b>수준1(L1)</b> · <b>수준2(L2)</b> 캐시 · <b>디스크 캐시</b>(RAM 과 디스크 사이의 임시 메모리)</li></ul></li><li><b>버퍼(buffer)</b> = 속도가 다른 두 장치 사이의 <b>임시 저장 공간</b> (RAM 의 일부) · 버퍼링 = 버퍼를 채우고 쓰는 것<ul><li>입력이 있을 때마다 하나씩 버퍼로 → 가득 차면 한 번에 전송 · 그동안 CPU 는 다른 일</li><li>⚠️ 그림 4.14 의 제목이 “ROM의 종류” 로 되어 있지만 그림 내용은 <b>버퍼</b> (제목이 잘못 붙음)</li><li>✍️ 15쪽 메모: “프로세서 = CPU(펜티엄 프로세서) · 프로세스 = 주기억장치에 올라와 있는 프로그램”</li></ul></li><li><b>보조기억장치</b>: CPU 외부 · 주기억장치의 용량을 보조 · 싸고 · 전원 없이도 영구 저장</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>접근 방식</th><th>뜻</th><th>예</th></tr>
+<tr><td><b>순차접근</b> (sequential)</td><td>처음부터 차례로</td><td><b>자기 테이프</b></td></tr>
+<tr><td><b>직접접근</b> (direct)</td><td>원하는 위치에 바로</td><td><b>자기 디스크</b>(HDD) · 자기 드럼</td></tr>
+</tbody></table>
+<ul><li>⚠️ 16쪽에 “자기 테이프 3.5인치 디스켓” 이 순차접근에 같이 적혀 있지만 디스켓은 <b>원판</b> → 직접접근</li><li><b>SSD</b> = <b>플래시 메모리 + 컨트롤러</b> · HDD 보다 빠름 · 전력 적음 · 충격에 강함 · 발열 · 소음 적음 → SSD 에 운영체제 · HDD 에 큰 자료<ul><li>⚠️ 그림 4.16(시장 규모)은 범례대로 읽으면 SSD 가 줄고 HDD 가 늘어 본문과 반대 → 🤖 범례가 바뀐 것으로 보임 (확인 못 함)</li></ul></li><li><b>플래시 메모리</b> = <b>RAM 과 ROM 의 장점</b>을 합침 · 비소멸성 · 소비전력 적음 (USB 메모리 · SD 카드 · 디지털 카메라)</li></ul>
+<h3>★ 기억장치 계층 (그림 4.20)</h3>
+<table class="ref">
+<tbody>
+<tr><th>순서</th><th>저장장치</th><th>무엇을 두나</th></tr>
+<tr><td>1 (가장 빠름 · 비쌈 · 작음)</td><td><b>레지스터</b> (CPU 내부)</td><td>연산이 필요한 자료</td></tr>
+<tr><td>2</td><td><b>캐시 메모리</b> (SRAM)</td><td>현재 <b>집중적으로</b> 이용하는 것</td></tr>
+<tr><td>3</td><td><b>주기억장치</b> (DRAM)</td><td>현재 <b>실행 중인</b> 것</td></tr>
+<tr><td>4 (가장 느림 · 쌈 · 큼)</td><td><b>보조기억장치</b> (HDD · SSD)</td><td><b>앞으로</b> 이용할 것</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s7">
+<h2>6. 중앙처리장치 CPU — 연산 · 제어 · 레지스터 (21 ~ 24쪽)</h2>
+<ul><li><b>CPU</b> = 메모리의 프로그램과 자료를 이용해 실제 작업을 하는 회로 = <b>연산장치 + 제어장치 + 레지스터</b> (버스로 연결)</li><li><b>연산장치 (ALU)</b>: <b>산술 + 논리</b> 연산 · 누산 레지스터(AC)와 자료 레지스터(DR)를 계산 → 결과는 다시 AC: <b>AC ← AC + DR</b></li><li><b>제어장치 (Control Unit)</b>: 신호를 보내 연산장치와 레지스터가 명령을 수행하게 함 · <b>인간의 뇌</b> 같은 요소 · <b>해독기(decoder) + 제어기</b></li><li><b>레지스터</b>: CPU 안의 임시 기억장소 · 크기와 수가 <b>성능에 매우 중요</b></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>기호 (표 4.2)</th><th>이름</th><th>하는 일</th></tr>
+<tr><td><b>DR</b></td><td>자료 레지스터 (Data)</td><td>연산에 필요한 <b>피연산자</b> 저장</td></tr>
+<tr><td><b>AR</b></td><td>주소 레지스터 (Address)</td><td>지금 접근할 기억장소의 <b>주소</b></td></tr>
+<tr><td><b>AC</b></td><td>누산 레지스터 (Accumulator)</td><td>연산장치의 <b>입출력 데이터</b>를 임시 저장</td></tr>
+<tr><td><b>IR</b></td><td>명령어 레지스터 (Instruction)</td><td><b>현재</b> 수행 중인 명령어</td></tr>
+<tr><td><b>PC</b></td><td>프로그램 카운터 (Program Counter)</td><td><b>다음에</b> 실행할 명령어의 주소</td></tr>
+<tr><td><b>TR</b></td><td>임시 레지스터 (Temporary)</td><td>임시 자료 · 범용 레지스터라고도 함</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s8">
+<h2>7. 기계주기와 프로그램 실행 — 32 + (−18) (25 ~ 31쪽)</h2>
+<ul><li><b>기계주기</b> = <b>인출(fetch) → 해독(decode) → 실행(execution)</b> 을 명령어마다 반복<ul><li><b>인출</b>: PC 의 주소에서 명령어를 가져와 <b>IR</b> 에 저장 → <b>PC 를 하나 증가</b></li><li><b>해독</b>: 제어장치가 IR 을 연산 부분 · 피연산 부분으로 나눔 → 피연산 부분의 주소를 <b>AR</b> 에</li><li><b>실행</b>: 각 구성 요소에 작업 지시</li></ul></li></ul>
+<h3>C ← A + B (A = 32 · B = −18)</h3>
+<table class="ref">
+<tbody>
+<tr><th>명령어</th><th>세부 기능 (표 4.4)</th><th>실행 뒤</th></tr>
+<tr><td><code>LDA A</code></td><td>DR ← M[AR] · AC ← DR</td><td>AC = 32</td></tr>
+<tr><td><code>ADD B</code></td><td>DR ← M[AR] · AC ← AC + DR</td><td>AC = 32 + (−18) = 14</td></tr>
+<tr><td><code>STA C</code></td><td>M[AR] ← AC</td><td>C = 14</td></tr>
+<tr><td><code>HLT</code></td><td>종료</td><td></td></tr>
+</tbody></table>
+<table class="ref">
+<tbody>
+<tr><th>주소 (그림 4.29)</th><th>실행 전</th><th>실행 후</th></tr>
+<tr><td>0012FF30</td><td>LDA 0012FF40</td><td>그대로</td></tr>
+<tr><td>0012FF34</td><td>ADD 0012FF44</td><td>그대로</td></tr>
+<tr><td>0012FF38</td><td>STA 0012FF48</td><td>그대로</td></tr>
+<tr><td>0012FF3C</td><td>HLT</td><td>그대로</td></tr>
+<tr><td>0012FF40 (A)</td><td>32</td><td>32</td></tr>
+<tr><td>0012FF44 (B)</td><td>−18</td><td>−18</td></tr>
+<tr><td>0012FF48 (C)</td><td>(비어 있음)</td><td><b>14</b></td></tr>
+</tbody></table>
+<ul><li>주소가 4씩 커짐 = 명령어 · 자료 하나가 4바이트(32비트)</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>8. 마이크로프로세서 — 성능 · 인텔 · 무어의 법칙 (33 ~ 37쪽)</h2>
+<ul><li><b>워드 크기</b> = 컴퓨터가 한 번에 작업하는 데이터 크기 = <b>레지스터의 크기</b> · ‘64비트 프로세서’ 의 64</li><li><b>자료 버스 폭</b> = 한 번에 나르는 비트 수 · 워드 크기와 같거나 더 큼</li><li><b>병목 현상</b>: 레지스터는 64비트인데 버스가 32비트 → 한 번에 못 날라서 막힘</li><li><b>클럭 속도</b>(Hz = 1초당 진동 횟수) ∝ 연산 속도 (<b>비례</b>)</li><li><b>병렬 처리</b>: 한 컴퓨터에서 <b>2개 이상의 CPU</b> 로 여러 명령어를 동시에</li><li>성능을 정하는 것: 클럭 속도 · 자료 버스 폭 · 레지스터의 수와 크기 · 캐시 크기 · RAM 용량</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>연도 (표 4.5)</th><th>인텔 프로세서</th><th>기억할 것</th></tr>
+<tr><td>1971</td><td><b>4004</b></td><td>첫 마이크로프로세서 · 4비트 · 740KHz</td></tr>
+<tr><td>1974</td><td>8080</td><td>8비트</td></tr>
+<tr><td>1979</td><td><b>8088</b></td><td>IBM PC 에 탑재 → 인텔 성장</td></tr>
+<tr><td>1985</td><td>80386</td><td>32비트</td></tr>
+<tr><td>1993</td><td><b>펜티엄</b></td><td>64비트 <b>자료 버스</b></td></tr>
+<tr><td>2001</td><td><b>아이테니엄</b></td><td>서버용 · 진정한 64비트</td></tr>
+<tr><td>2011 이후</td><td>코어 i3 · i5 · i7 · i9</td><td></td></tr>
+</tbody></table>
+<ul><li><b>무어의 법칙</b> = “마이크로 칩의 처리 능력은 <b>18개월마다 2배</b>” · 인텔 공동 설립자 <b>고든 무어</b> · 1965년<ul><li>한계론: 2016년 ITRS 위원회 — 미세화는 2021년 이후 지속될 수 없음 · 긍정론: 다중 코어 · 나노 · 양자 컴퓨팅으로 극복</li></ul></li><li>⚠️ 사실 확인 (시험은 강의자료대로)<ul><li>1965년 무어의 글(잡지 Electronics)은 <b>1년마다 2배</b> → 1975년에 <b>2년마다</b> 로 고침 · ‘18개월’ 은 인텔 동료 데이비드 하우스의 계산</li><li>표 4.5 의 8088 ‘버스 폭 16비트’ → 8088 은 내부 16비트 · <b>외부 자료 버스 8비트</b></li></ul></li></ul>
+</section>
+<section class="card" id="s10">
+<h2>9. CISC ↔ RISC (38 · 39쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th></th><th><b>CISC</b></th><th><b>RISC</b></th></tr>
+<tr><td>이름</td><td><b>Complex</b> Instruction Set Computing (복합)</td><td><b>Reduced</b> Instruction Set Computing (축소)</td></tr>
+<tr><td>명령어</td><td>구조가 <b>복잡</b> · 100 ~ 250개</td><td><b>단순</b> · 수가 적음</td></tr>
+<tr><td>명령어 길이</td><td>다양함</td><td><b>고정</b> → 해독이 쉬움</td></tr>
+<tr><td>메모리 참조</td><td>직접 참조하는 연산이 많음</td><td>제한적 · <b>레지스터 안에서</b> 연산</td></tr>
+<tr><td>레지스터</td><td></td><td>상대적으로 <b>많음</b></td></tr>
+<tr><td>한 프로그램의 명령어 수</td><td><b>적음</b></td><td>많음</td></tr>
+<tr><td>속도</td><td>상대적으로 느림</td><td>전체적으로 <b>빠름</b></td></tr>
+<tr><td>단점</td><td>회로 복잡 · 비쌈 · 전력 · 열</td><td>명령어를 더 많이 실행해야 함</td></tr>
+<tr><td>예</td><td>인텔 80x86 · 모토롤라 680x0</td><td>PowerPC · Sun · HP · NEC 워크스테이션</td></tr>
+</tbody></table>
+<ul><li>⚠️ 39쪽 “1988년 중반 애플의 매킨토시에 장착된 PowerPC” → PowerPC 를 단 매킨토시(Power Macintosh)는 <b>1994년 3월</b> 출시 · 1988년은 개발을 시작한 무렵</li></ul>
+</section>
+<section class="card" id="s11">
+<h2>10. 용어 한눈에</h2>
+<table class="ref">
+<tbody>
+<tr><th>용어</th><th>한 줄</th></tr>
+<tr><td>프로그램 내장 방식</td><td>폰 노이만 · 메모리에 프로그램 + 자료</td></tr>
+<tr><td>연산 부분 ↔ 피연산 부분</td><td>opcode(기능) ↔ operand(자료 · 주소)</td></tr>
+<tr><td>기계어 ↔ 어셈블리어</td><td>0과 1 ↔ 기호(ADD · LDA)</td></tr>
+<tr><td>RAM ↔ ROM</td><td>소멸성 · 읽기 쓰기 ↔ 비소멸성 · 읽기만</td></tr>
+<tr><td>DRAM ↔ SRAM</td><td>재충전 · 주기억장치 ↔ 캐시</td></tr>
+<tr><td>빠른 순서</td><td>레지스터 &gt; 캐시 &gt; 주기억 &gt; 보조기억</td></tr>
+<tr><td>CPU</td><td>연산장치 + 제어장치 + 레지스터</td></tr>
+<tr><td>PC ↔ IR</td><td>다음 명령어의 주소 ↔ 현재 명령어</td></tr>
+<tr><td>기계주기</td><td>인출 → 해독 → 실행</td></tr>
+<tr><td>LDA · ADD · STA · HLT</td><td>가져오기 · 더하기 · 저장 · 종료</td></tr>
+<tr><td>병목 현상</td><td>버스가 좁아 한 번에 못 나름</td></tr>
+<tr><td>CISC ↔ RISC</td><td>복잡 · 다양한 길이 ↔ 단순 · 고정 길이 · 빠름</td></tr>
+</tbody></table>
+<p>✏️ 문제로 확인 → <a href="../컴퓨터공학기초.html#quiz">컴퓨터공학기초 퀴즈</a></p>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="컴퓨터공학기초-6주차.html">‹ 이전 · <b>6주차</b><br><small>운영체제와 활용 — 정의 · CLI ↔ GUI · 관리자 4가지 · 프로세스 상태 · 시스템 7가지 · 세대 · DOS · 윈도우 · 맥 · 리눅스 · 유닉스 + 3장 문제지 뒷부분</small></a><span></span></nav>
+
+    <p class="wk-src">「컴퓨터공학기초 · 7주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
