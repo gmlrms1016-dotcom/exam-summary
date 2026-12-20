@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>컴퓨터공학기초 8주차 · 중간고사 시험문제 정리 (1 ~ 7주차 반영)</title>
+    <meta name="description" content="컴퓨터공학기초 8주차 정리 — 중간고사 시험문제 정리 (1 ~ 7주차 반영)">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="컴퓨터공학기초 8주차 · 중간고사 시험문제 정리 (1 ~ 7주차 반영)">
+    <meta property="og:description" content="컴퓨터공학기초 8주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../컴퓨터공학기초.html">← 컴퓨터공학기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>💻 컴퓨터공학기초 · 8주차 · 중간고사</h1>
+        <p>중간고사 시험문제 정리 (1 ~ 7주차 반영)</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="컴퓨터공학기초-7주차.html">‹ 이전 · <b>7주차</b><br><small>컴퓨터 구조 — 프로그램 내장 방식 · 명령어 · 주소 · 버스 · RAM / ROM · 캐시 · 기억장치 계층 · CPU · 레지스터 · 기계주기 · 32 + (−18) · CISC ↔ RISC + 4장 · 운영체제 문제지</small></a><a class="next" href="컴퓨터공학기초-9주차.html">다음 · <b>9주차</b> ›<br><small>노동절 휴강 — 중간고사 뒤 기말 범위 지도 (6 · 7 · 9 · 10장)</small></a></nav>
+
+<div class="tip">자료: 8주차 폴더 = <code>필기.png</code>(4/23 시험 전날 손글씨 — XOR · 5 의 2의 보수) · 시각 · 장소 = 중간고사 시험 시간표(전공) PDF 의 Y1 칸 · 비율 = 강의계획서 · 문제지 1장 · 2장 주관식 · 3장 · 4장 · 운영체제 = 2 · 3 · 5 · 6 · 7주차 폴더 사진 (시험 전날 ~ 당일 새벽에 푼 것)</div>
+<section class="wk-exam" aria-label="교수님 시험 안내"><div class="wk-exam-head"><span class="wk-exam-badge">📋 교수님 시험 안내</span><span class="wk-exam-when">4월 24일(금) 10:00 ~ 12:50</span><span class="wk-exam-where">3-314 (시간표 칸 = 평소 수업 시간 2 ~ 4교시)</span></div><dl class="wk-exam-grid"><dt>🗂 시험 범위</dt><dd><span class="wk-chip"><b>1 ~ 5장</b> = 1장 인공지능과 함께하는 우리 사회</span><span class="wk-chip">2장 컴퓨터 개요</span><span class="wk-chip">3장 정보의 표현</span><span class="wk-chip">4장 컴퓨터 구조</span><span class="wk-chip">5장 운영체제와 활용 (사이트 1 ~ 7주차) — 시험 직전에 푼 문제지 5가지로 봄</span></dd><dt>📊 성적 비율</dt><dd><span class="wk-chip"><b>중간고사 30%</b></span><span class="wk-chip">기말고사 30%</span><span class="wk-chip">과제 20%</span><span class="wk-chip">출석 20% (강의계획서)</span></dd><dt>🔥 교수님이 찍어 준 것</dt><dd><ol class="wk-exam-list"><li><span class="wk-exam-wk">2주차</span><b>1장 연습문제 — 객관식 9 · 괄호 9 · 주관식 4</b></li><li><span class="wk-exam-wk">3주차</span><b>2장 주관식 — 01 · 02 · 03 · 04 · 07 · 09 · 10</b> (05 · 06 · 08 은 공부 안 해도 된다고 하심)</li><li><span class="wk-exam-wk">5주차</span><b>3장 문제지 앞부분 — 객관식 01 ~ 17</b></li><li><span class="wk-exam-wk">6주차</span><b>3장 문제지 뒷부분 — 객관식 18 ~ 20 · 괄호 10 · 주관식 9</b></li><li><span class="wk-exam-wk">7주차</span><b>4장 컴퓨터구조 문제지 — 객관식 20 · 괄호 10 · 주관식 10</b></li><li><span class="wk-exam-wk">7주차</span><b>운영체제 문제지 — 객관식 20 · 괄호 9 · 주관식 10</b></li></ol></dd><dd class="wk-exam-more"><details><summary><span class="wm-open">🔎 자세히 보기</span><span class="wm-close">▲ 접기</span><span class="wm-sub">문제지 모양 = <b>객관식 4지선다 “옳지 않은 것” + 괄호 채우기 + 주관식</b></span></summary><div class="wm-body"><table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>문제지</th><th>객관식</th><th>괄호</th><th>주관식</th><th>풀이가 있는 곳</th></tr>
+<tr><td>1장</td><td>9</td><td>9</td><td>4</td><td><a href="컴퓨터공학기초-2주차.html">2주차 8절</a></td></tr>
+<tr><td>2장</td><td>—</td><td>—</td><td>7 (10문제 중)</td><td><a href="컴퓨터공학기초-3주차.html">3주차 2절</a></td></tr>
+<tr><td>3장</td><td>20</td><td>10</td><td>9</td><td><a href="컴퓨터공학기초-5주차.html">5주차 2절</a> · <a href="컴퓨터공학기초-6주차.html">6주차 9절</a></td></tr>
+<tr><td>4장</td><td>20</td><td>10</td><td>10</td><td><a href="컴퓨터공학기초-7주차.html">7주차 1절</a></td></tr>
+<tr><td>5장 운영체제</td><td>20</td><td>9</td><td>10</td><td><a href="컴퓨터공학기초-7주차.html">7주차 2절</a></td></tr>
+</tbody></table></div></details></dd><dd class="wk-exam-note">📌 교수님의 시험 공지 원문 · 문제지 정답지는 폴더에 없음 → 확인 못 함 · “이 문제가 나온다” 는 기록도 없음 — 교수님이 뺀 문제(2장 05 · 06 · 08)만 표시돼 있어서 <b>나머지 문제지를 모두 범위로 봄</b></dd></dl></section>
+<div class="wk-hot"><div class="wk-hot-h">🔥 중간고사 — 교수님이 찍어 준 문제 (1 ~ 7주차)</div>
+<div class="wk-hotwk"><div class="wk-hotwk-h"><span>2주차</span><a href="컴퓨터공학기초-2주차.html">2주차 페이지 ›</a></div>
+<section class="card" id="s1">
+<h2>8. 🔥 1장 연습문제 — 중간고사 전날(4/23) 공부한 문제지 (1장 = 1주차 내용)</h2>
+<ul><li>사진 = 2주차 폴더 <code>1페이지.jpeg</code> · <code>2페이지.jpeg</code> (객관식 p43 9문제 · 괄호 채우기 9문제 · 주관식 4문제) — 빨간 펜 표시를 그대로 옮김 · 🤖 교수님 정답지는 폴더에 없어 확인 못 함 · 내용 정리는 <a href="컴퓨터공학기초-1주차.html">1주차</a></li></ul>
+<h3>객관식 (p43)</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>문제지 표시</th><th>한 줄</th></tr>
+<tr><td>01</td><td>메타버스 설명으로 옳지 않은 것</td><td><b>D</b></td><td>ASF 는 메타버스를 <b>4가지</b>로 분류 (D 는 3가지라고 함 · 필기 “4가지임 · 가상 세계 있어야 함”)</td></tr>
+<tr><td>02</td><td>현실 영상에 가상 물체 · 정보를 합성해 실제처럼 표시</td><td><b>A 증강현실</b></td><td>가상현실 X — 현실 + 가상 = AR</td></tr>
+<tr><td>03</td><td>인공지능 설명으로 옳지 않은 것</td><td><b>A</b> (필기 “1956 년임”)</td><td>⚠️ 보기 D “인공지능은 2000년에 시작된 연구 분야” 도 슬라이드(1956 다트머스 · 70 ~ 80년대 암흑기)와 맞지 않음</td></tr>
+<tr><td>04</td><td>챗봇 설명으로 옳지 않은 것</td><td><b>B</b> (필기 “그래픽까지는 챗봇이 못하고 지능형 비서(2단계)”)</td><td>근거 = 1장 26쪽 표 1.3 — 1단계 챗봇은 텍스트 · 음성만 · <b>시각 자료는 2단계 지능형 비서부터</b> · ⚠️ 그런데 24쪽은 챗봇이 “텍스트, 그래픽, 음성을 이용해” 상호작용한다고 쓰고, 보기 C “2단계에서는 미리 설정된 알고리즘 기반으로 답변” 은 26쪽의 <b>1단계</b> 설명이라 C 도 틀린 문장</td></tr>
+<tr><td>05</td><td>챗봇 작동 순서</td><td><b>A</b> ①→②→③→④</td><td>문의 → 분석 · 파악 → 자연어처리로 응답 결정 → 응답 전달</td></tr>
+<tr><td>06</td><td>1969년 미국 국방부의 아파넷(ARPANET)이 모체</td><td><b>B 인터넷</b></td><td></td></tr>
+<tr><td>07</td><td>WWW 와 관련이 가장 적은 것</td><td><b>D AR</b></td><td>하이퍼미디어 · HTTP · 웹 브라우저 = WWW</td></tr>
+<tr><td>08</td><td>미디어 발전 순서</td><td><b>A</b></td><td>TV 출현 → 케이블 TV → 인공위성 TV → OTT</td></tr>
+<tr><td>09</td><td>관련성이 가장 적은 짝</td><td><b>D EV – Netflix</b></td><td>UCC – YouTube · SNS – Facebook · OTT – Wavve</td></tr>
+</tbody></table>
+<h3>괄호 채우기</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>빈칸</th><th>답 (빨간 펜)</th></tr>
+<tr><td>01</td><td>ASF 의 메타버스 4가지 = 일상기록 · 거울 세계 · 증강현실 · ( )</td><td><b>가상 세계</b> (Virtual World)</td></tr>
+<tr><td>02</td><td>( ) = 사람 지능 수준의 지적 능력을 하드웨어 · 소프트웨어로 구현하는 기술</td><td><b>인공지능</b></td></tr>
+<tr><td>03</td><td>구글의 ( ) = 데이터 분석 · 딥러닝용 칩 · 벡터 · 행렬 연산의 병렬처리에 특화된 프로세서</td><td><b>TPU</b> (텐서 처리장치)</td></tr>
+<tr><td>04</td><td>( ) 라고도 부르는 음성인식 = 말하는 자연어를 분석해 문자 · 명령어로 변환</td><td><b>STT</b> (Speech To Text)</td></tr>
+<tr><td>05</td><td>( ) = 인터넷으로 PC · 스마트폰 · TV 에서 보는 영화 등의 미디어 콘텐츠 서비스</td><td><b>OTT</b></td></tr>
+<tr><td>06</td><td>( ) = 아날로그 시절 데이터보다 규모가 방대하고 생성 주기가 빠르며 문자 · 영상까지 포함한 대규모 데이터</td><td><b>빅데이터</b></td></tr>
+<tr><td>07</td><td>2015년 이코노미스트 — 스마트폰을 쓰는 인간</td><td>문제지 글자 = <b>호모 모빌리쿠스(Homo Mobilicus)</b></td></tr>
+<tr><td>08</td><td>( ) = IoT 에 연결된 가정용 기기를 인터넷으로 원격 제어 · 관리 · 자동화</td><td><b>스마트 홈</b> (smart home)</td></tr>
+<tr><td>09</td><td>1969년 미국 국방부에서 시작된 ( ) 이 인터넷의 모체</td><td><b>아파넷</b> (ARPANET)</td></tr>
+</tbody></table>
+<ul><li>⚠️ 07번: 1주차 슬라이드 38쪽은 2015년 이코노미스트의 말을 <b>포노 사피엔스(Phono sapiens)</b> 로 적음 — 문제지 글자와 다름 (시험엔 슬라이드 말이 안전 · 🤖 정답 확인 못 함)</li></ul>
+<h3>주관식 (내 답 요약)</h3>
+<ul><li>01 제페토로 메타버스 체험 → 아바타를 만들고 가상 공간에서 다른 사용자와 소통 · 월드 참여</li><li>02 활용도가 높은 앱 추천 → 카카오톡 (메시지 · 사진 공유 · 음성 · 영상 통화 · 일정 공유)</li><li>03 챗봇 만들기 → 챗봇 제작 사이트에서 질문 · 답변을 설정 → 미리 설정한 답변이 자동으로 나옴 (= 챗봇 1단계 시나리오 방식)</li><li>04 서울 열린데이터 광장의 지하철 빅데이터 → 지하철 승하차 인원으로 시간대별 승객 수 · 혼잡도 분석 → 교통 정책 · 운영 효율화</li></ul>
+</section>
+</div>
+<div class="wk-hotwk"><div class="wk-hotwk-h"><span>3주차</span><a href="컴퓨터공학기초-3주차.html">3주차 페이지 ›</a></div>
+<section class="card" id="s2">
+<h2>2. 🔥 중간 주관식 — 공부할 문제 7개 (01 · 02 · 03 · 04 · 07 · 09 · 10)</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>짧은 답</th><th>자세히</th></tr>
+<tr><td><b>01</b></td><td>컴퓨터를 정의하시오</td><td><b>데이터를 입력받아 처리하고 출력하는 장치</b></td><td>전자적으로 계산을 수행하는 장치 · 4가지 기능 = <b>입력 · 처리 · 저장 · 출력</b> · 입력 때 데이터를 0 과 1 의 디지털로 바꿈</td></tr>
+<tr><td><b>02</b></td><td>컴퓨터의 구성요소 5가지</td><td><b>입력장치 · 출력장치 · CPU · 주기억장치 · 보조기억장치</b></td><td>모두 하드웨어 · CPU = 중앙처리장치</td></tr>
+<tr><td><b>03</b></td><td>중앙처리장치(CPU) 안의 2가지</td><td><b>제어장치 · 연산장치(ALU)</b></td><td>제어장치 = 자료와 명령어의 CPU 입출력을 제어 · 연산장치 = 산술연산 · 논리연산</td></tr>
+<tr><td><b>04</b></td><td>RAM 은 무엇이며 단어의 뜻은?</td><td><b>데이터를 읽고 쓰는 휘발성 메모리</b> = 주기억장치</td><td><b>Random Access Memory</b> = 임의 접근 메모리 → 아무 위치나 읽고 쓸 수 있음 · CPU 가 처리 중인 프로그램과 데이터를 임시로 저장 · 모듈 = <b>DIMM</b> → 마더보드의 DIMM 소켓에 장착</td></tr>
+<tr><td><b>07</b></td><td>폰 노이만이 고안한 지금 컴퓨터의 실행 방식</td><td><b>프로그램 내장 방식</b></td><td>프로그램과 자료(데이터)를 모두 기억장치에 넣고 차례로 불러 해독한 뒤 처리 · 현대식 논리구조</td></tr>
+<tr><td><b>09</b></td><td>양자컴퓨터(Quantum Computer)</td><td><b>중첩 · 얽힘</b> 같은 양자 물리학 원리로 <b>큐비트</b>를 써서 여러 정보를 동시에 연산하는 컴퓨터</td><td>큐비트 = 0 · 1 · 둘의 조합을 동시에 · 머신러닝 · 최적화 · 신약 개발 · 암세포 염기서열 분석 · 검색</td></tr>
+<tr><td><b>10</b></td><td>top500.org 에서 한국 슈퍼컴퓨터 성능 순 2개</td><td>4절 표 (과제 때 조사)</td><td>사진에는 답 칸이 안 보임</td></tr>
+</tbody></table>
+<ul><li>⚠️ 03번 사진에는 “연산, 처리” 라고 적혀 있음 → 정답은 <b>연산장치 + 제어장치</b> (처리 X · 슬라이드 8쪽 · 과제 답도 제어장치)</li><li>09번 사진 답 = 슈퍼컴퓨터보다 최소 1억배 빠른 고성능 미래형 컴퓨터 → 속도만 쓰지 말고 <b>중첩 · 얽힘 · 큐비트</b> 까지 쓰면 안전</li></ul>
+</section>
+</div>
+<div class="wk-hotwk"><div class="wk-hotwk-h"><span>5주차</span><a href="컴퓨터공학기초-5주차.html">5주차 페이지 ›</a></div>
+<section class="card" id="s3">
+<h2>2. 🔥 3장 문제지 17문제 — 중간고사 전날 다시 푼 것</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>답</th><th>근거</th></tr>
+<tr><td>01</td><td>정보의 크기를 나타내는 것이 <b>아닌</b> 것</td><td><b>문자</b></td><td>비트 · 바이트 · 워드 = 크기 단위 (7쪽)</td></tr>
+<tr><td>02</td><td>정보처리 단위 설명으로 옳지 <b>않은</b> 것</td><td><b>D</b> 워드는 <b>항상</b> 32비트이다</td><td>‘일반적으로’ 4바이트(32비트) (7쪽) · 니블 4비트 · 바이트 256가지는 맞음</td></tr>
+<tr><td>03</td><td>크기를 바르게 나타낸 것</td><td><b>A</b> 비트 &lt; 니블 &lt; 바이트 &lt; 워드</td><td>1 &lt; 4 &lt; 8 &lt; 32비트</td></tr>
+<tr><td>04</td><td>단위가 바르게 짝지어지지 <b>않은</b> 것</td><td><b>C</b> MB − 2⁴⁰</td><td>MB = <b>2²⁰</b> · 2⁴⁰ 은 TB (8쪽 표 3.1)</td></tr>
+<tr><td>05</td><td>1의 보수 설명으로 옳지 <b>않은</b> 것</td><td><b>D</b> 0 은 하나로 표현된다 ⚠️</td><td>0 이 <b>두 개</b>(0000 · 1111) (16쪽) → 보기 B 는 3절</td></tr>
+<tr><td>06</td><td>16진수 18C → 10진수</td><td><b>B</b> 396</td><td>0001 1000 1100 → 4 + 8 + 128 + 256</td></tr>
+<tr><td>07</td><td>2의 보수 설명으로 옳지 <b>않은</b> 것</td><td><b>A</b> −8 을 표현할 수 없다 ⚠️</td><td>4비트 2의 보수 = <b>−8 ~ +7</b> (19쪽) → 3절</td></tr>
+<tr><td>08</td><td>이진수 0110 의 1의 보수</td><td><b>B</b> 1001</td><td>0 ↔ 1 뒤집기</td></tr>
+<tr><td>09</td><td>n비트 메모리에 표현 범위를 <b>초과</b>하는 경우</td><td><b>B</b> 오버플로</td><td>23쪽</td></tr>
+<tr><td>10</td><td>10진 소수 0.125 → 2진 소수</td><td><b>C</b> 0.001</td><td>2를 세 번 곱함 = 2⁻³</td></tr>
+<tr><td>11</td><td>부동소수 설명으로 옳지 <b>않은</b> 것</td><td><b>C</b> 소수 부분 · 지수 부분 = 각각 <b>지수와 가수</b> ⚠️</td><td>순서가 바뀜 — 각각 <b>가수와 지수</b> (25쪽) → 3절</td></tr>
+<tr><td>12</td><td>NOT 에 해당하는 논리 기호</td><td><b>B</b> NOT 게이트</td><td>세모 + 동그라미 (36쪽)</td></tr>
+<tr><td>13</td><td>부동소수의 저장 방법으로 옳은 것</td><td><b>D</b> 단정도 32 · 배정도 64비트 ⚠️</td><td>26쪽 → 보기 B · C 는 3절</td></tr>
+<tr><td>14</td><td>논리회로 그림에 해당하는 논리식</td><td>(사진에 그림 · 보기가 없음)</td><td>연습은 4주차 그림 3.35 · 3.37</td></tr>
+<tr><td>15</td><td>국제 표준 문자 코드가 <b>아닌</b> 것</td><td><b>B</b> WWW</td><td>문자 코드가 아니라 웹 · 아스키 · 유니코드 = 문자 코드 (30쪽)</td></tr>
+<tr><td>16</td><td>논리 연산 법칙 중 맞지 <b>않은</b> 것</td><td><b>B</b> 1 · x = 1</td><td><b>1 · x = x</b> (37쪽 항등 법칙)</td></tr>
+<tr><td>17</td><td>정수 연산 방식으로 옳지 <b>않은</b> 것</td><td><b>C</b> 뺄셈은 <b>1의 보수</b>를 이용</td><td><b>2의 보수</b> (35쪽)</td></tr>
+</tbody></table>
+<ul><li>✍️ 필기 표시: 02 “항상” 에 물결 밑줄 · 09 “표현 범위를 초과하는 경우” 에 밑줄 · 16 옆에 “1 * x = x” · 17 “1의 보수를” 에 동그라미 — <b>‘항상’ · ‘않은’ 같은 글자 함정</b>을 조심</li><li>15 보충: EBCDIC 은 IBM 이 만든 8비트 문자 코드 — 강의자료엔 없지만 문자 코드이므로 답은 WWW</li></ul>
+</section>
+</div>
+<div class="wk-hotwk"><div class="wk-hotwk-h"><span>6주차</span><a href="컴퓨터공학기초-6주차.html">6주차 페이지 ›</a></div>
+<section class="card" id="s4">
+<h2>9. 🔥 3장 문제지 뒷부분 — 객관식 18 ~ 20 · 괄호 10문제 · 주관식 9문제 (중간고사 전날 다시 푼 것)</h2>
+<ul><li>문제지 = 6주차 폴더 <code>1페이지.JPG</code> · <code>2페이지.JPG</code>(4/10 ~ 4/12 검은 펜) · <code>1페이지 2.JPG</code> · <code>2페이지 2.JPG</code>(4/23 밤 빨간 펜) · 앞부분 01 ~ 17번은 <a href="컴퓨터공학기초-5주차.html">5주차</a> · 🤖 정답지는 폴더에 없어 강의자료와 계산으로 확인</li></ul>
+<h3>객관식 18 ~ 20</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>답</th><th>한 줄</th></tr>
+<tr><td>18</td><td>지수 부분이 표현할 수 있는 하한보다 <b>작은</b> 수라서 정밀도를 잃는 것</td><td><b>A</b> 언더플로 (underflow)</td><td>범위를 <b>넘으면</b> 오버플로 ↔ 너무 <b>작으면</b> 언더플로</td></tr>
+<tr><td>19</td><td>입력 A · B · C 가 모두 1 또는 0 · 결과 y 도 1 또는 0 만 갖는 것</td><td><b>D</b> 논리함수</td><td>4주차 38쪽</td></tr>
+<tr><td>20</td><td>단정도 형식으로 저장할 때 <b>지수부</b>에 쓰는 방식</td><td><b>A</b> 127 편향지수</td><td>배정도 = 1023 편향지수</td></tr>
+</tbody></table>
+<h3>괄호 채우기 01 ~ 10</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>답</th><th>풀이</th></tr>
+<tr><td>01</td><td>컴퓨터는 ( ) 를 사용</td><td><b>2진수</b></td><td>사람은 10진수</td></tr>
+<tr><td>02</td><td>2³⁰ 바이트를 갖는 단위</td><td><b>GB</b></td><td>KB 10 · MB 20 · GB 30</td></tr>
+<tr><td>03</td><td>10110.1011₂ → 16진수</td><td><b>16.B</b></td><td>0001 · 0110 . 1011 → 1 · 6(4+2) . B(8+2+1 = 11)</td></tr>
+<tr><td>04</td><td>11010.101 을 정규화 → 부호 0 · 지수 4 · 가수는?</td><td><b>1010101</b> ⚠️</td><td>1.1010101 × 2⁴ → 가수는 <b>소수점 뒤만</b> (검은 펜은 1.1010101 → 빨간 펜에서 1010101 로 고침 · 4주차 강의자료 25쪽도 1010101)</td></tr>
+<tr><td>05</td><td>단정도 · 배정도는 ( ) · ( ) · ( ) 로 나누어 저장</td><td><b>부호 · 지수 · 가수</b></td><td>이 순서대로</td></tr>
+<tr><td>06</td><td>−14 를 8비트 2의 보수로</td><td><b>11110010</b></td><td>00001110 → 11110001 → 11110010</td></tr>
+<tr><td>07</td><td>4비트 0101 − 1011 (2의 보수)</td><td><b>1010</b> ⚠️</td><td>1011 → 0100 → 0101 · 0101 + 0101 = 1010</td></tr>
+<tr><td>08</td><td>전 세계 모든 언어를 하나의 코드 체계로 통합</td><td><b>유니코드</b></td><td></td></tr>
+<tr><td>09</td><td>AND · OR · NOT 의 표시</td><td><b>A · B</b> · <b>A + B</b> · <b>A′</b></td><td>⚠️ 문제지의 “논리합 연산자 AND” 는 논리<b>곱</b>의 오타 (빨간 펜도 “합” 에 밑줄)</td></tr>
+<tr><td>10</td><td>2진수 ( ) 자리 = 8진수 한 자리</td><td><b>3</b></td><td>4 · 2 · 1</td></tr>
+</tbody></table>
+<ul><li>07번 보충: 0101 = 5 · 1011 = −5 → 5 − (−5) = 10 인데 4비트 2의 보수는 +7 까지 → 1010 은 <b>−6 으로 읽힘 = 오버플로</b> (문제의 답은 비트 그대로 1010)</li></ul>
+<h3>주관식 01 ~ 10 (04번은 문제지에 없음)</h3>
+<h4>01. 내 컴퓨터의 메모리 · 저장장치 용량</h4>
+<ul><li>예: 메모리(RAM) 16GB · 저장장치(SSD) 1TB — 윈도우는 [설정] → [시스템] → [정보]</li></ul>
+<h4>02. 4비트로 만드는 16개 수 — 2 · 8 · 16진수</h4>
+<table class="ref">
+<tbody style="min-width:566px;">
+<tr><th>10진수</th><th>2진수</th><th>8진수</th><th>16진수</th><th>10진수</th><th>2진수</th><th>8진수</th><th>16진수</th></tr>
+<tr><td>0</td><td>0000</td><td>0</td><td>0</td><td>8</td><td>1000</td><td><b>10</b></td><td>8</td></tr>
+<tr><td>1</td><td>0001</td><td>1</td><td>1</td><td>9</td><td>1001</td><td>11</td><td>9</td></tr>
+<tr><td>2</td><td>0010</td><td>2</td><td>2</td><td>10</td><td>1010</td><td>12</td><td><b>A</b></td></tr>
+<tr><td>3</td><td>0011</td><td>3</td><td>3</td><td>11</td><td>1011</td><td>13</td><td><b>B</b></td></tr>
+<tr><td>4</td><td>0100</td><td>4</td><td>4</td><td>12</td><td>1100</td><td>14</td><td><b>C</b></td></tr>
+<tr><td>5</td><td>0101</td><td>5</td><td>5</td><td>13</td><td>1101</td><td>15</td><td><b>D</b></td></tr>
+<tr><td>6</td><td>0110</td><td>6</td><td>6</td><td>14</td><td>1110</td><td>16</td><td><b>E</b></td></tr>
+<tr><td>7</td><td>0111</td><td>7</td><td>7</td><td>15</td><td>1111</td><td>17</td><td><b>F</b></td></tr>
+</tbody></table>
+<h4>03. 8비트 2진수 → 8진수 · 16진수</h4>
+<table class="ref">
+<tbody>
+<tr><th>2진수</th><th>3자리씩 → 8진수</th><th>4자리씩 → 16진수</th></tr>
+<tr><td>10111010</td><td>010 · 111 · 010 → <b>272₈</b></td><td>1011 · 1010 → <b>BA₁₆</b></td></tr>
+<tr><td>01010011</td><td>001 · 010 · 011 → <b>123₈</b></td><td>0101 · 0011 → <b>53₁₆</b></td></tr>
+<tr><td>11100101</td><td>011 · 100 · 101 → <b>345₈</b></td><td>1110 · 0101 → <b>E5₁₆</b></td></tr>
+<tr><td>10010111</td><td>010 · 010 · 111 → <b>227₈</b></td><td>1001 · 0111 → <b>97₁₆</b></td></tr>
+</tbody></table>
+<ul><li>✍️ 4/23 빨간 펜: “PASS” (쉬워서 넘어감) · D(10010111)는 두 번 다 안 풀어서 위에 채움</li></ul>
+<h4>05. 지수 → 127 편향지수 (지수 + 127 → 8비트)</h4>
+<table class="ref">
+<tbody style="min-width:686px;">
+<tr><th>지수</th><th>+ 127</th><th>비트로 펼치기</th><th>저장되는 지수부</th></tr>
+<tr><td>0</td><td>127</td><td>64 + 32 + 16 + 8 + 4 + 2 + 1</td><td><b>01111111</b></td></tr>
+<tr><td>2</td><td>129</td><td>128 + 1</td><td><b>10000001</b></td></tr>
+<tr><td>5</td><td>132</td><td>128 + 4</td><td><b>10000100</b></td></tr>
+<tr><td>9</td><td>136</td><td>128 + 8</td><td><b>10001000</b> ⚠️</td></tr>
+</tbody></table>
+<ul><li>⚠️ 9번째 지수: 검은 펜 풀이의 10010010 은 146 (128 + 16 + 2) → 136 = 128 + 8 = <b>10001000</b> 이 맞음</li></ul>
+<h4>06. 부동소수 → 단정도 32비트</h4>
+<ul><li>A. −1.875<ul><li>0.875 × 2 = 1.75 → 1</li><li>0.75 × 2 = 1.5 → 1</li><li>0.5 × 2 = 1.0 → 1 → −1.111₂ × 2⁰</li><li>부호 = 음수 → 1</li><li>지수 = 0 + 127 = 127 → 01111111</li><li>가수 = 111 + 0 을 20개</li><li>→ <b>1 01111111 11100000000000000000000</b></li></ul></li><li>B. 26.625<ul><li>11010.101 → 1.1010101 × 2⁴</li><li>부호 = 양수 → 0</li><li>지수 = 4 + 127 = 131 = 128 + 2 + 1 → 10000011</li><li>가수 = 1010101 + 0 을 16개</li><li>→ <b>0 10000011 10101010000000000000000</b></li></ul></li><li>✍️ 빨간 펜 강조: “<b>나머지는 0으로 32비트 채우기!</b>”</li></ul>
+<h4>07. 문자열 "Hello" 의 아스키 코드 (16진수)</h4>
+<table class="ref">
+<tbody style="min-width:353px;">
+<tr><th>H</th><th>e</th><th>l</th><th>l</th><th>o</th><th>끝(널 문자)</th></tr>
+<tr><td>48</td><td>65</td><td>6C</td><td>6C</td><td>6F</td><td>00</td></tr>
+</tbody></table>
+<ul><li>끝의 00 = C 언어처럼 문자열 끝을 표시하는 널 문자</li></ul>
+<h4>08. 유니코드의 한글</h4>
+<ul><li><b>가 ~ 힣 11,172자</b> (U+AC00 ~ U+D7A3) = 초성 19 × 중성 21 × 종성 28(없음 포함)</li></ul>
+<h4>09. 27 − 3 을 8비트 2의 보수로</h4>
+<ul><li>27 = 16 + 8 + 2 + 1 → 00011011</li><li>3 = 00000011 → 뒤집기 11111100 → + 1 → 11111101 (−3)</li><li>00011011 + 11111101 = 1 00011000</li><li>9번째 올림은 버림 → <b>00011000</b> = 16 + 8 = 24</li></ul>
+<h4>10. 단정도 → 2진수: 1 01111100 11001100000000000000000</h4>
+<ul><li>부호 1 → 음수</li><li>지수 01111100 = 64 + 32 + 16 + 8 + 4 = 124</li><li>124 − 127 = −3</li><li>가수 110011 → 1.110011</li><li>−1.110011 × 2⁻³ → <b>−0.001110011₂</b> (10진수로 −0.224609375)</li></ul>
+</section>
+</div>
+<div class="wk-hotwk"><div class="wk-hotwk-h"><span>7주차</span><a href="컴퓨터공학기초-7주차.html">7주차 페이지 ›</a></div>
+<section class="card" id="s5">
+<h2>1. 🔥 4장 컴퓨터구조 문제지 — 중간고사 당일 새벽에 푼 것</h2>
+<ul><li>🤖 정답지는 폴더에 없음 → 강의자료 쪽과 대조 · <b>★</b> = 문제지에 별표한 것 · <b>✖</b> = 문제지에 X 표시한 것 (🤖 뜻은 확인 못 함 · 별표와 반대로 보임)</li></ul>
+<h3>객관식 01 ~ 20</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>답</th><th>근거</th></tr>
+<tr><td>01</td><td>명령어 형식으로 옳지 <b>않은</b> 것</td><td><b>B</b> 피연산자는 <b>꼭</b> 있어야 한다</td><td>피연산자는 <b>없거나</b> 1 ~ 3개 (5쪽) · HLT 는 피연산자가 없음</td></tr>
+<tr><td>02</td><td>프로그램 내장 방식으로 옳지 <b>않은</b> 것</td><td><b>C</b> 스위치나 배선을 조정하여 실행</td><td>그건 에니악 같은 <b>이전</b> 방식 (4쪽)</td></tr>
+<tr><td>03</td><td>기계어 · 어셈블리어로 옳지 <b>않은</b> 것</td><td><b>D</b> CPU 종류에 관계없이 모두 같다</td><td>프로세서마다 <b>고유한</b> 명령어 집합 (38쪽)</td></tr>
+<tr><td>04</td><td>버스로 옳지 <b>않은</b> 것</td><td><b>B</b> 주소 버스 = 외부 버스</td><td>버스 = 주소 · 자료 · 제어 (10쪽)</td></tr>
+<tr><td>05</td><td>전원이 꺼지면 사라지고 읽기 · 쓰기가 되는 것</td><td><b>B</b> RAM</td><td>소멸성(volatile) (11쪽)</td></tr>
+<tr><td>06</td><td>ROM 으로 옳지 <b>않은</b> 것</td><td><b>D</b> Dynamic ROM 과 Static ROM 으로 나뉜다</td><td>Dynamic · Static 은 <b>RAM</b> 의 종류 (11쪽) · ROM = Mask · PROM · EPROM (12쪽)</td></tr>
+<tr><td>07</td><td>캐시 메모리로 옳지 <b>않은</b> 것</td><td><b>C</b> 메인 메모리보다 느리다</td><td>약 <b>10배 빠름</b> (14쪽)</td></tr>
+<tr><td>08 ★</td><td>속도가 <b>빠른</b> 것부터</td><td><b>D</b> 레지스터 &gt; 캐시 &gt; 주기억장치 &gt; 보조기억장치</td><td>그림 4.20 (19쪽)</td></tr>
+<tr><td>09 ★</td><td>작업을 연속적으로 수행하는 <b>신호</b>를 보내 명령을 수행하게 하는 장치</td><td><b>D</b> 제어장치</td><td>23쪽</td></tr>
+<tr><td>10</td><td>중앙처리장치의 구성요소만</td><td><b>A</b> 연산장치 · 제어장치 · 레지스터</td><td>21쪽</td></tr>
+<tr><td>11</td><td>기계주기로 옳지 <b>않은</b> 것</td><td><b>C</b> <b>동시에</b> 여러 명령을 인출 · 해독 · 실행</td><td>명령어 <b>하나</b>를 세 과정으로 (26쪽)</td></tr>
+<tr><td>12 ✖</td><td>레지스터와 기능이 <b>잘못</b> 짝지어진 것</td><td><b>D</b> TR: 접근할 기억장소의 주소</td><td>그건 <b>AR</b> · TR = 임시 레지스터 (24쪽 표 4.2)</td></tr>
+<tr><td>13</td><td>메모리 X 의 내용을 AC 에 저장</td><td><b>A</b> LDA X</td><td>29쪽 표 4.3</td></tr>
+<tr><td>14</td><td>CPU 처리 속도에 가장 <b>적은</b> 영향</td><td><b>D</b> 하드디스크 크기</td><td>레지스터 크기 · 버스 폭 · 캐시가 영향 (34쪽)</td></tr>
+<tr><td>15</td><td>클럭으로 옳지 <b>않은</b> 것</td><td><b>D</b> 연산 속도와 반비례</td><td><b>비례</b> (34쪽)</td></tr>
+<tr><td>16</td><td>CISC · RISC 로 옳지 <b>않은</b> 것</td><td><b>C</b> CISC 가 RISC 보다 빠르다</td><td>전체적으로 <b>RISC 가 빠름</b> (39쪽)</td></tr>
+<tr><td>17</td><td>연산에 필요한 자료를 잠시 저장하는 임시 기억장소</td><td><b>D</b> 레지스터</td><td>24쪽</td></tr>
+<tr><td>18</td><td>명령어와 의미가 <b>바르게</b> 짝지어진 것</td><td><b>B</b> STA: AC 의 값을 메모리에 저장</td><td>A 는 ADD 의 설명 · C 는 LDA 의 설명 · HLT = 종료</td></tr>
+<tr><td>19</td><td>연산장치(ALU)로 <b>옳은</b> 것</td><td><b>C</b> 제어장치의 신호를 받아 실행</td><td>22쪽 · A 논리연산<b>만</b> ✕ · D 다른 연산에도 이용됨</td></tr>
+<tr><td>20</td><td>명령어로 <b>옳은</b> 것</td><td><b>B</b> 연산 부분 = 수행할 <b>기능</b>을 뜻하는 코드</td><td>5쪽 · C ✕ 연산 부분은 <b>왼쪽</b>(15 ~ 12비트)</td></tr>
+</tbody></table>
+<h3>괄호 채우기 01 ~ 10</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>문제</th><th>답</th></tr>
+<tr><td>01</td><td>명령어는 ( ) 와 ( ) 으로 구성</td><td><b>연산 부분 · 피연산 부분</b></td></tr>
+<tr><td>02</td><td>0과 1로 나타낸 컴퓨터 고유 명령 형식 언어</td><td><b>기계어</b></td></tr>
+<tr><td>03</td><td>메모리 저장소를 바이트 단위로 식별하는 것</td><td><b>주소(address)</b></td></tr>
+<tr><td>04</td><td>플래시 메모리 + 컨트롤러로 된 차세대 대용량 저장장치</td><td><b>SSD</b></td></tr>
+<tr><td>05 ✖</td><td>시간적 · 공간적으로 곧 다시 사용할 가능성이 높다는 원리</td><td>🤖 <b>참조의 지역성</b>(locality) — 강의자료에는 없음</td></tr>
+<tr><td>06</td><td>CPU 와 주기억장치의 속도 차이를 해결</td><td><b>캐시 메모리</b></td></tr>
+<tr><td>07</td><td>제어장치는 ( ) 와 ( ) 으로 구성</td><td><b>해독기(decoder) · 제어기</b> ⚠️</td></tr>
+<tr><td>08</td><td>명령 실행을 위해 반복하는 세 과정</td><td><b>인출 · 해독 · 실행</b></td></tr>
+<tr><td>09</td><td>수정 진동자의 진동을 일정하게 유지해 연산 처리 시간을 조절</td><td><b>클럭(clock)</b></td></tr>
+<tr><td>10</td><td>“18개월마다 두 배로 증대된다” 에서 유래한 <b>법칙</b></td><td><b>무어의 법칙</b> ⚠️</td></tr>
+</tbody></table>
+<ul><li>⚠️ 07: 빨간 펜 답은 “명령 레지스터 · 명령 해독기” → 강의자료 23쪽은 “여러 개의 <b>해독기(decoder)와 제어기</b>로 구성” (그림 4.25 도 같음)</li><li>⚠️ 10: 빨간 펜 답은 “고든 무어” → 문장이 “( )은 … <b>법칙이다</b>” 라서 <b>무어의 법칙</b> · 말한 사람이 고든 무어</li></ul>
+<h3>주관식 01 ~ 10</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>문제</th><th>답</th></tr>
+<tr><td>01</td><td>프로그램 내장 방식에서 메모리에 저장되는 것</td><td><b>프로그램(실행될 명령어) + 자료(연산에 필요한 데이터)</b></td></tr>
+<tr><td>02</td><td>RAM 과 ROM 의 차이</td><td>RAM = 휘발성 · 읽기 + 쓰기 ↔ ROM = 비휘발성 · 읽기만</td></tr>
+<tr><td>03</td><td>개인용 컴퓨터의 ROM 은 어디에 쓰나</td><td><b>시스템 부팅</b> (BIOS 가 들어 있음)</td></tr>
+<tr><td>04</td><td>중앙처리장치의 주요 요소 3가지</td><td>연산장치 · 제어장치 · 레지스터</td></tr>
+<tr><td>05</td><td>캐시가 필요한 이유와 종류</td><td>CPU 와 주기억장치의 <b>속도 차이</b> 해결 · 종류 = 수준1(L1) · 수준2(L2) · 디스크 캐시</td></tr>
+<tr><td>06 ✖</td><td>레지스터의 종류와 기능</td><td>DR · AR · AC · IR · PC · TR → 6절 표</td></tr>
+<tr><td>07</td><td>기억장치의 계층 구조</td><td>레지스터 &gt; 캐시 메모리 &gt; 주기억장치 &gt; 보조기억장치 (빠름 · 비쌈 → 느림 · 쌈)</td></tr>
+<tr><td>08</td><td>LDA A 로 명령어 실행 과정 설명</td><td>인출: LDA A 를 IR 로 → 해독: 연산 LDA · 주소 A 를 AR 로 → 실행: M[A] → DR → AC (“A 의 데이터를 가져와라”)</td></tr>
+<tr><td>09</td><td>마이크로프로세서의 성능을 결정하는 요인</td><td><b>클럭 속도 · 버스 폭 · 캐시 메모리</b> · 레지스터의 수와 크기 · 병렬 처리</td></tr>
+<tr><td>10</td><td>RISC 와 CISC 비교</td><td>기준 = <b>명령어 집합</b> · RISC = 단순 · 적음 · 고정 길이 · 빠름 ↔ CISC = 복잡 · 많음 · 다양한 길이 · 상대적으로 느림</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s6">
+<h2>2. 🔥 운영체제 문제지 — 중간고사 당일 새벽에 푼 것 (내용은 <a href="컴퓨터공학기초-6주차.html">6주차</a> 5장)</h2>
+<h3>객관식 01 ~ 20</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>답</th><th>근거</th></tr>
+<tr><td>01</td><td>커널과 셸로 옳지 <b>않은</b> 것</td><td><b>D</b> 셸은 하드웨어를 제어한다</td><td>하드웨어 제어 = <b>커널</b> · 셸 = 명령 해석</td></tr>
+<tr><td>02</td><td>운영체제의 기능이 <b>아닌</b> 것</td><td><b>C</b> XML 웹 서비스를 요청하고 응답</td><td>표 5.2 에 없음</td></tr>
+<tr><td>03</td><td>운영체제로 옳지 <b>않은</b> 것</td><td><b>D</b> 종류로 오라클 · SQL 서버가 있다</td><td>그건 <b>데이터베이스 관리 시스템</b></td></tr>
+<tr><td>04</td><td>개인용 컴퓨터 운영체제로 보기 <b>어려운</b> 것</td><td><b>B</b> Unix 계열</td><td>표 5.1 중대형 컴퓨터</td></tr>
+<tr><td>05</td><td>CLI · GUI 로 옳지 <b>않은</b> 것</td><td><b>D</b> 명령형은 현재 사용되지 않는다</td><td>지금도 명령 프롬프트 · 쉘</td></tr>
+<tr><td>06</td><td>운영체제의 목적</td><td><b>C</b> 자원을 효율적으로 관리해 성능을 최적화</td><td>6쪽</td></tr>
+<tr><td>07</td><td><b>2개 이상의 중앙처리장치</b>로 나눠 동시에</td><td><b>C</b> 다중 처리 시스템</td><td>16쪽</td></tr>
+<tr><td>08</td><td>FIFO</td><td><b>A</b> First In First Out</td><td>먼저 들어온 것이 먼저 나감</td></tr>
+<tr><td>09</td><td><b>지정된 짧은 시간</b> 안에 응답을 보장</td><td><b>A</b> 실시간 처리 시스템</td><td>18쪽</td></tr>
+<tr><td>10</td><td>파일 관리자의 기능이 <b>아닌</b> 것</td><td><b>D</b> 저장 위치를 임의로 변경</td><td>11쪽</td></tr>
+<tr><td>11</td><td><b>한 사용자</b>가 <b>한 대</b>로 2가지 이상의 작업</td><td><b>D</b> 다중작업</td><td>17쪽</td></tr>
+<tr><td>12</td><td>다중 프로그래밍으로 옳지 <b>않은</b> 것</td><td><b>B</b> 2개 이상의 <b>CPU</b> 로 실행</td><td>그건 다중 <b>처리</b></td></tr>
+<tr><td>13</td><td>멀티태스킹의 의미</td><td><b>D</b> 한 사용자가 한 대로 2가지 이상 작업</td><td>= 다중작업</td></tr>
+<tr><td>14</td><td>리눅스로 옳지 <b>않은</b> 것</td><td><b>C</b> GUI 환경을 지원해 급속히 확산</td><td>확산 이유 = <b>소스 공개</b> (31쪽)</td></tr>
+<tr><td>15</td><td>운영체제로 옳지 <b>않은</b> 것</td><td><b>B</b> IBM 과 MS 가 <b>우분투</b>를 개발</td><td>80286 용 16비트 = <b>OS/2</b> (26쪽)</td></tr>
+<tr><td>16</td><td>유닉스로 옳지 <b>않은</b> 것</td><td><b>B</b> 다른 시스템에는 쉽게 적용할 수 <b>없다</b> ⚠️</td><td>C 언어로 작성 → <b>이식성이 좋음</b> (32쪽)</td></tr>
+<tr><td>17</td><td>MS 윈도우로 옳지 <b>않은</b> 것</td><td><b>B</b> GUI 를 채택한 <b>최초의</b> 운영체제</td><td>제록스 · 애플 리사가 먼저 (28쪽)</td></tr>
+<tr><td>18</td><td>옳지 <b>않은</b> 것</td><td><b>C</b> 유닉스는 어셈블리어와 <b>포트란</b>으로 작성</td><td>어셈블리어 + <b>C 언어</b></td></tr>
+<tr><td>19</td><td>여러 개의 바탕화면을 독립적으로</td><td><b>A</b> 가상 데스크톱</td><td>36쪽</td></tr>
+<tr><td>20</td><td>탐색기에서 자주 쓰는 문서 · 파일을 연결</td><td><b>D</b> 바로 가기</td><td>39쪽</td></tr>
+</tbody></table>
+<ul><li>⚠️ <b>16번</b>: 빨간 펜은 C(소스코드가 공개되어 수정 이용할 수 있다)를 골랐는데, C 는 33쪽 “벨 연구소는 유닉스의 소스 코드를 <b>공개</b>” 그대로 <b>맞는 말</b> → 틀린 말은 <b>B</b> (32쪽 “이식성이 좋은 운영체제”)</li></ul>
+<h3>괄호 채우기 01 ~ 10 (08번은 문제지에 없음)</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>문제</th><th>답</th></tr>
+<tr><td>01</td><td>주기억장치에 상주하면서 하드웨어를 제어하는 핵심</td><td><b>커널</b></td></tr>
+<tr><td>02</td><td>그래픽 사용자 인터페이스의 영어 약자</td><td><b>GUI</b></td></tr>
+<tr><td>03</td><td>입출력 장치의 할당과 회수를 관리</td><td><b>장치 관리자</b></td></tr>
+<tr><td>04</td><td>여러 프로그램을 동시에 주기억장치에 적재해 실행</td><td><b>다중 프로그래밍</b></td></tr>
+<tr><td>05</td><td>메모리에 적재되어 CPU 의 처리를 기다리거나 처리 중인 프로그램</td><td><b>프로세스</b></td></tr>
+<tr><td>06</td><td>특정한 일이 생겼을 때 운영체제에게 서비스를 하도록 알리는 이벤트</td><td><b>인터럽트</b></td></tr>
+<tr><td>07</td><td>하나의 시스템을 여러 사용자가 단말기로</td><td><b>시분할</b></td></tr>
+<tr><td>09</td><td>지정된 짧은 시간 안에 처리해 응답 시간을 보장</td><td><b>실시간 처리</b></td></tr>
+<tr><td>10</td><td>네트워크로 연결된 여러 시스템에 작업과 자원을 나눔</td><td><b>분산 처리</b></td></tr>
+</tbody></table>
+<h3>주관식 01 ~ 10</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>문제</th><th>답 (✍️ 빨간 펜 + 보충)</th></tr>
+<tr><td>01</td><td>운영체제의 정의와 관리자</td><td>하드웨어와 사용자 사이의 인터페이스 · 자원 관리 / <b>메모리 · 프로세스 · 장치 · 파일</b> 관리자</td></tr>
+<tr><td>02</td><td>사용자 인터페이스의 종류</td><td>CLI = 텍스트 기반의 명령어 형식 ↔ GUI = 그래픽 기반 · 아이콘 · 마우스 이용</td></tr>
+<tr><td>03</td><td>배치(일괄) ↔ 시분할</td><td>배치 = 모아서 <b>한꺼번에</b> ↔ 시분할 = 시간을 <b>쪼개서 번갈아</b></td></tr>
+<tr><td>04</td><td>다중 프로그래밍 ↔ 다중 처리</td><td><b>CPU 1개</b>가 번갈아 ↔ <b>CPU 2개 이상</b>이 동시에</td></tr>
+<tr><td>05</td><td>1 ~ 5세대의 특징</td><td><b>배치 → 시분할 → 다중모드 → 데스크톱(GUI · 개인용) → 분산 처리</b></td></tr>
+<tr><td>06</td><td>GUI 의 효과와 발전</td><td>사용하기 편하고 보기 쉬움 · 제록스(1970년대) → 리사 · 매킨토시 → 윈도우</td></tr>
+<tr><td>07</td><td>애플 매킨토시 운영체제의 특징</td><td>macOS = 강력한 보안 · 애플 기기와의 연동성</td></tr>
+<tr><td>08</td><td>윈도우즈란</td><td>마이크로소프트가 만든 가장 많이 쓰는 개인용 <b>GUI</b> 운영체제</td></tr>
+<tr><td>09</td><td>유닉스 명령어 10개</td><td>(문제지는 빈칸) 🤖 <code>ls</code> 목록 · <code>cd</code> 이동 · <code>pwd</code> 현재 위치 · <code>cp</code> 복사 · <code>mv</code> 이동 · <code>rm</code> 삭제 · <code>mkdir</code> 폴더 만들기 · <code>cat</code> 내용 보기 · <code>chmod</code> 권한 · <code>man</code> 설명서</td></tr>
+<tr><td>10</td><td>가상 데스크톱 확장 소프트웨어 설치</td><td>(문제지는 빈칸 · 실습 문제)</td></tr>
+</tbody></table>
+</section>
+</div>
+</div>
+<nav class="wk-toc"><span class="wk-toc-t">바로 가기</span><a href="#s1">8. 🔥 1장 연습문제 — 중간고사 전날(4/23) 공부한 문제지 (1장 = 1주차 내용)</a><a href="#s2">2. 🔥 중간 주관식 — 공부할 문제 7개 (01 · 02 · 03 · 04 · 07 · 09 · 10)</a><a href="#s3">2. 🔥 3장 문제지 17문제 — 중간고사 전날 다시 푼 것</a><a href="#s4">9. 🔥 3장 문제지 뒷부분 — 객관식 18 ~ 20 · 괄호 10문제 · 주관식 9문제 (중간고사 전날 다시 푼 것)</a><a href="#s5">1. 🔥 4장 컴퓨터구조 문제지 — 중간고사 당일 새벽에 푼 것</a><a href="#s6">2. 🔥 운영체제 문제지 — 중간고사 당일 새벽에 푼 것 (내용은 <a href="컴퓨터공학기초-6주차.html">6주차</a> 5장)</a><a href="#s7">📋 1 ~ 7주차 핵심 한눈에</a><a href="#s8">🔥 시험 전날 필기 — XOR · 5 의 2의 보수 (필기.png)</a><a href="#s9">🔥 문제지에서 틀리기 쉬운 것 — 함정 모음 ⚠️</a><a href="#s10">7주차 — 4장 컴퓨터 구조</a><a href="#s11">6주차 — 5장 운영체제와 활용</a><a href="#s12">5주차 — 3장 문제지 앞부분</a><a href="#s13">4주차 — 3장 정보의 표현</a><a href="#s14">3주차 — 2장 주관식 과제</a><a href="#s15">2주차 — 2장 컴퓨터 개요</a><a href="#s16">1주차 — 1장 인공지능과 함께하는 우리 사회</a><a href="#s17">🎨 그림으로 정리 — 1 ~ 7주차 그림 36개</a><a href="#s18">✏️ 문제로 확인하기</a></nav>
+<section class="card" id="s7">
+<h2>📋 1 ~ 7주차 핵심 한눈에</h2>
+<table class="ref">
+<tbody>
+<tr><th>주차</th><th>주제</th><th>꼭 알 것</th></tr>
+<tr><td>1</td><td>1장 인공지능과 함께하는 우리 사회</td><td>메타버스 4가지 · VR · AR · MR · XR · 알파고 · GPU · TPU · STT · TTS · 자율주행 0 ~ 5 · 제4차 산업혁명</td></tr>
+<tr><td>2</td><td>2장 컴퓨터 개요</td><td>4기능 · 하드웨어 5요소 · 시스템 ↔ 응용 소프트웨어 · 세대별 소자 · 컴퓨터의 종류</td></tr>
+<tr><td>3</td><td>2장 주관식 과제</td><td>공부할 7문제 — CPU = 제어장치 + 연산장치 · 프로그램 내장 방식 · 양자컴퓨터</td></tr>
+<tr><td>4</td><td>3장 정보의 표현</td><td>비트 · 바이트 · KB ~ YB · 진수 변환 · 1 · 2의 보수 · 부동소수점 · 아스키 ↔ 유니코드 · 논리 게이트</td></tr>
+<tr><td>5</td><td>3장 문제지 앞부분</td><td>“항상” · “않은” 함정 · 05 · 07 · 11 · 13번</td></tr>
+<tr><td>6</td><td>5장 운영체제와 활용</td><td>관리자 4가지 · 시스템 7가지 · 세대 · 윈도우 · 맥 · 리눅스 · 유닉스 + 3장 문제지 뒷부분</td></tr>
+<tr><td>7</td><td>4장 컴퓨터 구조</td><td>프로그램 내장 방식 · RAM ↔ ROM · 빠른 순서 · 레지스터 · 기계주기 · CISC ↔ RISC</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s8">
+<h2>🔥 시험 전날 필기 — XOR · 5 의 2의 보수 (필기.png)</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/컴퓨터공학기초-그림정리.html?week=8" title="8주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/컴퓨터공학기초-그림정리.html?week=8" target="_blank" rel="noopener">🎬 8주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+<h3>XOR = 둘이 다를 때만 1</h3>
+<table class="ref">
+<tbody style="min-width:231px;">
+<tr><th>A</th><th>B</th><th>XOR</th><th>왜</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>둘이 같다</td></tr>
+<tr><td>0</td><td>1</td><td><b>1</b></td><td>둘이 다르다</td></tr>
+<tr><td>1</td><td>0</td><td><b>1</b></td><td>둘이 다르다</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>둘이 같다</td></tr>
+</tbody></table>
+<ul><li>✍️ 필기: “∴ XOR” · 빨간 글씨 “<b>둘이 다를때만 1출력</b>”</li><li>OR 와 다른 줄은 (1, 1) 하나뿐 — OR = 1 · XOR = <b>0</b></li><li>기말 6장에도 다시 나옴 — 퍼셉트론 하나로는 XOR 를 못 푼다는 이야기 (10주차)</li></ul>
+<h3>5 → −5 (8비트 2의 보수)</h3>
+<ul><li>자리값 = 128 · 64 · 32 · 16 · 8 · 4 · 2 · 1</li><li>5 = 4 + 1 → <code>0000 0101</code></li><li>뒤집기 → <code>1111 1010</code> (1의 보수)</li><li>+ 1 → <b><code>1111 1011</code></b> (2의 보수 = −5)</li><li>확인 ① 자리값 더하기<ul><li>128 + 64 = 192</li><li>192 + 32 = 224</li><li>224 + 16 = 240</li><li>240 + 8 = 248</li><li>248 + 2 = 250</li><li>250 + 1 = <b>251</b></li></ul></li><li>확인 ② 공식 2ⁿ − a (✍️ 필기: 256 − 1 − 4 = 256 − 5 = 251)<ul><li>2⁸ = 256</li><li>256 − 5 = <b>251</b> → ① 과 같음</li></ul></li><li>−5 로 읽는 까닭 (✍️ 필기: 251 − 128 = 123)<ul><li>2의 보수에서 맨 앞 비트는 +128 이 아니라 <b>−128</b> 자리</li><li>251 − 128 = 123 (맨 앞을 뺀 나머지 7비트)</li><li>−128 + 123 = <b>−5</b></li></ul></li></ul>
+</section>
+<section class="card" id="s9">
+<h2>🔥 문제지에서 틀리기 쉬운 것 — 함정 모음 ⚠️</h2>
+<ul><li>빨간 펜 답이 강의자료와 다르거나 글자 하나로 갈리는 문제만 모음 · 자세한 근거는 오른쪽 주차</li></ul>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>문제</th><th>함정</th><th>안전한 답</th><th>자세히</th></tr>
+<tr><td>1장 객관식 01</td><td>메타버스를 “3가지로 분류”</td><td><b>4가지</b> — 증강현실 · 일상기록 · 거울 세계 · 가상 세계</td><td><a href="컴퓨터공학기초-2주차.html">2주차</a></td></tr>
+<tr><td>1장 객관식 04</td><td>챗봇이 그래픽까지</td><td>1단계 챗봇 = 텍스트 · 음성 · <b>시각 자료는 2단계 지능형 비서부터</b></td><td><a href="컴퓨터공학기초-2주차.html">2주차</a></td></tr>
+<tr><td>1장 괄호 07</td><td>문제지 “호모 모빌리쿠스” ↔ 강의자료</td><td>강의자료 말 = <b>포노 사피엔스</b> (🤖 정답 확인 못 함)</td><td><a href="컴퓨터공학기초-2주차.html">2주차</a></td></tr>
+<tr><td>2장 주관식 03</td><td>CPU = “연산, 처리”</td><td><b>제어장치 + 연산장치</b></td><td><a href="컴퓨터공학기초-3주차.html">3주차</a></td></tr>
+<tr><td>3장 객관식 02</td><td>워드는 “<b>항상</b>” 32비트</td><td>일반적으로 32비트 → 틀린 말</td><td><a href="컴퓨터공학기초-5주차.html">5주차</a></td></tr>
+<tr><td>3장 객관식 05 · 07</td><td>1의 보수 ↔ 2의 보수</td><td>1의 보수 = 0 이 <b>두 개</b> · 2의 보수 = <b>−8 가능</b></td><td><a href="컴퓨터공학기초-5주차.html">5주차</a></td></tr>
+<tr><td>3장 객관식 11</td><td>소수 부분 · 지수 부분 = “지수와 가수”</td><td>순서대로 <b>가수와 지수</b></td><td><a href="컴퓨터공학기초-5주차.html">5주차</a></td></tr>
+<tr><td>3장 객관식 17</td><td>뺄셈은 “1의 보수” 로</td><td><b>2의 보수</b></td><td><a href="컴퓨터공학기초-5주차.html">5주차</a></td></tr>
+<tr><td>3장 괄호 04</td><td>11010.101 의 가수 = 1.1010101</td><td>소수점 <b>뒤만</b> → <b>1010101</b></td><td><a href="컴퓨터공학기초-6주차.html">6주차</a></td></tr>
+<tr><td>4장 객관식 01</td><td>피연산자는 “<b>꼭</b>” 있어야 한다</td><td>없을 수도 있음 (HLT)</td><td><a href="컴퓨터공학기초-7주차.html">7주차</a></td></tr>
+<tr><td>4장 객관식 15</td><td>클럭은 연산 속도와 “반비례”</td><td><b>비례</b></td><td><a href="컴퓨터공학기초-7주차.html">7주차</a></td></tr>
+<tr><td>4장 괄호 07</td><td>제어장치 = 명령 레지스터 · 명령 해독기</td><td><b>해독기(decoder) · 제어기</b></td><td><a href="컴퓨터공학기초-7주차.html">7주차</a></td></tr>
+<tr><td>4장 괄호 10</td><td>“( )은 … 법칙이다” 에 사람 이름</td><td><b>무어의 법칙</b></td><td><a href="컴퓨터공학기초-7주차.html">7주차</a></td></tr>
+<tr><td>운영체제 12</td><td>다중 프로그래밍 = CPU 2개 이상</td><td>CPU <b>1개</b> · 2개 이상은 다중 <b>처리</b></td><td><a href="컴퓨터공학기초-7주차.html">7주차</a></td></tr>
+<tr><td>운영체제 16</td><td>유닉스 소스 공개가 틀린 말?</td><td>틀린 말은 <b>B</b> “다른 시스템에 쉽게 적용할 수 없다” (이식성이 좋음)</td><td><a href="컴퓨터공학기초-7주차.html">7주차</a></td></tr>
+<tr><td>운영체제 17</td><td>윈도우가 “최초의” GUI 운영체제</td><td>제록스 · 애플 리사가 먼저</td><td><a href="컴퓨터공학기초-7주차.html">7주차</a></td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s10">
+<h2>7주차 — 4장 컴퓨터 구조 (<a href="컴퓨터공학기초-7주차.html">7주차 자세히</a>)</h2>
+<ul><li><b>프로그램 내장 방식</b>(폰 노이만) = 메모리에 <b>프로그램 + 자료</b>를 함께 넣고 차례로 실행 ↔ 에니악은 스위치 · 배선을 바꿈</li><li>명령어 = <b>연산 부분</b>(무엇을) + <b>피연산 부분</b>(자료 · 주소 · 없거나 1 ~ 3개) · 기계어 0과 1 ↔ 어셈블리어 기호</li><li>버스 3가지 = <b>주소 · 자료 · 제어</b> · <b>RAM</b> 휘발성 · 읽기 쓰기(DRAM = 주기억 · SRAM = 캐시) ↔ <b>ROM</b> 비휘발성 · 부팅용 BIOS (Mask · PROM · EPROM)</li><li>빠른 순서 = <b>레지스터 &gt; 캐시 &gt; 주기억장치 &gt; 보조기억장치</b> · 빠를수록 비싸고 작음</li><li>CPU = <b>연산장치 · 제어장치 · 레지스터</b> · 레지스터 = DR · AR · AC · IR(현재 명령어) · PC(다음 주소) · TR</li><li><b>기계주기 = 인출 → 해독 → 실행</b> · <code>LDA</code> 가져오기 · <code>ADD</code> 더하기 · <code>STA</code> 저장 · <code>HLT</code> 종료 · 예 32 + (−18) = 14</li><li>성능 = 클럭 속도 · 버스 폭 · 캐시 · 레지스터 · 병렬 처리 · <b>CISC</b> 복잡 · 다양한 길이 ↔ <b>RISC</b> 단순 · 고정 길이 · 빠름</li></ul>
+</section>
+<section class="card" id="s11">
+<h2>6주차 — 5장 운영체제와 활용 (<a href="컴퓨터공학기초-6주차.html">6주차 자세히</a>)</h2>
+<ul><li><b>운영체제</b> = 주기억장치에 상주 · 사용자 ↔ 컴퓨터 인터페이스 + 자원 관리 · <b>커널</b>(핵심) ↔ <b>쉘</b>(명령어 해석기) · CLI ↔ GUI</li><li><b>관리자 4가지</b> = 기억장치 · 프로세스 · 입출력장치 · 파일 · 프로세스 상태 = 준비 · 실행 · 대기</li><li>시스템 = 일괄(배치) · 다중 프로그래밍(<b>CPU 1개</b>) · 시분할(시간을 쪼개 번갈아) · 다중 처리(<b>CPU 여러 개</b>) · 다중작업 · 실시간(정해진 짧은 시간) · 분산</li><li>세대 = 배치 → 시분할 → 다중모드 → 데스크톱 → 분산 처리</li><li>윈도우 95 = 첫 실질적 GUI 운영체제 · 리사(1983) · 매킨토시(1984) · 유닉스(벨 연구소 · C 언어) ↔ 리눅스(리누스 토발즈 · 공개)</li></ul>
+</section>
+<section class="card" id="s12">
+<h2>5주차 — 3장 문제지 앞부분 (<a href="컴퓨터공학기초-5주차.html">5주차 자세히</a>)</h2>
+<ul><li>16진수 18C → 0001 1000 1100 → 4 + 8 + 128 + 256 = <b>396</b> · 0.125 → <b>0.001₂</b> · 0110 의 1의 보수 <b>1001</b></li><li>오버플로 = 범위를 <b>넘음</b> ↔ 언더플로 = 너무 <b>작음</b> · 단정도 32비트 ↔ 배정도 64비트</li><li>논리 법칙: 1 · x = <b>x</b> · 1 + x = <b>1</b> · 0 + x = x · 0 · x = 0</li></ul>
+</section>
+<section class="card" id="s13">
+<h2>4주차 — 3장 정보의 표현 (<a href="컴퓨터공학기초-4주차.html">4주차 자세히</a>)</h2>
+<ul><li>비트 1 · 니블 4 · 바이트 8 · 워드(일반적으로) 32비트 · KB 2¹⁰ · MB 2²⁰ · GB 2³⁰ · TB 2⁴⁰ · PB 2⁵⁰</li><li>10 → 2진수 = 2로 나눈 나머지 거꾸로 · 소수는 2를 곱한 정수 그대로 · 2 → 8 · 16진수 = <b>3자리 · 4자리씩</b></li><li>2의 보수 = 뒤집고 + 1 · n비트 범위 <b>−2ⁿ⁻¹ ~ 2ⁿ⁻¹−1</b> (4비트 −8 ~ +7) · 1의 보수는 0 이 두 개</li><li>부동소수점 = <b>부호 · 지수(+127) · 가수</b> · 예 26.625 = 11010.101 = 1.1010101 × 2⁴ → 지수부 131 = 10000011</li><li>아스키 7비트 128개 ↔ 유니코드 · 게이트 = AND · OR · XOR · NOT · N 이 붙으면 결과를 뒤집음</li></ul>
+</section>
+<section class="card" id="s14">
+<h2>3주차 — 2장 주관식 과제 (<a href="컴퓨터공학기초-3주차.html">3주차 자세히</a>)</h2>
+<ul><li>01 컴퓨터 = 데이터를 <b>입력 · 처리 · 저장 · 출력</b> 하는 장치 · 02 구성요소 5가지 = 입력장치 · 출력장치 · CPU · 주기억장치 · 보조기억장치</li><li>03 CPU = <b>제어장치 + 연산장치(ALU)</b> · 04 RAM = Random Access Memory · 휘발성 주기억장치 · 07 폰 노이만 = <b>프로그램 내장 방식</b></li><li>09 양자컴퓨터 = 중첩 · 얽힘 · <b>큐비트</b> · 10 TOP500 한국 슈퍼컴퓨터 2대</li></ul>
+</section>
+<section class="card" id="s15">
+<h2>2주차 — 2장 컴퓨터 개요 (<a href="컴퓨터공학기초-2주차.html">2주차 자세히</a>)</h2>
+<ul><li>4기능 = 입력 · 처리 · 저장 · 출력 · 하드웨어 + 소프트웨어(<b>시스템</b> 운영체제 · 유틸리티 ↔ <b>응용</b> 워드 · 스프레드시트)</li><li>기원 = 파스칼(최초 기계식 계산기) · 배비지(컴퓨터의 아버지) · 에이다(최초 프로그래머) · 홀러리스(천공카드) · 튜링(컴퓨터 과학의 아버지)</li><li>세대별 소자 = <b>진공관 → 트랜지스터 → IC → LSI · VLSI</b> · 에니악(최초 전자식 진공관) · 에드삭(최초 프로그램 내장) · 유니박(최초 상업용)</li><li>종류 = 슈퍼컴퓨터 · 메인프레임 · 미니컴퓨터 · 워크스테이션 · 마이크로컴퓨터 · 라즈베리 파이(ARM · 리눅스 · SD 카드) · 아두이노(오픈 소스 보드)</li></ul>
+</section>
+<section class="card" id="s16">
+<h2>1주차 — 1장 인공지능과 함께하는 우리 사회 (<a href="컴퓨터공학기초-1주차.html">1주차 자세히</a>)</h2>
+<ul><li><b>메타버스</b> = Meta + Universe · 1992 「스노 크래시」 · ASF 4가지 = 증강현실 · 일상기록 · 거울 세계 · 가상 세계</li><li><b>VR</b> 가상세계 체험 · <b>AR</b> 현실에 가상 합성 · <b>MR</b> 둘의 단점 보완 · <b>XR</b> 셋을 모두 지칭 · 몰입감 VR &gt; MR &gt; AR</li><li>인공지능 = <b>1956년 다트머스</b> · 알파고 = 구글 딥마인드 · 지도학습 + 강화학습 · GPU(1999 엔비디아) ↔ <b>TPU</b>(2016 구글)</li><li><b>STT</b> 음성 → 문자 ↔ <b>TTS</b> 문자 → 음성 · 챗봇 1단계 · 지능형 비서 2단계 · 감성 비서 3단계</li><li>자율주행 레벨 0 ~ 5 <b>6단계</b> · 주행 책임 0 ~ 2 = 운전자 · 3 부터 = 시스템</li><li>제4차 산업혁명 = 클라우스 슈밥 · 2016 다보스 · 핵심 인프라 IoT · 핵심기술 빅데이터 + 인공지능</li></ul>
+</section>
+<section class="card" id="s17">
+<h2>🎨 그림으로 정리 — 1 ~ 7주차 그림 36개</h2>
+<div class="tip">탭을 누르면 선이 그려지면서 나타나고 <b>다음 ▶</b> 으로 한 단계씩 · 그림 위 📄 줄 = 강의자료 어느 쪽인지</div>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/컴퓨터공학기초-그림정리.html?weeks=1-7" title="컴퓨터공학기초 그림 정리" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/컴퓨터공학기초-그림정리.html?weeks=1-7" target="_blank" rel="noopener">🎬 컴퓨터공학기초 그림 정리 — 새 창으로 크게 보기</a></p></div>
+</section>
+<section class="card" id="s18">
+<h2>✏️ 문제로 확인하기</h2>
+<ul><li><a href="../컴퓨터공학기초.html#quiz">컴퓨터공학기초 과목 페이지 — 퀴즈</a></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="컴퓨터공학기초-7주차.html">‹ 이전 · <b>7주차</b><br><small>컴퓨터 구조 — 프로그램 내장 방식 · 명령어 · 주소 · 버스 · RAM / ROM · 캐시 · 기억장치 계층 · CPU · 레지스터 · 기계주기 · 32 + (−18) · CISC ↔ RISC + 4장 · 운영체제 문제지</small></a><a class="next" href="컴퓨터공학기초-9주차.html">다음 · <b>9주차</b> ›<br><small>노동절 휴강 — 중간고사 뒤 기말 범위 지도 (6 · 7 · 9 · 10장)</small></a></nav>
+
+    <p class="wk-src">「컴퓨터공학기초」 주차 정리의 시험 포인트를 모은 정리입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
