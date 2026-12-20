@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>컴퓨터공학기초 6주차 · 운영체제와 활용 — 정의 · CLI ↔ GUI · 관리자 4가지 · 프로세스 상태 · 시스템 7가지 · 세대 · DOS · 윈도우 · 맥 · 리눅스 · 유닉스 + 3장 문제지 뒷부분</title>
+    <meta name="description" content="컴퓨터공학기초 6주차 정리 — 운영체제와 활용 — 정의 · CLI ↔ GUI · 관리자 4가지 · 프로세스 상태 · 시스템 7가지 · 세대 · DOS · 윈도우 · 맥 · 리눅스 · 유닉스 + 3장 문제지 뒷부분">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="컴퓨터공학기초 6주차 · 운영체제와 활용 — 정의 · CLI ↔ GUI · 관리자 4가지 · 프로세스 상태 · 시스템 7가지 · 세대 · DOS · 윈도우 · 맥 · 리눅스 · 유닉스 + 3장 문제지 뒷부분">
+    <meta property="og:description" content="컴퓨터공학기초 6주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../컴퓨터공학기초.html">← 컴퓨터공학기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>💻 컴퓨터공학기초 · 6주차</h1>
+        <p>운영체제와 활용 — 정의 · CLI ↔ GUI · 관리자 4가지 · 프로세스 상태 · 시스템 7가지 · 세대 · DOS · 윈도우 · 맥 · 리눅스 · 유닉스 + 3장 문제지 뒷부분</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="컴퓨터공학기초-5주차.html">‹ 이전 · <b>5주차</b><br><small>3장 정보의 표현 문제지 — 객관식 17문제 풀이 · 근거 쪽 · 답이 헷갈린 문제 4개</small></a><span></span></nav>
+
+<div class="tip">자료: 6주차 폴더 <code>1-단원05 운영체제와 활용.pptx</code>(41쪽) + PPT 안에 펜으로 쓴 필기(5 · 7 · 9 · 20 · 33쪽)와 슬라이드에 덧붙여 친 메모(6 · 10 · 14 · 18 · 19쪽) · 3장 문제지 뒷부분 사진 4장은 9절</div>
+<section class="card" id="s1">
+<h2>🎨 6주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/컴퓨터공학기초-그림정리.html?week=6" title="6주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/컴퓨터공학기초-그림정리.html?week=6" target="_blank" rel="noopener">🎬 6주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<div class="wk-hot"><div class="wk-hot-h">🔥 중간고사 — 교수님이 찍어 준 문제</div>
+<section class="card wk-hot-sec" id="s2">
+<h2>9. 🔥 3장 문제지 뒷부분 — 객관식 18 ~ 20 · 괄호 10문제 · 주관식 9문제 (중간고사 전날 다시 푼 것)</h2>
+<ul><li>문제지 = 6주차 폴더 <code>1페이지.JPG</code> · <code>2페이지.JPG</code>(4/10 ~ 4/12 검은 펜) · <code>1페이지 2.JPG</code> · <code>2페이지 2.JPG</code>(4/23 밤 빨간 펜) · 앞부분 01 ~ 17번은 <a href="컴퓨터공학기초-5주차.html">5주차</a> · 🤖 정답지는 폴더에 없어 강의자료와 계산으로 확인</li></ul>
+<h3>객관식 18 ~ 20</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>답</th><th>한 줄</th></tr>
+<tr><td>18</td><td>지수 부분이 표현할 수 있는 하한보다 <b>작은</b> 수라서 정밀도를 잃는 것</td><td><b>A</b> 언더플로 (underflow)</td><td>범위를 <b>넘으면</b> 오버플로 ↔ 너무 <b>작으면</b> 언더플로</td></tr>
+<tr><td>19</td><td>입력 A · B · C 가 모두 1 또는 0 · 결과 y 도 1 또는 0 만 갖는 것</td><td><b>D</b> 논리함수</td><td>4주차 38쪽</td></tr>
+<tr><td>20</td><td>단정도 형식으로 저장할 때 <b>지수부</b>에 쓰는 방식</td><td><b>A</b> 127 편향지수</td><td>배정도 = 1023 편향지수</td></tr>
+</tbody></table>
+<h3>괄호 채우기 01 ~ 10</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>답</th><th>풀이</th></tr>
+<tr><td>01</td><td>컴퓨터는 ( ) 를 사용</td><td><b>2진수</b></td><td>사람은 10진수</td></tr>
+<tr><td>02</td><td>2³⁰ 바이트를 갖는 단위</td><td><b>GB</b></td><td>KB 10 · MB 20 · GB 30</td></tr>
+<tr><td>03</td><td>10110.1011₂ → 16진수</td><td><b>16.B</b></td><td>0001 · 0110 . 1011 → 1 · 6(4+2) . B(8+2+1 = 11)</td></tr>
+<tr><td>04</td><td>11010.101 을 정규화 → 부호 0 · 지수 4 · 가수는?</td><td><b>1010101</b> ⚠️</td><td>1.1010101 × 2⁴ → 가수는 <b>소수점 뒤만</b> (검은 펜은 1.1010101 → 빨간 펜에서 1010101 로 고침 · 4주차 강의자료 25쪽도 1010101)</td></tr>
+<tr><td>05</td><td>단정도 · 배정도는 ( ) · ( ) · ( ) 로 나누어 저장</td><td><b>부호 · 지수 · 가수</b></td><td>이 순서대로</td></tr>
+<tr><td>06</td><td>−14 를 8비트 2의 보수로</td><td><b>11110010</b></td><td>00001110 → 11110001 → 11110010</td></tr>
+<tr><td>07</td><td>4비트 0101 − 1011 (2의 보수)</td><td><b>1010</b> ⚠️</td><td>1011 → 0100 → 0101 · 0101 + 0101 = 1010</td></tr>
+<tr><td>08</td><td>전 세계 모든 언어를 하나의 코드 체계로 통합</td><td><b>유니코드</b></td><td></td></tr>
+<tr><td>09</td><td>AND · OR · NOT 의 표시</td><td><b>A · B</b> · <b>A + B</b> · <b>A′</b></td><td>⚠️ 문제지의 “논리합 연산자 AND” 는 논리<b>곱</b>의 오타 (빨간 펜도 “합” 에 밑줄)</td></tr>
+<tr><td>10</td><td>2진수 ( ) 자리 = 8진수 한 자리</td><td><b>3</b></td><td>4 · 2 · 1</td></tr>
+</tbody></table>
+<ul><li>07번 보충: 0101 = 5 · 1011 = −5 → 5 − (−5) = 10 인데 4비트 2의 보수는 +7 까지 → 1010 은 <b>−6 으로 읽힘 = 오버플로</b> (문제의 답은 비트 그대로 1010)</li></ul>
+<h3>주관식 01 ~ 10 (04번은 문제지에 없음)</h3>
+<h4>01. 내 컴퓨터의 메모리 · 저장장치 용량</h4>
+<ul><li>예: 메모리(RAM) 16GB · 저장장치(SSD) 1TB — 윈도우는 [설정] → [시스템] → [정보]</li></ul>
+<h4>02. 4비트로 만드는 16개 수 — 2 · 8 · 16진수</h4>
+<table class="ref">
+<tbody style="min-width:566px;">
+<tr><th>10진수</th><th>2진수</th><th>8진수</th><th>16진수</th><th>10진수</th><th>2진수</th><th>8진수</th><th>16진수</th></tr>
+<tr><td>0</td><td>0000</td><td>0</td><td>0</td><td>8</td><td>1000</td><td><b>10</b></td><td>8</td></tr>
+<tr><td>1</td><td>0001</td><td>1</td><td>1</td><td>9</td><td>1001</td><td>11</td><td>9</td></tr>
+<tr><td>2</td><td>0010</td><td>2</td><td>2</td><td>10</td><td>1010</td><td>12</td><td><b>A</b></td></tr>
+<tr><td>3</td><td>0011</td><td>3</td><td>3</td><td>11</td><td>1011</td><td>13</td><td><b>B</b></td></tr>
+<tr><td>4</td><td>0100</td><td>4</td><td>4</td><td>12</td><td>1100</td><td>14</td><td><b>C</b></td></tr>
+<tr><td>5</td><td>0101</td><td>5</td><td>5</td><td>13</td><td>1101</td><td>15</td><td><b>D</b></td></tr>
+<tr><td>6</td><td>0110</td><td>6</td><td>6</td><td>14</td><td>1110</td><td>16</td><td><b>E</b></td></tr>
+<tr><td>7</td><td>0111</td><td>7</td><td>7</td><td>15</td><td>1111</td><td>17</td><td><b>F</b></td></tr>
+</tbody></table>
+<h4>03. 8비트 2진수 → 8진수 · 16진수</h4>
+<table class="ref">
+<tbody>
+<tr><th>2진수</th><th>3자리씩 → 8진수</th><th>4자리씩 → 16진수</th></tr>
+<tr><td>10111010</td><td>010 · 111 · 010 → <b>272₈</b></td><td>1011 · 1010 → <b>BA₁₆</b></td></tr>
+<tr><td>01010011</td><td>001 · 010 · 011 → <b>123₈</b></td><td>0101 · 0011 → <b>53₁₆</b></td></tr>
+<tr><td>11100101</td><td>011 · 100 · 101 → <b>345₈</b></td><td>1110 · 0101 → <b>E5₁₆</b></td></tr>
+<tr><td>10010111</td><td>010 · 010 · 111 → <b>227₈</b></td><td>1001 · 0111 → <b>97₁₆</b></td></tr>
+</tbody></table>
+<ul><li>✍️ 4/23 빨간 펜: “PASS” (쉬워서 넘어감) · D(10010111)는 두 번 다 안 풀어서 위에 채움</li></ul>
+<h4>05. 지수 → 127 편향지수 (지수 + 127 → 8비트)</h4>
+<table class="ref">
+<tbody style="min-width:686px;">
+<tr><th>지수</th><th>+ 127</th><th>비트로 펼치기</th><th>저장되는 지수부</th></tr>
+<tr><td>0</td><td>127</td><td>64 + 32 + 16 + 8 + 4 + 2 + 1</td><td><b>01111111</b></td></tr>
+<tr><td>2</td><td>129</td><td>128 + 1</td><td><b>10000001</b></td></tr>
+<tr><td>5</td><td>132</td><td>128 + 4</td><td><b>10000100</b></td></tr>
+<tr><td>9</td><td>136</td><td>128 + 8</td><td><b>10001000</b> ⚠️</td></tr>
+</tbody></table>
+<ul><li>⚠️ 9번째 지수: 검은 펜 풀이의 10010010 은 146 (128 + 16 + 2) → 136 = 128 + 8 = <b>10001000</b> 이 맞음</li></ul>
+<h4>06. 부동소수 → 단정도 32비트</h4>
+<ul><li>A. −1.875<ul><li>0.875 × 2 = 1.75 → 1</li><li>0.75 × 2 = 1.5 → 1</li><li>0.5 × 2 = 1.0 → 1 → −1.111₂ × 2⁰</li><li>부호 = 음수 → 1</li><li>지수 = 0 + 127 = 127 → 01111111</li><li>가수 = 111 + 0 을 20개</li><li>→ <b>1 01111111 11100000000000000000000</b></li></ul></li><li>B. 26.625<ul><li>11010.101 → 1.1010101 × 2⁴</li><li>부호 = 양수 → 0</li><li>지수 = 4 + 127 = 131 = 128 + 2 + 1 → 10000011</li><li>가수 = 1010101 + 0 을 16개</li><li>→ <b>0 10000011 10101010000000000000000</b></li></ul></li><li>✍️ 빨간 펜 강조: “<b>나머지는 0으로 32비트 채우기!</b>”</li></ul>
+<h4>07. 문자열 "Hello" 의 아스키 코드 (16진수)</h4>
+<table class="ref">
+<tbody style="min-width:353px;">
+<tr><th>H</th><th>e</th><th>l</th><th>l</th><th>o</th><th>끝(널 문자)</th></tr>
+<tr><td>48</td><td>65</td><td>6C</td><td>6C</td><td>6F</td><td>00</td></tr>
+</tbody></table>
+<ul><li>끝의 00 = C 언어처럼 문자열 끝을 표시하는 널 문자</li></ul>
+<h4>08. 유니코드의 한글</h4>
+<ul><li><b>가 ~ 힣 11,172자</b> (U+AC00 ~ U+D7A3) = 초성 19 × 중성 21 × 종성 28(없음 포함)</li></ul>
+<h4>09. 27 − 3 을 8비트 2의 보수로</h4>
+<ul><li>27 = 16 + 8 + 2 + 1 → 00011011</li><li>3 = 00000011 → 뒤집기 11111100 → + 1 → 11111101 (−3)</li><li>00011011 + 11111101 = 1 00011000</li><li>9번째 올림은 버림 → <b>00011000</b> = 16 + 8 = 24</li></ul>
+<h4>10. 단정도 → 2진수: 1 01111100 11001100000000000000000</h4>
+<ul><li>부호 1 → 음수</li><li>지수 01111100 = 64 + 32 + 16 + 8 + 4 = 124</li><li>124 − 127 = −3</li><li>가수 110011 → 1.110011</li><li>−1.110011 × 2⁻³ → <b>−0.001110011₂</b> (10진수로 −0.224609375)</li></ul>
+</section>
+</div>
+<section class="card" id="s3">
+<h2>1. 단원 목차 · 학습목표 (2 · 3쪽)</h2>
+<ul><li>5.1 운영체제 개요 · 5.2 운영체제 관리 · 5.3 운영체제의 분류 · 5.4 다양한 운영체제의 종류 · 5.5 윈도우 운영체제 활용</li><li>목표: 정의 · 목적 · 기능 · 사용자 인터페이스 방식 · 관리자 · 여러 형태와 특징 · 시대별 발전 · DOS / 윈도우 / OS/2 / 매킨토시 / 리눅스 / 유닉스의 발전 · 윈도우 기능 실습</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>2. 운영체제 개요 — 정의 · 목적 · 기능 (5 · 6쪽)</h2>
+<ul><li><b>운영체제(OS: Operating System)</b> = 컴퓨터의 <b>주기억장치 안에 상주</b>하면서 <b>사용자와 컴퓨터 시스템 사이의 인터페이스</b>를 담당<ul><li>컴퓨터 시스템의 전반적인 동작을 <b>제어 · 조정</b></li><li>사용자에게 <b>편리성</b> 제공 + 한정된 자원을 <b>효율적으로</b> 쓰도록 관리</li><li>관리하는 자원: 중앙처리장치(CPU) · 주기억장치 · 입출력장치 · 파일 시스템</li></ul></li><li>✍️ 5쪽 펜 필기: 쉘(shell) = “<b>명령어 해석기</b>” · 기억장치 옆에 “레지스터, 캐시” · 표 5.1 의 Unix 계열 옆에 “C언어 만듦”</li><li>⚠️ 5쪽 제목의 “Operation System” 은 <b>Operating System</b> 의 오타 (같은 쪽 설명에는 바르게 적혀 있음)</li></ul>
+<h3>안쪽에서 바깥쪽으로 (그림 5.1)</h3>
+<ul><li>하드웨어 → <b>커널(Kernel)</b> → <b>쉘(shell)</b>: GUI 또는 CLI 방식 → 응용프로그램(문서편집기 · 게임 · 개발 프로그램) → 사용자</li><li>운영체제 = 커널 + 쉘</li></ul>
+<h3>운영체제 종류 (표 5.1)</h3>
+<table class="ref">
+<tbody>
+<tr><th>개인용 컴퓨터</th><th>중대형 컴퓨터</th><th>스마트폰 · 기기</th></tr>
+<tr><td>MS-DOS · Windows 계열 · OS/2 · Linux 계열 · 맥OS</td><td><b>Unix 계열</b> · Windows Server 계열 · VMS</td><td>iOS · Android · Windows</td></tr>
+</tbody></table>
+<h3>목적과 기능 (6쪽 · 표 5.2)</h3>
+<ul><li><b>목적</b> = 자원을 <b>편리하게</b> 쓸 수 있는 환경 제공 + 자원을 <b>효율적으로</b> 관리해 시스템 <b>성능을 최적화</b> (✍️ “옵티마이제이션”)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>초기화</th><th>자원 관리</th><th>기타</th></tr>
+<tr><td>컴퓨터 시스템 초기화 설정</td><td>중앙처리장치 · 저장장치 · 입출력장치 · 주기억장치 · 네트워크장치 · 파일시스템</td><td>편리한 인터페이스 · 오류 검사와 복구 · 사용자 계정관리 · 자원 공유와 보안 · 하드웨어와 자원의 공유</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s5">
+<h2>3. 사용자 인터페이스 — CLI ↔ GUI (7쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th></th><th><b>명령행 인터페이스 (CLI)</b></th><th><b>그래픽 사용자 인터페이스 (GUI)</b></th></tr>
+<tr><td>방법</td><td>기능을 <b>키보드로 명령을 쳐서</b> 사용</td><td>아이콘 · 창을 <b>마우스로</b> 사용</td></tr>
+<tr><td>예</td><td>MS-DOS · 유닉스의 여러 쉘 · 윈도우의 <b>명령 프롬프트</b></td><td>애플의 맥 OS · 유닉스의 <b>X 윈도우</b> · MS 윈도우</td></tr>
+<tr><td>처음</td><td></td><td><b>제록스(Xerox)</b> 팔로 알토 연구소에서 <b>1970년대</b> 처음 개발</td></tr>
+<tr><td>✍️ 펜 필기</td><td>“도스, 유닉스”</td><td>“macOS, windows”</td></tr>
+</tbody></table>
+<ul><li>⚠️ 강의자료의 “Zerox” → Xerox · “폴로 알토” → 팔로 알토(Palo Alto)</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>4. 운영체제 관리 — 관리자 4가지 (9 ~ 11쪽)</h2>
+<ul><li>운영체제의 <b>가장 중요한 기능 = 시스템의 여러 자원을 관리</b>하는 것</li><li><b>관리 대상 4가지</b> (✍️ 9쪽에 빨간 ★): <b>기억장치 · 프로세스 · 입출력장치 · 파일</b></li><li>관리자 구성 (그림 5.4): 운영체제 = 사용자 인터페이스 + Memory · Process · Device · File Manager</li></ul>
+<h3>기억장치 관리 (9쪽)</h3>
+<ul><li>어느 프로세스를 주기억장치에 적재할지 결정 → 알맞은 자리에 <b>적재</b> → 더 필요 없으면 <b>회수</b></li><li><b>단일 프로그램 방식</b>: 메모리 = 운영체제 + 프로그램 <b>하나</b> ↔ <b>다중 프로그램 방식</b>: 운영체제 + 프로그램 <b>여러 개</b> (그림 5.5)</li></ul>
+<h3>프로세스 관리 (10쪽)</h3>
+<ul><li><b>프로세스</b> = 시작했지만 아직 끝나지 않은 프로그램 = <b>주기억장치에 적재되어</b> CPU 의 처리를 기다리거나 처리 중인 프로그램</li><li>기능: 프로세스의 <b>생성 · 삭제</b> · <b>중지 · 계속</b> · <b>동기화</b></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>헷갈리는 세 낱말</th><th>뜻 (✍️ 슬라이드에 친 메모)</th></tr>
+<tr><td><b>프로세서</b> (processor)</td><td>CPU</td></tr>
+<tr><td><b>프로그램</b> (program)</td><td>소스 (디스크에 저장된 파일)</td></tr>
+<tr><td><b>프로세스</b> (process)</td><td>주기억장치에 올라와 있고 현재 CPU 를 쓰는 상태</td></tr>
+</tbody></table>
+<ul><li>⚠️ 메모는 “현재 CPU 를 사용 중인 상태” 라고만 적었지만 <b>기다리는 중(준비 · 대기)도 프로세스</b> — 세 상태 모두 포함 (10쪽 정의)</li><li><b>상태 3가지</b> = <b>준비(Ready)</b> · <b>대기(Waiting)</b> · <b>실행(Running)</b> · <b>프로세스 스케줄러</b>가 관리 (그림 5.6)<ul><li>준비 → 실행: 스케줄러가 골라서 CPU 를 줌</li><li>실행 → 준비: 할당 시간이 끝나 CPU 를 내놓음</li><li>실행 → 대기: 입출력처럼 기다릴 일이 생김</li><li>대기 → 준비: 기다리던 일이 끝남 (⚠️ 대기에서 <b>바로 실행으로 가지 않음</b> — 그림에 그 화살표가 없음)</li></ul></li></ul>
+<h3>장치 · 파일 관리 (11쪽)</h3>
+<ul><li><b>장치관리</b>: 입출력장치의 할당과 회수 · 입출력은 <b>인터럽트(interrupt)</b> 로 처리<ul><li><b>장치 제어기(Device Driver)</b> = 장치관리자와 입출력장치(하드웨어) 사이의 인터페이스를 맡는 프로그램</li><li>⚠️ device driver 는 보통 ‘장치 <b>드라이버</b>(구동기)’ 라고 옮기고, ‘장치 제어기(device <b>controller</b>)’ 는 하드웨어를 말함 (그림 5.7 의 디스크 제어기 · 프린트 제어기가 그 하드웨어) — 시험은 강의자료 표현대로</li></ul></li><li><b>파일관리</b>: 보조기억장치의 파일 관리 · 접근 제어 · 생성 · 삭제 · 수정 감독 · 어디에 저장할지 감독 · 여러 사용자의 공유 · 폴더 구조 제공<ul><li>파일 관리자 = <b>물리적 관점</b>(보조기억장치) ↔ <b>논리적 관점</b>(사용자)을 이어 줌 (그림 5.8)</li></ul></li></ul>
+</section>
+<section class="card" id="s7">
+<h2>5. 운영체제의 분류 — 시스템 7가지 (13 ~ 19쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>방식</th><th>한 줄 정의</th><th>장점 · 단점 · 예</th></tr>
+<tr><td><b>일괄처리</b> (batch)</td><td>일정 기간 · 일정량을 <b>모아 두었다가</b> 한 시점에 순서대로 처리</td><td>한 작업이 자원을 독점 · CPU 가 놀아도 다른 일을 못 하는 <b>유휴시간</b> · <b>turn around time</b> 이 김</td></tr>
+<tr><td><b>시분할</b> (time sharing)</td><td><b>한 시스템을 여러 사용자가</b> 단말기로 · CPU 시간을 <b>잘게 나눠</b> 돌아가며</td><td><b>타임 조각(time slice)</b> · 짧은 작업이 빨리 끝남 · 유휴시간 감소 · 1961년 MIT 의 <b>CTSS</b> · ✍️ 예: 은행 창구 · 철도 예약 · 항공사 예약</td></tr>
+<tr><td><b>다중 프로그래밍</b> (multiprogramming)</td><td><b>2개 이상의 프로그램을 주기억장치에 동시에</b> 저장하고 <b>CPU 하나</b>로 실행</td><td>한 프로그램이 입출력을 기다리는 동안 다른 프로그램 실행 → 효율 ↑ · 기억장치 관리 + CPU 스케줄링 필요</td></tr>
+<tr><td><b>다중 처리</b> (multiprocessing)</td><td><b>CPU 를 2개 이상</b> 써서 작업을 나눠 동시에</td><td>CPU 하나가 고장 나도 계속 → <b>신뢰도</b> ↑ · 속도 ↑ · 비대칭 ↔ 대칭</td></tr>
+<tr><td><b>다중작업</b> (multitasking)</td><td><b>한 사용자가</b> 한 대로 <b>2가지 이상의 작업(task)</b> 을 동시에</td><td>↔ 단일작업 = 한 번에 하나만 (<b>MS-DOS</b>)</td></tr>
+<tr><td><b>실시간 처리</b> (real time)</td><td>요구가 생길 때마다 <b>정해진 짧은 시간 안에</b> 처리 · 응답 보장</td><td>미사일 방어 · 좌석 예약 · 은행 예금 · 오류가 나면 심각한 문제</td></tr>
+<tr><td><b>분산 처리</b> (distributed)</td><td><b>네트워크로 연결된</b> 여러 저장 장소 · 컴퓨터에 작업과 자원을 <b>나눠서</b></td><td>성능 ↑ · 복사본으로 신뢰도 ↑ · 확장 쉬움 · 물리적 연결만으로는 안 되고 <b>소프트웨어 · 논리적 설계</b> 필요</td></tr>
+</tbody></table>
+<h3>더 자세히</h3>
+<ul><li><b>초기 운영체제</b> (13쪽): 프로그래머가 전면 판의 <b>스위치</b>로 프로그램을 직접 주기억장치에 올리고 버튼으로 실행 · 운영체제라는 개념은 1952년 <b>IBM-701</b> 용으로 <b>GM</b>(General Motors) 연구소에서 만든 프로그램이 처음 (강의자료 기준)</li><li><b>turn around time</b> = 작업 제출 ~ 작업 완료까지 걸린 시간</li><li><b>다중 프로그래밍은 진짜 동시가 아님</b> (15쪽): 한 프로그램씩 조금씩 돌아가며 실행 · CPU 가 매우 빨라서 동시처럼 <b>보일 뿐</b></li><li><b>비대칭적(asymmetric) 다중 처리</b> (16쪽): <b>주 처리기만</b> 운영체제를 수행하고 제어를 담당 ↔ <b>대칭적 다중 처리</b>: <b>모든 처리기가</b> 하나의 운영체제를 함께 수행하며 각자 작업</li><li>여러 CPU 는 버스나 기억장치를 <b>공유</b>해 통신 (그림 5.14)</li><li>분산 처리 (19쪽): ✍️ “agent 컴 이용”</li><li>⚠️ 17쪽 “다중작업(Multiprocessing)과는 다르게” → 다중작업은 <b>Multitasking</b> · Multiprocessing 은 다중 <b>처리</b></li></ul>
+<h3>🔍 다중 ○○ 세 가지 구별</h3>
+<table class="ref">
+<tbody>
+<tr><th></th><th>무엇이 여러 개?</th><th>CPU</th></tr>
+<tr><td>다중 <b>프로그래밍</b></td><td>주기억장치에 올라간 <b>프로그램</b></td><td>1개</td></tr>
+<tr><td>다중 <b>처리</b></td><td><b>CPU(처리기)</b></td><td>2개 이상</td></tr>
+<tr><td>다중 <b>작업</b></td><td>한 사용자의 <b>작업(task)</b></td><td>1개여도 됨</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s8">
+<h2>6. 운영체제의 발전 과정 — 0 ~ 5세대 (20쪽 · 표 5.3)</h2>
+<table class="ref">
+<tbody>
+<tr><th>세대</th><th>특징</th><th>의미</th></tr>
+<tr><td><b>0세대</b> (1940년대)</td><td>운영체제가 <b>없었음</b></td><td>기계어 사용</td></tr>
+<tr><td><b>1세대</b> (1950년대)</td><td><b>일괄처리</b> 시스템</td><td>IBM 701용 OS · 단일 흐름 일괄 처리</td></tr>
+<tr><td><b>2세대</b> (1960년대)</td><td>다중 프로그래밍 · <b>시분할</b> 시스템 등장 · 실시간 처리</td><td><b>고급 언어</b>로 운영체제 개발 (✍️ “코볼, 포트란”)</td></tr>
+<tr><td><b>3세대</b> (1960년대 중반 ~ 1970년 중반)</td><td>IBM S/360 · S/370 등장 · <b>다중모드</b> 시스템 도입</td><td>일괄 · 시분할 · 다중 처리를 하나의 시스템에서 (다중모드) · <b>유닉스</b> 개발</td></tr>
+<tr><td><b>4세대</b> (1970년 중반 ~ 1989)</td><td>✍️ <b>GUI 방식 발전</b> (빨간 밑줄) · 분산 처리 <b>개념</b> · 개인용 컴퓨터 OS 등장</td><td>개인용 컴퓨터와 워크스테이션 등장 · <b>TCP/IP</b> 의 등장</td></tr>
+<tr><td><b>5세대</b> (1990년대 ~ 현재)</td><td>분산 처리 <b>실현</b> · 지식 기반 시스템 · 인공지능 시스템 실현</td><td>MS 의 윈도우 강세 · 다양한 GUI 운영체제</td></tr>
+</tbody></table>
+<ul><li>헷갈리는 짝: 분산 처리 = 4세대 <b>개념</b> → 5세대 <b>실현</b></li></ul>
+</section>
+<section class="card" id="s9">
+<h2>7. 다양한 운영체제 — DOS · 윈도우 · OS/2 · 애플 · 리눅스 · 유닉스 (22 ~ 33쪽)</h2>
+<h3>MS-DOS (22 · 23쪽)</h3>
+<ul><li><b>Disk Operating System</b> = <b>디스크 중심의 명령행(CLI)</b> 운영체제 · 1981년 8월 1.0 → 1994년 6.22</li><li>IBM 이 개인용 컴퓨터를 만들며 마이크로소프트(빌 게이츠 · 폴 앨런)에 맡김 → IBM 판 = <b>PC-DOS</b> · IBM 호환 컴퓨터판 = <b>MS-DOS</b> → 마이크로소프트가 세계적인 회사로</li><li>지금 윈도우에서도 <code>cmd</code> 로 <b>명령 프롬프트</b>(DOS 기능을 하는 쉘)를 띄울 수 있음</li><li>⚠️ 22쪽 “Disk Operation System” → Operat<b>ing</b> · “고용” = 직원이 아니라 개발을 맡겼다는 뜻</li></ul>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>명령어 (표 5.4)</th><th>하는 일</th><th>명령어</th><th>하는 일</th></tr>
+<tr><td><code>cd</code></td><td>디렉토리 이동</td><td><code>edit</code></td><td>파일 편집</td></tr>
+<tr><td><code>dir</code></td><td>현재 디렉토리 정보 보기</td><td><code>move</code></td><td>파일 이동</td></tr>
+<tr><td><code>copy</code></td><td>파일 복사</td><td><code>ren</code></td><td>파일 <b>이름</b> 수정 (rename)</td></tr>
+<tr><td><code>del</code></td><td>파일 삭제</td><td><code>cls</code></td><td>화면 내용 모두 지우기 (clear screen)</td></tr>
+</tbody></table>
+<h3>MS 윈도우 (24 · 25쪽)</h3>
+<ul><li>DOS 의 CLI 에서 발전해 <b>GUI</b> 를 채택 · 1983년 처음 → 3.1 에서 널리 사용</li><li><b>윈도우 3.1 까지는 ‘운영환경’</b> (진짜 운영체제는 도스) → <b>윈도우 95 = 실질적인 GUI 운영체제</b> (독립된 운영체제)</li><li><b>윈도우 10</b> (2015): 코드명 <b>스레숄드</b> · <b>가상 데스크톱</b> 제공</li><li><b>윈도우 11</b> (2021년 10월): 코어 2개 이상 1GHz 이상 프로세서 · 램 4GB · 저장공간 64GB 이상 · 안드로이드 앱 실행 · 팀스(Teams) 기본 탑재 · 화면 분할 <b>스냅</b> · <b>다이렉트 스토리지</b>(데이터 고속 처리)</li><li>⚠️ 사실 확인 (시험은 강의자료대로)<ul><li>1983년은 <b>발표</b>한 해 · 실제 출시(1.0)는 <b>1985년 11월</b> — 그림 5.22 에도 “윈도우 1.01(1985)”</li><li>3.1 은 영문판 기준 <b>1992년 4월</b> 출시 (강의자료 = 1993년)</li><li>25쪽 “65비트 프로세서” → <b>64비트</b>의 오타</li><li>안드로이드 앱 실행 기능은 <b>2025년 3월 5일에 지원 종료</b></li></ul></li></ul>
+<h3>OS/2 (26쪽)</h3>
+<ul><li><b>IBM + 마이크로소프트</b>가 함께 개발 · 1987년 인텔 80286 용 <b>16비트</b></li><li>1991년 결별 → IBM 은 1992년 <b>완전한 32비트 OS/2 2.0</b>(80386) 발표 · 마이크로소프트가 OS/2 를 발전시킨 것이 <b>윈도우 NT</b></li></ul>
+<h3>애플 (27 ~ 30쪽)</h3>
+<table class="ref">
+<tbody>
+<tr><th>해</th><th>무엇</th></tr>
+<tr><td>1976</td><td>스티브 워즈니악 · 스티브 잡스가 애플 창설 · <b>애플 I</b></td></tr>
+<tr><td>1977</td><td><b>애플 II</b></td></tr>
+<tr><td>1981</td><td>(제록스) <b>스타 워크스테이션</b> — 그래픽 운영체제의 모체가 된 그래픽 환경</td></tr>
+<tr><td>1983</td><td><b>리사(Lisa)</b> — GUI 운영체제를 탑재한 <b>최초의</b> 개인용 컴퓨터</td></tr>
+<tr><td>1984</td><td><b>매킨토시</b> — 운영체제 <b>시스템 1</b> → 시스템 7 까지</td></tr>
+<tr><td>1997</td><td>이름을 바꿔 <b>맥 OS 8</b></td></tr>
+<tr><td>2001</td><td><b>OS X</b> 로 대변신 — <b>유닉스 기반</b> · 넥스트(NeXT)의 운영체제가 바탕</td></tr>
+<tr><td>2014</td><td><b>OS X 요세미티</b> — 11번째 OS X · iOS 와 쉽게 연동</td></tr>
+</tbody></table>
+<ul><li>⚠️ 30쪽의 “맥 OS X 11” = 11번째라는 뜻 · 요세미티의 <b>버전 번호는 10.10</b></li></ul>
+<h3>리눅스 (31쪽)</h3>
+<ul><li>핀란드의 <b>리누스 토발즈(Linus Torvalds)</b> 가 개발한 <b>유닉스 기반</b> 운영체제 · 1991년 11월 버전</li><li><b>공개용</b> — 소스 코드를 <b>GPL</b>(General Public License · 일반공중허가)로 인터넷에 공개 · 누구나 쓰고 개선에 참여</li><li>특징: TCP/IP 등 <b>네트워크 기능 강화</b> · <b>다중 사용자</b> · <b>다중 프로그래밍</b> · 안정성</li></ul>
+<h3>유닉스 (32 · 33쪽)</h3>
+<ul><li><b>벨 연구소</b>의 <b>데니스 리치 · 켄 톰슨</b>이 <b>멀틱스(MULTICS)</b> 팀에서 일하다 개발 · 처음 이름 <b>UNICS</b> (PDP-7) → UNIX</li><li><b>1973년 C 언어로 다시 작성</b> (PDP-11) → <b>이식성(Portability)</b> 이 좋음<ul><li>약 11,000줄 가운데 C 10,000줄 · 어셈블리어 1,000줄</li><li>⚠️ 강의자료는 “95%” 라고 하지만 10,000 ÷ 11,000 = <b>약 91%</b></li></ul></li><li>소스 코드 공개 → <b>시스템 V</b>(벨 연구소) · <b>BSD</b>(버클리 대학 · 1977년) 두 갈래로 발전 · 대학 · 연구소의 교육용 · 연구용</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>구성 요소</th><th>하는 일</th></tr>
+<tr><td><b>커널(Kernel)</b></td><td>운영체제의 <b>가장 핵심</b> · CPU · 주기억장치 관리 · 시스템 호출 처리 · 주변장치 관리</td></tr>
+<tr><td><b>쉘(Shell)</b></td><td>사용자와 운영체제 사이의 <b>매개</b> · 명령을 <b>해석</b>해 프로그램을 실행 · DOS 처럼 명령행 방식</td></tr>
+</tbody></table>
+<ul><li>쉘의 종류 (✍️ 33쪽 “본쉘, C쉘, 콘쉘”): <b>본쉘</b>(sh · 스티븐 본) · <b>C쉘</b>(csh · 빌 조이) · <b>콘쉘</b>(ksh · 데이비드 콘)</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>8. 윈도우 활용 (35 ~ 41쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>하고 싶은 일</th><th>방법</th></tr>
+<tr><td>윈도우 설정</td><td>[시작] → [설정]</td></tr>
+<tr><td>실행 중인 작업 · 가상 데스크톱 모두 보기</td><td><b>Windows + Tab</b> 또는 작업 표시줄의 [작업 보기]</td></tr>
+<tr><td>가상 데스크톱 만들기</td><td><b>Ctrl + Windows + D</b></td></tr>
+<tr><td>가상 데스크톱 사이 이동</td><td><b>Ctrl + Windows + ← · →</b> ⚠️</td></tr>
+<tr><td>현재 가상 데스크톱 삭제</td><td><b>Ctrl + Windows + F4</b> (또는 닫기 X)</td></tr>
+<tr><td>파일 탐색기</td><td><b>Windows + E</b></td></tr>
+<tr><td>탐색기 리본 최소화</td><td><b>Ctrl + F1</b></td></tr>
+</tbody></table>
+<ul><li>⚠️ 38쪽 표에는 이동이 “<b>Tab</b> + Windows + ← →” 로 적혀 있음 → 마이크로소프트 안내로는 <b>Ctrl</b> + Windows + ← →</li><li><b>가상 데스크톱</b> = 한 사용자로 로그인해 <b>여러 개의 바탕화면</b>을 따로 쓰는 기능 · 쓰던 프로그램을 다른 데스크톱으로 끌어서 옮길 수 있음</li><li><b>바로 가기</b> (39쪽): 자주 쓰는 폴더 · 파일을 모아 둔 곳 · 폴더 우클릭 → [바로 가기에 고정] ↔ [바로 가기에서 제거]</li><li><b>폴더 옵션</b> (40 · 41쪽): [보기] → [탐색 창] → [확장하여 폴더 열기] · [옵션] → [보기] 탭의 <b>‘알려진 파일 형식의 파일 확장명 숨기기’</b> 를 풀면 <code>.txt</code> <code>.py</code> 같은 확장자가 보임</li></ul>
+</section>
+<section class="card" id="s11">
+<h2>10. 용어 한눈에</h2>
+<table class="ref">
+<tbody>
+<tr><th>용어</th><th>한 줄</th></tr>
+<tr><td>운영체제</td><td>주기억장치에 상주 · 사용자 ↔ 컴퓨터 인터페이스 + 자원 관리</td></tr>
+<tr><td>커널 ↔ 쉘</td><td>핵심(CPU · 메모리 관리) ↔ 명령어 해석기</td></tr>
+<tr><td>CLI ↔ GUI</td><td>키보드 명령 ↔ 그림 · 마우스</td></tr>
+<tr><td>관리자 4가지</td><td>기억장치 · 프로세스 · 입출력장치 · 파일</td></tr>
+<tr><td>프로세서 · 프로그램 · 프로세스</td><td>CPU · 저장된 파일 · 메모리에 올라온 것</td></tr>
+<tr><td>프로세스 상태</td><td>준비 · 실행 · 대기</td></tr>
+<tr><td>다중 프로그래밍 ↔ 다중 처리</td><td>CPU 1개에 프로그램 여러 개 ↔ CPU 여러 개</td></tr>
+<tr><td>시분할</td><td>CPU 시간을 타임 조각으로 나눠 여러 사용자가</td></tr>
+<tr><td>실시간 · 분산</td><td>정해진 짧은 시간 안에 · 네트워크로 나눠서</td></tr>
+<tr><td>윈도우 95</td><td>첫 실질적 GUI 운영체제 (3.1 까지는 운영환경)</td></tr>
+<tr><td>리사 · 매킨토시</td><td>1983 최초 GUI 개인용 컴퓨터 · 1984 시스템 1</td></tr>
+<tr><td>유닉스 ↔ 리눅스</td><td>벨 연구소 · C 언어 ↔ 리누스 토발즈 · GPL 공개</td></tr>
+<tr><td>127 편향지수</td><td>단정도 지수부 = 지수 + 127 (배정도 + 1023)</td></tr>
+</tbody></table>
+<p>✏️ 문제로 확인 → <a href="컴퓨터공학기초-5주차.html">5주차 — 3장 문제지 앞부분</a> · <a href="../컴퓨터공학기초.html#quiz">컴퓨터공학기초 퀴즈</a></p>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="컴퓨터공학기초-5주차.html">‹ 이전 · <b>5주차</b><br><small>3장 정보의 표현 문제지 — 객관식 17문제 풀이 · 근거 쪽 · 답이 헷갈린 문제 4개</small></a><span></span></nav>
+
+    <p class="wk-src">「컴퓨터공학기초 · 6주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
