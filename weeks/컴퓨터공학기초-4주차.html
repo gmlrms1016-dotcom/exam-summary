@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>컴퓨터공학기초 4주차 · 정보의 표현 — 비트 · 바이트 · 저장 용량 · 2 · 8 · 16진수 변환 · 1 · 2의 보수 · 부동소수점 · 아스키 · 유니코드 · 논리회로</title>
+    <meta name="description" content="컴퓨터공학기초 4주차 정리 — 정보의 표현 — 비트 · 바이트 · 저장 용량 · 2 · 8 · 16진수 변환 · 1 · 2의 보수 · 부동소수점 · 아스키 · 유니코드 · 논리회로">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="컴퓨터공학기초 4주차 · 정보의 표현 — 비트 · 바이트 · 저장 용량 · 2 · 8 · 16진수 변환 · 1 · 2의 보수 · 부동소수점 · 아스키 · 유니코드 · 논리회로">
+    <meta property="og:description" content="컴퓨터공학기초 4주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../컴퓨터공학기초.html">← 컴퓨터공학기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>💻 컴퓨터공학기초 · 4주차</h1>
+        <p>정보의 표현 — 비트 · 바이트 · 저장 용량 · 2 · 8 · 16진수 변환 · 1 · 2의 보수 · 부동소수점 · 아스키 · 유니코드 · 논리회로</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="컴퓨터공학기초-3주차.html">‹ 이전 · <b>3주차</b><br><small>컴퓨터 개요 주관식 과제 — 2장 주관식 10문제 · 과제 답 · 중간 공부 사진</small></a><a class="next" href="컴퓨터공학기초-5주차.html">다음 · <b>5주차</b> ›<br><small>3장 정보의 표현 문제지 — 객관식 17문제 풀이 · 근거 쪽 · 답이 헷갈린 문제 4개</small></a></nav>
+
+<div class="tip">자료: 4주차 폴더 <code>1-단원03 정보의 표현2.pptx</code>(42쪽) + PPT 안에 펜으로 쓴 필기(7 · 8 · 10 ~ 15쪽) · 이 단원 문제지(17문제)는 <a href="컴퓨터공학기초-5주차.html">5주차</a>에</div>
+<section class="card" id="s1">
+<h2>🎨 4주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/컴퓨터공학기초-그림정리.html?week=4" title="4주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/컴퓨터공학기초-그림정리.html?week=4" target="_blank" rel="noopener">🎬 4주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 단원 목차 · 학습목표 (1 · 2쪽)</h2>
+<ul><li>3.1 컴퓨터의 자료 표현 · 3.2 진수와 수의 표현 · 3.3 컴퓨터의 정보 종류 · 3.4 문자와 논리 표현 · 3.5 컴퓨터의 연산</li><li>목표: 저장 용량 단위 · 2 · 8 · 16진수 변환 · 2의 보수(음수) · 정보의 종류(정수 · 부동소수 · 문자 · 논리) · 정수 연산 · 논리연산과 논리회로 설계</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>2. 컴퓨터의 자료 표현 — 비트 · 바이트 · 저장 용량 (4 ~ 8쪽)</h2>
+<ul><li><b>10진수</b>: 기수(base) = 10 · 숫자 0 ~ 9 열 개 · 자리가 왼쪽으로 한 칸 갈 때마다 10배<ul><li>5319 = 5×1000 + 3×100 + 1×10 + 9×1 (그림 3.1)</li></ul></li><li><b>컴퓨터 안은 전기가 흐르거나(On) 흐르지 않는(Off) 두 가지 신호만</b> → <b>2진수</b> 사용 · On = 1 = 참 · Off = 0 = 거짓 · 트랜지스터로 처리 · 저장</li><li><b>2진수</b>: 기수(base, radix) = 2 · 숫자 0 과 1 · 11010 → 16 + 8 + 2 = 26 (그림 3.3 카드: 16 · 8 · 4 · 2 · 1 중 켜진 것만 더함)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>단위</th><th>크기</th><th>기억할 것</th></tr>
+<tr><td><b>비트(bit)</b></td><td>0 또는 1 하나</td><td><b>BI</b>nary digi<b>T</b> 의 합성어 · 정보 처리 · 저장의 <b>가장 작은 단위</b></td></tr>
+<tr><td><b>니블(nibble)</b></td><td>4비트</td><td>16진수 한 자리와 딱 맞음</td></tr>
+<tr><td><b>바이트(byte)</b></td><td>8비트</td><td>2⁸ = <b>256가지</b> 정보 · 저장 용량의 기본 단위</td></tr>
+<tr><td><b>워드(word)</b></td><td>일반적으로 4바이트 = 32비트</td><td>⚠️ ‘일반적으로’ — 컴퓨터마다 다를 수 있어서 “워드는 항상 32비트” 는 틀린 말 (5주차 문제 02)</td></tr>
+</tbody></table>
+<ul><li>✍️ 7쪽 펜 필기: “니블 = 4bit · 바이트 = 8bit(= bit×8) · 워드 = 4바이트”</li></ul>
+<h3>저장 용량 단위 (8쪽 · 표 3.1)</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>표기</th><th>이름</th><th>크기</th><th>바이트 수</th><th>우리말</th></tr>
+<tr><td><b>KB</b></td><td>킬로 (Kilo)</td><td>2¹⁰</td><td>1,024</td><td>천</td></tr>
+<tr><td><b>MB</b></td><td>메가 (Mega)</td><td>2²⁰</td><td>1,048,576</td><td>백만</td></tr>
+<tr><td><b>GB</b></td><td>기가 (Giga)</td><td>2³⁰</td><td>1,073,741,824</td><td>십억</td></tr>
+<tr><td><b>TB</b></td><td>테라 (Tera)</td><td><b>2⁴⁰</b></td><td>1,099,511,627,776</td><td>조</td></tr>
+<tr><td><b>PB</b></td><td>페타 (Peta)</td><td><b>2⁵⁰</b></td><td>1,125,899,906,842,624</td><td>천조</td></tr>
+<tr><td><b>EB</b></td><td>엑사 (Exa)</td><td><b>2⁶⁰</b></td><td>1,152,921,504,606,846,976</td><td>백경</td></tr>
+<tr><td><b>ZB</b></td><td>제타 (Zetta)</td><td>2⁷⁰</td><td>1,180,591,620,717,411,303,424</td><td>십해</td></tr>
+<tr><td><b>YB</b></td><td>요타 (Yotta)</td><td>2⁸⁰</td><td>1,208,925,819,614,629,174,706,176</td><td>자</td></tr>
+</tbody></table>
+<ul><li>외우는 법: <b>킬 · 메 · 기 · 테 · 페 · 엑 · 제 · 요</b> 순서로 지수가 10씩 커짐 (10 · 20 · 30 · 40 · 50 · 60 · 70 · 80) · B = 2⁰</li><li>크기 감각 (그림 3.6): 1바이트 = 한 문자 · 1KB = 반 쪽 글 · 1MB = 책 한 권(500쪽) · 1GB = 영화 한 편</li><li>✍️ 8쪽 펜 필기: 표 옆에 B · KB · MB · GB · TB · PB · EB · ZB · YB 를 순서대로 한 번 씀</li><li>⚠️ 시험은 교재대로 <b>1KB = 1,024바이트</b> · 국제 표준(IEC)은 1,024 를 KiB 라고 따로 부르고 kB 는 1,000 으로 봄 (1TB 라고 파는 디스크가 윈도우에서 931GB 쯤으로 보이는 까닭)</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 진수 — N진수 · 2 · 8 · 16진수 (10 ~ 12쪽)</h2>
+<ul><li><b>N진수</b> = 0 ~ N−1 까지의 숫자를 쓰고, <b>오른쪽에서 n번째 자리의 크기 = Nⁿ⁻¹</b> (맨 오른쪽 첫째 자리 = N⁰ = 1)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>진수</th><th>쓰는 숫자</th><th>자리 크기 (오른쪽부터)</th></tr>
+<tr><td>2진수</td><td>0 · 1</td><td>1 · 2 · 4 · 8 · 16 · 32 …</td></tr>
+<tr><td>8진수</td><td>0 ~ 7</td><td>1 · 8 · 64 · 512 …</td></tr>
+<tr><td>10진수</td><td>0 ~ 9</td><td>1 · 10 · 100 …</td></tr>
+<tr><td>16진수</td><td>0 ~ 9 · <b>A ~ F</b> (= 10 ~ 15 · 소문자도 됨)</td><td>1 · 16 · 256 …</td></tr>
+</tbody></table>
+<ul><li>2진수의 이분법 = <b>라이프니츠</b>(Gottfried Wilhelm von Leibniz 1646 ~ 1716 · 독일의 철학자 · 법학자 · 수학자 · 미적분)가 개발</li><li>16진수 글자: A 10 · B 11 · C 12 · D 13 · E 14 · F 15</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. 진수 변환 (12 ~ 15쪽)</h2>
+<h3>① 8 · 16진수 → 10진수 (12쪽)</h3>
+<ul><li>방법 A (강의자료): 숫자 × 자리 크기를 더함<ul><li>301₈ = 3×8² + 0×8¹ + 1×8⁰ = 192 + 0 + 1 = <b>193</b></li><li>1AF₁₆ = 1×16² + 10×16¹ + 15×16⁰ = 256 + 160 + 15 = <b>431</b></li></ul></li><li>방법 B (✍️ 12쪽 펜 필기): <b>비트로 펼쳐서 켜진 자리만 더함</b><ul><li>301₈ → 3 · 0 · 1 을 3비트씩 → 011 000 001 → 1 + 64 + 128 = <b>193</b></li><li>1AF₁₆ → 1 · A(10) · F(15) 를 4비트씩 → 0001 1010 1111 → 1 + 2 + 4 + 8 + 32 + 128 + 256 = <b>431</b></li></ul></li></ul>
+<h3>② 10진수 → 2진수 (13쪽)</h3>
+<ul><li>2로 나눈 <b>나머지를 기록</b> → 몫이 0 이 될 때까지 반복 → 나머지를 <b>거꾸로(아래에서 위로)</b> 읽음<ul><li>26 ÷ 2 = 13 … 0</li><li>13 ÷ 2 = 6 … 1</li><li>6 ÷ 2 = 3 … 0</li><li>3 ÷ 2 = 1 … 1</li><li>1 ÷ 2 = 0 … 1 → 아래에서 위로 <b>11010₂</b></li></ul></li><li>✍️ 13쪽 펜 필기: 자리값 16 · 8 · 4 · 2 · 1 을 써 놓고 26 이 되게 켜기 → 16 + 8 + 2 → 1 1 0 1 0 (빠른 방법)</li></ul>
+<h3>③ 10진 소수 → 2진 소수 (14쪽)</h3>
+<ul><li>소수 부분에 <b>2를 곱해 나온 정수(올림수)를 적고</b>, 소수 부분이 0 이 될 때까지 반복 → <b>위에서 아래로(나온 순서대로)</b> 읽음<ul><li>0.625 × 2 = <b>1</b>.25</li><li>0.25 × 2 = <b>0</b>.5</li><li>0.5 × 2 = <b>1</b>.0 → 소수 부분 0 → 끝 → <b>0.101₂</b></li></ul></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>10진 소수</th><th>2진 소수</th><th>자리값으로 확인</th></tr>
+<tr><td>0.5</td><td>0.1</td><td>1/2</td></tr>
+<tr><td>0.25</td><td>0.01</td><td>1/4</td></tr>
+<tr><td>0.125</td><td>0.001</td><td>1/8</td></tr>
+<tr><td>0.0625</td><td>0.0001</td><td>1/16</td></tr>
+<tr><td>0.75</td><td>0.11</td><td>1/2 + 1/4</td></tr>
+<tr><td>0.375</td><td>0.011</td><td>1/4 + 1/8</td></tr>
+<tr><td>0.625</td><td>0.101</td><td>1/2 + 1/8</td></tr>
+<tr><td>0.6875</td><td>0.1011</td><td>1/2 + 1/8 + 1/16</td></tr>
+</tbody></table>
+<ul><li>헷갈리는 것: 정수는 <b>나누고 거꾸로</b> · 소수는 <b>곱하고 그대로</b></li><li>💡 0.1 처럼 2를 계속 곱해도 소수 부분이 0 이 안 되는 수도 있음 (0.1 → 0.2 → 0.4 → 0.8 → 1.6 → 1.2 → 0.4 … 반복) → 2진수로는 딱 떨어지지 않아 근삿값으로 저장 (강의자료 밖 보충)</li></ul>
+<h3>④ 2진수 ↔ 8진수 · 16진수 (15쪽)</h3>
+<ul><li>8 = 2³ → <b>3자리씩</b> · 16 = 2⁴ → <b>4자리씩</b> · <b>소수점에서 시작</b>해 정수는 왼쪽으로 · 소수는 오른쪽으로 묶음 · 모자란 칸은 0 으로 채움</li><li>11010.101₂ = 26.625 를 바꾸면<ul><li>8진수: 011 · 010 . 101 → 3 · 2 . 5 → <b>32.5₈</b></li><li>16진수: 0001 · 1010 . 1010 → 1 · A . A → <b>1A.A₁₆</b></li></ul></li><li>✍️ 15쪽 펜 필기: 1010 · 1010 에 동그라미 → 4자리씩 묶어 A · A</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 음수 표현 — 1의 보수 · 2의 보수 (16 ~ 20쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th></th><th>1의 보수 (1’s complement)</th><th>2의 보수 (2’s complement)</th></tr>
+<tr><td>만드는 법</td><td>0 은 1 로 · 1 은 0 으로 뒤집기</td><td>1의 보수 + 1 (또는 아래 방법 1 · 3)</td></tr>
+<tr><td>0100 (4) →</td><td>1011</td><td><b>1100</b></td></tr>
+<tr><td>0 의 개수</td><td><b>두 개</b> (+0 = 0000 · −0 = 1111) → 단점</td><td><b>하나</b> (0000)</td></tr>
+<tr><td>4비트 범위</td><td>−7 ~ +7 (−8 표현 못 함)</td><td><b>−8 ~ +7</b></td></tr>
+<tr><td>n비트 범위</td><td>−(2ⁿ⁻¹−1) ~ 2ⁿ⁻¹−1</td><td><b>−2ⁿ⁻¹ ~ 2ⁿ⁻¹−1</b></td></tr>
+</tbody></table>
+<ul><li>2진수의 음수를 표현하는 <b>가장 일반적인 방법 = 2의 보수</b></li></ul>
+<h3>2의 보수 구하는 방법 3가지 — −4 를 4비트로 (17 · 18쪽)</h3>
+<ul><li><b>방법 1</b> 공식 2ⁿ − a → 2⁴ − 4 = 16 − 4 = 12 = 8 + 4 → <b>1100</b></li><li><b>방법 2</b> 뒤집고 1 더하기 → 4 = 0100 → 뒤집기 1011 → + 1 → <b>1100</b> (표 3.3)</li><li><b>방법 3</b> (가장 간편) 오른쪽에서 <b>처음 나오는 1 까지는 그대로</b>, 나머지 왼쪽만 뒤집기 → 0 <b>100</b> → 1 <b>100</b> → <b>1100</b></li><li>⚠️ 17쪽 표 3.3 의 1단계 글자 “양수 2를 4비트의 2진수로” 는 <b>4</b> 의 오타 (결과 0100 은 4)</li></ul>
+<h3>4비트 표 (19쪽 · 표 3.4)</h3>
+<table class="ref">
+<tbody style="min-width:400px;">
+<tr><th>숫자</th><th>양수 2진수</th><th>1의 보수</th><th>2의 보수</th></tr>
+<tr><td>0</td><td>0000</td><td>0000 · 1111</td><td>0000</td></tr>
+<tr><td>−1</td><td>0001</td><td>1110</td><td>1111</td></tr>
+<tr><td>−2</td><td>0010</td><td>1101</td><td>1110</td></tr>
+<tr><td>−3</td><td>0011</td><td>1100</td><td>1101</td></tr>
+<tr><td>−4</td><td>0100</td><td>1011</td><td>1100</td></tr>
+<tr><td>−5</td><td>0101</td><td>1010</td><td>1011</td></tr>
+<tr><td>−6</td><td>0110</td><td>1001</td><td>1010</td></tr>
+<tr><td>−7</td><td>0111</td><td>1000</td><td>1001</td></tr>
+<tr><td>−8</td><td>1000</td><td>− (못 함)</td><td>1000</td></tr>
+</tbody></table>
+<ul><li><b>최상위 비트(MSB: Most Significant Bit)</b> = 가장 왼쪽 비트 · 보수 표현에서는 부호를 나타내서 <b>부호 비트(sign bit)</b> · 1 이면 음수 (20쪽)</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 정수의 범위 · 오버플로 (22 · 23쪽)</h2>
+<ul><li>부호가 있는 정수(양수 · 음수)는 주로 2진수 + 2의 보수로 표현 · n비트 범위 = <b>−(2ⁿ⁻¹) ~ +(2ⁿ⁻¹ − 1)</b></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>비트</th><th>부호 있는 범위 (표 3.6)</th></tr>
+<tr><td>1</td><td>−1 ~ 0</td></tr>
+<tr><td>2</td><td>−2 ~ 1</td></tr>
+<tr><td>4</td><td>−8 ~ 7</td></tr>
+<tr><td><b>8</b></td><td><b>−128 ~ 127</b></td></tr>
+<tr><td>16</td><td>−32,768 ~ 32,767</td></tr>
+<tr><td>32</td><td>−2,147,483,648 ~ 2,147,483,647</td></tr>
+</tbody></table>
+<ul><li>8비트 예 (표 3.5): +127 = 01111111 · −1 = 11111111 · −127 = 10000001 · <b>−128 = 10000000</b></li><li><b>부호가 없는(unsigned) 정수</b> = 0 과 양수만 · 8비트 = 2⁸ = 256가지 → <b>0 ~ 255</b></li><li>같은 4비트라도 읽는 법에 따라 다름 (표 3.7): <b>1001</b> = unsigned 9 · 1의 보수 −6 · 2의 보수 <b>−7</b></li><li><b>오버플로(overflow)</b> = n비트의 표현 범위를 <b>초과하는</b> 값을 저장하는 경우<ul><li>4비트 2의 보수에서 3 + 6 = 0011 + 0110 = 1001 → 9 가 아니라 <b>−7</b> 로 읽힘 (23쪽 아래 설명)</li></ul></li></ul>
+</section>
+<section class="card" id="s8">
+<h2>7. 실수 — 정규화 · 부동소수점 (24 ~ 28쪽)</h2>
+<ul><li><b>정규화(normalization)</b> = 소수점을 옮겨 <b>소수점 왼쪽에 한 자리만</b> 오게 하고, 옮긴 만큼을 지수로 표현<ul><li>352.45 = 3.5245 × 10² · 1234.5432 = 1.2345432 × 10³ · 0.003045 = 3.045 × 10⁻³</li></ul></li><li><b>부동소수점 수(floating point number)</b> = 정규화된 실수 표현 · ‘부동’ = 소수점 위치를 <b>움직일 수 있다</b>는 뜻</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>부분</th><th>영어</th><th>나타내는 것</th></tr>
+<tr><td>부호부</td><td>Sign</td><td>양수 0 · 음수 1</td></tr>
+<tr><td><b>지수부</b></td><td>Exponent</td><td>수의 <b>크기</b>(Magnitude)</td></tr>
+<tr><td><b>가수부</b></td><td>Mantissa</td><td>수의 <b>정밀도</b>(Precision)</td></tr>
+</tbody></table>
+<ul><li>소수 부분 = <b>가수</b> · 지수 부분 = <b>지수</b> (순서를 바꿔 묻는 함정 → 5주차 문제 11)</li></ul>
+<h3>2진수 정규화 예 (25쪽 · 표 3.9)</h3>
+<table class="ref">
+<tbody style="min-width:708px;">
+<tr><th>2진수 실수</th><th>정규화</th><th>부호</th><th>지수</th><th>가수</th></tr>
+<tr><td>101.11</td><td>1.0111 × 2²</td><td>0 (+)</td><td>2</td><td>0111</td></tr>
+<tr><td>10011.101</td><td>1.0011101 × 2⁴</td><td>0 (+)</td><td>4</td><td>0011101</td></tr>
+<tr><td>0.001011</td><td>1.011 × 2⁻³</td><td>0 (+)</td><td>−3</td><td>011</td></tr>
+<tr><td>−0.00000111</td><td>−1.11 × 2⁻⁶</td><td>1 (−)</td><td>−6</td><td>11</td></tr>
+<tr><td>11010.101 (26.625)</td><td>1.1010101 × 2⁴</td><td>0 (+)</td><td>4</td><td>1010101</td></tr>
+</tbody></table>
+<ul><li>2진수는 정규화하면 소수점 왼쪽이 항상 1 → <b>1 은 저장하지 않고</b> 소수점 뒤만 가수로 저장</li></ul>
+<h3>IEEE 저장 형식 (26쪽)</h3>
+<table class="ref">
+<tbody style="min-width:665px;">
+<tr><th>형식</th><th>전체</th><th>부호</th><th>지수</th><th>가수</th><th>지수에 더하는 값</th></tr>
+<tr><td><b>단정도</b> (single precision)</td><td><b>32비트</b></td><td>1</td><td>8</td><td>23</td><td><b>127</b></td></tr>
+<tr><td><b>배정도</b> (double precision)</td><td><b>64비트</b></td><td>1</td><td>11</td><td>52</td><td><b>1023</b></td></tr>
+</tbody></table>
+<ul><li>IEEE(전기전자기술자협회)가 정한 표준 (IEEE 754) · 가수는 <b>왼쪽부터</b> 저장하고 남는 오른쪽 칸은 <b>모두 0</b></li></ul>
+<h3>계산 예 ① 5.625 → 단정도 (27쪽)</h3>
+<ul><li>5.625 = 4 + 1 + 0.5 + 0.125 → 101.101</li><li>정규화 → 1.01101 × 2²</li><li>부호 = 양수 → <b>0</b></li><li>지수 = 2 + 127 = 129 = 128 + 1 → <b>10000001</b></li><li>가수 = 01101 + 0 을 18개 → <b>01101000000000000000000</b></li><li>→ 0 10000001 01101000000000000000000</li></ul>
+<h3>계산 예 ② 0.15625 → 단정도 (28쪽)</h3>
+<ul><li>0.15625 × 2 = 0.3125 → 0</li><li>0.3125 × 2 = 0.625 → 0</li><li>0.625 × 2 = 1.25 → 1</li><li>0.25 × 2 = 0.5 → 0</li><li>0.5 × 2 = 1.0 → 1 → 0.00101</li><li>정규화 → 1.01 × 2⁻³</li><li>지수 = −3 + 127 = 124 = 64 + 32 + 16 + 8 + 4 → <b>01111100</b></li><li>가수 = 01 + 0 을 21개 → 0 01111100 01000000000000000000000</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>8. 문자 · 논리 표현 (30 ~ 33쪽)</h2>
+<ul><li>문자도 정해진 수로 표현 — <b>문자 코드(code)</b> = 비트 조합마다 문자를 하나씩 정해 둔 것 · <b>n비트 = 2ⁿ개</b> 문자<ul><li>C = 1000011 · O = 1001111 · D = 1000100 · E = 1000101 (7비트)</li></ul></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>코드</th><th>비트</th><th>기억할 것</th></tr>
+<tr><td><b>아스키(ASCII)</b></td><td><b>7비트 = 128개</b></td><td>American Standard Code for Information Interchange · 미국 표준협회 · 실제로는 <b>1바이트(8비트)</b> 에 저장하고 맨 앞은 0 · A = 100 0001(65) · a = 110 0001(97)</td></tr>
+<tr><td><b>유니코드(Unicode)</b></td><td><b>2바이트 = 16비트</b> (강의자료)</td><td>전 세계 모든 언어를 하나의 코드 체계로 통합</td></tr>
+</tbody></table>
+<ul><li>⚠️ 유니코드 ‘16비트’ 는 강의자료 · 처음 설계 기준 — 지금은 16비트를 넘는 문자도 있음 (예: 😀 = U+1F600) · 32쪽 그림의 <b>UTF-8</b> 은 문자마다 1 ~ 4바이트 (A 1바이트 · 가 3바이트 · 😀 4바이트)</li><li><b>논리 표현</b> = 참(true) 1 · 거짓(false) 0 → 비트 하나로 표현</li><li><b>부울대수(Boolean Algebra)</b> = 이진 논리 변수와 AND · OR · NOT 을 이용한 수학 · 영국의 수학자 <b>부울</b>이 제창 · 컴퓨터가 정보를 처리하는 방식의 이론적 배경 (⚠️ 33쪽의 George Bool 은 <b>George Boole</b> 이 맞는 철자)</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>9. 정수 연산 (35쪽)</h2>
+<ul><li><b>덧셈</b> = 오른쪽부터 더하고 올림 · <b>정해진 비트를 넘는 올림은 무시</b><ul><li>17 + 23: 00010001 + 00010111 = 00101000 → 32 + 8 = <b>40</b></li></ul></li><li><b>뺄셈 a − b = a + (−b)</b> · 음수는 <b>2의 보수</b>로 바꿔 더함<ul><li>4 − 4 = 4 + (−4): 0100 + 1100 = 1 0000 → 5번째 올림은 버림 → <b>0000</b></li></ul></li></ul>
+</section>
+<section class="card" id="s11">
+<h2>10. 논리 연산 · 논리회로 (36 ~ 42쪽)</h2>
+<ul><li><b>단항 연산자</b> = NOT (항 하나) · <b>이항 연산자</b> = AND · OR (항 두 개)</li></ul>
+<table class="ref">
+<tbody style="min-width:709px;">
+<tr><th>A</th><th>B</th><th>AND (·)</th><th>OR (+)</th><th>XOR (⊕)</th><th>NAND (↑)</th><th>NOR (↓)</th><th>XNOR</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td><b>1</b></td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+</tbody></table>
+<ul><li>한 줄: AND = 둘 다 1 · OR = 하나라도 1 · XOR = <b>서로 다르면</b> 1 · N 이 붙으면 결과를 뒤집음 (NAND · NOR · XNOR) · NOT(′) = 0 ↔ 1 · YES = 그대로</li><li><b>게이트(gate)</b> = 논리연산자를 물리적으로 만든 장치 · 기호 끝의 <b>작은 동그라미 = 뒤집기(NOT)</b> (그림 3.32 · 3.34)</li></ul>
+<h3>논리 연산 법칙 (37쪽 · 표 3.13)</h3>
+<table class="ref">
+<tbody>
+<tr><th>법칙</th><th>OR 쪽</th><th>AND 쪽</th></tr>
+<tr><td>① 항등</td><td>0 + x = x · 1 + x = 1</td><td>0 · x = 0 · <b>1 · x = x</b></td></tr>
+<tr><td>② 동일</td><td>x + x = x</td><td>x · x = x</td></tr>
+<tr><td>③ 보수</td><td>x + x′ = 1</td><td>x · x′ = 0</td></tr>
+<tr><td>④ 부정의 부정</td><td>(x′)′ = x</td><td></td></tr>
+<tr><td>⑤ 교환</td><td>x + y = y + x</td><td>x · y = y · x</td></tr>
+<tr><td>⑥ 결합</td><td>x + (y + z) = (x + y) + z</td><td>x · (y · z) = (x · y) · z</td></tr>
+<tr><td>⑦ 분배</td><td>x + y · z = (x + y) · (x + z)</td><td>x · (y + z) = x · y + x · z</td></tr>
+<tr><td>⑧ 드모르강</td><td>(x + y)′ = x′ · y′</td><td>(x · y)′ = x′ + y′</td></tr>
+<tr><td>⑨ 흡수</td><td><b>x + (x · y) = x</b></td><td>x · (x + y) = x</td></tr>
+</tbody></table>
+<ul><li>흡수 법칙 증명: x + (x · y) = x · 1 + x · y = x · (1 + y) = x · 1 = x</li><li><b>규칙 1</b>: A + A′B = A + B (41쪽) — A + A′B = (A + AB) + A′B = A + B(A + A′) = A + B</li></ul>
+<h3>논리함수 → 간단하게 → 회로 (38 ~ 42쪽)</h3>
+<ul><li><b>논리함수</b> = 입력(x₁, x₂, x₃ …)도 결과도 0 · 1 만 갖는 함수 · 만드는 순서 = <b>진리표 → 결과가 1 인 행만 AND 로 → OR 로 연결 → 법칙으로 간단히 → 게이트로 그리기</b></li></ul>
+<table class="ref">
+<tbody style="min-width:517px;">
+<tr><th>행</th><th>x₁ x₂ x₃</th><th>예 1 (표 3.14)</th><th>예 2 (표 3.15)</th></tr>
+<tr><td>1</td><td>0 0 0</td><td><b>1</b></td><td>0</td></tr>
+<tr><td>2</td><td>0 0 1</td><td><b>1</b></td><td>0</td></tr>
+<tr><td>3</td><td>0 1 0</td><td>0</td><td>0</td></tr>
+<tr><td>4</td><td>0 1 1</td><td>0</td><td><b>1</b></td></tr>
+<tr><td>5</td><td>1 0 0</td><td>0</td><td>0</td></tr>
+<tr><td>6</td><td>1 0 1</td><td><b>1</b></td><td><b>1</b></td></tr>
+<tr><td>7</td><td>1 1 0</td><td>0</td><td><b>1</b></td></tr>
+<tr><td>8</td><td>1 1 1</td><td>0</td><td><b>1</b></td></tr>
+</tbody></table>
+<ul><li><b>예 1</b> (38쪽): 1 · 2 · 6행<ul><li>= x₁′x₂′x₃′ + x₁′x₂′x₃ + x₁x₂′x₃</li><li>= x₁′x₂′(x₃′ + x₃) + x₁x₂′x₃ … 분배</li><li>= x₁′x₂′ · 1 + x₁x₂′x₃ … 보수</li><li>= x₁′x₂′ + x₁x₂′x₃ … 항등</li><li>= <b>x₂′(x₁′ + x₁x₃)</b> … 분배 → 이 식이 39쪽 회로(그림 3.35)</li><li>🤖 41쪽 규칙 1 을 쓰면 x₂′(x₁′ + x₃) 까지 더 줄어듦 (8행 모두 계산해서 같음 확인)</li></ul></li><li><b>예 2</b> (40 ~ 42쪽): 4 · 6 · 7 · 8행<ul><li>= x₁′x₂x₃ + x₁x₂′x₃ + x₁x₂x₃′ + x₁x₂x₃</li><li>→ 강의자료는 분배 · 보수 · 규칙 1 로 한 단계씩 줄임 (그림 3.36) → <b>x₁x₂ + x₂x₃ + x₁x₃</b></li><li>회로 = <b>AND 게이트 3개 → OR 게이트 1개</b> (그림 3.37) · 뜻 = 셋 중 <b>둘 이상이 1</b> 이면 1 (다수결)</li></ul></li></ul>
+</section>
+<section class="card" id="s12">
+<h2>11. 용어 한눈에</h2>
+<table class="ref">
+<tbody>
+<tr><th>용어</th><th>한 줄</th></tr>
+<tr><td>비트 · 니블 · 바이트 · 워드</td><td>1 · 4 · 8 · 일반적으로 32비트</td></tr>
+<tr><td>KB → YB</td><td>2¹⁰ → 2⁸⁰ (10씩) · TB 2⁴⁰ · PB 2⁵⁰ · EB 2⁶⁰</td></tr>
+<tr><td>10 → 2진수</td><td>정수 = 2로 나눈 나머지 거꾸로 · 소수 = 2를 곱한 정수 그대로</td></tr>
+<tr><td>2 → 8 · 16진수</td><td>소수점부터 3자리 · 4자리씩</td></tr>
+<tr><td>1의 보수 ↔ 2의 보수</td><td>뒤집기(0 이 두 개) ↔ 뒤집고 + 1(0 하나 · −8 가능)</td></tr>
+<tr><td>MSB</td><td>가장 왼쪽 비트 = 부호 비트</td></tr>
+<tr><td>오버플로</td><td>표현 범위를 넘는 값을 저장</td></tr>
+<tr><td>정규화 · 가수 · 지수</td><td>소수점 왼쪽 한 자리 · 정밀도 · 크기</td></tr>
+<tr><td>단정도 ↔ 배정도</td><td>32비트(+127) ↔ 64비트(+1023)</td></tr>
+<tr><td>아스키 ↔ 유니코드</td><td>7비트 128개 ↔ 16비트(강의자료) 전 세계 문자</td></tr>
+<tr><td>게이트</td><td>논리연산자를 만든 장치 · 동그라미 = 뒤집기</td></tr>
+</tbody></table>
+<p>✏️ 문제로 확인 → <a href="컴퓨터공학기초-5주차.html">5주차 — 3장 문제지 17문제</a> · <a href="../컴퓨터공학기초.html#quiz">컴퓨터공학기초 퀴즈</a></p>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="컴퓨터공학기초-3주차.html">‹ 이전 · <b>3주차</b><br><small>컴퓨터 개요 주관식 과제 — 2장 주관식 10문제 · 과제 답 · 중간 공부 사진</small></a><a class="next" href="컴퓨터공학기초-5주차.html">다음 · <b>5주차</b> ›<br><small>3장 정보의 표현 문제지 — 객관식 17문제 풀이 · 근거 쪽 · 답이 헷갈린 문제 4개</small></a></nav>
+
+    <p class="wk-src">「컴퓨터공학기초 · 4주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
