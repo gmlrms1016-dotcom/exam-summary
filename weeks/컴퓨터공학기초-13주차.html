@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>컴퓨터공학기초 13주차 · 컴퓨터 네트워크와 월드와이드웹 — OSI 7계층 · 전송매체 · 접속장치 · MAC ↔ IP · 회선 ↔ 패킷 교환 · LAN · MAN · WAN · 서브넷 · 인터넷 역사 · TCP/IP 4계층 · TCP ↔ UDP · IPv6 · DNS · URL · HTML · XML · 웹 3.0 (10장) + 9장 문제지 · MySQL 실습</title>
+    <meta name="description" content="컴퓨터공학기초 13주차 정리 — 컴퓨터 네트워크와 월드와이드웹 — OSI 7계층 · 전송매체 · 접속장치 · MAC ↔ IP · 회선 ↔ 패킷 교환 · LAN · MAN · WAN · 서브넷 · 인터넷 역사 · TCP/IP 4계층 · TCP ↔ UDP · IPv6 · DNS · URL · HTML · XML · 웹 3.0 (10장) + 9장 문제지 · MySQL 실습">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="컴퓨터공학기초 13주차 · 컴퓨터 네트워크와 월드와이드웹 — OSI 7계층 · 전송매체 · 접속장치 · MAC ↔ IP · 회선 ↔ 패킷 교환 · LAN · MAN · WAN · 서브넷 · 인터넷 역사 · TCP/IP 4계층 · TCP ↔ UDP · IPv6 · DNS · URL · HTML · XML · 웹 3.0 (10장) + 9장 문제지 · MySQL 실습">
+    <meta property="og:description" content="컴퓨터공학기초 13주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../컴퓨터공학기초.html">← 컴퓨터공학기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>💻 컴퓨터공학기초 · 13주차</h1>
+        <p>컴퓨터 네트워크와 월드와이드웹 — OSI 7계층 · 전송매체 · 접속장치 · MAC ↔ IP · 회선 ↔ 패킷 교환 · LAN · MAN · WAN · 서브넷 · 인터넷 역사 · TCP/IP 4계층 · TCP ↔ UDP · IPv6 · DNS · URL · HTML · XML · 웹 3.0 (10장) + 9장 문제지 · MySQL 실습</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="컴퓨터공학기초-12주차.html">‹ 이전 · <b>12주차</b><br><small>데이터베이스 — 데이터 ↔ 정보 · DBMS · 필드 · 레코드 · 추상화 3단계(스키마) · 데이터 독립성 · 데이터 모델 3가지 · 관계형(속성 · 튜플 · 키) · 관계 연산 · MySQL · 오라클 · SQLite · ODBC · SQL 분류 · 데이터 마이닝 · NoSQL (9장)</small></a><span></span></nav>
+
+<div class="tip">자료: 13주차 폴더 <code>단원10 컴퓨터 네트워크와 월드와이드웹.pptx</code>(66쪽 · 펜 필기 4쪽) + 9장 문제지 사진(5/29 수업 중 표시) + 9장 과제 워드(6/2) + <code>데이터베이스.pptx</code>(65쪽 · MySQL 실습 · 12주차 강의자료와 다른 파일) · 10장 문제지는 14주차에</div>
+<section class="card" id="s1">
+<h2>🎨 13주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/컴퓨터공학기초-그림정리.html?week=13" title="13주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/컴퓨터공학기초-그림정리.html?week=13" target="_blank" rel="noopener">🎬 13주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<div class="wk-hot"><div class="wk-hot-h">🔥 기말고사 — 교수님이 찍어 준 문제</div>
+<section class="card wk-hot-sec" id="s2">
+<h2>1. 🔥 9장 문제지 — 객관식 20 · 괄호 10 (5/29 수업 중 표시 · ★ “시험문제”)</h2>
+<div class="tip">수업 시간에 같이 풀면서 ★ · 형광펜 · 메모를 남긴 문제지 = 15주차 기말 묶음 5 ~ 8번 사진과 같은 문제 · 개념 설명은 <a href="컴퓨터공학기초-12주차.html">12주차</a></div>
+<h3>객관식</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>답</th><th>근거 · 수업 표시</th></tr>
+<tr><td>01</td><td>물리적 구조 설명으로 옳지 <b>않은</b> 것</td><td>B 레코드 = 필드에 저장할 데이터의 종류</td><td>그건 <b>데이터 유형</b> — 레코드 = 필드 여러 개</td></tr>
+<tr><td>02</td><td>데이터베이스의 특징이 <b>아닌</b> 것</td><td>D <b>중복된</b> 데이터</td><td>중복은 <b>최소화</b></td></tr>
+<tr><td>03</td><td>주민번호 필드에 주소가 들어감 — 무엇이 깨졌나</td><td>D <b>무결성</b></td><td>데이터의 정확성</td></tr>
+<tr><td>04</td><td>오라클이 가지고 있는 <b>오픈소스</b> DBMS</td><td>A <b>MySQL</b></td><td>9장 강의 25쪽</td></tr>
+<tr><td>05</td><td>추상화 단계 설명으로 옳지 <b>않은</b> 것</td><td>B 물리적 단계 = 데이터의 종류와 관계를 기술</td><td>✍️ “개념단계 설명이다”</td></tr>
+<tr><td><b>06 ★</b></td><td>관계에 대한 <b>연산</b> 설명으로 옳지 <b>않은</b> 것</td><td>D 일부분으로 새 관계를 만듦 — <b>Search</b></td><td>✍️ “<b>시험문제</b>” · 맞는 이름은 <b>Select</b>(조회)</td></tr>
+<tr><td>07</td><td>계층 모델 설명으로 옳지 <b>않은</b> 것</td><td>A 하나의 부모와 <b>하나의 자식</b></td><td>부모 1 ↔ 자식 <b>여러 개</b></td></tr>
+<tr><td>08</td><td>DBMS 설명으로 옳지 <b>않은</b> 것</td><td>D <b>오라클</b>은 iOS · 안드로이드에 내장</td><td>내장된 건 <b>SQLite</b> (✍️ “오라클은” 에 물결 밑줄)</td></tr>
+<tr><td>09 ✕</td><td>관계의 특징으로 옳지 <b>않은</b> 것</td><td><b>고를 보기가 없음</b></td><td>보기 4개가 모두 강의 표 9.2 와 맞음 — 수업 때 번호에 ✕</td></tr>
+<tr><td>10</td><td>키 설명으로 옳지 <b>않은</b> 것</td><td>D 외래키 = 후보키 여러 개를 모은 것</td><td>외래키 = <b>다른 관계의 주키</b>를 참조하는 속성</td></tr>
+<tr><td>11</td><td>관계에 대한 연산이 <b>아닌</b> 것</td><td>C <b>merge</b></td><td>insert · delete · update · select</td></tr>
+<tr><td>12 ✕</td><td>물리적 구조 설명으로 옳지 <b>않은</b> 것</td><td>B 레코드가 모이면 <b>데이터베이스</b></td><td>레코드가 모이면 <b>파일</b> · 보기 D 가 없는 문제 — 수업 때 번호에 ✕</td></tr>
+<tr><td>13</td><td>레코드를 새로 만드는 연산</td><td>A <b>insert</b></td><td>9장 강의 18쪽</td></tr>
+<tr><td>14</td><td>DBMS 에 상관없이 쓰는 <b>표준 개발 방식</b></td><td>C <b>ODBC</b></td><td>형광펜 “데이터베이스 표준 개발 접근”</td></tr>
+<tr><td>15</td><td>SQLite 설명으로 옳지 <b>않은</b> 것</td><td>D 윈도우에서 쓸 수 <b>없다</b></td><td>윈도우 · 맥 · 리눅스 모두 됨 · B 의 “<b>임베디드</b>” 에 밑줄</td></tr>
+<tr><td>16</td><td>데이터 마이닝에서 <b>가장 빠른</b> 단계</td><td>A <b>비즈니스 요구 정의</b></td><td>✍️ “순서 외우지 말기”</td></tr>
+<tr><td>17</td><td>문서 지향 데이터베이스 설명으로 옳지 <b>않은</b> 것</td><td>A 전통적인 <b>관계형</b> 데이터베이스</td><td>C “<b>비관계형</b>” 에 형광펜</td></tr>
+<tr><td>18</td><td>종류가 <b>다른</b> 데이터베이스 하나</td><td>B <b>몽고DB</b></td><td>나머지는 관계형</td></tr>
+<tr><td>19</td><td>몽고DB 가 문서를 저장하는 형식</td><td>D <b>JSON</b></td><td>속에서는 BSON(이진 JSON)</td></tr>
+<tr><td>20</td><td>관계형 ↔ 몽고DB 대응이 옳지 <b>않은</b> 것</td><td>C 데이터베이스 ↔ <b>BSON</b></td><td>데이터베이스 ↔ 데이터베이스 · 테이블 ↔ 컬렉션 · 행 ↔ 문서 · 열 ↔ 필드</td></tr>
+</tbody></table>
+<ul><li>🤖 ✕ 표시 2개(09 · 12)의 뜻은 사진에 안 적혀 있음 — 보기가 이상한 문제라 뺀 것으로 보임(추측) · 6/12 기말 묶음에는 그대로 있음</li></ul>
+<h3>괄호 채우기</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>뜻</th><th>답</th></tr>
+<tr><td>01</td><td>아직 처리되지 않은 단순한 사실 · 값</td><td><b>데이터</b></td></tr>
+<tr><td>02</td><td>관련 있는 데이터를 모아 둔 저장소</td><td><b>데이터베이스</b>(DB)</td></tr>
+<tr><td>03</td><td>특정한 종류의 데이터를 저장하는 영역 · 의미 있는 자료의 단위</td><td><b>필드</b></td></tr>
+<tr><td>04</td><td>데이터베이스의 전체적인 설계 · 정보의 종류와 관계를 기술</td><td><b>스키마</b></td></tr>
+<tr><td>05</td><td>최상위 단계 · 사용자와 직접 상호작용</td><td><b>외부(뷰) 단계</b></td></tr>
+<tr><td>06 ✕</td><td>관계 스키마에 실제 값이 들어간 것</td><td><b>관계 사례</b>(instance)</td></tr>
+<tr><td>07</td><td>관계(표)의 열 · 행</td><td>열 = <b>속성</b> · 행 = <b>튜플</b></td></tr>
+<tr><td>08</td><td>많은 데이터 속에서 쓸모 있는 규칙 · 관계를 찾아냄</td><td><b>데이터 마이닝</b></td></tr>
+<tr><td><b>09 ★</b></td><td>표 대신 문서 모양으로 저장하는 비관계형 데이터베이스</td><td><b>문서 데이터베이스</b></td></tr>
+<tr><td>10</td><td>조건에 맞는 일부분을 골라 냄</td><td><b>조회</b>(검색 · select)</td></tr>
+</tbody></table>
+<ul><li>⚠️ 07번은 손글씨에 열 · 행이 거꾸로 적혀 있음 → <b>세로 줄(열) = 속성 · 가로 줄(행) = 튜플</b> 이 맞음</li></ul>
+</section>
+<section class="card wk-hot-sec" id="s3">
+<h2>15. 🔥 TCP/IP 4계층 ↔ OSI 7계층 (42 · 44쪽 · ✍️ 펜으로 직접 그린 대응표)</h2>
+<ul><li><b>TCP/IP</b> = 서로 다른 통신망 · 다른 프로토콜끼리도 통신할 수 있게 만든 <b>인터넷의 프로토콜</b></li><li>특징 = <b>개방된</b> 표준 · 하드웨어 · 소프트웨어 · 망의 종류와 <b>관계없이</b> 사용 · 인터넷 주소를 <b>유일하게</b> 보장</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>TCP/IP 4계층</th><th>하는 일</th><th>↔ OSI 7계층</th></tr>
+<tr><td><b>응용 계층</b> (Application)</td><td>FTP · Telnet · SMTP · HTTP 같은 <b>응용 프로그램</b></td><td><b>응용 + 표현 + 세션</b></td></tr>
+<tr><td><b>전송 계층</b> (Transport)</td><td>목적지 시스템까지 데이터 전송 — <b>TCP · UDP</b></td><td><b>전송</b></td></tr>
+<tr><td><b>인터넷 계층</b> (Internet)</td><td>데이터를 정의하고 경로를 배정(<b>라우팅</b>) — <b>IP</b></td><td><b>네트워크</b></td></tr>
+<tr><td><b>네트워크 계층</b> (Network Interface)</td><td>이더넷 카드 같은 <b>하드웨어</b></td><td><b>데이터 링크 + 물리</b></td></tr>
+</tbody></table>
+<ul><li>외우기: 위 <b>3개</b>(응용 · 표현 · 세션) → 1개 · 가운데 전송 ↔ 전송 · 네트워크 ↔ <b>인터넷</b> · 아래 <b>2개</b>(데이터 링크 · 물리) → 1개</li><li>❌ 이름 함정: <b>라우팅</b>은 TCP/IP 의 <b>인터넷</b> 계층 (TCP/IP 의 “네트워크” 계층은 <b>하드웨어</b> 쪽)</li><li>❌ “계층 사이의 <b>의존성</b>을 유지하려고 나눔” → 서로 <b>독립적</b>이게 하려고 나눔</li></ul>
+</section>
+</div>
+<section class="card" id="s4">
+<h2>2. 9장 과제 10문제 (6/2 · 내가 낸 답을 줄임)</h2>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>문제</th><th>답</th></tr>
+<tr><td>01</td><td>데이터베이스의 특징</td><td>통합 · 저장 · 운영 · 공용 데이터 — 중복을 줄이고 여러 사람이 함께 씀</td></tr>
+<tr><td>02</td><td>데이터베이스 ↔ DBMS</td><td>데이터를 모아 둔 <b>저장소</b> ↔ 그걸 만들고 관리하는 <b>소프트웨어</b></td></tr>
+<tr><td>03</td><td>추상화 3단계</td><td>외부(사용자가 보는 것) · 개념(전체 구조) · 내부(실제 저장)</td></tr>
+<tr><td>04</td><td>스키마 · 데이터 독립성</td><td>스키마 = 구조의 설계 · <b>논리적</b> = 개념 스키마가 바뀌어도 외부는 그대로 · <b>물리적</b> = 내부 스키마가 바뀌어도 개념은 그대로</td></tr>
+<tr><td>05</td><td>데이터 모델 3가지</td><td>계층형(트리) · 망형(그래프) · 관계형(표)</td></tr>
+<tr><td>06</td><td>관계형의 용어</td><td>릴레이션 = 표 · 튜플 = 행 · 속성 = 열 · 도메인 = 들어갈 수 있는 값의 범위</td></tr>
+<tr><td>07</td><td>키 3가지</td><td>주키 = 튜플을 구별하는 대표 · 후보키 = 유일성 + 최소성 · 외래키 = 다른 표의 주키를 참조</td></tr>
+<tr><td>08</td><td>강의에 나온 연산(추가 · 삭제 · 갱신 · 조회) <b>말고</b> 다른 연산</td><td><b>조인</b> · <b>디비전</b> · <b>교집합</b></td></tr>
+<tr><td>09</td><td>SQLite 로 테이블 2개 이상 만들어 조회</td><td>아래 코드</td></tr>
+<tr><td>10</td><td>ODBC 와 장점</td><td>어떤 DBMS 든 같은 방법으로 접근 — 이식성이 좋고 개발 · 유지보수가 편함</td></tr>
+</tbody></table>
+<ul><li>08번을 13주차 실습 표(아래 22절 <code>수강</code>)로 보면<ul><li><b>조인</b> = 두 표를 같은 값끼리 이어 붙임 (학생 + 수강)</li><li><b>교집합</b> = 두 결과에 <b>모두</b> 있는 것 — c1 을 들은 학생 {s1, s4, s5} ∩ c3 를 들은 학생 {s2, s4} = <b>{s4}</b></li><li><b>디비전</b> = 조건을 <b>전부</b> 만족하는 것 — c1 과 c3 를 <b>둘 다</b> 들은 학생 = <b>s4</b></li></ul></li></ul>
+<p>09번 과제 코드 (DB Browser for SQLite)</p>
+<pre><code class="language-sql">CREATE TABLE student (             -- 학생 표 만들기
+    id INTEGER PRIMARY KEY,        -- 번호 = 주키
+    name TEXT                      -- 이름 = 글자
+);
+CREATE TABLE subject (             -- 과목 표 만들기
+    id INTEGER PRIMARY KEY,        -- 번호 = 주키
+    title TEXT                     -- 과목 이름 = 글자
+);
+INSERT INTO student (id, name) VALUES (1, '윤희근');                -- 학생 1행 넣기
+INSERT INTO subject (id, title) VALUES (1, '컴퓨터공학기초 과제');  -- 과목 1행 넣기
+SELECT student.id, student.name, subject.title                     -- ③ 세 칸만 보여 줌
+FROM student                                                       -- ① 학생 표에
+JOIN subject ON student.id = subject.id;                           -- ② 번호가 같은 과목을 붙임</code></pre>
+<table class="ref">
+<tbody>
+<tr><th>id</th><th>name</th><th>title</th></tr>
+<tr><td>1</td><td>윤희근</td><td>컴퓨터공학기초 과제</td></tr>
+</tbody></table>
+<ul><li>🤖 보충: 학생 번호와 과목 번호가 <b>우연히 둘 다 1</b> 이라서 이어진 것 — 실제로는 “누가 무엇을 듣는지” 를 적는 표(아래 <code>수강</code>)가 하나 더 필요함</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>3. 컴퓨터 네트워크란 (4 ~ 6쪽)</h2>
+<ul><li><b>컴퓨터 네트워크</b> = <b>전송매체</b>로 연결된 컴퓨터들이 서로 정보를 교환하는 시스템</li><li>3가지 요소 = <b>송신자</b> · <b>수신자</b> · <b>전송매체</b>(케이블 · 무선) + 지켜야 할 약속 <b>프로토콜</b></li><li><b>프로토콜(protocol)</b> = 무엇을 · 어떻게 · 어떤 방식으로 주고받을지 미리 정한 <b>절차 · 규약</b> (TCP · IP · UDP · HTTP …)</li><li>❌ “<b>같은 기종</b>에만 보낼 수 있다” 는 틀림 → 서로 다른 컴퓨터도 같은 프로토콜이면 통신</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>강의 5쪽</th><th>무엇</th><th>⚠️ 확인</th></tr>
+<tr><td>1969</td><td><b>ARPANET</b> — 미국 국방성 · 떨어져 있는 자원을 공유</td><td>맞음 (첫 메시지 1969.10.29 UCLA → SRI) · 34쪽에는 1968</td></tr>
+<tr><td>1972</td><td>SNA — IBM 의 네트워크 구조</td><td>발표는 <b>1974년 9월</b></td></tr>
+<tr><td>1974</td><td><b>이더넷</b> — 제록스</td><td>첫 메모는 <b>1973년 5월</b> · 23쪽에는 1976</td></tr>
+<tr><td>1982</td><td>TCP/IP 완성</td><td>아파넷이 TCP/IP 로 갈아탄 때는 <b>1983년 1월</b></td></tr>
+<tr><td>1986</td><td>NSFNET — 미국 과학재단(NSF)의 망을 연결</td><td>맞음</td></tr>
+<tr><td>1992</td><td>WWW 개발</td><td>53쪽은 <b>1989년</b> 제안 · 39쪽은 1993년부터 본격 서비스</td></tr>
+</tbody></table>
+<ul><li><b>이더넷(Ethernet)</b> = <b>LAN 의 대표 표준</b> — 유선(주로 UTP 케이블) · 10Mbps ~ 10Gbps 이상 · <b>IEEE 802.3</b> · <b>프레임</b> 단위로 전송</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>4. OSI 7계층 (7 ~ 9쪽)</h2>
+<ul><li>국제표준화기구 <b>ISO</b> 가 만든 통신의 <b>국제표준 모델</b> — 통신을 7단계로 나눔</li><li><b>왜 나누나</b> = 7개 층이 서로 <b>독립적</b> → 한 층을 바꿔도 다른 층에 영향을 주지 않음</li></ul>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>층</th><th>이름</th><th>하는 일</th><th>열쇠말</th></tr>
+<tr><td><b>7</b></td><td><b>응용</b> (Application)</td><td>가장 위 — 가상 터미널 · 파일 전송 · 우편 · 디렉토리 서비스</td><td>프로그램 · 서비스</td></tr>
+<tr><td><b>6</b></td><td><b>표현</b> (Presentation)</td><td>정보의 <b>표현 방식</b> 관리 · 받는 쪽이 알아볼 형식으로 변환</td><td><b>암호화 · 압축</b></td></tr>
+<tr><td><b>5</b></td><td><b>세션</b> (Session)</td><td>두 끝 프로세스 사이의 <b>접속</b>을 설정 · 유지 · 종료</td><td>연결 관리 · <b>동기화</b></td></tr>
+<tr><td><b>4</b></td><td><b>전송</b> (Transport)</td><td>발신지 → 목적지 <b>전체 메시지</b>가 실제로 전달되는 것을 책임</td><td>처음부터 끝까지</td></tr>
+<tr><td><b>3</b></td><td><b>네트워크</b> (Network)</td><td>패킷이 지나갈 <b>경로</b>를 책임</td><td><b>라우팅 · IP 주소</b></td></tr>
+<tr><td><b>2</b></td><td><b>데이터 링크</b> (Data Link)</td><td>비트를 <b>프레임</b>으로 묶음 · 옆(인접) 노드까지 · 오류 제어</td><td>프레임 · <b>인접 노드</b></td></tr>
+<tr><td><b>1</b></td><td><b>물리</b> (Physical)</td><td><b>비트</b>를 전송매체로 보냄 · 장치의 기계적 · 물리적 사양</td><td>비트 · 케이블</td></tr>
+</tbody></table>
+<ul><li>외우기(위 → 아래) <b>A · P · S · T · N · D · P</b> = “<b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing” · “<b>A</b> <b>P</b>enguin <b>S</b>aid <b>T</b>hat <b>N</b>obody <b>D</b>rinks <b>P</b>epsi”</li><li>3층 ↔ 4층 = <b>패킷 하나하나의 경로</b> ↔ <b>메시지 전체의 전달</b></li><li>❌ “<b>세션</b> 계층 = 발신지에서 목적지까지 실제 전송을 책임” → <b>전송</b> 계층의 설명</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>5. 전송매체 (10 ~ 11쪽)</h2>
+<ul><li><b>대역폭(bandwidth)</b> = 일정 시간 동안 보낼 수 있는 데이터의 양 · 신호의 <b>최대 주파수 − 최저 주파수</b> → 클수록 한 번에 많이 보냄</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>매체</th><th>생김새</th><th>특징</th></tr>
+<tr><td><b>꼬임선</b> (twisted pair)</td><td>구리선 두 가닥을 나선형으로 꼼</td><td><b>UTP</b> = 차폐 없음 · <b>STP</b> = 은박지 등으로 한 번 더 감쌈</td></tr>
+<tr><td><b>동축케이블</b> (coaxial)</td><td>가운데 전도체 + 절연체 + 바깥 전도체</td><td>대역폭이 크고 빠름 · 조금 비쌈 · 유선방송(CATV)</td></tr>
+<tr><td><b>광섬유</b> (optical fiber)</td><td>머리카락보다 가는 <b>유리섬유</b>로 <b>빛</b>을 보냄</td><td>10Gbps 이상 · 전자기파 간섭 거의 X · 대역폭 <b>아주 큼</b> · 보안 좋음</td></tr>
+<tr><td><b>위성</b> (satellite)</td><td>위성 속 <b>트랜스폰더</b>가 중계소</td><td>두 지상국 사이의 신호를 전달 · 무궁화위성 1호 1995 · 3호 1999</td></tr>
+</tbody></table>
+<ul><li>❌ “광섬유는 대역폭이 <b>아주 작다</b>” → 아주 <b>크다</b></li></ul>
+</section>
+<section class="card" id="s8">
+<h2>6. 네트워크 접속장치 (13 ~ 14 · 16 ~ 17쪽)</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>장치</th><th>하는 일</th><th>OSI 층 (그림 10.15)</th><th>열쇠말</th></tr>
+<tr><td><b>모뎀</b> (modem)</td><td>디지털 ↔ 아날로그 신호 변환 (옛 전화망으로 통신)</td><td>—</td><td><b>변조 · 복조</b></td></tr>
+<tr><td><b>NIC</b></td><td>컴퓨터를 네트워크에 연결 = <b>랜카드</b> = 이더넷 카드</td><td>—</td><td>MAC 주소가 들어 있음</td></tr>
+<tr><td><b>허브</b> (hub)</td><td>들어온 데이터를 그대로 <b>여러 곳</b>으로 보냄</td><td>—</td><td>더미 ↔ 스위칭</td></tr>
+<tr><td><b>리피터</b> (repeater)</td><td><b>약해진 신호</b>를 다시 살려 거리 연장</td><td><b>물리</b></td><td>신호</td></tr>
+<tr><td><b>브리지</b> (bridge)</td><td><b>두 개 이상의 LAN</b> 을 이어 <b>하나의 네트워크</b>로</td><td>물리 ~ <b>데이터 링크</b></td><td>프레임의 주소</td></tr>
+<tr><td><b>라우터</b> (router)</td><td><b>서로 다른 네트워크</b>를 잇고 <b>다음 경로</b>를 정함</td><td>물리 ~ <b>네트워크</b></td><td><b>IP 주소 · 라우팅</b></td></tr>
+<tr><td><b>게이트웨이</b> (gateway)</td><td><b>프로토콜이 서로 다른</b> 두 네트워크를 이음</td><td>물리 ~ <b>응용</b> (전체)</td><td><b>프로토콜 변환기</b></td></tr>
+</tbody></table>
+<ul><li><b>변조(Modulation)</b> = 보낼 때 <b>디지털 → 아날로그</b> · <b>복조(Demodulation)</b> = 받을 때 <b>아날로그 → 디지털</b> — 두 글자를 따서 <b>Mo</b>dulation + <b>Dem</b>odulation = 모뎀</li><li>⚠️ 13쪽 설명 문장은 “아날로그를 디지털로 변환하는 과정이 필요” 라고 한쪽만 적음 → 같은 쪽 변조 · 복조처럼 <b>양쪽 다</b> 필요</li><li><b>더미 허브</b> = 무조건 모두에게 전달 → 컴퓨터가 늘면 느려짐 · <b>스위칭 허브</b> = <b>목적지로만</b> 보냄 → 효율이 높음 · 비쌈</li><li>❌ “<b>라우터</b> = 같은 기관 안에서 나뉜 LAN 조각을 연결” → <b>브리지</b> (라우터는 LAN ↔ WAN 처럼 <b>독립된 네트워크</b>를 연결)</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>7. MAC 주소 ↔ IP 주소 (15 · 46쪽 · ✍️ 펜 필기)</h2>
+<table class="ref">
+<tbody>
+<tr><th></th><th><b>MAC 주소</b> (물리 주소)</th><th><b>IP 주소</b> (논리 주소)</th></tr>
+<tr><td>✍️ 펜 필기</td><td>“<b>주민번호</b> 같은 고유번호”</td><td>“<b>집 주소</b> 같은 개념”</td></tr>
+<tr><td>어디에</td><td>랜카드(NIC)에 저장</td><td>네트워크 설정에서 정함</td></tr>
+<tr><td>길이</td><td><b>48비트</b>(6바이트)</td><td><b>32비트</b>(4바이트 · IPv4)</td></tr>
+<tr><td>적는 법</td><td>16진수 2자리 × 6 — <code>00-D0-59-0B-3A-7B</code></td><td>10진수(0 ~ 255) × 4 — <code>203.237.160.218</code></td></tr>
+<tr><td>바뀌나</td><td>거의 안 바뀜</td><td>바뀔 수 있음 (이사하면 집 주소가 바뀌듯)</td></tr>
+</tbody></table>
+<ul><li>48비트인 이유: 16진수 1자리 = 4비트 → 2자리 = 8비트 → 8 × 6묶음 = <b>48비트</b></li><li><b>MAC</b> = Media Access Control — 전 세계에서 겹치지 않게 부여</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>8. 프로토콜 종류 (4 · 18쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>프로토콜</th><th>쓰는 곳</th></tr>
+<tr><td><b>TCP/IP</b></td><td>인터넷에서 가장 널리 쓰는 기본 통신</td></tr>
+<tr><td><b>HTTP / HTTPS</b></td><td>웹 브라우저 ↔ 웹 서버 (웹 페이지)</td></tr>
+<tr><td><b>FTP</b> (<b>File</b> Transfer Protocol)</td><td>파일 올리기 · 내려받기</td></tr>
+<tr><td><b>SMTP</b></td><td>이메일 <b>보내기</b></td></tr>
+<tr><td><b>POP3 / IMAP</b></td><td>이메일 <b>받기</b></td></tr>
+<tr><td><b>Telnet</b></td><td>원격 접속 — 암호화가 없어 보안이 약함</td></tr>
+<tr><td><b>SSH</b></td><td><b>암호화된</b> 원격 접속</td></tr>
+<tr><td><b>DNS</b></td><td>도메인 이름 → IP 주소</td></tr>
+<tr><td><b>DHCP</b></td><td>IP 주소를 <b>자동으로 할당</b></td></tr>
+</tbody></table>
+<ul><li>❌ “FTP = <b>Folder</b> Transfer Protocol” → <b>File</b></li></ul>
+</section>
+<section class="card" id="s11">
+<h2>9. 회선교환 ↔ 패킷교환 (19 ~ 20쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th></th><th><b>회선교환</b> (circuit)</th><th><b>패킷교환</b> (packet)</th></tr>
+<tr><td>경로</td><td>보내기 전에 <b>하나를 정해</b> 끝까지 독점</td><td>정해 두지 않음 — 패킷마다 <b>다른 길</b>로 갈 수 있음</td></tr>
+<tr><td>단위</td><td>이어진 데이터</td><td><b>패킷</b> 단위로 따로따로</td></tr>
+<tr><td>회선 이용률</td><td>낮음 — 안 보낼 때도 남이 못 씀</td><td><b>높음</b> — 같은 길을 여러 패킷이 나눠 씀</td></tr>
+<tr><td>어울리는 것</td><td>음성 같은 <b>실시간</b> · 대량 데이터</td><td>여러 사람이 함께 쓰는 통신</td></tr>
+<tr><td>대표 예</td><td><b>전화망</b></td><td><b>인터넷</b></td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s12">
+<h2>10. LAN · MAN · WAN (22 ~ 25쪽)</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th></th><th><b>LAN</b> (Local)</th><th><b>MAN</b> (Metropolitan)</th><th><b>WAN</b> (Wide)</th></tr>
+<tr><td>범위</td><td>건물 · 공장 · 캠퍼스 (수백 m ~ 수 km)</td><td>마을 · 도시</td><td>나라 · 나라와 나라 사이</td></tr>
+<tr><td>관리</td><td>한 조직</td><td><b>통신사업자</b> (SMDS 서비스)</td><td>여러 통신망</td></tr>
+<tr><td>특징</td><td>빠름 · 오류 적음 · 확장 쉬움</td><td>LAN 을 확장하거나 이어 붙임</td><td>LAN 보다 느린 편 · 구축 비용 큼</td></tr>
+<tr><td>대표</td><td>학교 · 회사 안의 망</td><td>도시의 통신망</td><td><b>인터넷</b></td></tr>
+</tbody></table>
+<table class="ref">
+<tbody>
+<tr><th>LAN 의 표준 (23쪽)</th><th>속도</th><th>열쇠말</th></tr>
+<tr><td><b>이더넷</b></td><td>10Mbps</td><td>제록스 · <b>CSMA/CD</b></td></tr>
+<tr><td><b>고속 이더넷</b> (fast)</td><td>100Mbps</td><td>100BASE-T</td></tr>
+<tr><td><b>기가비트 이더넷</b></td><td>1Gbps</td><td></td></tr>
+<tr><td><b>FDDI</b></td><td>고속</td><td><b>광섬유</b> · 백본망(backbone)</td></tr>
+</tbody></table>
+<ul><li>❌ “<b>MAN</b> 의 표준 = 이더넷 · 고속 이더넷 · 기가비트 이더넷 · FDDI” → <b>LAN</b> 의 표준</li></ul>
+</section>
+<section class="card" id="s13">
+<h2>11. IP 주소 · 서브넷 · 게이트웨이 (27 ~ 31쪽)</h2>
+<ul><li><b>IP 주소</b> = 8비트(0 ~ 255) × 4 = <b>32비트</b> · 인터넷에 연결된 장치마다 <b>유일</b></li><li>앞부분 = <b>네트워크</b> 주소 · 뒷부분 = 그 안의 <b>컴퓨터</b> 주소</li></ul>
+<table class="ref">
+<tbody style="min-width:738px;">
+<tr><th>주소</th><th>네트워크 부분</th><th>컴퓨터 부분</th><th>가질 수 있는 주소</th></tr>
+<tr><td><code>147.46.X.X</code></td><td><code>147.46</code> (16비트)</td><td>뒤 16비트</td><td>2¹⁶ = <b>65,536개</b></td></tr>
+<tr><td><code>203.246.245.X</code></td><td><code>203.246.245</code> (24비트)</td><td>뒤 8비트</td><td>2⁸ = <b>256개</b></td></tr>
+</tbody></table>
+<ul><li>⚠️ 28쪽에는 “216개 · 28개” 라고 나옴 → 위 첨자가 빠진 것 (2¹⁶ · 2⁸) · 실제 컴퓨터에는 맨 앞(네트워크 주소) · 맨 뒤(모두에게 보내는 주소) 2개를 뺀 65,534개 · 254개를 씀</li><li><b>서브넷(subnet)</b> = 큰 네트워크 하나를 나눈 <b>작은 네트워크</b> — <code>147.46.X.X</code> → <code>147.46.10.X</code> · <code>147.46.11.X</code> …</li><li><b>서브넷 마스크</b> = 어디까지가 네트워크 부분인지 <b>1 로 표시</b>한 것</li></ul>
+<p>서브넷 마스크로 네트워크 찾기 — <code>147.46.10.37</code> · 마스크 <code>255.255.255.0</code></p>
+<pre><code>255 → 11111111 → 128+64+32+16+8+4+2+1 = 255      (1 이면 그대로 남김)
+  0 → 00000000 → 0                               (0 이면 0 으로 지움)
+147 → 10010011 → 1 자리만 남김 → 10010011 → 128+16+2+1 = 147
+ 46 → 00101110 → 1 자리만 남김 → 00101110 → 32+8+4+2  = 46
+ 10 → 00001010 → 1 자리만 남김 → 00001010 → 8+2       = 10
+ 37 → 00100101 → 모두 0 으로  → 00000000 → 0
+네트워크 주소 = 147.46.10.0      이 안의 컴퓨터 번호 = 37</code></pre>
+<ul><li>⚠️ 29쪽의 이진수는 첫 묶음 1 이 <b>9개</b>로 찍힘(오타) → 8개씩 · 1 은 모두 <b>24개</b></li><li><b>기본 게이트웨이</b> = 내 네트워크에서 <b>밖으로 나가고 들어올 때 꼭 거치는</b> 연결점</li><li><b>DNS 서버</b> = 도메인 이름을 IP 주소로 바꿔 주는 서버 — 주소를 설정할 때 게이트웨이와 함께 적음</li></ul>
+<table class="ref">
+<tbody>
+<tr><th></th><th><b>고정 IP</b></th><th><b>유동(dynamic) IP</b></th></tr>
+<tr><td>정하는 법</td><td>직접 입력 (제어판 → 네트워크 → IPv4 속성)</td><td>통신사 서버가 <b>자동으로 할당</b></td></tr>
+<tr><td>주소</td><td>늘 같음</td><td>켤 때마다 달라질 수 있음</td></tr>
+<tr><td>쓰는 곳</td><td>회사 · 학교</td><td><b>가정</b> (KT 등)</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s14">
+<h2>12. 네트워크 상태 확인 명령 (32쪽 · ✍️ “domain name → IP Address”)</h2>
+<table class="ref">
+<tbody>
+<tr><th>명령 (cmd 창)</th><th>보여 주는 것</th></tr>
+<tr><td><code>ipconfig</code></td><td><b>현재 연결 상태</b> — IP 주소 · 서브넷 마스크 · 게이트웨이 (<code>ipconfig /all</code> 이면 물리 주소 · DHCP 서버까지)</td></tr>
+<tr><td><code>nslookup www.naver.com</code></td><td>도메인 이름 → <b>IP 주소</b></td></tr>
+<tr><td><code>tracert www.naver.com</code></td><td>목적지까지 <b>거쳐 가는 경로</b> — 보안 때문에 끝까지 안 나올 수 있음</td></tr>
+</tbody></table>
+<ul><li>⚠️ www.naver.com 의 IP 주소가 30쪽 · 32쪽 · 48쪽에 <b>서로 다르게</b> 나옴 → 큰 사이트는 서버가 여러 대이고 바뀌기도 해서 그럼 · 외울 필요 없음</li></ul>
+</section>
+<section class="card" id="s15">
+<h2>13. 인터넷의 역사 (34 ~ 38쪽)</h2>
+<ul><li><b>인터넷</b> = 전 세계의 서로 다른 컴퓨터가 <b>통일된 프로토콜</b>로 자유롭게 통신하는 세계 최대의 통신망 · <b>네트워크의 네트워크</b> (모체 = ARPANET)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>때</th><th>일어난 일</th><th>⚠️ 확인</th></tr>
+<tr><td>1957</td><td>소련의 인공위성 <b>스푸트니크</b> 발사 → 미국이 연구소 <b>ARPA</b>(1958) 설립</td><td>34쪽의 1959 는 잘못 · 문제지 10장 08번 A 의 <b>1957</b> 이 맞음</td></tr>
+<tr><td>1969</td><td><b>아파넷(ARPANET)</b> — <b>UCLA</b> 중심으로 UCSB · SRI · 유타 대학 4곳을 잇는 <b>패킷 교환망</b></td><td>34쪽은 1968 · 5쪽 · 36쪽은 1969 → <b>1969</b></td></tr>
+<tr><td>1971</td><td>미국 전역 23개 호스트로 늘어남</td><td></td></tr>
+<tr><td>1972</td><td>전자메일 · 텔넷 · FTP 등장</td><td></td></tr>
+<tr><td>1983</td><td>군사용 <b>MILNET</b> 과 민간용 <b>ARPANET</b> 으로 나뉨</td><td></td></tr>
+<tr><td>1986</td><td><b>NSFNET</b> — 미국 과학재단이 슈퍼컴퓨터 센터를 연결 · <b>TCP/IP</b> 사용</td><td>강의는 센터 4대 · 미국 과학재단 자료는 5곳</td></tr>
+</tbody></table>
+<ul><li>❌ “인터넷의 시초 = <b>NSFNET</b>” → <b>ARPANET</b> (UCLA · UCSB · SRI · 유타)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>우리나라 (37 ~ 38쪽)</th><th>일어난 일</th></tr>
+<tr><td><b>1982</b></td><td>서울대 ↔ 한국전자기술연구소(KIET · ETRI 의 전신)를 1200bps 로 연결한 <b>SDN</b> 이 시초 — <b>전길남</b> 교수 · “세계에서 두 번째”</td></tr>
+<tr><td>1983</td><td>미국 · 유럽과 UUCP 로 연결</td></tr>
+<tr><td>1987</td><td>교육전산망 <b>KREN</b></td></tr>
+<tr><td>1990</td><td><b>하나망(HANA/SDN)</b> — 전용회선으로 인터넷 연결</td></tr>
+<tr><td><b>1994</b></td><td>한국통신 <b>KORNet</b> — 일반인이 쓰는 <b>상용</b> 인터넷 시작</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s16">
+<h2>14. WWW 와 전자우편 (39 ~ 40쪽)</h2>
+<ul><li><b>WWW</b> (World Wide Web = Web = W3) = <b>하이퍼텍스트</b> 기반의 <b>하이퍼미디어</b> 정보를 <b>HTTP</b> 규약으로 저장 · 공유하는 기술</li><li><b>클라이언트/서버</b> 구조 = 웹 브라우저(클라이언트)가 <b>요청</b> → 웹 서버가 <b>응답</b></li><li>하이퍼텍스트 = 링크로 이어진 글 · <b>하이퍼미디어</b> = 글에 그림 · 동영상 · 음악 · 파일까지 더한 것</li><li>❌ “WWW 는 동영상을 제공하지 않는다” → 멀티미디어 <b>모두</b> 됨</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>전자우편</th><th>프로토콜</th></tr>
+<tr><td><b>보내기</b></td><td><b>SMTP</b> (Simple Mail Transfer Protocol)</td></tr>
+<tr><td>내 컴퓨터로 <b>받기</b></td><td><b>POP</b> (Post Office Protocol)</td></tr>
+</tbody></table>
+<ul><li>주소 <code>kdhong@korea.com</code> = <b>사용자 이름</b> <code>kdhong</code> + <code>@</code> + 우편 계정을 주는 <b>도메인 이름</b> <code>korea.com</code></li></ul>
+</section>
+<section class="card" id="s17">
+<h2>16. TCP ↔ UDP · 패킷 · ARP (43 · 45쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>전송 계층의 두 프로토콜</th><th><b>TCP</b></th><th><b>UDP</b></th></tr>
+<tr><td>방식</td><td><b>연결형</b> — 먼저 상대가 받을 수 있는지 확인하고 전송 선로(세션)를 만듦</td><td><b>비연결형</b> — 확인 없이 바로 보냄</td></tr>
+<tr><td>오류 · 순서</td><td>오류 처리 · 뒤바뀐 <b>순서 교정</b></td><td>그런 기능 <b>없음</b></td></tr>
+<tr><td>장점</td><td><b>신뢰성</b></td><td>단순하고 가벼움</td></tr>
+<tr><td>쓰는 곳</td><td>빠짐이 있으면 안 되는 것 (파일 · 메일 · 웹)</td><td>조금 빠져도 괜찮은 것 (실시간 방송 · 통화)</td></tr>
+</tbody></table>
+<ul><li><b>패킷(packet)</b> = 메시지를 <b>일정한 길이로 나눈</b> 조각 — 번호 · 받는 곳 · 오류 검출 코드를 붙여 보냄</li><li>흐름 = 메시지 → <b>TCP</b> 가 패킷으로 나누고 번호를 붙임 → <b>IP</b> 가 목적지 컴퓨터까지 보냄 → 받는 쪽 TCP 가 번호대로 다시 맞춤</li><li>⚠️ 45쪽은 “TCP 가 수신 측 주소를 붙인다” 고 줄여 적음 → IP 주소는 <b>IP</b> 가 붙이고 TCP 는 <b>포트 번호 · 순서 번호 · 오류 검사 값</b>을 붙임</li><li><b>ARP</b> (Address Resolution Protocol) = <b>IP 주소 → MAC 주소</b> — 실제로 옆 장치에 보낼 때는 MAC 주소가 필요해서</li></ul>
+</section>
+<section class="card" id="s18">
+<h2>17. IPv4 ↔ IPv6 (46 ~ 47쪽 · ✍️ “IPv6 = (43억^4)개”)</h2>
+<table class="ref">
+<tbody>
+<tr><th></th><th><b>IPv4</b></th><th><b>IPv6</b> (= IPng · 차세대 IP)</th></tr>
+<tr><td>길이</td><td><b>32비트</b></td><td><b>128비트</b></td></tr>
+<tr><td>개수</td><td>2³² = 4,294,967,296 ≈ <b>43억</b></td><td>2¹²⁸ = 43억 × 43억 × 43억 × 43억 ≈ 3.4 × 10³⁸</td></tr>
+<tr><td>적는 법</td><td>10진수 4묶음 · 점 <code>.</code></td><td><b>16진수 4자리 × 8묶음</b> · 콜론 <code>:</code></td></tr>
+<tr><td>예</td><td><code>203.237.160.218</code></td><td><code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code></td></tr>
+</tbody></table>
+<pre><code>128 비트 = 32 비트 × 4
+2¹²⁸ = 2³² × 2³² × 2³² × 2³²
+     = 43억 × 43억 × 43억 × 43억  = (43억)^4      ← 펜 필기
+16진수 4자리 = 4 × 4 = 16 비트  →  16 × 8묶음 = 128 비트</code></pre>
+<ul><li><b>왜 만들었나</b> = 인터넷 사용자가 폭발적으로 늘어 <b>IPv4 주소가 거의 바닥남</b> (가장 중요한 이유)</li><li>특징 = 가전 · 자동차 같은 <b>사물마다</b> 주소 · 실시간 서비스의 품질(<b>QoS</b>) · <b>보안</b> 강화(인증 · 무결성 · 기밀성) · 1995년 IETF 가 개발</li><li>⚠️ “최대 1조 개 이상” 은 틀린 말은 아니지만 아주 작게 적은 것 → 1조 = 10¹² · 실제는 약 10³⁸</li><li>🤖 보충: 줄여 쓰기 = 앞의 0 을 빼고 · 0 묶음이 이어지면 한 번만 <code>::</code> → <code>2001:db8:85a3::8a2e:370:7334</code></li></ul>
+</section>
+<section class="card" id="s19">
+<h2>18. 도메인 이름 · DNS · URL (48 ~ 51쪽)</h2>
+<ul><li><b>도메인 이름</b> = 외우기 어려운 숫자 IP 주소 대신 쓰는 <b>글자 주소</b> — <b>오른쪽으로 갈수록 큰 범주</b></li></ul>
+<table class="ref">
+<tbody>
+<tr><th><code>www.dongyang.ac.kr</code></th><th>단계</th><th>뜻</th></tr>
+<tr><td><code>kr</code></td><td><b>최상위</b> (Top-level)</td><td>국가 = 한국(<b>Korea</b>)</td></tr>
+<tr><td><code>ac</code></td><td>두 번째 (Second-level)</td><td>기관의 종류 = 학교</td></tr>
+<tr><td><code>dongyang</code></td><td>세 번째 (Third-level)</td><td>기관 이름</td></tr>
+<tr><td><code>www</code></td><td><b>호스트</b> (Host)</td><td>컴퓨터 이름</td></tr>
+</tbody></table>
+<ul><li>최상위 도메인 2가지 = <b>국가</b>(<code>kr</code> · <code>jp</code>) ↔ <b>기관 유형</b>(<code>com</code> 회사 · <code>edu</code> 학교 · <code>gov</code> 정부 · <code>org</code> 단체)</li><li><b>DNS</b> (Domain Name <b>System</b> 또는 <b>Service</b>) = 도메인 이름의 체계 · 이름을 <b>IP 주소로 바꾸는</b> 시스템 ↔ <b>DNS 서버</b> = 그 일을 하는 <b>컴퓨터</b></li><li>❌ “이름을 IP 로 바꾸는 컴퓨터 = <b>웹 서버</b>” → <b>DNS 서버</b></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>URL <code>http://java.sun.com/j2se/index.html</code></th><th>부분</th><th>대소문자</th></tr>
+<tr><td><code>http://</code></td><td><b>서비스 프로토콜</b></td><td>구분 X</td></tr>
+<tr><td><code>java.sun.com</code></td><td><b>도메인 이름</b></td><td>구분 X</td></tr>
+<tr><td><code>/j2se/index.html</code></td><td><b>호스트 내부 위치</b> (폴더 · 파일)</td><td>서버에 따라 <b>구분하기도</b> 함</td></tr>
+</tbody></table>
+<p>웹 페이지가 뜨기까지 (50쪽 그림 10.46)</p>
+<ul><li><b>①</b> 주소창에 URL 입력 → <b>DNS 서버</b>에 물어봄</li><li><b>②</b> DNS 서버가 <b>IP 주소</b>로 바꿔 알려 줌</li><li><b>③</b> 그 IP 주소의 <b>웹 서버</b>(80번 포트)에 페이지를 요청</li><li><b>④</b> 웹 서버가 결과 페이지(<b>HTML</b>)를 보냄</li><li><b>⑤</b> 브라우저가 HTML 태그를 분석해 <b>화면에 표시</b></li></ul>
+<p>IP 주소를 찾는 8단계 (51쪽 그림 10.47) — DNS 는 여러 서버에 나눠 저장한 <b>분산형 · 계층형</b> 데이터베이스</p>
+<ul><li><b>①</b> 내 컴퓨터 → <b>지역</b> 이름 서버에 물어봄</li><li><b>② ③</b> 지역 서버 ↔ <b>루트</b> 서버 — IP 대신 <b>다음에 물어볼 서버</b>를 알려 줌</li><li><b>④ ⑤</b> 지역 서버 ↔ <b>최상위</b>(탑 레벨) 서버 — 또 다음 서버를 알려 줌</li><li><b>⑥ ⑦</b> 지역 서버 ↔ <b>두 번째</b>(세컨 레벨) 서버 — <b>IP 주소</b>를 알려 줌</li><li><b>⑧</b> 지역 서버 → 내 컴퓨터에 IP 주소를 전달</li><li>⚠️ 그림 속 질의 이름: 내 컴퓨터 → 지역 서버(한 번 묻고 끝까지 맡김) = <b>재귀(recursive)</b> 질의 · 지역 서버 → 루트 등(여러 번 물어봄) = <b>반복(iterative)</b> 질의 가 보통 쓰는 말</li><li>⚠️ “루트 서버 십여 대” → 이름(주소)이 <b>13개</b> · 실제 서버는 전 세계에 1,800대가 넘음(2024년)</li></ul>
+</section>
+<section class="card" id="s20">
+<h2>19. 웹 · 브라우저 · 웹 서버 (53 ~ 57쪽)</h2>
+<ul><li><b>웹의 시작</b> = 유럽입자물리연구소(<b>CERN</b>)의 <b>팀 버너스 리</b> 가 <b>1989년</b> 제안 — 내용은 <b>HTML</b> 로 쓰고 <b>HTTP</b> 로 전송</li></ul>
+<table class="ref">
+<tbody>
+<tr><th></th><th><b>웹 브라우저</b> (클라이언트)</th><th><b>웹 서버</b></th></tr>
+<tr><td>하는 일</td><td>페이지 열기 · 저장 · 즐겨찾기 · 전자우편 등</td><td><b>HTTP</b> 로 클라이언트의 요청에 <b>응답</b> — 항상 실행 중이어야 함</td></tr>
+<tr><td>예</td><td><b>크롬</b>(2008 구글 · <b>블링크</b> 엔진 · 크로미엄) · 엣지 · 사파리</td><td><b>아파치</b> · <b>IIS</b>(마이크로소프트) · <b>nginx</b></td></tr>
+</tbody></table>
+<ul><li>❌ “브라우저가 <b>ASP</b> 를 해석해 HTML 로 바꾼다” → 그건 <b>웹 서버</b>가 하는 일</li><li><b>아파치</b> = NCSA httpd 를 고쳐 만든 <b>공개(오픈소스)</b> 웹 서버(1995) — 지금은 아파치 소프트웨어 재단이 개발</li><li><b>nginx</b>(엔진 엑스) = 러시아의 이고르 시셰프가 개발 · 메모리를 적게 쓰고 <b>동시 처리</b>에 강함 · 점유율 1위 (2026년 7월 Netcraft 조사도 1위 — 20.37%)</li></ul>
+</section>
+<section class="card" id="s21">
+<h2>20. HTML · XML · 스크립트 · 웹 표준 (59 ~ 62쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>언어</th><th>풀네임</th><th>열쇠말</th></tr>
+<tr><td><b>SGML</b></td><td>Standard Generalized Markup Language</td><td>마크업 언어의 <b>뿌리</b></td></tr>
+<tr><td><b>HTML</b></td><td>HyperText Markup Language</td><td>웹 문서를 <b>태그</b>로 작성 · SGML 기반 · <b>HTML5</b>(2014) = 액티브X 없이 비디오 · 오디오</td></tr>
+<tr><td><b>XML</b></td><td><b>eXtensible</b> Markup Language</td><td>HTML 의 단점 보완 + SGML 의 장점 · <b>구조와 표현을 분리</b> · XML 1.0 = 1998년 2월</td></tr>
+<tr><td><b>CSS</b></td><td>Cascading Style Sheets</td><td>모양(스타일)</td></tr>
+<tr><td><b>JavaScript</b></td><td>—</td><td><code>&lt;script&gt;</code> 태그 속 · <b>컴파일 없이</b> 브라우저에서 실행</td></tr>
+<tr><td><b>VBScript</b></td><td>—</td><td>마이크로소프트 · 비주얼 베이직을 바탕으로 만든 스크립트</td></tr>
+</tbody></table>
+<ul><li>❌ “XML = <b>eXtreme</b> Markup Language” → <b>eXtensible</b>(확장할 수 있는)</li><li><b>DTD</b> = 문서에 쓸 수 있는 요소를 정한 <b>문서 형식 정의</b> — ⚠️ 60쪽의 “Data Type Definition” 은 오타 → <b>Document Type Definition</b></li><li>⚠️ 61쪽 “썬과 넷스케이프가 공동 개발” → 만든 사람은 넷스케이프의 <b>브렌던 아이크</b>(1995) · 두 회사는 1995년 12월에 <b>함께 발표</b> · 자바(Java)와는 다른 언어</li><li><b>웹 표준</b> = 어떤 브라우저 · 기기로 봐도 <b>같은 정보</b>가 보이게 하는 권고 지침 (W3C) · <b>웹 접근성</b> 지침 = <b>WCAG</b>(1999) — 장애가 있어도 쓸 수 있게</li></ul>
+</section>
+<section class="card" id="s22">
+<h2>21. 검색 엔진의 원리 · 웹 1.0 → 2.0 → 3.0 (63 ~ 66쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>검색 순서</th><th>하는 일</th></tr>
+<tr><td><b>① 크롤링</b> (crawling)</td><td><b>스파이더</b>(크롤러)가 링크를 따라 웹 페이지를 방문해 <b>수집</b></td></tr>
+<tr><td><b>② 인덱싱</b> (indexing)</td><td>의미 있는 단어를 뽑아 빨리 찾을 수 있게 <b>데이터베이스로 저장</b></td></tr>
+<tr><td><b>③ 검색</b></td><td>검색어와 얼마나 맞는지 · 중요한지 따져 순서대로 표시</td></tr>
+</tbody></table>
+<ul><li>⚠️ 63쪽의 구글 점유율 69% 는 옛 숫자 → 2026년 10월 조사(StatCounter)는 <b>약 91%</b></li></ul>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th></th><th><b>웹 1.0</b> (1990 ~ 2000)</th><th><b>웹 2.0</b> (2000 ~ 2010)</th><th><b>웹 3.0</b> (2010 ~ 2020)</th></tr>
+<tr><td>핵심</td><td>포털이 만든 콘텐츠를 <b>보기만</b></td><td><b>참여 · 공유 · 개방</b></td><td><b>시맨틱 웹</b> — 컴퓨터가 <b>뜻</b>까지 이해</td></tr>
+<tr><td>예</td><td>포털 사이트</td><td>블로그 · <b>위키피디아</b> · RSS · <b>Ajax</b> · 구글 맵 API</td><td>지능형 검색 · 개인 맞춤 추론</td></tr>
+</tbody></table>
+<ul><li>웹 2.0 은 새 기술 이름이 아니라 방향을 말하는 <b>패러다임</b> · 시맨틱 웹 = 지금의 웹을 <b>확장</b>한 것 (팀 버너스 리)</li><li><b>RSS</b> = 바뀐 글을 쉽게 받아 보는 표준 · <b>Ajax</b> = 페이지 전체를 다시 부르지 않고 일부만 바꾸는 기술</li></ul>
+</section>
+<section class="card" id="s23">
+<h2>22. MySQL 실습 ① — 설치와 firstDB 만들기 (<code>데이터베이스.pptx</code> 1 ~ 43쪽)</h2>
+<ul><li>설치 순서 = MySQL <b>Community Server</b> 내려받기 → Installer → <b>Custom</b> → <b>Server + Workbench + Samples</b> → Development Computer · TCP/IP <b>포트 3306</b> → 인증은 두 번째(<b>Legacy</b>) → <b>root 비밀번호</b> → 서비스 이름 <code>MySQL</code> → Workbench 에서 <code>SELECT VERSION();</code> 로 확인</li><li><b>작성 규칙</b> = 명령어는 대소문자를 구별하지 않음 · 문장은 <b>세미콜론(;)</b> 으로 끝남 · 실행 = <code>Ctrl + Enter</code></li><li>⚠️ 36쪽 “데이터의 값은 대소문자를 구별” → MySQL 기본 설정에서는 <b>구별하지 않음</b> — 실제로 <code>학점 = 'a'</code> 로 찾아도 <code>'A'</code> 3행이 나옴 (구별하려면 <code>BINARY 학점 = 'a'</code>)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>자료형</th><th>종류</th></tr>
+<tr><td>정수 · 실수</td><td><code>INT</code> · 소수점이 있는 수</td></tr>
+<tr><td>날짜</td><td><code>DATE</code> · <code>DATETIME</code> · <code>TIME</code> · <code>YEAR</code></td></tr>
+<tr><td>글자</td><td><code>CHAR(n)</code> <b>고정</b> 길이 · <code>VARCHAR(n)</code> <b>가변</b> 길이 · <code>TEXT</code> 긴 글</td></tr>
+</tbody></table>
+<pre><code class="language-sql">CREATE DATABASE IF NOT EXISTS firstDB;   -- firstDB 가 없을 때만 만듦
+USE firstDB;                             -- 지금부터 이 데이터베이스를 씀
+CREATE TABLE 학생 (
+    학번 CHAR(2) PRIMARY KEY,                           -- 기본키 = 겹침 X · 비움 X
+    이름 VARCHAR(20) NOT NULL,                          -- 꼭 입력
+    주소 VARCHAR(50) NOT NULL UNIQUE,                   -- 꼭 입력 · 같은 주소 X
+    전화번호 CHAR(13) NOT NULL DEFAULT '해당사항 없음',   -- 안 적으면 이 값이 들어감
+    생년월일 DATE NULL                                   -- 비워도 됨
+);
+CREATE TABLE 과목 (
+    과목번호 CHAR(2) PRIMARY KEY,    -- 기본키
+    과목명 VARCHAR(20) NOT NULL,
+    강의실 VARCHAR(2) NOT NULL,
+    시간수 INT NOT NULL              -- 정수
+);
+CREATE TABLE 수강 (
+    학번 CHAR(2) NOT NULL,
+    과목번호 CHAR(2) NOT NULL,
+    학점 CHAR(1) NULL,
+    PRIMARY KEY (학번, 과목번호),                       -- 두 열을 짝지어 기본키
+    FOREIGN KEY (학번) REFERENCES 학생(학번),           -- 학생 표에 있는 학번만
+    FOREIGN KEY (과목번호) REFERENCES 과목(과목번호)     -- 과목 표에 있는 과목번호만
+);
+INSERT INTO 학생 VALUES('s1', '홍길동', '경기 파주', '010-1111-1111', '2001-01-15');
+INSERT INTO 학생 VALUES('s5', '김유신', '강원도 원주', DEFAULT, NULL);   -- 전화번호는 기본값 · 생년월일은 비움</code></pre>
+<p>학생 (기본키 학번)</p>
+<table class="ref">
+<tbody style="min-width:565px;">
+<tr><th>학번</th><th>이름</th><th>주소</th><th>전화번호</th><th>생년월일</th></tr>
+<tr><td>s1</td><td>홍길동</td><td>경기 파주</td><td>010-1111-1111</td><td>2001-01-15</td></tr>
+<tr><td>s2</td><td>강감찬</td><td>전북 전주</td><td>010-2222-2222</td><td>2002-12-25</td></tr>
+<tr><td>s3</td><td>을지문덕</td><td>서울 강남</td><td>010-3333-3333</td><td>2000-05-05</td></tr>
+<tr><td>s4</td><td>이순신</td><td>대전 유성</td><td>010-4444-4444</td><td>2002-07-17</td></tr>
+<tr><td>s5</td><td>김유신</td><td>강원도 원주</td><td>해당사항 없음</td><td>NULL</td></tr>
+</tbody></table>
+<p>과목 (기본키 과목번호)</p>
+<table class="ref">
+<tbody style="min-width:296px;">
+<tr><th>과목번호</th><th>과목명</th><th>강의실</th><th>시간수</th></tr>
+<tr><td>c1</td><td>인공지능개론</td><td>r1</td><td>3</td></tr>
+<tr><td>c2</td><td>웃음치료</td><td>r2</td><td>2</td></tr>
+<tr><td>c3</td><td>경영학</td><td>r3</td><td>3</td></tr>
+<tr><td>c4</td><td>3D 디자인</td><td>r4</td><td>4</td></tr>
+</tbody></table>
+<p>수강 (기본키 학번 + 과목번호 · 외래키 학번 · 과목번호)</p>
+<table class="ref">
+<tbody>
+<tr><th>학번</th><th>과목번호</th><th>학점</th></tr>
+<tr><td>s1</td><td>c1</td><td>A</td></tr>
+<tr><td>s1</td><td>c2</td><td>A</td></tr>
+<tr><td>s2</td><td>c2</td><td>B</td></tr>
+<tr><td>s2</td><td>c3</td><td>D</td></tr>
+<tr><td>s4</td><td>c1</td><td>C</td></tr>
+<tr><td>s4</td><td>c3</td><td>A</td></tr>
+<tr><td>s5</td><td>c1</td><td>B</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s24">
+<h2>23. MySQL 실습 ② — 조회와 조인 (45 ~ 58쪽)</h2>
+<div class="tip">위 학생 · 과목 · 수강 표 그대로 · 결과는 실제 MySQL 8.4 로 돌려 본 것</div>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>쪽</th><th>하고 싶은 것</th><th>SQL</th><th>결과</th></tr>
+<tr><td>46</td><td>수강의 학번 전부</td><td><code>SELECT 학번 FROM 수강;</code></td><td>7행 (같은 학번이 여러 번)</td></tr>
+<tr><td>47</td><td>겹치는 건 한 번만</td><td><code>SELECT DISTINCT 학번 FROM 수강;</code></td><td>s1 · s2 · s4 · s5</td></tr>
+<tr><td>48</td><td>c1 에서 A 를 받은 학생</td><td><code>SELECT 학번 FROM 수강 WHERE 과목번호 = 'c1' AND 학점 = 'A';</code></td><td>s1</td></tr>
+<tr><td>49</td><td>서울 <b>또는</b> 대전에 사는 학생</td><td><code>SELECT 이름 FROM 학생 WHERE 주소 LIKE '서울%' OR 주소 LIKE '대전%';</code></td><td>을지문덕 · 이순신</td></tr>
+<tr><td>50</td><td>시간수가 1 ~ 3 인 과목</td><td><code>SELECT 과목명 FROM 과목 WHERE 시간수 BETWEEN 1 AND 3;</code></td><td>인공지능개론 · 웃음치료 · 경영학</td></tr>
+<tr><td>58</td><td>생년월일이 빈 학생</td><td><code>SELECT * FROM 학생 WHERE 생년월일 IS NULL;</code></td><td>김유신</td></tr>
+</tbody></table>
+<ul><li><code>LIKE '서울%'</code> = 서울로 <b>시작</b>하는 글자 (<code>%</code> = 아무 글자 몇 개든)</li><li><code>BETWEEN 1 AND 3</code> = 1 <b>이상</b> 3 <b>이하</b> (양쪽 끝 포함)</li><li>⚠️ 빈 값은 <code>= NULL</code> 이 아니라 <b><code>IS NULL</code></b> — <code>생년월일 = NULL</code> 로 찾으면 0행</li></ul>
+<p>학생마다 몇 과목을 듣는지 (51쪽)</p>
+<pre><code class="language-sql">SELECT 학번, COUNT(*) AS "수강 과목의 개수"   -- ③ 묶음마다 행의 개수를 셈
+FROM 수강                                     -- ① 수강 표에서
+GROUP BY 학번;                                -- ② 같은 학번끼리 묶고</code></pre>
+<table class="ref">
+<tbody>
+<tr><th>학번</th><th>수강 과목의 개수</th></tr>
+<tr><td>s1</td><td>2</td></tr>
+<tr><td>s2</td><td>2</td></tr>
+<tr><td>s4</td><td>2</td></tr>
+<tr><td>s5</td><td>1</td></tr>
+</tbody></table>
+<p>내부 조인 — 짝이 있는 행만 (52 ~ 54쪽)</p>
+<pre><code class="language-sql">SELECT 이름, 과목명, 학점                        -- ③ 세 칸만 보여 줌 (강의자료는 SELECT *)
+FROM 학생, 수강, 과목                            -- ① 표 3개를
+WHERE 학생.학번 = 수강.학번                      -- ② 학번이 같고
+  AND 수강.과목번호 = 과목.과목번호;              --    과목번호도 같은 행끼리 이어 붙임
+-- 표 2개일 때 같은 뜻: SELECT * FROM 학생 INNER JOIN 수강 ON 학생.학번 = 수강.학번;</code></pre>
+<table class="ref">
+<tbody>
+<tr><th>이름</th><th>과목명</th><th>학점</th></tr>
+<tr><td>홍길동</td><td>인공지능개론</td><td>A</td></tr>
+<tr><td>이순신</td><td>인공지능개론</td><td>C</td></tr>
+<tr><td>김유신</td><td>인공지능개론</td><td>B</td></tr>
+<tr><td>홍길동</td><td>웃음치료</td><td>A</td></tr>
+<tr><td>강감찬</td><td>웃음치료</td><td>B</td></tr>
+<tr><td>강감찬</td><td>경영학</td><td>D</td></tr>
+<tr><td>이순신</td><td>경영학</td><td>A</td></tr>
+</tbody></table>
+<ul><li>을지문덕(s3)은 듣는 과목이 <b>없어서</b> 빠짐 → 빠진 사람까지 보려면 <b>왼쪽 외부 조인</b></li></ul>
+<p>왼쪽 외부 조인 — 왼쪽 표는 모두 남김 (55 ~ 56쪽)</p>
+<pre><code class="language-sql">SELECT 수강.학번, 이름, 과목번호, 학점
+FROM 학생 LEFT OUTER JOIN 수강        -- 왼쪽(학생)은 짝이 없어도 모두 남김
+  ON 학생.학번 = 수강.학번;           -- 짝이 없으면 오른쪽(수강) 칸은 NULL</code></pre>
+<table class="ref">
+<tbody style="min-width:296px;">
+<tr><th>학번</th><th>이름</th><th>과목번호</th><th>학점</th></tr>
+<tr><td>s1</td><td>홍길동</td><td>c1</td><td>A</td></tr>
+<tr><td>s1</td><td>홍길동</td><td>c2</td><td>A</td></tr>
+<tr><td>s2</td><td>강감찬</td><td>c2</td><td>B</td></tr>
+<tr><td>s2</td><td>강감찬</td><td>c3</td><td>D</td></tr>
+<tr><td><b>NULL</b></td><td><b>을지문덕</b></td><td><b>NULL</b></td><td><b>NULL</b></td></tr>
+<tr><td>s4</td><td>이순신</td><td>c1</td><td>C</td></tr>
+<tr><td>s4</td><td>이순신</td><td>c3</td><td>A</td></tr>
+<tr><td>s5</td><td>김유신</td><td>c1</td><td>B</td></tr>
+</tbody></table>
+<ul><li>을지문덕의 학번이 NULL 인 이유 = <b>수강</b>.학번 을 골라서 (<code>학생.학번</code> 을 고르면 <code>s3</code> 가 나옴)</li><li>⚠️ 55쪽 “공통 속성이 <b>없을 때</b> 합하는 방법” → 공통 속성(학번)은 <b>있어야</b> 하고, <b>짝이 없는 행</b>도 버리지 않는 게 외부 조인</li><li>결과를 새 표로 저장 (57쪽) = <code>CREATE TABLE 학생_수강 AS SELECT …</code> — 값만 복사되고 기본키 · 외래키는 따라오지 않음</li></ul>
+</section>
+<section class="card" id="s25">
+<h2>24. MySQL 실습 ③ — 변경 · 삭제 · 도서관 문제 (59 ~ 65쪽)</h2>
+<pre><code class="language-sql">UPDATE 학생 SET 이름 = '홍길수' WHERE 학번 = 's1';        -- s1 의 이름만 바꿈
+UPDATE 학생 SET 생년월일 = '2002-12-25', 주소 = '서울 관악'
+WHERE 이름 = '이순신';                                    -- 두 칸을 한꺼번에 바꿈
+DELETE FROM 수강 WHERE 학번 = 's5';                       -- 수강에서 s5 의 행 삭제
+DELETE FROM 학생 WHERE 학번 = 's1';                       -- ❌ Error Code: 1451</code></pre>
+<ul><li><b>1451 오류</b> = <code>수강</code> 표(자식)에 s1 이 아직 남아 있어서 <code>학생</code>(부모)의 s1 을 지울 수 없음 → <b>자식 행을 먼저</b> 지우고 부모를 지움 (s5 는 수강에서 먼저 지웠으니 학생에서도 지워짐)</li><li>기본키는 NULL 로 바꿀 수 없고(1048) · 이미 있는 값으로도 못 바꿈(1062)</li><li>🤖 보충: Workbench 에서 <code>WHERE 이름 = '이순신'</code> 이 <b>1175</b> 로 막히면 안전 모드 때문 (조건이 키 열이 아니라서) → <code>SET SQL_SAFE_UPDATES = 0;</code> 을 먼저 실행</li></ul>
+<h3>마을도서관 문제 (62 ~ 65쪽)</h3>
+<p>회원</p>
+<table class="ref">
+<tbody>
+<tr><th>회원번호</th><th>이름</th><th>동번호</th></tr>
+<tr><td>m1</td><td>배충성</td><td>101</td></tr>
+<tr><td>m2</td><td>이소망</td><td>102</td></tr>
+<tr><td>m3</td><td>오믿음</td><td>107</td></tr>
+<tr><td>m4</td><td>최사랑</td><td>111</td></tr>
+</tbody></table>
+<p>대출</p>
+<table class="ref">
+<tbody style="min-width:465px;">
+<tr><th>회원번호</th><th>대출일</th><th>도서명</th><th>반납여부</th></tr>
+<tr><td>m1</td><td>2023-01-02</td><td>성과를 향한 도전</td><td>O</td></tr>
+<tr><td>m1</td><td>2023-01-02</td><td>취업의 비밀</td><td>O</td></tr>
+<tr><td>m3</td><td>2023-01-03</td><td>부의 추월차선</td><td>O</td></tr>
+<tr><td>m3</td><td>2023-01-03</td><td>면접 평범이 스펙이다</td><td>X</td></tr>
+<tr><td>m4</td><td>2023-01-04</td><td>부의 추월차선</td><td>X</td></tr>
+<tr><td>m2</td><td>2023-01-05</td><td>설득의 심리학</td><td>O</td></tr>
+<tr><td>m3</td><td>2023-01-13</td><td>청소부 밥</td><td>X</td></tr>
+</tbody></table>
+<p>문제 1. 도서관을 이용한 회원 명단 (겹치지 않게)</p>
+<pre><code class="language-sql">SELECT DISTINCT 이름                        -- ③ 이름만 · 겹치면 한 번만
+FROM 회원, 대출                             -- ① 두 표를
+WHERE 회원.회원번호 = 대출.회원번호;         -- ② 회원번호가 같은 것끼리 이어서</code></pre>
+<table class="ref">
+<tbody>
+<tr><th>이름</th></tr>
+<tr><td>배충성</td></tr>
+<tr><td>오믿음</td></tr>
+<tr><td>최사랑</td></tr>
+<tr><td>이소망</td></tr>
+</tbody></table>
+<p>문제 2. 《부의 추월차선》 을 아직 반납하지 않은 사람과 대출일</p>
+<pre><code class="language-sql">SELECT 이름, 대출일
+FROM 회원, 대출
+WHERE 회원.회원번호 = 대출.회원번호      -- 두 표를 잇는 조건
+  AND 도서명 = '부의 추월차선'           -- 그 책이고
+  AND 반납여부 = 'X';                    -- 아직 반납하지 않은 것</code></pre>
+<table class="ref">
+<tbody>
+<tr><th>이름</th><th>대출일</th></tr>
+<tr><td>최사랑</td><td>2023-01-04</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s26">
+<h2>25. 용어 한눈에</h2>
+<table class="ref">
+<tbody>
+<tr><th>용어</th><th>한 줄</th></tr>
+<tr><td>프로토콜</td><td>데이터를 주고받는 절차 · 규약</td></tr>
+<tr><td>OSI 7계층</td><td>ISO 의 통신 표준 모델 — 응용 · 표현 · 세션 · 전송 · 네트워크 · 데이터 링크 · 물리</td></tr>
+<tr><td>대역폭</td><td>일정 시간에 보낼 수 있는 데이터의 양</td></tr>
+<tr><td>변조 ↔ 복조</td><td>디지털 → 아날로그 ↔ 아날로그 → 디지털 (모뎀)</td></tr>
+<tr><td>리피터 · 브리지 · 라우터 · 게이트웨이</td><td>신호 재생 · LAN 잇기 · 경로 결정 · 프로토콜 변환</td></tr>
+<tr><td>MAC ↔ IP</td><td>랜카드의 고유번호(48비트) ↔ 바뀔 수 있는 논리 주소(32비트)</td></tr>
+<tr><td>회선교환 ↔ 패킷교환</td><td>길 하나를 독점(전화) ↔ 조각마다 따로(인터넷)</td></tr>
+<tr><td>LAN · MAN · WAN</td><td>건물 · 도시 · 나라</td></tr>
+<tr><td>서브넷 마스크</td><td>네트워크 부분을 1 로 표시한 32비트</td></tr>
+<tr><td>ARPANET</td><td>인터넷의 시초 (1969 · UCLA)</td></tr>
+<tr><td>TCP ↔ UDP</td><td>연결형 · 신뢰성 ↔ 비연결형 · 가벼움</td></tr>
+<tr><td>ARP</td><td>IP 주소 → MAC 주소</td></tr>
+<tr><td>DNS</td><td>도메인 이름 → IP 주소</td></tr>
+<tr><td>IPv6</td><td>128비트 차세대 주소 (IPng)</td></tr>
+<tr><td>URL</td><td>프로토콜 + 도메인 이름 + 호스트 내부 위치</td></tr>
+<tr><td>웹 서버</td><td>HTTP 로 요청에 응답하는 프로그램 (아파치 · IIS · nginx)</td></tr>
+<tr><td>XML</td><td>eXtensible Markup Language — 구조와 표현을 분리</td></tr>
+<tr><td>크롤링 · 인덱싱</td><td>페이지 수집 · 단어를 뽑아 저장</td></tr>
+<tr><td>시맨틱 웹</td><td>컴퓨터가 뜻까지 이해하는 웹 (웹 3.0)</td></tr>
+</tbody></table>
+<p>✏️ 문제로 확인 → <a href="../컴퓨터공학기초.html#quiz">컴퓨터공학기초 퀴즈</a></p>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="컴퓨터공학기초-12주차.html">‹ 이전 · <b>12주차</b><br><small>데이터베이스 — 데이터 ↔ 정보 · DBMS · 필드 · 레코드 · 추상화 3단계(스키마) · 데이터 독립성 · 데이터 모델 3가지 · 관계형(속성 · 튜플 · 키) · 관계 연산 · MySQL · 오라클 · SQLite · ODBC · SQL 분류 · 데이터 마이닝 · NoSQL (9장)</small></a><span></span></nav>
+
+    <p class="wk-src">「컴퓨터공학기초 · 13주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
