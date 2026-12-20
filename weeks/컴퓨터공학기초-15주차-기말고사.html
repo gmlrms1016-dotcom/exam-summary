@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>컴퓨터공학기초 15주차 · 기말고사 시험문제 정리 (10 ~ 14주차 반영)</title>
+    <meta name="description" content="컴퓨터공학기초 15주차 정리 — 기말고사 시험문제 정리 (10 ~ 14주차 반영)">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="컴퓨터공학기초 15주차 · 기말고사 시험문제 정리 (10 ~ 14주차 반영)">
+    <meta property="og:description" content="컴퓨터공학기초 15주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../컴퓨터공학기초.html">← 컴퓨터공학기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>💻 컴퓨터공학기초 · 15주차 · 기말고사</h1>
+        <p>기말고사 시험문제 정리 (10 ~ 14주차 반영)</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="컴퓨터공학기초-14주차.html">‹ 이전 · <b>14주차</b><br><small>10장 문제지 — 객관식 20 · 괄호 10 · 주관식 10 (네트워크 · 월드와이드웹) · IP 주소 클래스 보충</small></a><span></span></nav>
+
+<div class="tip">자료: 15주차 폴더 = 기말 공부 묶음 사진 11장(<b>6 · 7 · 9 · 10장 문제지</b> · 6/12 ~ 6/18 저장) + <code>답지.pdf</code>(6/13 에 내가 AI 로 만든 답안 — 교수님 정답지 아님) · 답은 강의자료로 다시 확인한 것</div>
+<section class="wk-exam" aria-label="교수님 시험 안내"><div class="wk-exam-head"><span class="wk-exam-badge">📋 교수님 시험 안내</span><span class="wk-exam-when">🤖 <b>6월 19일(금)</b> 로 보임 — 평소 수업 = 금 10:00 ~ 12:50 (중간고사도 4/24 금 10:00)</span><span class="wk-exam-where">마지막 사진 저장 = 6/18 밤 22:49 · 사이트 첫 화면 일정에는 6/18 로 적혀 있음 → 어느 쪽인지 · 강의실은 확인 못 함</span></div><dl class="wk-exam-grid"><dt>🗂 시험 범위</dt><dd><span class="wk-chip"><b>6·7·9·10장</b> = 인공지능과 딥러닝</span><span class="wk-chip">컴퓨팅 사고력</span><span class="wk-chip">데이터베이스</span><span class="wk-chip">네트워크와 월드와이드웹 (사이트 10 ~ 14주차) — 기말 공부 묶음에 든 문제지 4가지로 봄</span><span class="wk-chip">8장은 내 폴더에 강의자료도 문제지도 없음</span></dd><dt>📊 성적 비율</dt><dd><span class="wk-chip">중간고사 30%</span><span class="wk-chip"><b>기말고사 30%</b></span><span class="wk-chip">과제 20%</span><span class="wk-chip">출석 20% (강의계획서)</span></dd><dt>🔥 교수님이 찍어 준 것</dt><dd><ol class="wk-exam-list"><li><span class="wk-exam-wk">13주차</span><b>9장 객관식 06 ★ “시험문제” · 괄호 09 ★</b> — 5/29 수업 중에 표시</li><li><span class="wk-exam-wk">10주차</span><b>6장 문제지 — 객관식 20 · 괄호 9</b></li><li><span class="wk-exam-wk">11주차</span><b>7장 문제지 — 객관식 19 · 괄호 10 · 주관식 2</b></li><li><span class="wk-exam-wk">13주차</span><b>9장 문제지 — 객관식 20 · 괄호 10 · 주관식 10</b> (주관식 = 9장 과제와 같은 문제)</li><li><span class="wk-exam-wk">14주차</span><b>10장 문제지 — 객관식 20 · 괄호 10 · 주관식 9</b></li></ol></dd><dd class="wk-exam-more"><details><summary><span class="wm-open">🔎 자세히 보기</span><span class="wm-close">▲ 접기</span><span class="wm-sub">문제지 모양 = <b>객관식 4지선다 “옳지 않은 것” + 괄호 채우기 + 주관식</b> (중간고사 때와 같음)</span></summary><div class="wm-body"><table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>문제지</th><th>객관식</th><th>괄호</th><th>주관식</th><th>풀이가 있는 곳</th></tr>
+<tr><td>6장 인공지능</td><td>20</td><td>9</td><td>—</td><td><a href="컴퓨터공학기초-10주차.html">10주차 13절</a></td></tr>
+<tr><td>7장 컴퓨팅 사고력</td><td>19</td><td>10</td><td>2</td><td><a href="컴퓨터공학기초-11주차.html">11주차 12 · 13절</a></td></tr>
+<tr><td>9장 데이터베이스</td><td>20</td><td>10</td><td>10</td><td><a href="컴퓨터공학기초-13주차.html">13주차 1 · 2절</a></td></tr>
+<tr><td>10장 네트워크</td><td>20</td><td>10</td><td>9</td><td><a href="컴퓨터공학기초-14주차.html">14주차 1 ~ 3절</a></td></tr>
+</tbody></table></div></details></dd><dd class="wk-exam-note">📌 교수님의 시험 공지 원문 · 정답지는 폴더에 없음 → 확인 못 함 · 9장 객관식 09 · 12 · 괄호 06 은 수업 때 크게 ✕ 를 친 문제(뺀 것으로 보임 · 뜻은 확인 못 함)</dd></dl></section>
+<div class="wk-hot"><div class="wk-hot-h">🔥 기말고사 — 교수님이 찍어 준 문제 (9 ~ 14주차)</div>
+<div class="wk-hotwk"><div class="wk-hotwk-h"><span>10주차</span><a href="컴퓨터공학기초-10주차.html">10주차 페이지 ›</a></div>
+<section class="card" id="s1">
+<h2>13. 🔥 6장 문제지 — 객관식 20 · 괄호 10 (기말 묶음)</h2>
+<div class="tip">사진 = 10주차 폴더 1 · 2페이지 · 15주차 폴더 1 · 2번 사진(기말 공부 묶음) — 답 = 빨간 펜 표시를 강의자료로 확인한 것 · 교수님 정답지는 없음</div>
+<h3>객관식</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>답</th><th>근거</th></tr>
+<tr><td>01</td><td>인공지능 역사로 바르지 <b>않은</b> 것</td><td>A 앨런 튜링 → 인공지능 개념 제시</td><td>튜링 = 튜링 테스트 · ‘인공지능’ 용어는 <b>존 매카시</b>(5쪽) · ⚠️ 5쪽은 튜링이 “개념적 토대를 제공” 했다고도 적어 애매함</td></tr>
+<tr><td>02</td><td>인공지능 설명으로 바르지 <b>않은</b> 것</td><td>B 데이터 기반 학습</td><td>이건 <b>머신러닝</b>의 설명(39쪽) · ✍️ 10주차 사진은 C → 기말 묶음에서 B 로 고침</td></tr>
+<tr><td>03</td><td>머신러닝 설명으로 바르지 <b>않은</b> 것</td><td>B 전통 프로그래밍 방식 그대로 사용</td><td>데이터로 규칙을 자동 생성(41쪽)</td></tr>
+<tr><td>04</td><td>머신러닝 수행 과정 순서</td><td>D 수집 → 전처리 → 학습 → 평가 → 시각화</td><td>43쪽</td></tr>
+<tr><td>05</td><td>같은 의미가 <b>아닌</b> 것</td><td>D 레이블</td><td>표본 = 인스턴스 = 데이터 포인터(44쪽) · 레이블 = 정답(45쪽)</td></tr>
+<tr><td>06</td><td>회귀와 분류로 옳지 <b>않은</b> 것</td><td>D 남 / 여 분류 → 유형 수 1</td><td>유형 수 = <b>2</b>(49쪽)</td></tr>
+<tr><td>07</td><td>레이블 없는 데이터 군집화</td><td>B 비지도학습</td><td>69 · 72쪽</td></tr>
+<tr><td>08</td><td>보상을 최대화하도록 학습</td><td>D 강화학습</td><td>74쪽</td></tr>
+<tr><td>09</td><td><b>지도학습</b> 알고리즘만 있는 것</td><td>D 선형 모델 · KNN</td><td>K-평균(81쪽) · 차원 축소(83쪽)는 비지도</td></tr>
+<tr><td>10</td><td>퍼셉트론이 학습으로 찾는 것</td><td>A 가중치 · 편향</td><td>91쪽</td></tr>
+<tr><td>11</td><td>ReLU · 시그모이드는</td><td>C 활성화 함수</td><td>90쪽</td></tr>
+<tr><td>12</td><td>학습 목표값 함수가 <b>아닌</b> 것</td><td>D 활성화 함수</td><td>손실 = 비용 = 목적 함수(98쪽)</td></tr>
+<tr><td>13</td><td>오차를 출력층 → 입력층으로</td><td>A 오차역전파</td><td>100쪽</td></tr>
+<tr><td>14</td><td>손실이 최소인 지점 찾기</td><td>D 경사하강법</td><td>99쪽</td></tr>
+<tr><td>15</td><td>옳지 <b>않은</b> 것</td><td>D 손실 함수를 최대화</td><td><b>최소화</b>(98쪽)</td></tr>
+<tr><td>16</td><td>구글이 공개한 플랫폼</td><td>C 텐서플로</td><td>102쪽</td></tr>
+<tr><td>17</td><td>프랑소아 숄레가 개발</td><td>D 케라스</td><td>103쪽</td></tr>
+<tr><td>18</td><td>오토파일럿 · 파이로를 만든 라이브러리</td><td>B 파이토치</td><td>104쪽</td></tr>
+<tr><td>19</td><td>모델을 다른 라이브러리로 바꿔 쓰게</td><td>C ONNX</td><td>🤖 Open Neural Network Exchange · 강의자료에는 없음</td></tr>
+<tr><td>20</td><td>인공신경망 라이브러리와 관계가 적은 것</td><td>D 사이킷런</td><td>🤖 사이킷런 = 일반 머신러닝 라이브러리 · 강의자료에는 없음</td></tr>
+</tbody></table>
+<h3>괄호 채우기</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>무엇을 묻나</th><th>답</th><th>근거</th></tr>
+<tr><td>01</td><td>인공지능이 인간 뇌를 넘어서는 순간</td><td><b>특이점</b>(Singularity)</td><td>36쪽</td></tr>
+<tr><td>02</td><td>모방 · 창조를 하는 신경망과 만든 사람</td><td><b>이안 굿펠로 · GAN</b></td><td>32쪽</td></tr>
+<tr><td>03</td><td>영상을 합성해 다른 콘텐츠를 만드는 기술</td><td><b>딥페이크</b></td><td>33쪽</td></tr>
+<tr><td>04</td><td>1950년대 연구의 두 갈래</td><td><b>기호주의 ↔ 연결주의</b></td><td>7쪽</td></tr>
+<tr><td>05</td><td>데이터를 둘로 나누면</td><td><b>학습 데이터 · 테스트 데이터</b></td><td>47쪽</td></tr>
+<tr><td>06</td><td>비슷한 특성끼리 묶기</td><td><b>군집화</b></td><td>69쪽</td></tr>
+<tr><td>07</td><td>보상으로 배우는 학습</td><td><b>강화 학습</b></td><td>74쪽</td></tr>
+<tr><td>08</td><td>입력층과 출력층 사이의 층</td><td><b>은닉층</b></td><td>92쪽</td></tr>
+<tr><td>09</td><td>은닉층이 여러 개인 신경망</td><td><b>심층신경망 · 은닉층</b></td><td>94쪽</td></tr>
+<tr><td>10</td><td>예측에 쓰는 여러 입력 속성 x1, x2, x3</td><td><b>피처(특징)</b></td><td>45쪽 · 10주차 사진에만 있음</td></tr>
+</tbody></table>
+</section>
+</div>
+<div class="wk-hotwk"><div class="wk-hotwk-h"><span>11주차</span><a href="컴퓨터공학기초-11주차.html">11주차 페이지 ›</a></div>
+<section class="card" id="s2">
+<h2>12. 🔥 7장 문제지 — 객관식 19 · 괄호 10 (과제 + 기말 묶음)</h2>
+<div class="tip">11주차 과제 워드 = 15주차 폴더 2 · 3 · 4번 사진(기말 공부 묶음)과 같은 문제 · 두 번 다 같은 답 · 객관식 18번은 번호가 빠져 있음 · 답은 강의자료로 확인한 것 (교수님 정답지는 없음)</div>
+<h3>객관식</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>답</th><th>근거</th></tr>
+<tr><td>01</td><td>컴퓨팅 사고력 설명으로 옳지 <b>않은</b> 것</td><td>A 컴퓨터 과학자들이 배워야 할 전문적인 내용</td><td><b>누구나</b> 배워 쓰는 보편적인 사고이자 기술(4쪽)</td></tr>
+<tr><td>02</td><td>구성 요소가 <b>아닌</b> 것</td><td>C 문제 <b>융합</b></td><td>맞는 이름은 문제 <b>분할</b>(8쪽)</td></tr>
+<tr><td>03</td><td>컴퓨터 없이 연필 · 종이 · 퍼즐 · 카드 · 보드 게임으로 배우는 방식</td><td>A <b>언플러그드</b> 교육</td><td>10쪽</td></tr>
+<tr><td>04</td><td>구성 요소 설명으로 옳지 <b>않은</b> 것</td><td>C 알고리즘: 핵심 요소를 파악하고 복잡함을 단순화</td><td>이건 <b>추상화</b>의 설명(28쪽)</td></tr>
+<tr><td>05</td><td>손으로 만질 수 있는 로봇 · 블록 · 회로로 배우는 코딩</td><td>A <b>피지컬 컴퓨팅</b></td><td>10쪽</td></tr>
+<tr><td>06</td><td>추상화 설명으로 옳지 <b>않은</b> 것</td><td>B 문제를 <b>구체화</b>하는 과정</td><td>추상화 = 단순화(28쪽)</td></tr>
+<tr><td>07</td><td>알고리즘 설명으로 옳지 <b>않은</b> 것</td><td>C 의사코드<b>만으로</b> 기술해야 한다</td><td>순서도 · 의사코드 · 자연언어 · 프로그래밍 언어(32쪽)</td></tr>
+<tr><td>08</td><td>의사코드와 순서도는 어느 구성 요소에서 쓰나</td><td>D <b>알고리즘</b></td><td>32쪽</td></tr>
+<tr><td>09</td><td>표준화된 기호 · 도형으로 순서를 표현</td><td>A <b>순서도</b></td><td>36쪽</td></tr>
+<tr><td>10</td><td>스마트폰 앱을 개발하는 교육용 도구</td><td>C <b>앱 인벤터</b></td><td>11쪽</td></tr>
+<tr><td>11</td><td>컴퓨팅 사고력 설명으로 옳지 <b>않은</b> 것</td><td>D 우리나라 초등학생은 아직 배우지 않는다</td><td>초 · 중등 코딩 교육을 함(10쪽)</td></tr>
+<tr><td>12</td><td>자료 표현 설명으로 옳지 <b>않은</b> 것</td><td>D <b>그래프</b>는 나무 모양을 형상화한 구조</td><td>나무 모양 = <b>트리</b>(17쪽)</td></tr>
+<tr><td>13</td><td>마인드맵 설명으로 옳지 <b>않은</b> 것</td><td>B 주제를 <b>상향식</b>으로 풀어 감</td><td><b>하향식</b>(25쪽)</td></tr>
+<tr><td>14</td><td>지하철 노선도가 가장 잘 표현하는 요소</td><td>B <b>추상화</b></td><td>29쪽</td></tr>
+<tr><td>15</td><td>필요성 설명으로 옳지 <b>않은</b> 것</td><td>C <b>코딩 능력만</b>을 말한다</td><td>7쪽</td></tr>
+<tr><td>16</td><td>일정한 경향 · 반복적 규칙 · 공통된 특성</td><td>A <b>패턴</b></td><td>27쪽</td></tr>
+<tr><td>17</td><td>특징 설명으로 옳지 <b>않은</b> 것</td><td>B <b>컴퓨터의</b> 사고방법이다</td><td>컴퓨터가 아닌 <b>인간의</b> 사고방법(9쪽)</td></tr>
+<tr><td>19</td><td>세 가지 요소를 일일이 말하지 않고 ‘사각형’ 이라고 부르는 것</td><td>B <b>추상화</b></td><td>핵심 특징만 뽑아 이름 하나로(28쪽)</td></tr>
+<tr><td>20</td><td>알고리즘 표현 방법 중 <b>다른</b> 하나</td><td>A <b>의사코드</b></td><td>순서도 = 흐름도 = 플로차트(36쪽)</td></tr>
+</tbody></table>
+<ul><li>⚠️ 11번 보충: 초등학교 5 ~ 6학년 실과에 소프트웨어 교육 17시간(2015 개정) → 34시간 이상(2022 개정) 으로 늘어남</li></ul>
+<h3>괄호 채우기</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>뜻</th><th>답</th></tr>
+<tr><td>01</td><td>프로그래밍을 모르는 일반인도 문제해결에 쓰도록 프로그래밍 과정의 사고에서 나온 절차와 역량</td><td><b>컴퓨팅 사고력</b></td></tr>
+<tr><td>02</td><td>자료의 의미를 이해하고 특징 · 패턴을 찾아 흐름 · 동향을 파악</td><td><b>자료 분석</b></td></tr>
+<tr><td>03</td><td>작은 부분으로 나누고 필요하면 다시 잘게 나눔</td><td><b>문제 분해</b></td></tr>
+<tr><td>04</td><td>불필요한 부분을 제거하고 핵심을 간추려 일반화된 모델을 만듦</td><td><b>추상화</b></td></tr>
+<tr><td>05</td><td>추상화된 핵심 원리를 일련의 절차로 표현</td><td><b>알고리즘</b></td></tr>
+<tr><td>06</td><td>프로그래밍 도구 · 자동화 도구 · 모의실험으로 결과를 확인</td><td><b>자동화</b></td></tr>
+<tr><td>07</td><td>작게 분해된 문제들 사이의 유사성 · 규칙 · 공통 특성을 탐색</td><td><b>패턴 인식</b></td></tr>
+<tr><td>08</td><td>비슷한 하위 문제로 나눠 해결하고 다시 합침</td><td><b>분할 정복</b></td></tr>
+<tr><td>09</td><td>좌뇌와 우뇌를 모두 쓰는 문제 분해 표현 방법</td><td><b>마인드맵</b></td></tr>
+<tr><td>10</td><td>구글의 블록 프로그래밍 · JavaScript Python PHP Lua Dart 코드로 보여 줌</td><td><b>블록리</b></td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s3">
+<h2>13. 🔥 7장 주관식 2문제 (기말 묶음 · 인쇄된 답)</h2>
+<h3>01. 컴퓨팅 사고력에서 문제 분해 · 패턴 인식 · 추상화 · 알고리즘을 설명하시오</h3>
+<ul><li><b>문제 분해(Decomposition)</b> = 복잡한 문제를 해결하기 쉬운 <b>작은 문제들로 나누는</b> 과정</li><li><b>패턴 인식(Pattern Recognition)</b> = 문제들 사이의 <b>유사성 · 규칙성 · 반복되는 특징</b>을 찾는 과정</li><li><b>추상화(Abstraction)</b> = <b>불필요한 요소를 제거</b>하고 핵심적인 특징만 남겨 단순화하는 과정</li><li><b>알고리즘(Algorithm)</b> = 문제 해결 절차를 <b>순서대로</b> 표현한 단계적 방법</li></ul>
+<h3>02. 컴퓨팅 사고력의 추상화의 다양한 정의를 찾아 열거하시오</h3>
+<ul><li>문제를 단순화하여 <b>핵심 요소만 남기는</b> 과정</li><li>복잡한 문제에서 <b>중요한 정보만 선택</b>하는 과정</li><li><b>불필요한 세부 사항을 제거</b>하는 과정</li><li>문제 해결에 필요한 <b>공통적인 특징을 일반화</b>하는 과정</li><li>현실 세계의 문제를 <b>모델로 표현</b>하는 과정</li><li><b>핵심 개념과 기능 중심</b>으로 표현하는 과정</li></ul>
+</section>
+</div>
+<div class="wk-hotwk"><div class="wk-hotwk-h"><span>12주차</span><a href="컴퓨터공학기초-12주차.html">12주차 페이지 ›</a></div>
+<section class="card" id="s4">
+<h2>8. 🔥 관계에 대한 연산 4가지 — insert · delete · update · select (18 ~ 21쪽 · 문제지 06 ★ “시험문제”)</h2>
+<div class="tip"><a href="컴퓨터공학기초-13주차.html">13주차</a> 수업에서 문제지 06번에 ★ 와 “시험문제” 라고 표시</div>
+<table class="ref">
+<tbody style="min-width:647px;">
+<tr><th>연산</th><th>영어</th><th>하는 일 (문제지 06 의 말)</th><th>바뀌는 것</th></tr>
+<tr><td><b>삽입</b></td><td><b>insert</b></td><td>관계에 하나의 <b>튜플을 삽입</b></td><td>행이 늘어남</td></tr>
+<tr><td><b>삭제</b></td><td><b>delete</b></td><td>관계에서 관련된 <b>튜플을 삭제</b></td><td>행이 줄어듦</td></tr>
+<tr><td><b>수정</b></td><td><b>update</b></td><td>관계에서 관련된 <b>속성 값을 수정</b></td><td>칸의 값이 바뀜</td></tr>
+<tr><td><b>조회</b></td><td><b>select</b></td><td>튜플과 속성의 <b>부분 집합으로 새로운 관계를 생성</b></td><td>원래 표는 그대로</td></tr>
+</tbody></table>
+<ul><li>❌ “새로운 관계를 생성하는 연산 - <b>Search</b>” 가 틀린 연결 → <b>Select</b> (문제지 06 정답 D)</li><li><b>merge</b> 는 강의의 관계 연산 4개에 없음 (문제지 11 정답 C) · 레코드 생성 = <b>insert</b> (문제지 13 정답 A)</li><li>처음 표 (학생 관계 · 18쪽)</li></ul>
+<table class="ref">
+<tbody style="min-width:517px;">
+<tr><th>학번</th><th>이름</th><th>생년월일</th><th>핸드폰번호</th></tr>
+<tr><td>20153001</td><td>이 종만</td><td>19970427</td><td>011-7384-0000</td></tr>
+<tr><td>20153002</td><td>오 상조</td><td>19960717</td><td>010-6594-0001</td></tr>
+<tr><td>20153003</td><td>남 승현</td><td>19960506</td><td>016-7285-0002</td></tr>
+<tr><td>20153004</td><td>조 진형</td><td>19961110</td><td>011-3454-0003</td></tr>
+</tbody></table>
+<ul><li>처음 표에 연산을 하나씩 했을 때 (19 ~ 21쪽 그림)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>연산</th><th>조건</th><th>결과</th></tr>
+<tr><td>삽입</td><td>20153007 김 남훈 한 줄</td><td>4행 → <b>5행</b></td></tr>
+<tr><td>삭제</td><td>핸드폰번호가 011 로 시작</td><td>이 종만 · 조 진형 삭제 → <b>2행</b></td></tr>
+<tr><td>수정</td><td>학번 20153004 의 생년월일</td><td>19961110 → <b>19891010</b></td></tr>
+<tr><td>조회</td><td>1996년생의 학번 · 이름 · 생년월일</td><td><b>3행 × 3열</b> — 오 상조 · 남 승현 · 조 진형</td></tr>
+</tbody></table>
+<ul><li>⚠️ 18쪽 · 20쪽은 설명 글과 그림의 숫자가 다름 (18쪽 글 20073007 ↔ 그림 20153007 · 20쪽 글 19961010 ↔ 그림 19891010) — 여기는 그림 기준</li><li>🤖 Claude 보충: 같은 일을 SQL 로 <b>이어서</b> 실행 (SQLite 에서 실행해 확인 · ② 는 김 남훈이 이미 들어간 뒤라 4행)</li></ul>
+<pre><code class="language-sql">CREATE TABLE 학생 (                                                      -- 관계 스키마: 학생(학번, 이름, 생년월일, 핸드폰번호)
+  학번 INT PRIMARY KEY,                                                  -- 주키 → 같은 학번 두 번 X
+  이름 VARCHAR(20),                                                      -- 이름 → 글자
+  생년월일 CHAR(8),                                                      -- 연월일 8글자 → '19970427'
+  핸드폰번호 CHAR(13)                                                    -- 하이픈까지 13글자
+);
+INSERT INTO 학생 VALUES (20153001, '이 종만', '19970427', '011-7384-0000');  -- 1행
+INSERT INTO 학생 VALUES (20153002, '오 상조', '19960717', '010-6594-0001');  -- 2행
+INSERT INTO 학생 VALUES (20153003, '남 승현', '19960506', '016-7285-0002');  -- 3행
+INSERT INTO 학생 VALUES (20153004, '조 진형', '19961110', '011-3454-0003');  -- 4행 = 처음 상태
+
+INSERT INTO 학생 VALUES (20153007, '김 남훈', '19961018', '010-5948-1234');  -- ① 삽입: 4행 → 5행
+SELECT 학번, 이름, 생년월일 FROM 학생 WHERE 생년월일 LIKE '1996%';            -- ② 조회: 1996 으로 시작 → 4행 × 3열
+UPDATE 학생 SET 생년월일 = '19891010' WHERE 학번 = 20153004;                  -- ③ 수정: 조 진형 19961110 → 19891010
+DELETE FROM 학생 WHERE 핸드폰번호 LIKE '011%';                                -- ④ 삭제: 011 로 시작 → 2행 지움 → 5행 - 2행 = 3행
+SELECT * FROM 학생;                                                          -- 남은 3행 = 오 상조 · 남 승현 · 김 남훈</code></pre>
+<pre class="io"><code class="language-text">20153002|오 상조|19960717
+20153003|남 승현|19960506
+20153004|조 진형|19961110
+20153007|김 남훈|19961018
+20153002|오 상조|19960717|010-6594-0001
+20153003|남 승현|19960506|016-7285-0002
+20153007|김 남훈|19961018|010-5948-1234</code></pre>
+<ul><li>앞 4줄 = ② 조회 결과 · 뒤 3줄 = 마지막 <code>SELECT *</code> 결과</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>15. 🔥 NoSQL · 문서 데이터베이스 · 몽고DB (47 ~ 48쪽 · 문제지 괄호 09 ★)</h2>
+<div class="tip">13주차 수업에서 문제지 괄호 09번(문서 데이터베이스)에 ★ 표시 · 17번의 “비관계형” 에 형광펜</div>
+<ul><li><b>NoSQL</b> = <b>Not Only SQL</b> — 이미지 · 텍스트 · 동영상 같은 크고 다양한 <b>비정형 데이터</b>를 가볍고 빠르게 처리하는 데이터베이스</li><li><b>문서 데이터베이스</b> = <b>JSON 유사 형식의 문서</b>로 데이터를 저장하고 쿼리하도록 설계된 <b>비관계형</b> 데이터베이스 (괄호 09 ★)</li><li>대용량 데이터의 분석 · 처리와 클라우드에서 빠른 수집 · 관리에 쉬움</li><li><b>NoSQL 유형 4가지</b> (47쪽)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>유형</th><th>저장하는 모양</th></tr>
+<tr><td><b>문서</b> 데이터베이스</td><td>JSON 같은 문서</td></tr>
+<tr><td><b>키-값</b> 데이터베이스</td><td>키 → 값 한 쌍</td></tr>
+<tr><td><b>와이드 컬럼</b> 스토어</td><td>행마다 열이 다를 수 있는 표</td></tr>
+<tr><td><b>그래프</b> 데이터베이스</td><td>점과 선(관계)</td></tr>
+</tbody></table>
+<ul><li><b>몽고DB(MongoDB)</b> = NoSQL 중 가장 인기 있는 <b>문서 지향</b> 데이터베이스 · 이름은 hu<b>mongo</b>us(매우 거대한)에서 옴 · 데이터를 <b>JSON · BSON</b>(Binary JSON)으로 저장 (문제지 19 정답 D)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>관계형 (SQL)</th><th>NoSQL (몽고DB)</th></tr>
+<tr><td>데이터베이스</td><td>데이터베이스</td></tr>
+<tr><td><b>테이블</b>(table)</td><td><b>콜렉션</b>(collection)</td></tr>
+<tr><td><b>행</b>(row)</td><td><b>다큐먼트 = 문서</b>(document)</td></tr>
+<tr><td><b>열</b>(column)</td><td><b>필드</b>(field)</td></tr>
+</tbody></table>
+<ul><li>❌ “데이터베이스 - BSON” 은 틀린 대응 → BSON 은 저장 <b>형식</b> (문제지 20 정답 C)</li><li>❌ “문서 지향 데이터베이스 = 전통적인 RDBMS” 는 틀림 (문제지 17 정답 A) · 분류가 다른 하나 = 몽고DB (오라클 · MySQL · MariaDB 는 관계형 · 문제지 18 정답 B)</li><li>문서 하나 = 관계형 표 여러 개를 합친 모양 (48쪽 그림)</li></ul>
+<pre><code>{
+  "ID": 1,
+  "FIRST": "Frank",
+  "LAST": "Weigel",
+  "ZIP": "94040",
+  "CITY": "MV",
+  "STATE": "CA"
+}</code></pre>
+<ul><li>관계형이라면 = 사용자 표(1 · Frank · Weigel · zip_id <b>2</b>) + 주소 표(zip_id <b>2</b> · MV · CA · 94040) → zip_id 로 이어야 같은 내용</li><li>⚠️ 팩트체크: 몽고DB 회사(10gen)가 2007년에 시작 · 첫 공개는 2009년 2월 · 2018년부터 쓰는 라이선스(SSPL)는 오픈 소스 단체(OSI)가 오픈 소스로 인정하지 않음 → “공개 소프트웨어” 는 소스를 볼 수 있다는 뜻으로</li></ul>
+</section>
+</div>
+<div class="wk-hotwk"><div class="wk-hotwk-h"><span>13주차</span><a href="컴퓨터공학기초-13주차.html">13주차 페이지 ›</a></div>
+<section class="card" id="s6">
+<h2>1. 🔥 9장 문제지 — 객관식 20 · 괄호 10 (5/29 수업 중 표시 · ★ “시험문제”)</h2>
+<div class="tip">수업 시간에 같이 풀면서 ★ · 형광펜 · 메모를 남긴 문제지 = 15주차 기말 묶음 5 ~ 8번 사진과 같은 문제 · 개념 설명은 <a href="컴퓨터공학기초-12주차.html">12주차</a></div>
+<h3>객관식</h3>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>답</th><th>근거 · 수업 표시</th></tr>
+<tr><td>01</td><td>물리적 구조 설명으로 옳지 <b>않은</b> 것</td><td>B 레코드 = 필드에 저장할 데이터의 종류</td><td>그건 <b>데이터 유형</b> — 레코드 = 필드 여러 개</td></tr>
+<tr><td>02</td><td>데이터베이스의 특징이 <b>아닌</b> 것</td><td>D <b>중복된</b> 데이터</td><td>중복은 <b>최소화</b></td></tr>
+<tr><td>03</td><td>주민번호 필드에 주소가 들어감 — 무엇이 깨졌나</td><td>D <b>무결성</b></td><td>데이터의 정확성</td></tr>
+<tr><td>04</td><td>오라클이 가지고 있는 <b>오픈소스</b> DBMS</td><td>A <b>MySQL</b></td><td>9장 강의 25쪽</td></tr>
+<tr><td>05</td><td>추상화 단계 설명으로 옳지 <b>않은</b> 것</td><td>B 물리적 단계 = 데이터의 종류와 관계를 기술</td><td>✍️ “개념단계 설명이다”</td></tr>
+<tr><td><b>06 ★</b></td><td>관계에 대한 <b>연산</b> 설명으로 옳지 <b>않은</b> 것</td><td>D 일부분으로 새 관계를 만듦 — <b>Search</b></td><td>✍️ “<b>시험문제</b>” · 맞는 이름은 <b>Select</b>(조회)</td></tr>
+<tr><td>07</td><td>계층 모델 설명으로 옳지 <b>않은</b> 것</td><td>A 하나의 부모와 <b>하나의 자식</b></td><td>부모 1 ↔ 자식 <b>여러 개</b></td></tr>
+<tr><td>08</td><td>DBMS 설명으로 옳지 <b>않은</b> 것</td><td>D <b>오라클</b>은 iOS · 안드로이드에 내장</td><td>내장된 건 <b>SQLite</b> (✍️ “오라클은” 에 물결 밑줄)</td></tr>
+<tr><td>09 ✕</td><td>관계의 특징으로 옳지 <b>않은</b> 것</td><td><b>고를 보기가 없음</b></td><td>보기 4개가 모두 강의 표 9.2 와 맞음 — 수업 때 번호에 ✕</td></tr>
+<tr><td>10</td><td>키 설명으로 옳지 <b>않은</b> 것</td><td>D 외래키 = 후보키 여러 개를 모은 것</td><td>외래키 = <b>다른 관계의 주키</b>를 참조하는 속성</td></tr>
+<tr><td>11</td><td>관계에 대한 연산이 <b>아닌</b> 것</td><td>C <b>merge</b></td><td>insert · delete · update · select</td></tr>
+<tr><td>12 ✕</td><td>물리적 구조 설명으로 옳지 <b>않은</b> 것</td><td>B 레코드가 모이면 <b>데이터베이스</b></td><td>레코드가 모이면 <b>파일</b> · 보기 D 가 없는 문제 — 수업 때 번호에 ✕</td></tr>
+<tr><td>13</td><td>레코드를 새로 만드는 연산</td><td>A <b>insert</b></td><td>9장 강의 18쪽</td></tr>
+<tr><td>14</td><td>DBMS 에 상관없이 쓰는 <b>표준 개발 방식</b></td><td>C <b>ODBC</b></td><td>형광펜 “데이터베이스 표준 개발 접근”</td></tr>
+<tr><td>15</td><td>SQLite 설명으로 옳지 <b>않은</b> 것</td><td>D 윈도우에서 쓸 수 <b>없다</b></td><td>윈도우 · 맥 · 리눅스 모두 됨 · B 의 “<b>임베디드</b>” 에 밑줄</td></tr>
+<tr><td>16</td><td>데이터 마이닝에서 <b>가장 빠른</b> 단계</td><td>A <b>비즈니스 요구 정의</b></td><td>✍️ “순서 외우지 말기”</td></tr>
+<tr><td>17</td><td>문서 지향 데이터베이스 설명으로 옳지 <b>않은</b> 것</td><td>A 전통적인 <b>관계형</b> 데이터베이스</td><td>C “<b>비관계형</b>” 에 형광펜</td></tr>
+<tr><td>18</td><td>종류가 <b>다른</b> 데이터베이스 하나</td><td>B <b>몽고DB</b></td><td>나머지는 관계형</td></tr>
+<tr><td>19</td><td>몽고DB 가 문서를 저장하는 형식</td><td>D <b>JSON</b></td><td>속에서는 BSON(이진 JSON)</td></tr>
+<tr><td>20</td><td>관계형 ↔ 몽고DB 대응이 옳지 <b>않은</b> 것</td><td>C 데이터베이스 ↔ <b>BSON</b></td><td>데이터베이스 ↔ 데이터베이스 · 테이블 ↔ 컬렉션 · 행 ↔ 문서 · 열 ↔ 필드</td></tr>
+</tbody></table>
+<ul><li>🤖 ✕ 표시 2개(09 · 12)의 뜻은 사진에 안 적혀 있음 — 보기가 이상한 문제라 뺀 것으로 보임(추측) · 6/12 기말 묶음에는 그대로 있음</li></ul>
+<h3>괄호 채우기</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>뜻</th><th>답</th></tr>
+<tr><td>01</td><td>아직 처리되지 않은 단순한 사실 · 값</td><td><b>데이터</b></td></tr>
+<tr><td>02</td><td>관련 있는 데이터를 모아 둔 저장소</td><td><b>데이터베이스</b>(DB)</td></tr>
+<tr><td>03</td><td>특정한 종류의 데이터를 저장하는 영역 · 의미 있는 자료의 단위</td><td><b>필드</b></td></tr>
+<tr><td>04</td><td>데이터베이스의 전체적인 설계 · 정보의 종류와 관계를 기술</td><td><b>스키마</b></td></tr>
+<tr><td>05</td><td>최상위 단계 · 사용자와 직접 상호작용</td><td><b>외부(뷰) 단계</b></td></tr>
+<tr><td>06 ✕</td><td>관계 스키마에 실제 값이 들어간 것</td><td><b>관계 사례</b>(instance)</td></tr>
+<tr><td>07</td><td>관계(표)의 열 · 행</td><td>열 = <b>속성</b> · 행 = <b>튜플</b></td></tr>
+<tr><td>08</td><td>많은 데이터 속에서 쓸모 있는 규칙 · 관계를 찾아냄</td><td><b>데이터 마이닝</b></td></tr>
+<tr><td><b>09 ★</b></td><td>표 대신 문서 모양으로 저장하는 비관계형 데이터베이스</td><td><b>문서 데이터베이스</b></td></tr>
+<tr><td>10</td><td>조건에 맞는 일부분을 골라 냄</td><td><b>조회</b>(검색 · select)</td></tr>
+</tbody></table>
+<ul><li>⚠️ 07번은 손글씨에 열 · 행이 거꾸로 적혀 있음 → <b>세로 줄(열) = 속성 · 가로 줄(행) = 튜플</b> 이 맞음</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>15. 🔥 TCP/IP 4계층 ↔ OSI 7계층 (42 · 44쪽 · ✍️ 펜으로 직접 그린 대응표)</h2>
+<ul><li><b>TCP/IP</b> = 서로 다른 통신망 · 다른 프로토콜끼리도 통신할 수 있게 만든 <b>인터넷의 프로토콜</b></li><li>특징 = <b>개방된</b> 표준 · 하드웨어 · 소프트웨어 · 망의 종류와 <b>관계없이</b> 사용 · 인터넷 주소를 <b>유일하게</b> 보장</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>TCP/IP 4계층</th><th>하는 일</th><th>↔ OSI 7계층</th></tr>
+<tr><td><b>응용 계층</b> (Application)</td><td>FTP · Telnet · SMTP · HTTP 같은 <b>응용 프로그램</b></td><td><b>응용 + 표현 + 세션</b></td></tr>
+<tr><td><b>전송 계층</b> (Transport)</td><td>목적지 시스템까지 데이터 전송 — <b>TCP · UDP</b></td><td><b>전송</b></td></tr>
+<tr><td><b>인터넷 계층</b> (Internet)</td><td>데이터를 정의하고 경로를 배정(<b>라우팅</b>) — <b>IP</b></td><td><b>네트워크</b></td></tr>
+<tr><td><b>네트워크 계층</b> (Network Interface)</td><td>이더넷 카드 같은 <b>하드웨어</b></td><td><b>데이터 링크 + 물리</b></td></tr>
+</tbody></table>
+<ul><li>외우기: 위 <b>3개</b>(응용 · 표현 · 세션) → 1개 · 가운데 전송 ↔ 전송 · 네트워크 ↔ <b>인터넷</b> · 아래 <b>2개</b>(데이터 링크 · 물리) → 1개</li><li>❌ 이름 함정: <b>라우팅</b>은 TCP/IP 의 <b>인터넷</b> 계층 (TCP/IP 의 “네트워크” 계층은 <b>하드웨어</b> 쪽)</li><li>❌ “계층 사이의 <b>의존성</b>을 유지하려고 나눔” → 서로 <b>독립적</b>이게 하려고 나눔</li></ul>
+</section>
+</div>
+<div class="wk-hotwk"><div class="wk-hotwk-h"><span>14주차</span><a href="컴퓨터공학기초-14주차.html">14주차 페이지 ›</a></div>
+<section class="card" id="s8">
+<h2>1. 🔥 10장 문제지 — 객관식 20</h2>
+<div class="tip">사진에는 손글씨가 없음 → 답은 강의자료(13주차 10장)에서 찾아 확인한 것 · “옳지 않은 것” 문제는 <b>틀린 보기</b>와 <b>맞는 말</b>을 같이 적음</div>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>번호</th><th>문제</th><th>답</th><th>맞는 말 · 근거</th></tr>
+<tr><td>01</td><td>네트워크 개요로 옳지 <b>않은</b> 것</td><td>B 원격으로 <b>동일 시스템에만</b> 전송</td><td><b>서로 다른 기종</b>끼리도 통신함 (36쪽)</td></tr>
+<tr><td>02</td><td>OSI 계층 설명으로 옳지 <b>않은</b> 것</td><td>C <b>세션</b> 계층 = 목적지까지 실제 전송을 책임</td><td><b>전송</b> 계층의 설명 (8 · 9쪽)</td></tr>
+<tr><td>03</td><td>광섬유 설명으로 옳지 <b>않은</b> 것</td><td>C 대역폭이 <b>아주 작다</b></td><td>대역폭이 아주 <b>크다</b> (11쪽)</td></tr>
+<tr><td>04</td><td>네트워크 분류로 옳지 <b>않은</b> 것</td><td>D <b>MAN</b> 의 표준 = 이더넷 · 고속 이더넷 · FDDI</td><td>모두 <b>LAN</b> 의 표준 (23쪽)</td></tr>
+<tr><td>05</td><td>라우터 설명으로 옳지 <b>않은</b> 것</td><td>C 같은 기관의 나뉜 <b>LAN 조각</b>을 연결</td><td><b>브리지</b> — 라우터는 <b>독립된 네트워크</b>끼리 (16쪽)</td></tr>
+<tr><td>06</td><td>두 개 이상의 LAN 을 이어 <b>하나의 네트워크</b>로</td><td>C <b>브리지</b></td><td>16쪽</td></tr>
+<tr><td>07</td><td>약어 풀이가 옳지 <b>않은</b> 것</td><td>D FTP = <b>Folder</b> Transfer Protocol</td><td><b>File</b> Transfer Protocol (35쪽)</td></tr>
+<tr><td>08</td><td>인터넷 설명으로 옳지 <b>않은</b> 것</td><td>B 시초 = <b>NSFNET</b></td><td><b>ARPANET</b> — UCLA · UCSB · SRI · 유타 대학 (34 · 35쪽)</td></tr>
+<tr><td>09</td><td>TCP/IP 계층구조로 옳지 <b>않은</b> 것</td><td>C 계층 간의 <b>의존성</b>을 유지하려고</td><td><b>독립성</b> — 한 계층을 바꿔도 다른 계층은 그대로</td></tr>
+<tr><td>10</td><td>표현 방식 관리 · 암호화 · 압축</td><td>A <b>표현</b> 계층</td><td>9쪽</td></tr>
+<tr><td>11</td><td>TCP/IP 설명으로 옳지 <b>않은</b> 것</td><td>B 메일 · 텔넷 · FTP 의 <b>단점을 보완</b>하려고 개발</td><td><b>서로 다른 통신망</b>끼리 통신하려고 개발 (42쪽)</td></tr>
+<tr><td>12</td><td>약어 풀이가 옳지 <b>않은</b> 것</td><td>C XML = <b>eXtreme</b> Markup Language</td><td><b>eXtensible</b> (확장할 수 있는)</td></tr>
+<tr><td>13</td><td>OSI → TCP/IP 대응이 옳지 <b>않은</b> 것</td><td>B 세션 → <b>네트워크</b></td><td>응용 · 표현 · <b>세션</b> → 모두 <b>응용</b> 계층 (44쪽)</td></tr>
+<tr><td>14</td><td>도메인 주소 설명으로 옳지 <b>않은</b> 것</td><td>C kr = <b>kernel</b>(핵심)</td><td>kr = <b>Korea</b> · 국가 최상위 도메인 (48쪽)</td></tr>
+<tr><td>15</td><td>도메인 설명으로 옳지 <b>않은</b> 것</td><td>D 이름을 IP 로 바꾸는 컴퓨터 = <b>웹 서버</b></td><td><b>DNS 서버</b>(이름 서버)</td></tr>
+<tr><td>16</td><td>WWW 설명으로 옳지 <b>않은</b> 것</td><td>B 동영상 · 기타 파일은 <b>제공되지 않음</b></td><td>하이퍼<b>미디어</b> — 모두 됨 (39쪽)</td></tr>
+<tr><td>17</td><td>숫자 IP 주소 대신 쓰는 단어로 된 주소</td><td>A <b>도메인 이름</b></td><td>48쪽</td></tr>
+<tr><td>18</td><td>웹 브라우저의 기능이 <b>아닌</b> 것</td><td>D ASP 를 해독해 HTML 로 전환</td><td>🤖 ASP 는 <b>웹 서버</b>에서 실행되고 브라우저는 결과 HTML 만 받음</td></tr>
+<tr><td>19</td><td><b>인접하는</b> 두 노드 사이의 전송을 책임</td><td>A <b>데이터 링크</b> 계층</td><td>8쪽</td></tr>
+<tr><td>20</td><td>전자메일이 쓰는 통신 규약</td><td>A <b>SMTP</b></td><td>40쪽</td></tr>
+</tbody></table>
+<ul><li>외울 것은 “틀린 말” 한 단어 — 세션↔전송 · MAN↔LAN · 라우터↔브리지 · Folder↔File · eXtreme↔eXtensible · 의존성↔독립성 · 웹 서버↔DNS 서버</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>2. 🔥 10장 문제지 — 괄호 10</h2>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>뜻</th><th>답</th></tr>
+<tr><td>01</td><td>두 개체가 무엇을 · 어떻게 주고받을지 정한 <b>절차</b></td><td><b>프로토콜</b></td></tr>
+<tr><td>02</td><td>주소창에 적는 것 = 프로토콜 + 도메인 이름 + 위치</td><td><b>URL</b></td></tr>
+<tr><td>03</td><td>WWW 가 하이퍼미디어 정보를 주고받을 때 쓰는 규약</td><td><b>HTTP</b></td></tr>
+<tr><td>04</td><td>서로 다른 기종의 컴퓨터가 같은 프로토콜로 통신하는 세계 최대의 통신망</td><td><b>인터넷</b></td></tr>
+<tr><td>05</td><td>데이터를 정의하고 <b>경로를 배정(라우팅)</b> 하는 TCP/IP 계층</td><td><b>인터넷 계층</b></td></tr>
+<tr><td>06</td><td>인터넷에 연결된 전 세계의 모든 컴퓨터를 <b>식별</b>하는 것</td><td><b>IP 주소</b></td></tr>
+<tr><td>07</td><td>메시지를 <b>일정한 길이로 나눈</b> 조각</td><td><b>패킷</b></td></tr>
+<tr><td>08</td><td><b>128비트</b> 주소 체계 · 보안을 강화한 차세대 주소</td><td><b>IPv6</b> (= IPng)</td></tr>
+<tr><td>09</td><td>도메인 이름을 IP 주소로 바꾸는 시스템의 약자</td><td><b>DNS</b></td></tr>
+<tr><td>10</td><td>HTTP 로 클라이언트의 <b>요청에 응답</b>하는 프로그램</td><td><b>웹 서버</b></td></tr>
+</tbody></table>
+<ul><li>⚠️ 08번 문제의 “최대 <b>1조 개 이상</b>” 은 아주 줄여 말한 것 → 실제 개수는 2¹²⁸ ≈ 3.4 × 10³⁸ 개</li><li>❌ 05번을 “<b>네트워크</b> 계층” 이라고 쓰지 않기 — 라우팅은 <b>OSI</b> 에서는 네트워크 계층, <b>TCP/IP</b> 에서는 <b>인터넷</b> 계층</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>3. 🔥 10장 문제지 — 주관식 10 (답안 · 🤖 강의자료로 만든 예시)</h2>
+<div class="tip">교수님 답안은 없음 → 강의자료 문장으로 만든 답 · <b>굵은 말</b>이 빠지지 않게 쓰면 됨</div>
+<h3>01. OSI 7계층이 무엇이고 왜 필요한가</h3>
+<ul><li><b>ISO</b>(국제표준화기구)가 통신 과정을 <b>7단계</b>로 나눈 <b>국제표준</b> 모델</li><li>아래부터 <b>물리 → 데이터 링크 → 네트워크 → 전송 → 세션 → 표현 → 응용</b></li><li>필요한 이유 = 층마다 맡은 일이 나뉘어 <b>서로 독립적</b> → 한 층이 바뀌어도 다른 층에 영향을 주지 않고 · 서로 다른 장비끼리도 같은 기준으로 통신함</li></ul>
+<h3>02. 게이트웨이와 라우터의 역할</h3>
+<ul><li><b>라우터</b> = LAN ↔ WAN 처럼 <b>독립된 네트워크</b>를 잇고, 패킷의 <b>IP 주소</b>를 보고 <b>다음 경로</b>를 정함 (네트워크 계층까지)</li><li><b>게이트웨이</b> = <b>프로토콜이 서로 다른</b> 두 네트워크를 잇는 <b>프로토콜 변환기</b> (응용 계층까지 모두)</li></ul>
+<h3>03. 인터넷에서 쓰는 응용 서비스</h3>
+<table class="ref">
+<tbody>
+<tr><th>서비스</th><th>설명</th><th>프로토콜</th></tr>
+<tr><td><b>WWW</b></td><td>하이퍼텍스트로 이어진 웹 페이지 보기</td><td>HTTP</td></tr>
+<tr><td><b>전자우편</b></td><td>편지 보내기 · 받기</td><td>SMTP · POP</td></tr>
+<tr><td><b>FTP</b></td><td>파일 올리기 · 내려받기</td><td>FTP</td></tr>
+<tr><td><b>텔넷</b></td><td>멀리 있는 컴퓨터에 접속해서 쓰기</td><td>Telnet</td></tr>
+<tr><td><b>유즈넷</b> 🤖</td><td>주제별 게시판(뉴스그룹) — 문제지 20번 보기에 나온 말</td><td>NNTP</td></tr>
+</tbody></table>
+<h3>04. TCP/IP 4계층과 인터넷 계층</h3>
+<ul><li>아래부터 <b>네트워크 → 인터넷 → 전송 → 응용</b> 계층</li><li><b>인터넷 계층</b> = 데이터(패킷)를 정의하고 목적지까지의 <b>경로를 배정(라우팅)</b> · 대표 프로토콜 <b>IP</b> · OSI 의 네트워크 계층과 짝</li></ul>
+<h3>05. 전송 계층의 두 프로토콜</h3>
+<ul><li><b>TCP</b> = <b>연결형</b> · 오류가 나면 다시 보내고 순서를 맞춤 → <b>신뢰성</b>이 높음 (파일 · 메일 · 웹)</li><li><b>UDP</b> = <b>비연결형</b> · 확인 없이 바로 보냄 → 단순하고 가벼움 (실시간 방송 · 통화)</li></ul>
+<h3>06. 차세대 IP 주소와 개발한 가장 중요한 이유</h3>
+<ul><li><b>IPv6</b>(IPng) — 32비트인 <b>IPv4 주소가 모자라서</b> 128비트로 늘림</li><li>그 밖의 장점 = 실시간 서비스 품질(<b>QoS</b>) · 보안(인증 · 무결성 · 기밀성) 강화</li></ul>
+<h3>07. IP 주소의 클래스</h3>
+<ul><li>주소 맨 앞 비트로 <b>A · B · C · D · E</b> 다섯 가지로 나눔 → 네트워크 부분과 컴퓨터 부분의 길이가 달라짐</li><li><b>A</b> 대형망 · <b>B</b> 중형망 · <b>C</b> 소형망 · <b>D</b> 멀티캐스트 · <b>E</b> 연구용 → 자세히는 아래 4절</li></ul>
+<h3>08. IPv6 의 주소 형태</h3>
+<ul><li><b>128비트</b>를 <b>16비트씩 8묶음</b> · 묶음마다 <b>16진수 4자리</b> · 사이는 <b>콜론(:)</b></li><li>예 <code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code> → 줄여서 <code>2001:db8:85a3::8a2e:370:7334</code> (<code>::</code> 는 한 번만)</li></ul>
+<h3>09. URL 의 내용 분석</h3>
+<ul><li><code>http://java.sun.com/j2se/index.html</code> = <b>서비스 프로토콜</b> <code>http://</code> + <b>도메인 이름</b> <code>java.sun.com</code> + <b>호스트 내부 위치</b> <code>/j2se/index.html</code></li><li>도메인 이름은 왼쪽이 작은 범주(컴퓨터) → 오른쪽이 큰 범주(최상위 도메인)</li></ul>
+<h3>10. 아파치 웹 서버 버전과 설치 (이 문제지에만 있음 · 기말 묶음에는 없음)</h3>
+<ul><li>지금 쓰는 버전대 = <b>2.4</b> (2.4.x) — 끝 숫자는 계속 올라가니 낼 때 공식 사이트 <code>httpd.apache.org</code> 의 내려받기 쪽에서 확인</li><li>하는 순서 = 설치 → 서버 시작 → 문서 폴더(DocumentRoot)에 <code>index.html</code> 넣기 → 브라우저에서 <code>http://localhost</code> 로 확인</li><li>깔린 버전 보기 = 터미널에서 <code>httpd -v</code> (이 명령은 맥에서 실행해 봄 · 설치 과정은 안 해 봄)</li></ul>
+</section>
+</div>
+</div>
+<nav class="wk-toc"><span class="wk-toc-t">바로 가기</span><a href="#s1">13. 🔥 6장 문제지 — 객관식 20 · 괄호 10 (기말 묶음)</a><a href="#s2">12. 🔥 7장 문제지 — 객관식 19 · 괄호 10 (과제 + 기말 묶음)</a><a href="#s3">13. 🔥 7장 주관식 2문제 (기말 묶음 · 인쇄된 답)</a><a href="#s4">8. 🔥 관계에 대한 연산 4가지 — insert · delete · update · select (18 ~ 21쪽 · 문제지 06 ★ “시험문제”)</a><a href="#s5">15. 🔥 NoSQL · 문서 데이터베이스 · 몽고DB (47 ~ 48쪽 · 문제지 괄호 09 ★)</a><a href="#s6">1. 🔥 9장 문제지 — 객관식 20 · 괄호 10 (5/29 수업 중 표시 · ★ “시험문제”)</a><a href="#s7">15. 🔥 TCP/IP 4계층 ↔ OSI 7계층 (42 · 44쪽 · ✍️ 펜으로 직접 그린 대응표)</a><a href="#s8">1. 🔥 10장 문제지 — 객관식 20</a><a href="#s9">2. 🔥 10장 문제지 — 괄호 10</a><a href="#s10">3. 🔥 10장 문제지 — 주관식 10 (답안 · 🤖 강의자료로 만든 예시)</a><a href="#s11">📋 10 ~ 14주차 핵심 한눈에</a><a href="#s12">🔥 9장 ★ 2문제 — 수업 때 “시험문제” 라고 표시 (5/29)</a><a href="#s13">🔥 “옳지 않은 것” 함정 모음 — 틀린 말 → 맞는 말 ⚠️</a><a href="#s14">🔥 그대로 묻는 문제 — 설명 → 답</a><a href="#s15">🔥 주관식 21문제 — 한 줄 답</a><a href="#s16">⚠️ 내 답지(6/13)에서 고쳐 볼 곳</a><a href="#s17">14주차 — 10장 문제지 · IP 클래스</a><a href="#s18">13주차 — 10장 네트워크와 웹 · MySQL</a><a href="#s19">12주차 — 9장 데이터베이스</a><a href="#s20">11주차 — 7장 컴퓨팅 사고력</a><a href="#s21">10주차 — 6장 인공지능과 딥러닝</a><a href="#s22">🎨 그림으로 정리 — 10 ~ 14주차 그림 54개</a><a href="#s23">✏️ 문제로 확인하기</a></nav>
+<section class="card" id="s11">
+<h2>📋 10 ~ 14주차 핵심 한눈에</h2>
+<table class="ref">
+<tbody>
+<tr><th>주차</th><th>주제</th><th>꼭 알 것</th></tr>
+<tr><td>10</td><td>6장 인공지능과 딥러닝</td><td>존 매카시 · 퍼셉트론과 XOR · 지도 ↔ 비지도 ↔ 강화 · 회귀 ↔ 분류 · KNN ↔ K-평균 · 손실 함수 · 오차역전파 · 경사하강법</td></tr>
+<tr><td>11</td><td>7장 컴퓨팅 사고력</td><td>자넷 윙 · 문제 분해 · 패턴 인식 · 추상화 · 알고리즘 · 자동화 · 의사코드 ↔ 순서도 · 언플러그드 ↔ 피지컬</td></tr>
+<tr><td>12</td><td>9장 데이터베이스</td><td>필드 → 레코드 → 파일 → 데이터베이스 · 추상화 3단계 · 독립성 · 관계형 · 키 · insert / delete / update / <b>select</b> · SQLite · NoSQL</td></tr>
+<tr><td>13</td><td>10장 네트워크와 웹 + 9장 문제지</td><td>OSI 7 ↔ TCP/IP 4 · 접속장치 · TCP ↔ UDP · IPv6 · DNS · URL · 웹 1.0 ~ 3.0 · MySQL 조인</td></tr>
+<tr><td>14</td><td>10장 문제지</td><td>한 단어 함정 · IP 클래스 A ~ E</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s12">
+<h2>🔥 9장 ★ 2문제 — 수업 때 “시험문제” 라고 표시 (5/29)</h2>
+<table class="ref">
+<tbody>
+<tr><th>문제</th><th>묻는 것</th><th>답</th></tr>
+<tr><td><b>객관식 06 ★</b></td><td>관계에 대한 연산 설명으로 옳지 <b>않은</b> 것</td><td>“관계의 일부분으로 새 관계를 만듦 = <b>Search</b>” → 맞는 이름은 <b>Select(조회)</b></td></tr>
+<tr><td><b>괄호 09 ★</b></td><td>표 대신 문서 모양으로 저장하는 비관계형 데이터베이스</td><td><b>문서 데이터베이스</b> (대표 = <b>몽고DB</b> · 형식 JSON / BSON)</td></tr>
+</tbody></table>
+<p>관계에 대한 연산 4가지 — 이름과 하는 일을 짝지어 외우기</p>
+<table class="ref">
+<tbody>
+<tr><th>연산</th><th>하는 일</th></tr>
+<tr><td><b>insert</b> (삽입)</td><td>관계에 새 튜플(행)을 넣음</td></tr>
+<tr><td><b>delete</b> (삭제)</td><td>조건에 맞는 튜플을 지움</td></tr>
+<tr><td><b>update</b> (수정)</td><td>속성의 값을 바꿈</td></tr>
+<tr><td><b>select</b> (조회)</td><td>조건에 맞는 <b>일부분</b>을 골라 새 관계를 만듦</td></tr>
+</tbody></table>
+<ul><li>❌ 연산이 <b>아닌</b> 것으로 나온 말 = <b>merge</b>(11번) · <b>Search</b>(06번)</li></ul>
+</section>
+<section class="card" id="s13">
+<h2>🔥 “옳지 않은 것” 함정 모음 — 틀린 말 → 맞는 말 ⚠️</h2>
+<div class="tip">네 장 문제지에서 <b>틀린 보기로 나온 말</b>만 모음 · 왼쪽을 보고 오른쪽이 바로 나오면 됨</div>
+<h3>6장 인공지능과 딥러닝</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>틀린 말 (고를 답)</th><th>맞는 말</th></tr>
+<tr><td>01</td><td>튜링 → ‘인공지능’ 개념 제시</td><td>튜링 = <b>튜링 테스트</b> · 용어는 <b>존 매카시</b></td></tr>
+<tr><td>02</td><td>인공지능 = 데이터 기반 학습</td><td>그건 <b>머신러닝</b></td></tr>
+<tr><td>03</td><td>머신러닝 = 전통 프로그래밍 방식 그대로</td><td>데이터로 <b>규칙을 자동 생성</b></td></tr>
+<tr><td>05</td><td>레이블 = 표본과 같은 뜻</td><td>표본 = 인스턴스 = 데이터 포인터 · 레이블 = <b>정답</b></td></tr>
+<tr><td>06</td><td>남 / 여 분류 → 유형 수 1</td><td>유형 수 <b>2</b></td></tr>
+<tr><td>12</td><td>활성화 함수 = 목표값 함수</td><td><b>손실</b> = 비용 = 목적 함수</td></tr>
+<tr><td>15</td><td>손실 함수를 <b>최대화</b></td><td><b>최소화</b></td></tr>
+</tbody></table>
+<h3>7장 컴퓨팅 사고력</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>틀린 말 (고를 답)</th><th>맞는 말</th></tr>
+<tr><td>01</td><td>컴퓨터 과학자만 배우는 전문 내용</td><td><b>모든 사람</b>의 기본 능력</td></tr>
+<tr><td>02</td><td>구성 요소 = 문제 <b>융합</b></td><td>문제 <b>분해</b></td></tr>
+<tr><td>04</td><td>알고리즘 = 핵심만 남겨 단순화</td><td>그건 <b>추상화</b></td></tr>
+<tr><td>06</td><td>추상화 = <b>구체화</b></td><td>핵심만 남기는 <b>단순화</b></td></tr>
+<tr><td>07</td><td>알고리즘은 의사코드로<b>만</b></td><td>순서도 · 글로도</td></tr>
+<tr><td>11</td><td>우리나라 초등학생은 안 배움</td><td><b>배움</b></td></tr>
+<tr><td>12</td><td>그래프 = 나무 모양</td><td>나무 모양 = <b>트리</b>(계층 구조)</td></tr>
+<tr><td>13</td><td>마인드맵 = <b>상향식</b></td><td><b>하향식</b> (중심 → 세부)</td></tr>
+<tr><td>15</td><td>필요한 까닭 = 코딩 능력<b>만</b></td><td>문제를 푸는 힘</td></tr>
+<tr><td>17</td><td><b>컴퓨터</b>의 사고방법</td><td><b>인간</b>의 사고방법</td></tr>
+</tbody></table>
+<h3>9장 데이터베이스</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>틀린 말 (고를 답)</th><th>맞는 말</th></tr>
+<tr><td>01</td><td>레코드 = 필드에 넣을 데이터의 종류</td><td>그건 <b>데이터 유형</b> · 레코드 = 필드 여러 개</td></tr>
+<tr><td>02</td><td>특징 = <b>중복된</b> 데이터</td><td>중복 <b>최소화</b></td></tr>
+<tr><td>05</td><td>물리적 단계 = 데이터의 종류와 관계</td><td>그건 <b>개념(논리적) 단계</b></td></tr>
+<tr><td>07</td><td>계층 모델 = 부모 1 · 자식 1</td><td>자식은 <b>여러 개</b></td></tr>
+<tr><td>08</td><td>오라클 = 휴대폰에 내장</td><td><b>SQLite</b></td></tr>
+<tr><td>10</td><td>외래키 = 후보키를 여러 개 모은 것</td><td><b>다른 관계의 주키</b>를 참조</td></tr>
+<tr><td>12</td><td>레코드가 모이면 데이터베이스</td><td>레코드가 모이면 <b>파일</b></td></tr>
+<tr><td>15</td><td>SQLite 는 윈도우에서 못 씀</td><td>윈도우 · 맥 · 리눅스 <b>모두</b></td></tr>
+<tr><td>17</td><td>문서 데이터베이스 = 전통적인 관계형</td><td><b>비관계형</b>(NoSQL)</td></tr>
+<tr><td>20</td><td>데이터베이스 ↔ BSON</td><td>데이터베이스 ↔ <b>데이터베이스</b> · 테이블 ↔ 콜렉션 · 행 ↔ 문서</td></tr>
+</tbody></table>
+<h3>10장 네트워크와 월드와이드웹</h3>
+<table class="ref">
+<tbody>
+<tr><th>번호</th><th>틀린 말 (고를 답)</th><th>맞는 말</th></tr>
+<tr><td>01</td><td>동일 시스템에만 전송</td><td>서로 <b>다른</b> 기종끼리도</td></tr>
+<tr><td>02</td><td>세션 계층 = 실제 전송을 책임</td><td><b>전송</b> 계층</td></tr>
+<tr><td>03</td><td>광섬유 = 대역폭이 작다</td><td>아주 <b>크다</b></td></tr>
+<tr><td>04</td><td>MAN 의 표준 = 이더넷 · FDDI</td><td><b>LAN</b> 의 표준</td></tr>
+<tr><td>05</td><td>라우터 = LAN 조각을 연결</td><td><b>브리지</b></td></tr>
+<tr><td>07 · 12</td><td><b>Folder</b> Transfer · <b>eXtreme</b> Markup</td><td><b>File</b> · <b>eXtensible</b></td></tr>
+<tr><td>08</td><td>시초 = NSFNET</td><td><b>ARPANET</b></td></tr>
+<tr><td>09</td><td>계층 간 <b>의존성</b> 유지</td><td><b>독립성</b></td></tr>
+<tr><td>11</td><td>메일 · FTP 의 단점을 보완하려고 개발</td><td><b>서로 다른 통신망</b>끼리 통신하려고</td></tr>
+<tr><td>13</td><td>세션 → 네트워크 계층</td><td>세션 → <b>응용</b> 계층</td></tr>
+<tr><td>14</td><td>kr = kernel</td><td><b>Korea</b></td></tr>
+<tr><td>15</td><td>이름 → IP 로 바꿈 = 웹 서버</td><td><b>DNS 서버</b></td></tr>
+<tr><td>16</td><td>동영상은 안 됨</td><td>하이퍼미디어 — <b>모두</b> 됨</td></tr>
+<tr><td>18</td><td>브라우저가 ASP 를 해독</td><td><b>웹 서버</b>가 실행</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s14">
+<h2>🔥 그대로 묻는 문제 — 설명 → 답</h2>
+<div class="tip">“~ 는 무엇인가” 로 나온 객관식 + 괄호 채우기를 장별로 모음</div>
+<table class="ref">
+<tbody>
+<tr><th>장</th><th>설명 → <b>답</b></th></tr>
+<tr><td><b>6장</b> 객관식</td><td>레이블 없는 군집화 → <b>비지도학습</b> · 보상을 최대화 → <b>강화학습</b> · 지도학습만 → <b>선형 모델 · KNN</b> · 퍼셉트론이 찾는 것 → <b>가중치 · 편향</b> · ReLU · 시그모이드 → <b>활성화 함수</b></td></tr>
+<tr><td></td><td>오차를 거꾸로 → <b>오차역전파</b> · 손실이 최소인 지점 → <b>경사하강법</b> · 구글 → <b>텐서플로</b> · 프랑소아 숄레 → <b>케라스</b> · 오토파일럿 · 파이로 → <b>파이토치</b> · 라이브러리끼리 바꿔 쓰기 → <b>ONNX</b></td></tr>
+<tr><td><b>6장</b> 괄호</td><td>특이점 · GAN(이안 굿펠로) · 딥페이크 · 기호주의 ↔ 연결주의 · 학습 데이터 · 테스트 데이터 · 군집화 · 강화학습 · 은닉층 · 심층신경망</td></tr>
+<tr><td><b>7장</b> 객관식</td><td>컴퓨터 없이 카드 · 퍼즐로 → <b>언플러그드</b> · 로봇 · 회로로 → <b>피지컬 컴퓨팅</b> · 표준 기호와 도형 → <b>순서도</b> · 앱 만들기 교육용 → <b>앱 인벤터</b> · 지하철 노선도 → <b>추상화</b> · 반복되는 규칙 → <b>패턴</b></td></tr>
+<tr><td><b>7장</b> 괄호</td><td>컴퓨팅 사고력 · 자료 분석 · 문제 분해 · 추상화 · 알고리즘 · 자동화 · 패턴 인식 · 분할 정복 · 마인드맵 · 블록리</td></tr>
+<tr><td><b>9장</b> 객관식</td><td>주민번호 칸에 주소 → <b>무결성</b> · 오라클이 가진 오픈소스 → <b>MySQL</b> · 레코드 만들기 → <b>insert</b> · 표준 접근 방식 → <b>ODBC</b> · 마이닝 첫 단계 → <b>비즈니스 요구 정의</b> · 혼자 다른 분류 → <b>몽고DB</b></td></tr>
+<tr><td><b>9장</b> 괄호</td><td>데이터 · 데이터베이스 · 필드 · 스키마 · 외부(뷰) 단계 · 관계 사례 · 열 = 속성 / 행 = 튜플 · 데이터 마이닝 · <b>문서 데이터베이스 ★</b> · 조회</td></tr>
+<tr><td><b>10장</b> 객관식</td><td>LAN + LAN → <b>브리지</b> · 암호화 · 압축 → <b>표현 계층</b> · 숫자 주소 대신 단어 → <b>도메인 이름</b> · 인접한 두 노드 → <b>데이터 링크 계층</b> · 전자메일 → <b>SMTP</b></td></tr>
+<tr><td><b>10장</b> 괄호</td><td>프로토콜 · URL · HTTP · 인터넷 · 인터넷 계층 · IP 주소 · 패킷 · IPv6 · DNS · 웹 서버</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s15">
+<h2>🔥 주관식 21문제 — 한 줄 답</h2>
+<div class="tip">긴 답은 <a href="컴퓨터공학기초-11주차.html">11주차 13절</a> · <a href="컴퓨터공학기초-13주차.html">13주차 2절</a> · <a href="컴퓨터공학기초-14주차.html">14주차 3절</a> · ✍️ 답지에서 빨간 펜으로 끊어 읽은 곳 = 9장 04 · 05</div>
+<table class="ref">
+<tbody>
+<tr><th>장 · 번호</th><th>문제</th><th>한 줄 답</th></tr>
+<tr><td>7장 01</td><td>네 구성 요소 설명</td><td>분해 = 작은 문제로 · 패턴 = 비슷한 점 · 추상화 = 핵심만 · 알고리즘 = 순서대로</td></tr>
+<tr><td>7장 02</td><td>추상화의 여러 정의</td><td>핵심만 남김 · 중요한 정보만 고름 · 세부를 뺌 · 공통점을 일반화 · 모델로 표현</td></tr>
+<tr><td>9장 01</td><td>데이터베이스의 특징</td><td>통합(중복 최소) · 저장 · 운영 · 공용 + 실시간 접근 · 무결성</td></tr>
+<tr><td>9장 02</td><td>DB ↔ DBMS</td><td>데이터를 모아 둔 <b>저장소</b> ↔ 만들고 관리하는 <b>소프트웨어</b></td></tr>
+<tr><td>9장 03</td><td>추상화 3단계</td><td><b>외부(뷰)</b> 사용자가 보는 것 · <b>개념</b> 전체 구조 · <b>내부(물리적)</b> 저장 방법</td></tr>
+<tr><td>9장 04 ✍️</td><td>스키마와 독립성</td><td>스키마 = 구조와 제약조건 · <b>논리적</b> = 개념이 바뀌어도 외부는 그대로 · <b>물리적</b> = 내부가 바뀌어도 개념은 그대로</td></tr>
+<tr><td>9장 05 ✍️</td><td>모델 3가지</td><td><b>계층형</b> 트리 · <b>망형</b> 그래프 · <b>관계형</b> 표</td></tr>
+<tr><td>9장 06</td><td>관계형의 구성</td><td>관계 = 표 · 튜플 = 행 · 속성 = 열 · 도메인 = 들어갈 수 있는 값의 범위</td></tr>
+<tr><td>9장 07</td><td>키 3가지</td><td><b>후보키</b> 유일성 + 최소성 · <b>주키</b> 그중 대표 · <b>외래키</b> 다른 관계의 주키를 참조</td></tr>
+<tr><td>9장 08</td><td>다른 연산</td><td>조인 = 공통 속성으로 합침 · 디비전 = 나누기 · 교집합 = 양쪽에 다 있는 튜플</td></tr>
+<tr><td>9장 09</td><td>SQLite 로 dbtest 만들기</td><td><code>CREATE TABLE</code> 2개 → <code>INSERT</code> → <code>SELECT</code></td></tr>
+<tr><td>9장 10</td><td>ODBC 와 장점</td><td>어떤 DBMS 든 <b>같은 방법</b>으로 접근 → DBMS 를 바꿔도 프로그램을 거의 안 고침</td></tr>
+<tr><td>10장 01</td><td>OSI 7계층과 필요한 까닭</td><td>ISO 의 7단계 표준 · 층마다 <b>독립적</b></td></tr>
+<tr><td>10장 02</td><td>게이트웨이 · 라우터</td><td><b>프로토콜 변환기</b> · IP 를 보고 <b>다음 경로</b></td></tr>
+<tr><td>10장 03</td><td>인터넷 응용 서비스</td><td>WWW · 전자우편 · FTP · 텔넷</td></tr>
+<tr><td>10장 04</td><td>TCP/IP 4계층</td><td>네트워크 · <b>인터넷(라우팅 · IP)</b> · 전송 · 응용</td></tr>
+<tr><td>10장 05</td><td>전송 계층의 둘</td><td><b>TCP</b> 연결형 · 신뢰성 ↔ <b>UDP</b> 비연결형 · 가벼움</td></tr>
+<tr><td>10장 06</td><td>차세대 주소와 이유</td><td><b>IPv6</b> — IPv4 주소가 모자라서</td></tr>
+<tr><td>10장 07</td><td>IP 클래스</td><td>A 대형 · B 중형 · C 소형 · D 멀티캐스트 · E 연구용</td></tr>
+<tr><td>10장 08</td><td>IPv6 모양</td><td>128비트 · 16진수 4자리 × 8묶음 · 콜론</td></tr>
+<tr><td>10장 09</td><td>URL 분석</td><td>프로토콜 + 도메인 이름 + 호스트 내부 위치</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s16">
+<h2>⚠️ 내 답지(6/13)에서 고쳐 볼 곳</h2>
+<ul><li>답은 거의 모두 위 표와 같음 · 강의자료와 <b>다른 곳만</b> 적음</li><li><b>10장 객관식 11</b> — 답 B 는 맞음 · 답지 이유 “TCP/IP 가 응용보다 먼저” 는 반대 → 메일 · 텔넷 · FTP(1972년)가 <b>먼저</b> 나왔고, TCP/IP 는 <b>서로 다른 통신망</b>을 이으려고 만듦 (42쪽)</li><li><b>9장 객관식 09</b> — 답지는 A(추정) · 실제로는 보기 네 개가 모두 강의자료와 맞아서 <b>고를 답이 없는 문제</b> (수업 때 번호에 ✕)</li><li><b>9장 괄호 07</b> — 문제지 손글씨는 열 · 행이 거꾸로 · 답지가 맞음 → <b>열 = 속성 · 행 = 튜플</b></li></ul>
+</section>
+<section class="card" id="s17">
+<h2>14주차 — 10장 문제지 · IP 클래스 (<a href="컴퓨터공학기초-14주차.html">14주차 자세히</a>)</h2>
+<ul><li>한 단어만 바꾼 함정 = 세션↔전송 · MAN↔LAN · 라우터↔브리지 · 의존성↔독립성 · 웹 서버↔DNS 서버</li><li>IP 클래스 = 첫 번째 수로 구분 — <b>A</b> 0 ~ 127 · <b>B</b> 128 ~ 191 · <b>C</b> 192 ~ 223 · <b>D</b> 224 ~ 239 · <b>E</b> 240 ~ 255</li></ul>
+</section>
+<section class="card" id="s18">
+<h2>13주차 — 10장 네트워크와 웹 · MySQL (<a href="컴퓨터공학기초-13주차.html">13주차 자세히</a>)</h2>
+<ul><li>OSI 외우기(위 → 아래) = 응용 · 표현 · 세션 · 전송 · 네트워크 · 데이터 링크 · 물리 → TCP/IP 는 <b>3 · 1 · 1 · 2</b> 개씩 묶음</li><li><b>MAC</b> 48비트(안 바뀜) ↔ <b>IP</b> 32비트(바뀜) · <b>회선교환</b> 길을 독점 ↔ <b>패킷교환</b> 조각마다 따로</li><li>장치가 보는 층 = 리피터 1 · 브리지 2 · 라우터 3 · 게이트웨이 7</li><li>이름 → 주소 = <b>DNS</b> · 주소창 → 화면 5단계 = DNS 에 묻기 → IP 받기 → 요청 → HTML 받기 → 표시</li><li><b>내부 조인</b> = 짝이 있는 것만 ↔ <b>왼쪽 외부 조인</b> = 왼쪽은 모두 남기고 빈 칸은 NULL</li></ul>
+</section>
+<section class="card" id="s19">
+<h2>12주차 — 9장 데이터베이스 (<a href="컴퓨터공학기초-12주차.html">12주차 자세히</a>)</h2>
+<ul><li>작은 것 → 큰 것 = <b>필드 → 레코드 → 파일 → 데이터베이스</b></li><li>추상화 3단계 = 외부(뷰) · 개념 · 내부(물리적) · 바꿔도 위층이 그대로면 <b>데이터 독립성</b></li><li><b>SQLite</b> = 서버 없이 쓰는 임베디드 데이터베이스 · 휴대폰에 내장 · <b>ODBC</b> = 표준 접근 방식</li><li>몽고DB 대응 = 테이블 ↔ 콜렉션 · 행 ↔ 문서 · 열 ↔ 필드</li></ul>
+</section>
+<section class="card" id="s20">
+<h2>11주차 — 7장 컴퓨팅 사고력 (<a href="컴퓨터공학기초-11주차.html">11주차 자세히</a>)</h2>
+<ul><li>처음 말한 사람 <b>시무어 페퍼트</b> · 널리 알린 사람 <b>자넷 윙</b> — “모든 사람의 기본 기술”</li><li>순서 = 자료 수집 · 분석 · 표현 → <b>문제 분해 → 패턴 인식 → 추상화 → 알고리즘 → 자동화</b></li><li>알고리즘을 적는 법 = <b>의사코드</b>(글) ↔ <b>순서도</b>(기호) · 순서도 = 흐름도 = 플로차트</li></ul>
+</section>
+<section class="card" id="s21">
+<h2>10주차 — 6장 인공지능과 딥러닝 (<a href="컴퓨터공학기초-10주차.html">10주차 자세히</a>)</h2>
+<ul><li>포함 관계 = 인공지능 ⊃ 머신러닝 ⊃ 딥러닝 · 퍼셉트론 하나로는 <b>XOR</b> 을 못 풂 → 층을 쌓음</li><li><b>지도</b>(정답 있음 · 회귀 · 분류) ↔ <b>비지도</b>(정답 없음 · 군집화 · 차원 축소) ↔ <b>강화</b>(보상)</li><li>학습 = 예측 → <b>손실 함수</b>로 오차 계산 → <b>오차역전파</b> → <b>경사하강법</b>으로 가중치 · 편향 고치기</li><li>과정 = 수집 → 전처리 → 학습 → 평가 → 시각화</li></ul>
+</section>
+<section class="card" id="s22">
+<h2>🎨 그림으로 정리 — 10 ~ 14주차 그림 54개</h2>
+<div class="tip">탭을 누르면 선이 그려지면서 나타나고 <b>다음 ▶</b> 으로 한 단계씩 · 그림 위 📄 줄 = 강의자료 어느 쪽인지</div>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/컴퓨터공학기초-그림정리.html?weeks=10-14" title="컴퓨터공학기초 그림 정리" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/컴퓨터공학기초-그림정리.html?weeks=10-14" target="_blank" rel="noopener">🎬 컴퓨터공학기초 그림 정리 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s23">
+<h2>✏️ 문제로 확인하기</h2>
+<ul><li><a href="../컴퓨터공학기초.html#quiz">컴퓨터공학기초 과목 페이지 — 퀴즈</a></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="컴퓨터공학기초-14주차.html">‹ 이전 · <b>14주차</b><br><small>10장 문제지 — 객관식 20 · 괄호 10 · 주관식 10 (네트워크 · 월드와이드웹) · IP 주소 클래스 보충</small></a><span></span></nav>
+
+    <p class="wk-src">「컴퓨터공학기초」 주차 정리의 시험 포인트를 모은 정리입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
