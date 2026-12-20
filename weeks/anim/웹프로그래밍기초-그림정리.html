@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>웹프로그래밍기초 · 그림 정리</title>
+<script>
+    // 사이트와 같은 테마 (theme.js 의 저장값 "exam-summary-theme" — 없으면 다크)
+    (function () {
+        function pick() { try { return localStorage.getItem("exam-summary-theme") === "light" ? "light" : "dark"; } catch (e) { return "dark"; } }
+        var forced = /[?&]theme=(light|dark)\b/.exec(location.search);
+        document.documentElement.setAttribute("data-theme", forced ? forced[1] : pick());
+        window.addEventListener("storage", function (e) { if (e.key === "exam-summary-theme") document.documentElement.setAttribute("data-theme", pick()); });
+    })();
+</script>
+<style>
+    :root{--bg:#f4f6f4;--card:#fff;--line:#d7ddd7;--ink:#1d241e;--ink2:#5d6a60;--main:#2d6a4f;
+          --cell:#7c6ae6;--myelin:#e0a838;--astro:#e0862b;--oligo:#0f9f74;--micro:#d9363e;--schwann:#2b8fd1;--vessel:#d9363e;
+          --ex:#16a34a;--inh:#2563eb;--ap:#e5484d;--fore:#e0862b;--mid:#c9b48a;--hind:#a0522d;
+          --fr:#8b7cf6;--pa:#ec5f9e;--te:#22b07d;--oc:#e9b52c;--light:#f5a524;--eye:#eef4fb;--nerve:#e8a3a3;--hl:#f59e0b;}
+    html[data-theme=dark]{--bg:#0c1014;--card:#13171b;--line:#262a2f;--ink:#f5f5f5;--ink2:#a8a8a8;--main:#4cb5f9;
+          --cell:#a596f5;--myelin:#f0c35a;--astro:#f5a04a;--oligo:#34d399;--micro:#ff6369;--schwann:#5ab8f0;--vessel:#ff6369;
+          --ex:#4cc38a;--inh:#6b9cff;--ap:#ff6369;--fore:#f5a04a;--mid:#d9c79c;--hind:#d07a4f;
+          --fr:#a596f5;--pa:#f27db3;--te:#4cc38a;--oc:#f5c84a;--light:#ffb547;--eye:#1c2733;--nerve:#c97878;--hl:#ffb547;}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;}
+    .box{max-width:780px;margin:0 auto;padding:10px 12px 14px;}
+    .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 8px;}
+    .tabs button{min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 4px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1.25;}
+    .tabs button[aria-pressed=true]{border-color:var(--main);color:var(--main);box-shadow:inset 0 0 0 1px var(--main);}
+    .src{margin:0 0 6px;font-size:13px;color:var(--ink2);}
+    .src b{color:var(--main);}
+    .stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;}
+    svg{display:block;width:100%;height:auto;}
+    svg[hidden]{display:none;}
+    svg text{fill:var(--ink);font-family:inherit;font-size:19px;}
+    svg text.s{font-size:15px;fill:var(--ink2);}
+    svg text.b{font-weight:800;}
+    svg text.w{fill:#fff;}
+    svg text.m{font-family:Menlo,Consolas,"D2Coding",monospace;}
+    svg .ln{stroke:var(--ink2);stroke-width:1.6;fill:none;}
+    svg .ax{stroke:var(--ink2);stroke-width:2;fill:none;}
+    svg .dash{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 5;fill:none;}
+    svg [data-s]{transition:opacity .45s ease;}
+    svg [data-s].off{opacity:0;}
+    svg [data-s].dim{opacity:.28;}
+    svg [data-s].hl{filter:drop-shadow(0 0 5px var(--hl));}
+    .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0;}
+    .ctl button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+    .ctl button.main{border-color:var(--main);color:var(--main);}
+    .ctl .pos{margin-left:auto;font-size:13px;color:var(--ink2);}
+    ol.cap{margin:8px 0 0;padding:9px 12px 9px 34px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14.5px;line-height:1.65;}
+    ol.cap li{margin:2px 0;padding:1px 4px;border-radius:6px;cursor:pointer;}
+    ol.cap li b{color:var(--main);}
+    ol.cap li.cur{background:color-mix(in srgb,var(--hl) 22%,transparent);}
+    ol.cap li.later{opacity:.45;}
+    .note{margin:6px 0 0;font-size:13px;color:var(--ink2);line-height:1.6;}
+    .note a{color:var(--main);}
+    @media (max-width:560px){ .tabs{grid-template-columns:repeat(3,minmax(0,1fr));} .tabs button{font-size:12px;} ol.cap{font-size:14px;padding-left:28px;}
+        /* 폰: 그림이 작아지니 그림 속 글자를 키움 (긴 줄도 600 폭 안에 들어가는 크기까지만) */
+        svg text{font-size:22px;} svg text.s{font-size:17px;} .stage{padding:3px;} }
+</style>
+</head>
+<body>
+<div class="box" id="box">
+    <div class="tabs" id="tabs" role="group" aria-label="그림 고르기"></div>
+    <p class="src" id="src"></p>
+    <div class="stage">
+
+<!-- 1주차 ① 인터넷 vs WWW -->
+<svg data-fig="w1www" viewBox="0 0 600 752" role="img" aria-label="인터넷 안의 여러 서비스 중 하나인 WWW 와 클라이언트가 인터넷을 거쳐 웹 서버의 HTML 문서를 받는 흐름 · WWW 의 역사 표" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">인터넷 = 네트워크 · WWW = 그 위의 서비스 하나</text>
+  <g data-s="1">
+    <rect x="12" y="40" width="576" height="108" rx="10" style="fill:var(--ink2);fill-opacity:0.05;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="26" y="62" text-anchor="start" class="b" style="font-size:14px">인터넷 — 전 세계의 컴퓨터가 연결된 네트워크</text>
+    <rect x="28" y="76" width="172" height="58" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="114.0" y="100.18" text-anchor="middle" class="s b" style="font-size:13px">WWW (웹)</text>
+    <text x="114.0" y="119.18" text-anchor="middle" class="s b" style="font-size:13px">하이퍼텍스트 + 그림</text>
+    <rect x="214" y="76" width="172" height="58" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="300.0" y="100.18" text-anchor="middle" class="s b" style="font-size:13px">EMAIL 전자 우편</text>
+    <text x="300.0" y="119.18" text-anchor="middle" class="s b" style="font-size:13px">지금도 활발</text>
+    <rect x="400" y="76" width="172" height="58" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="486.0" y="100.18" text-anchor="middle" class="s b" style="font-size:13px">FTP 파일 전송</text>
+    <text x="486.0" y="119.18" text-anchor="middle" class="s b" style="font-size:13px">지금도 활발</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="180" text-anchor="start" class="b" style="font-size:14.5px">웹의 동작 원리</text>
+    <rect x="12" y="194" width="120" height="34" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="72.0" y="215.68" text-anchor="middle" class="s b" style="font-size:13px">데스크톱</text>
+    <rect x="12" y="238" width="120" height="34" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="72.0" y="259.68" text-anchor="middle" class="s b" style="font-size:13px">노트북</text>
+    <rect x="12" y="282" width="120" height="34" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="72.0" y="303.68" text-anchor="middle" class="s b" style="font-size:13px">스마트폰</text>
+    <text x="72" y="344" text-anchor="middle" class="s b" style="font-size:12.5px">클라이언트 컴퓨터</text>
+    <rect x="196" y="214" width="150" height="78" rx="39" style="fill:var(--ink2);fill-opacity:0.08;stroke:var(--ink2);stroke-width:1.8"/>
+    <text x="271" y="258" text-anchor="middle" class="b" style="font-size:15px">인터넷</text>
+    <path d="M136.0 211.0L186.0 236.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="194.0,240.0 183.7,240.4 188.2,231.5" style="fill:var(--ink2)"/>
+    <path d="M194.0 240.0L144.0 215.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="136.0,211.0 146.3,210.6 141.8,219.5" style="fill:var(--ink2)"/>
+    <path d="M136.0 255.0L185.0 255.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="194.0,255.0 185.0,260.0 185.0,250.0" style="fill:var(--ink2)"/>
+    <path d="M194.0 255.0L145.0 255.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="136.0,255.0 145.0,250.0 145.0,260.0" style="fill:var(--ink2)"/>
+    <path d="M136.0 299.0L186.0 274.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="194.0,270.0 188.2,278.5 183.7,269.6" style="fill:var(--ink2)"/>
+    <path d="M194.0 270.0L144.0 295.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="136.0,299.0 141.8,290.5 146.3,299.4" style="fill:var(--ink2)"/>
+    <rect x="386" y="222" width="90" height="64" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="431.0" y="259.04" text-anchor="middle" class="s b" style="font-size:14px">웹 서버</text>
+    <path d="M350.0 254.0L373.0 254.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="382.0,254.0 373.0,259.0 373.0,249.0" style="fill:var(--ink2)"/>
+    <path d="M382.0 254.0L359.0 254.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="350.0,254.0 359.0,249.0 359.0,259.0" style="fill:var(--ink2)"/>
+    <path d="M500 214a44 8 0 0 1 88 0v80a44 8 0 0 1 -88 0z" style="fill:var(--te);fill-opacity:0.12;stroke:var(--te);stroke-width:1.8"/>
+    <path d="M500 214a44 8 0 0 0 88 0" style="fill:none;stroke:var(--te);stroke-width:1.8"/>
+    <text x="544.0" y="257.68" text-anchor="middle" class="b" style="font-size:13px;fill:var(--te)">HTML</text>
+    <text x="544.0" y="275.68" text-anchor="middle" class="s b" style="font-size:12px">문서</text>
+    <path d="M498.0 254.0L489.0 254.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="480.0,254.0 489.0,249.0 489.0,259.0" style="fill:var(--te)"/>
+  </g>
+  <g data-s="3">
+    <rect x="12" y="356" width="576" height="72" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="300.0" y="378.0" text-anchor="middle" style="font-size:12.5px">① HTML 로 웹 페이지를 작성해서 웹 서버에 놓음</text>
+    <text x="300.0" y="396.5" text-anchor="middle" style="font-size:12.5px">② 클라이언트 컴퓨터가 인터넷을 거쳐 웹 서버에서 HTML 문서를 받음</text>
+    <text x="300.0" y="415.0" text-anchor="middle" style="font-size:12.5px">③ 웹 브라우저가 받은 HTML 문서를 화면에 웹 페이지로 표시</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="458" text-anchor="start" class="b" style="font-size:14.5px">WWW 의 역사</text>
+    <rect x="12" y="470" width="576" height="26" rx="3" style="fill:var(--te);fill-opacity:0.18;stroke:var(--te);stroke-width:1.2"/>
+    <text x="87.0" y="487.5" text-anchor="middle" class="s b" style="font-size:12.5px">언제 · 무엇</text>
+    <text x="375.0" y="487.5" text-anchor="middle" class="s b" style="font-size:12.5px">WWW 의 역사 — 팀 버너스리 (영국 · CERN)</text>
+    <text x="87.0" y="513.5" text-anchor="middle" class="s" style="font-size:12.5px">ENQUIRE</text>
+    <text x="375.0" y="513.5" text-anchor="middle" class="s" style="font-size:12.5px">카드 기반 하이퍼텍스트 시스템 · 하이퍼텍스트로 자료 공유 제안</text>
+    <path d="M12 496L588 496" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="87.0" y="539.5" text-anchor="middle" class="s" style="font-size:12.5px">최초 웹 브라우저</text>
+    <text x="375.0" y="539.5" text-anchor="middle" class="s" style="font-size:12.5px">“World Wide Web” · NeXTSTEP 운영체제에서 실행</text>
+    <path d="M12 522L588 522" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="87.0" y="565.5" text-anchor="middle" class="s" style="font-size:12.5px">최초 웹 서버</text>
+    <text x="375.0" y="565.5" text-anchor="middle" class="s" style="font-size:12.5px">CERN HTTPd (HyperText Transfer Protocol daemon)</text>
+    <path d="M12 548L588 548" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="87.0" y="591.5" text-anchor="middle" class="s" style="font-size:12.5px">1990년 10월까지</text>
+    <text x="375.0" y="591.5" text-anchor="middle" class="s" style="font-size:12.5px">HTML · URL · HTTP = 지금도 웹의 기초인 3가지 기술</text>
+    <path d="M12 574L588 574" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="87.0" y="617.5" text-anchor="middle" class="s" style="font-size:12.5px">1994년</text>
+    <text x="375.0" y="617.5" text-anchor="middle" class="s" style="font-size:12.5px">W3C 설립 (팀 버너스리 중심) · 웹 표준 개발 · w3.org</text>
+    <path d="M12 600L588 600" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+  </g>
+  <g data-s="5">
+    <rect x="12" y="640" width="576" height="102" rx="7" style="fill:var(--ap);fill-opacity:0.07;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="26" y="664" text-anchor="start" class="s b" style="font-size:13px;fill:var(--ap)">× 인터넷 = 웹 (같은 말)</text>
+    <text x="26" y="683" text-anchor="start" class="s b" style="font-size:13px;fill:var(--te)">○ 인터넷은 네트워크 · 웹은 그 위의 서비스(애플리케이션) 중 하나</text>
+    <text x="26" y="708" text-anchor="start" class="s b" style="font-size:13px;fill:var(--ap)">× 웹 이전에도 그림 · 링크로 쓰는 서비스가 많았다</text>
+    <text x="26" y="727" text-anchor="start" class="s b" style="font-size:13px;fill:var(--te)">○ 초기 인터넷 = 텔넷 · FTP · 전자 메일 · 유즈넷 (문자 위주)</text>
+  </g>
+</svg>
+
+<!-- 1주차 ② URL · HTTP -->
+<svg data-fig="w1url" viewBox="0 0 600 472" role="img" aria-label="URL 을 프로토콜 도메인 포트 경로 파일 이름으로 나눈 그림 · 클라이언트와 웹 서버가 HTTP 요청과 응답을 주고받는 모습 · 프록시 두 개를 거치는 길" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">URL 로 찾고 · HTTP 로 주고받기</text>
+  <g data-s="1">
+    <rect x="36" y="44" width="65.5" height="34" rx="5" style="fill:var(--oc);fill-opacity:0.12;stroke:var(--oc);stroke-width:1.5"/>
+    <text x="68.75" y="66" text-anchor="middle" class="m" style="font-size:15px">https</text>
+    <text x="68.75" y="98" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--oc)">프로토콜</text>
+    <rect x="105.5" y="44" width="46.5" height="34" rx="5" style="fill:var(--ink2);fill-opacity:0.03;stroke:var(--ink2);stroke-width:1.5"/>
+    <text x="128.75" y="66" text-anchor="middle" class="m" style="font-size:15px">://</text>
+    <rect x="156.0" y="44" width="160.5" height="34" rx="5" style="fill:var(--te);fill-opacity:0.12;stroke:var(--te);stroke-width:1.5"/>
+    <text x="236.25" y="66" text-anchor="middle" class="m" style="font-size:15px">www.example.com</text>
+    <text x="236.25" y="98" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--te)">도메인 (호스트 이름)</text>
+    <rect x="320.5" y="44" width="46.5" height="34" rx="5" style="fill:var(--ap);fill-opacity:0.12;stroke:var(--ap);stroke-width:1.5"/>
+    <text x="343.75" y="66" text-anchor="middle" class="m" style="font-size:15px">:80</text>
+    <text x="343.75" y="98" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--ap)">포트 번호</text>
+    <rect x="371.0" y="44" width="75.0" height="34" rx="5" style="fill:var(--oc);fill-opacity:0.12;stroke:var(--oc);stroke-width:1.5"/>
+    <text x="408.5" y="66" text-anchor="middle" class="m" style="font-size:15px">/test/</text>
+    <text x="408.5" y="98" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--oc)">경로</text>
+    <rect x="450.0" y="44" width="113.0" height="34" rx="5" style="fill:var(--te);fill-opacity:0.12;stroke:var(--te);stroke-width:1.5"/>
+    <text x="506.5" y="66" text-anchor="middle" class="m" style="font-size:15px">index.html</text>
+    <text x="506.5" y="98" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--te)">파일 이름</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="126" text-anchor="start" class="s" style="font-size:12px;fill:var(--ap)">⚠️ 기본 포트 = http 80 · https 443 → 기본 포트면 생략 · 슬라이드는 자리를 보여 주려고 :80 을 적음</text>
+  </g>
+  <g data-s="3">
+    <rect x="12" y="168" width="130" height="70" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="77.0" y="198.18" text-anchor="middle" class="s b" style="font-size:13px">클라이언트</text>
+    <text x="77.0" y="217.18" text-anchor="middle" class="s b" style="font-size:13px">(웹 브라우저)</text>
+    <rect x="350" y="168" width="110" height="70" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="405.0" y="208.04" text-anchor="middle" class="s b" style="font-size:14px">웹 서버</text>
+    <path d="M488 164a50 8 0 0 1 100 0v80a50 8 0 0 1 -100 0z" style="fill:var(--te);fill-opacity:0.12;stroke:var(--te);stroke-width:1.8"/>
+    <path d="M488 164a50 8 0 0 0 100 0" style="fill:none;stroke:var(--te);stroke-width:1.8"/>
+    <text x="538.0" y="207.82" text-anchor="middle" class="b" style="font-size:12px;fill:var(--te)">HTML 문서</text>
+    <text x="538.0" y="224.82" text-anchor="middle" class="s b" style="font-size:11px">index.html</text>
+    <path d="M484.0 203.0L473.0 203.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="464.0,203.0 473.0,198.0 473.0,208.0" style="fill:var(--te)"/>
+    <path d="M146.0 186.0L337.0 186.0" style="fill:none;stroke:var(--oc);stroke-width:1.8"/><polygon points="346.0,186.0 337.0,191.0 337.0,181.0" style="fill:var(--oc)"/>
+    <text x="246" y="177" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--oc)">1. HTTP Request · GET …</text>
+    <path d="M346.0 222.0L155.0 222.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="146.0,222.0 155.0,217.0 155.0,227.0" style="fill:var(--te)"/>
+    <text x="246" y="241" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--te)">2. HTTP Response · 200 OK</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="284" text-anchor="start" class="b" style="font-size:14px">문서를 이루는 것들을 따로따로 요청 → 모여서 한 문서로</text>
+    <rect x="12" y="298" width="84" height="32" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="54.0" y="318.5" text-anchor="middle" class="s b" style="font-size:12.5px">텍스트</text>
+    <rect x="104" y="298" width="84" height="32" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="146.0" y="318.5" text-anchor="middle" class="s b" style="font-size:12.5px">이미지</text>
+    <rect x="196" y="298" width="84" height="32" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="238.0" y="318.5" text-anchor="middle" class="s b" style="font-size:12.5px">비디오</text>
+    <rect x="288" y="298" width="84" height="32" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="330.0" y="318.5" text-anchor="middle" class="s b" style="font-size:12.5px">…</text>
+    <path d="M12 336L12 344L372 344L372 336" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/>
+    <path d="M380.0 322.0L415.0 322.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="424.0,322.0 415.0,327.0 415.0,317.0" style="fill:var(--te)"/>
+    <rect x="428" y="296" width="160" height="54" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="508.0" y="318.18" text-anchor="middle" class="s b" style="font-size:13px">완전한 문서</text>
+    <text x="508.0" y="337.18" text-anchor="middle" class="s b" style="font-size:13px">(웹 페이지)</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="384" text-anchor="start" class="b" style="font-size:13.5px">프록시 — 브라우저와 서버 사이에서 HTTP 메시지를 중계 (응용 프로그램 계층)</text>
+    <rect x="12" y="398" width="110" height="34" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="67.0" y="419.68" text-anchor="middle" class="s b" style="font-size:13px">클라이언트</text>
+    <rect x="166" y="398" width="100" height="34" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="216.0" y="419.68" text-anchor="middle" class="s b" style="font-size:13px">프록시</text>
+    <rect x="310" y="398" width="100" height="34" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="360.0" y="419.68" text-anchor="middle" class="s b" style="font-size:13px">프록시</text>
+    <rect x="454" y="398" width="134" height="34" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="521.0" y="419.68" text-anchor="middle" class="s b" style="font-size:13px">서버</text>
+    <path d="M126.0 415.0L153.0 415.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="162.0,415.0 153.0,420.0 153.0,410.0" style="fill:var(--ink2)"/>
+    <path d="M162.0 415.0L135.0 415.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="126.0,415.0 135.0,410.0 135.0,420.0" style="fill:var(--ink2)"/>
+    <path d="M270.0 415.0L297.0 415.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="306.0,415.0 297.0,420.0 297.0,410.0" style="fill:var(--ink2)"/>
+    <path d="M306.0 415.0L279.0 415.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="270.0,415.0 279.0,410.0 279.0,420.0" style="fill:var(--ink2)"/>
+    <path d="M414.0 415.0L441.0 415.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="450.0,415.0 441.0,420.0 441.0,410.0" style="fill:var(--ink2)"/>
+    <path d="M450.0 415.0L423.0 415.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="414.0,415.0 423.0,410.0 423.0,420.0" style="fill:var(--ink2)"/>
+    <text x="12" y="458" text-anchor="start" class="s" style="font-size:12.5px">하는 일 = 캐싱 · 필터링(바이러스 검사 · 자녀 보호) · 로드 밸런싱 · 인증</text>
+  </g>
+</svg>
+
+<!-- 1주차 ③ 프론트 엔드 vs 백 엔드 -->
+<svg data-fig="w1back" viewBox="0 0 600 488" role="img" aria-label="사용자 쪽 프론트 엔드와 웹 서버 데이터베이스 쪽 백 엔드가 HTTP 로 주고받는 그림 · 웹 서버 애플리케이션 서버 데이터베이스 서버로 나눈 구조" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">프론트 엔드 vs 백 엔드 · 서버 3종류</text>
+  <g data-s="1">
+    <rect x="12" y="40" width="170" height="196" rx="8" style="fill:var(--ap);fill-opacity:0.06;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="26" y="64" text-anchor="start" class="b" style="font-size:14px;fill:var(--ap)">프론트 엔드</text>
+    <circle cx="97" cy="82" r="8" style="fill:var(--ink2);fill-opacity:.25;stroke:var(--ink2);stroke-width:1.8"/>
+    <path d="M81 110q0 -16 16 -16t16 16z" style="fill:var(--ink2);fill-opacity:0.25;stroke:var(--ink2);stroke-width:1.8"/>
+    <text x="97" y="128" text-anchor="middle" class="s b" style="font-size:13px">사용자 (브라우저)</text>
+    <rect x="32" y="146" width="130" height="74" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="97.0" y="169.0" text-anchor="middle" class="m" style="font-size:12.5px">HTML</text>
+    <text x="97.0" y="187.5" text-anchor="middle" class="m" style="font-size:12.5px">CSS</text>
+    <text x="97.0" y="206.0" text-anchor="middle" class="m" style="font-size:12.5px">JavaScript</text>
+  </g>
+  <g data-s="2">
+    <path d="M188.0 104.0L289.0 104.0" style="fill:none;stroke:var(--oc);stroke-width:1.8"/><polygon points="298.0,104.0 289.0,109.0 289.0,99.0" style="fill:var(--oc)"/>
+    <text x="243" y="95" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--oc)">HTTP Request</text>
+    <path d="M298.0 146.0L197.0 146.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="188.0,146.0 197.0,141.0 197.0,151.0" style="fill:var(--te)"/>
+    <text x="243" y="166" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--te)">HTTP Response</text>
+  </g>
+  <g data-s="3">
+    <rect x="304" y="40" width="284" height="196" rx="8" style="fill:var(--te);fill-opacity:0.06;stroke:var(--te);stroke-width:1.6"/>
+    <text x="318" y="64" text-anchor="start" class="b" style="font-size:14px;fill:var(--te)">백 엔드</text>
+    <rect x="320" y="74" width="92" height="58" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="366.0" y="107.68" text-anchor="middle" class="s b" style="font-size:13px">웹 서버</text>
+    <path d="M480 72a50 8 0 0 1 100 0v62a50 8 0 0 1 -100 0z" style="fill:var(--te);fill-opacity:0.12;stroke:var(--te);stroke-width:1.8"/>
+    <path d="M480 72a50 8 0 0 0 100 0" style="fill:none;stroke:var(--te);stroke-width:1.8"/>
+    <text x="530.0" y="115.32" text-anchor="middle" class="b" style="font-size:12px;fill:var(--te)">데이터베이스</text>
+    <path d="M416.0 103.0L467.0 103.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="476.0,103.0 467.0,108.0 467.0,98.0" style="fill:var(--ink2)"/>
+    <path d="M476.0 103.0L425.0 103.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="416.0,103.0 425.0,98.0 425.0,108.0" style="fill:var(--ink2)"/>
+    <text x="446" y="94" text-anchor="middle" class="s" style="font-size:11.5px">SQL 질의</text>
+    <rect x="320" y="156" width="92" height="64" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="366.0" y="183.25" text-anchor="middle" class="m" style="font-size:12.5px">Python</text>
+    <text x="366.0" y="201.75" text-anchor="middle" class="m" style="font-size:12.5px">Django</text>
+    <rect x="480" y="156" width="100" height="64" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="530.0" y="192.5" text-anchor="middle" class="m" style="font-size:12.5px">SQL</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="270" text-anchor="start" class="b" style="font-size:14.5px">웹 사이트를 만들면 — 서버를 역할별로 나눔</text>
+    <rect x="12" y="290" width="112" height="32" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="68.0" y="310.5" text-anchor="middle" class="s b" style="font-size:12.5px">웹 브라우저</text>
+    <rect x="12" y="342" width="112" height="32" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="68.0" y="362.5" text-anchor="middle" class="s b" style="font-size:12.5px">웹 브라우저</text>
+    <rect x="170" y="286" width="100" height="92" rx="8" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="220" y="328" text-anchor="middle" class="b" style="font-size:13px">웹 서버</text>
+    <text x="220" y="346" text-anchor="middle" class="s" style="font-size:12px">SW</text>
+    <path d="M128.0 306.0L157.4 315.3" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="166.0,318.0 155.9,320.1 158.9,310.5" style="fill:var(--ink2)"/>
+    <path d="M166.0 318.0L136.6 308.7" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="128.0,306.0 138.1,303.9 135.1,313.5" style="fill:var(--ink2)"/>
+    <path d="M128.0 358.0L157.4 348.7" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="166.0,346.0 158.9,353.5 155.9,343.9" style="fill:var(--ink2)"/>
+    <path d="M166.0 346.0L136.6 355.3" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="128.0,358.0 135.1,350.5 138.1,360.1" style="fill:var(--ink2)"/>
+    <rect x="316" y="280" width="120" height="104" rx="8" style="fill:var(--ap);fill-opacity:0.06;stroke:var(--ap);stroke-width:1.4"/>
+    <rect x="326" y="286" width="100" height="20" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="376.0" y="300.32" text-anchor="middle" class="s b" style="font-size:12px">로그인</text>
+    <rect x="326" y="310" width="100" height="20" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="376.0" y="324.32" text-anchor="middle" class="s b" style="font-size:12px">입금</text>
+    <rect x="326" y="334" width="100" height="20" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="376.0" y="348.32" text-anchor="middle" class="s b" style="font-size:12px">출금</text>
+    <rect x="326" y="358" width="100" height="20" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="376.0" y="372.32" text-anchor="middle" class="s b" style="font-size:12px">이체</text>
+    <path d="M274.0 332.0L303.0 332.0" style="fill:none;stroke:var(--ap);stroke-width:1.8"/><polygon points="312.0,332.0 303.0,337.0 303.0,327.0" style="fill:var(--ap)"/>
+    <path d="M486 296a51 8 0 0 1 102 0v74a51 8 0 0 1 -102 0z" style="fill:var(--te);fill-opacity:0.12;stroke:var(--te);stroke-width:1.8"/>
+    <path d="M486 296a51 8 0 0 0 102 0" style="fill:none;stroke:var(--te);stroke-width:1.8"/>
+    <text x="537.0" y="345.68" text-anchor="middle" class="b" style="font-size:13px;fill:var(--te)">DB</text>
+    <path d="M440.0 333.0L473.0 333.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="482.0,333.0 473.0,338.0 473.0,328.0" style="fill:var(--te)"/>
+    <text x="68" y="402" text-anchor="middle" class="s b" style="font-size:12.5px">클라이언트</text>
+    <text x="220" y="402" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--oc)">웹 서버</text>
+    <text x="376" y="402" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--ap)">애플리케이션 서버</text>
+    <text x="537" y="402" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--te)">데이터베이스 서버</text>
+  </g>
+  <g data-s="5">
+    <rect x="12" y="420" width="576" height="56" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="300.0" y="443.25" text-anchor="middle" style="font-size:12.5px">웹 사이트 구축 = 웹 서버 컴퓨터 → 웹 서버 소프트웨어 설치 → 웹 페이지 저장</text>
+    <text x="300.0" y="461.75" text-anchor="middle" style="font-size:12.5px">DB 서버를 두는 경우가 많고 · 서비스(로그인 · 입금 …)는 애플리케이션 서버가 맡기도 함</text>
+  </g>
+</svg>
+
+<!-- 1주차 ④ HTML · CSS · JS -->
+<svg data-fig="w1html" viewBox="0 0 600 530" role="img" aria-label="뼈대 페인트 전기 공사로 비유한 HTML CSS 자바스크립트 · 시작 태그 콘텐츠 종료 태그로 된 HTML 요소 · 같은 페이지에 CSS 와 자바스크립트를 더한 세 화면" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">웹 페이지 = HTML (내용) + CSS (모양) + 자바스크립트 (동작)</text>
+  <g data-s="1">
+    <rect x="12" y="42" width="176" height="86" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="100.0" y="70.68" text-anchor="middle" class="s b" style="font-size:13px">HTML</text>
+    <text x="100.0" y="89.68" text-anchor="middle" class="s b" style="font-size:13px">집의 뼈대</text>
+    <text x="100.0" y="108.68" text-anchor="middle" class="s b" style="font-size:13px">= 웹 페이지의 내용</text>
+    <path d="M192.0 85.0L201.0 85.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="210.0,85.0 201.0,90.0 201.0,80.0" style="fill:var(--ink2)"/>
+    <rect x="214" y="42" width="176" height="86" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="302.0" y="70.68" text-anchor="middle" class="s b" style="font-size:13px">+ CSS</text>
+    <text x="302.0" y="89.68" text-anchor="middle" class="s b" style="font-size:13px">페인트 · 장식</text>
+    <text x="302.0" y="108.68" text-anchor="middle" class="s b" style="font-size:13px">= 표현 (스타일 · 모양)</text>
+    <path d="M394.0 85.0L401.0 85.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="410.0,85.0 401.0,90.0 401.0,80.0" style="fill:var(--ink2)"/>
+    <rect x="414" y="42" width="174" height="86" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="501.0" y="70.68" text-anchor="middle" class="s b" style="font-size:13px">+ 자바스크립트</text>
+    <text x="501.0" y="89.68" text-anchor="middle" class="s b" style="font-size:13px">전기 공사 (스위치 → 전구)</text>
+    <text x="501.0" y="108.68" text-anchor="middle" class="s b" style="font-size:13px">= 동작</text>
+    <text x="12" y="150" text-anchor="start" class="s" style="font-size:12.5px">W3C 원칙 — 내용은 HTML5 · 스타일(모양)은 CSS3 · 동작은 자바스크립트</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="182" text-anchor="start" class="b" style="font-size:14.5px">HTML 요소 = 시작 태그 + 콘텐츠 + 종료 태그</text>
+    <rect x="60" y="196" width="100" height="36" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="110.0" y="219.04" text-anchor="middle" class="m" style="font-size:14px">&lt;title&gt;</text>
+    <rect x="166" y="196" width="170" height="36" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="251.0" y="219.04" text-anchor="middle" class="m" style="font-size:14px">Web Programming</text>
+    <rect x="342" y="196" width="108" height="36" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="396.0" y="219.04" text-anchor="middle" class="m" style="font-size:14px">&lt;/title&gt;</text>
+    <text x="110" y="250" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--oc)">시작 태그</text>
+    <text x="251" y="250" text-anchor="middle" class="s b" style="font-size:12.5px">콘텐츠 (내용)</text>
+    <text x="396" y="250" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--oc)">종료 태그 (/ 가 붙음)</text>
+    <path d="M60 260L60 268L450 268L450 260" style="fill:none;stroke:var(--te);stroke-width:1.8"/>
+    <text x="255" y="288" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--te)">HTML 요소 (element) · 태그 = 꺾쇠괄호 &lt; &gt; 안의 단어</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="316" text-anchor="start" class="b" style="font-size:14.5px">Lab — 같은 내용에 CSS · 자바스크립트를 더하면</text>
+    <rect x="12" y="330" width="180" height="146" rx="4" style="fill:var(--ink2);fill-opacity:0.02;stroke:var(--ink2);stroke-width:1.4"/>
+    <text x="20" y="354" text-anchor="start" class="b" style="font-size:14px">Back to the Future</text>
+    <rect x="20" y="364" width="30" height="36" rx="2" style="fill:var(--ink2);fill-opacity:0.18;stroke:var(--ink2);stroke-width:1.2"/>
+    <rect x="20" y="410" width="164" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="20" y="422" width="164" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="20" y="434" width="164" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="20" y="446" width="164" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="20" y="458" width="124" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <text x="102" y="498" text-anchor="middle" class="s b" style="font-size:12.5px">① HTML 만</text>
+    <text x="102" y="516" text-anchor="middle" class="s" style="font-size:12px">제목 → 그림 → 문단</text>
+  </g>
+  <g data-s="4">
+    <rect x="210" y="330" width="180" height="146" rx="4" style="fill:var(--oc);fill-opacity:0.16;stroke:var(--oc);stroke-width:1.4"/>
+    <text x="300" y="354" text-anchor="middle" class="b" style="font-size:14px">Back to the Future</text>
+    <rect x="218" y="364" width="30" height="36" rx="2" style="fill:var(--ink2);fill-opacity:0.18;stroke:var(--ink2);stroke-width:1.2"/>
+    <rect x="256" y="366" width="126" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="256" y="378" width="126" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="256" y="390" width="86" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="218" y="404" width="164" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="218" y="416" width="164" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="218" y="428" width="164" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="218" y="440" width="164" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="218" y="452" width="124" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <text x="300" y="498" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--oc)">② + CSS</text>
+    <text x="300" y="516" text-anchor="middle" class="s" style="font-size:12px">lightblue · 가운데 · float</text>
+  </g>
+  <g data-s="5">
+    <rect x="408" y="330" width="180" height="146" rx="4" style="fill:var(--te);fill-opacity:0.34;stroke:var(--te);stroke-width:1.4"/>
+    <text x="498" y="354" text-anchor="middle" class="b" style="font-size:14px">Back to the Future</text>
+    <rect x="416" y="364" width="30" height="36" rx="2" style="fill:var(--ink2);fill-opacity:0.18;stroke:var(--ink2);stroke-width:1.2"/>
+    <rect x="454" y="366" width="126" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="454" y="378" width="126" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="454" y="390" width="86" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="416" y="404" width="164" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="416" y="416" width="164" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="416" y="428" width="124" height="6" rx="2" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="458" y="446" width="80" height="22" rx="5" style="fill:var(--ap);fill-opacity:0.22;stroke:var(--ap);stroke-width:1.5"/>
+    <text x="498" y="461" text-anchor="middle" class="s b" style="font-size:11.5px">배경색 변경</text>
+    <text x="498" y="498" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--ap)">③ + 자바스크립트</text>
+    <text x="498" y="516" text-anchor="middle" class="s" style="font-size:12px">버튼 클릭 → 배경 green</text>
+  </g>
+</svg>
+
+<!-- 1주차 ⑤ HTML5 · 웹 앱 -->
+<svg data-fig="w1html5" viewBox="0 0 600 616" role="img" aria-label="HTML 버전이 1989년 버전 번호 없는 HTML 에서 2.0 과 3.2 로 이어진 흐름 · HTML5 개발 원칙과 신기능 · 멀티미디어 태그 · 웹 앱과 네이티브 앱 비교 표" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">HTML 의 역사 · HTML5 · 웹 앱 vs 네이티브 앱</text>
+  <g data-s="1">
+    <rect x="12" y="42" width="176" height="56" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="100.0" y="65.25" text-anchor="middle" class="s b" style="font-size:12.5px">1989 ~ 1995</text>
+    <text x="100.0" y="83.75" text-anchor="middle" class="s b" style="font-size:12.5px">첫 HTML · 버전 번호 없음</text>
+    <path d="M192.0 70.0L201.0 70.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="210.0,70.0 201.0,75.0 201.0,65.0" style="fill:var(--ink2)"/>
+    <rect x="214" y="42" width="176" height="56" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="302.0" y="65.25" text-anchor="middle" class="s b" style="font-size:12.5px">1995 · IETF</text>
+    <text x="302.0" y="83.75" text-anchor="middle" class="s b" style="font-size:12.5px">HTML 2.0 이라고 명명</text>
+    <path d="M394.0 70.0L401.0 70.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="410.0,70.0 401.0,75.0 401.0,65.0" style="fill:var(--ink2)"/>
+    <rect x="414" y="42" width="174" height="56" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="501.0" y="65.25" text-anchor="middle" class="s b" style="font-size:12.5px">1997 · W3C</text>
+    <text x="501.0" y="83.75" text-anchor="middle" class="s b" style="font-size:12.5px">HTML 3.2 공개</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="128" text-anchor="start" class="b" style="font-size:14.5px">HTML5 개발 원칙</text>
+    <rect x="12" y="140" width="284" height="26" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="154.0" y="157.5" text-anchor="middle" class="s b" style="font-size:12.5px">HTML · CSS · DOM · JavaScript 기반</text>
+    <rect x="304" y="140" width="284" height="26" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="446.0" y="157.5" text-anchor="middle" class="s b" style="font-size:12.5px">플래시 같은 외부 플러그인 최소화</text>
+    <rect x="12" y="172" width="284" height="26" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="154.0" y="189.5" text-anchor="middle" class="s b" style="font-size:12.5px">오류 처리 향상</text>
+    <rect x="304" y="172" width="284" height="26" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="446.0" y="189.5" text-anchor="middle" class="s b" style="font-size:12.5px">스크립팅을 대치할 마크업 증가</text>
+    <rect x="12" y="204" width="284" height="26" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="154.0" y="221.5" text-anchor="middle" class="s b" style="font-size:12.5px">장치 독립적으로 설계</text>
+    <rect x="304" y="204" width="284" height="26" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="446.0" y="221.5" text-anchor="middle" class="s b" style="font-size:12.5px">개발 과정을 대중에게 투명하게 공개</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="260" text-anchor="start" class="b" style="font-size:14.5px">HTML5 신기능</text>
+    <rect x="12" y="272" width="139" height="28" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="81.5" y="290.32" text-anchor="middle" class="s b" style="font-size:12px">오프라인 웹 애플리케이션</text>
+    <rect x="157" y="272" width="139" height="28" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="226.5" y="290.32" text-anchor="middle" class="s b" style="font-size:12px">드래그 앤 드롭</text>
+    <rect x="302" y="272" width="139" height="28" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="371.5" y="290.32" text-anchor="middle" class="s b" style="font-size:12px">웹 스토리지 (쿠키 대체)</text>
+    <rect x="447" y="272" width="139" height="28" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="516.5" y="290.32" text-anchor="middle" class="s b" style="font-size:12px">위치 정보 (지도)</text>
+    <rect x="12" y="306" width="139" height="28" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="81.5" y="324.32" text-anchor="middle" class="s b" style="font-size:12px">웹 SQL 데이터베이스</text>
+    <rect x="157" y="306" width="139" height="28" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="226.5" y="324.32" text-anchor="middle" class="s b" style="font-size:12px">파일 API (업로드 · 관리)</text>
+    <rect x="302" y="306" width="139" height="28" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="371.5" y="324.32" text-anchor="middle" class="s b" style="font-size:12px">웹소켓 (양방향 통신)</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="368" text-anchor="start" class="b" style="font-size:14.5px">멀티미디어 — 예전엔 어도비 플래시 · HTML5 는 태그로</text>
+    <rect x="12" y="380" width="139" height="30" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="81.5" y="399.5" text-anchor="middle" class="m" style="font-size:12.5px">&lt;audio&gt; · &lt;video&gt;</text>
+    <rect x="157" y="380" width="139" height="30" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="226.5" y="399.5" text-anchor="middle" class="s b" style="font-size:12.5px">캔버스 (그래픽)</text>
+    <rect x="302" y="380" width="139" height="30" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="371.5" y="399.5" text-anchor="middle" class="s b" style="font-size:12.5px">SVG (벡터)</text>
+    <rect x="447" y="380" width="139" height="30" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="516.5" y="399.5" text-anchor="middle" class="s b" style="font-size:12.5px">WebGL (3차원)</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="438" text-anchor="start" class="b" style="font-size:14.5px">웹 앱 vs 네이티브 앱</text>
+    <rect x="12" y="448" width="576" height="26" rx="3" style="fill:var(--te);fill-opacity:0.18;stroke:var(--te);stroke-width:1.2"/>
+    <text x="72.0" y="465.5" text-anchor="middle" class="s b" style="font-size:12.5px"></text>
+    <text x="232.0" y="465.5" text-anchor="middle" class="s b" style="font-size:12.5px">Native App.</text>
+    <text x="460.0" y="465.5" text-anchor="middle" class="s b" style="font-size:12.5px">Web App.</text>
+    <text x="72.0" y="491.5" text-anchor="middle" class="s" style="font-size:12.5px">실행 속도</text>
+    <text x="232.0" y="491.5" text-anchor="middle" class="s" style="font-size:12.5px">빠름</text>
+    <text x="460.0" y="491.5" text-anchor="middle" class="s" style="font-size:12.5px">일반적으로 느림</text>
+    <path d="M12 474L588 474" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="72.0" y="517.5" text-anchor="middle" class="s" style="font-size:12.5px">플랫폼</text>
+    <text x="232.0" y="517.5" text-anchor="middle" class="s" style="font-size:12.5px">플랫폼마다 제작해야 함</text>
+    <text x="460.0" y="517.5" text-anchor="middle" class="s" style="font-size:12.5px">하나의 버전으로 모든 플랫폼</text>
+    <path d="M12 500L588 500" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="72.0" y="543.5" text-anchor="middle" class="s" style="font-size:12.5px">배포</text>
+    <text x="232.0" y="543.5" text-anchor="middle" class="s" style="font-size:12.5px">앱 마켓을 통한 배포</text>
+    <text x="460.0" y="543.5" text-anchor="middle" class="s" style="font-size:12.5px">배포할 필요가 없음</text>
+    <path d="M12 526L588 526" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="72.0" y="569.5" text-anchor="middle" class="s" style="font-size:12.5px">버전 업데이트</text>
+    <text x="232.0" y="569.5" text-anchor="middle" class="s" style="font-size:12.5px">상당한 시간이 걸림</text>
+    <text x="460.0" y="569.5" text-anchor="middle" class="s" style="font-size:12.5px">즉시 반영됨</text>
+    <path d="M12 552L588 552" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="72.0" y="595.5" text-anchor="middle" class="s" style="font-size:12.5px">오프라인 시</text>
+    <text x="232.0" y="595.5" text-anchor="middle" class="s" style="font-size:12.5px">사용 가능</text>
+    <text x="460.0" y="595.5" text-anchor="middle" class="s" style="font-size:12.5px">약간의 기능 사용 가능</text>
+    <path d="M12 578L588 578" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+  </g>
+</svg>
+
+    </div>
+    <div class="ctl">
+        <button type="button" id="redraw" class="main" title="처음부터 다시 그리기">✏️ 다시 그리기</button>
+        <button type="button" id="prev" title="이전 단계">◀ 이전</button>
+        <button type="button" id="next" title="다음 단계">다음 ▶</button>
+        <button type="button" id="all" title="모두 보기">전체</button>
+        <span class="pos" id="pos"></span>
+    </div>
+    <ol class="cap" id="cap"></ol>
+    <p class="note" id="note"></p>
+</div>
+<script>
+(function () {
+    "use strict";
+    // 그림마다: 탭 이름 · 강의자료 출처 · 단계 설명 (단계 번호 = SVG 의 data-s) · 아래 메모
+    var FIGS = [
+        { id: "w1www", week: 1, tab: "① 인터넷 vs WWW · 동작 원리", src: "1주차 강의자료(1장 기초사항) 2 ~ 13쪽",
+          steps: [
+            "<b>인터넷</b> = 전 세계의 컴퓨터가 연결된 <b>네트워크</b> · <b>WWW</b> 은 그 위에서 돌아가는 서비스(애플리케이션) 중 하나 · 전자 우편 · 파일 전송(FTP)도 지금 활발한 인터넷 서비스",
+            "웹의 동작 원리 = 클라이언트(데스크톱 · 노트북 · 스마트폰) ↔ 인터넷 ↔ <b>웹 서버</b> ← HTML 문서",
+            "<b>HTML</b> 로 웹 페이지를 작성해 웹 서버에 놓으면 → 클라이언트가 받아서 → <b>웹 브라우저</b>가 화면에 표시",
+            "웹 = <b>팀 버너스리</b>(CERN) · 1990년 10월까지 <b>HTML · URL · HTTP</b> 3가지 기본 기술 · 1994년 <b>W3C</b>(웹 표준 국제 컨소시엄)",
+            "× 인터넷 = 웹 → ○ 웹은 인터넷 서비스 중 하나 · 웹이 달랐던 점 = <b>하이퍼텍스트와 그림</b>으로 쉽게" ],
+          note: "" },
+        { id: "w1url", week: 1, tab: "② URL · HTTP · 프록시", src: "1주차 강의자료(1장 기초사항) 15 ~ 18쪽",
+          steps: [
+            "<b>URL</b> = 인터넷 자원의 위치를 나타내는 규약 → <b>프로토콜</b> · <b>도메인(호스트 이름)</b> · <b>포트 번호</b> · <b>경로</b> · <b>파일 이름</b>",
+            "⚠️ 팩트체크 — 기본 포트는 http = 80 · https = 443 · 기본 포트면 URL 에서 생략 (슬라이드 예시는 자리를 보여 주려고 :80 을 적음)",
+            "<b>HTTP</b> = 문서 · 이미지 같은 자원을 가져오는 프로토콜 · 요청(<b>HTTP Request</b>) “index.html 파일을 찾아서 주세요.” → 응답(<b>HTTP Response</b> · 200 OK) “index.html 파일을 보냅니다.”",
+            "문서를 이루는 텍스트 · 이미지 · 비디오가 <b>개별적으로 요청</b>되고 → 모여서 완전한 문서로 재구성",
+            "<b>프록시</b> = 브라우저와 서버 사이에서 HTTP 메시지를 중계 (응용 프로그램 계층) · 캐싱 · 필터링 · 로드 밸런싱 · 인증" ],
+          note: "" },
+        { id: "w1back", week: 1, tab: "③ 프론트 엔드 vs 백 엔드 · 서버", src: "1주차 강의자료(1장 기초사항) 14 · 19쪽",
+          steps: [
+            "<b>프론트 엔드</b> = 사용자 쪽 (브라우저) · <b>HTML · CSS · JavaScript</b>",
+            "브라우저 → 웹 서버 = <b>HTTP Request</b> · 웹 서버 → 브라우저 = <b>HTTP Response</b>",
+            "<b>백 엔드</b> = 웹 서버(예: Python Django) + 데이터베이스(<b>SQL</b> 로 질의)",
+            "웹 서버 · <b>애플리케이션 서버</b>(로그인 · 입금 · 출금 · 이체) · <b>데이터베이스 서버</b>로 나눔",
+            "웹 사이트 구축 = 웹 서버 컴퓨터 → 웹 서버 소프트웨어 설치 → 웹 페이지 저장 · DB 서버 · 애플리케이션 서버를 두기도" ],
+          note: "" },
+        { id: "w1html", week: 1, tab: "④ HTML · CSS · 자바스크립트", src: "1주차 강의자료(1장 기초사항) 28 ~ 29 · 38 ~ 42쪽",
+          steps: [
+            "집 비유 — <b>HTML</b> = 뼈대(내용) · <b>CSS</b> = 페인트 · 장식(표현 · 모양) · <b>자바스크립트</b> = 전기 공사(동작 · 스위치를 누르면 전구가 켜짐)",
+            "<b>요소</b> = 시작 태그 + 콘텐츠 + 종료 태그 · 예) &lt;title&gt;Web Programming&lt;/title&gt; · <b>태그</b> = 꺾쇠괄호 &lt; &gt; 안의 단어",
+            "Lab ① HTML 만 — h1 제목 · img 그림 · p 문단이 위에서 아래로 차례대로",
+            "Lab ② + CSS — body 배경 <b>lightblue</b> · h1 흰 글씨 <b>가운데</b> · img <b>float: left</b>(글이 그림 옆으로) · p 글꼴 verdana 20px",
+            "Lab ③ + 자바스크립트 — 버튼 <b>onclick</b> → id 가 demo 인 body 의 배경색을 <b>green</b> 으로" ],
+          note: "" },
+        { id: "w1html5", week: 1, tab: "⑤ HTML 역사 · HTML5 · 웹 앱", src: "1주차 강의자료(1장 기초사항) 30 ~ 36쪽",
+          steps: [
+            "HTML 역사 — 1989 ~ 1995 첫 버전은 번호 없이 HTML → 1995 <b>IETF</b> 가 <b>HTML 2.0</b> → 1997 <b>W3C</b> 가 <b>HTML 3.2</b>",
+            "HTML5 개발 원칙 6가지 — 플러그인(플래시) 최소화 · 오류 처리 향상 · <b>장치 독립적</b> · 공개",
+            "HTML5 신기능 — 오프라인 · 드래그 앤 드롭 · <b>웹 스토리지(쿠키 대체)</b> · 위치 정보 · 웹 SQL · 파일 API · <b>웹소켓(양방향)</b>",
+            "멀티미디어 — <b>&lt;audio&gt; · &lt;video&gt;</b> 태그 (예전엔 어도비 플래시) · 캔버스 · SVG · WebGL",
+            "웹 앱 = 느리지만 하나의 버전으로 모든 플랫폼 · 배포 필요 없음 · 즉시 반영 / 네이티브 앱 = 빠름 · 오프라인 사용 가능" ],
+          note: "" },
+    ];
+
+    var tabsBox = document.getElementById("tabs"), cap = document.getElementById("cap"), src = document.getElementById("src"),
+        note = document.getElementById("note"), pos = document.getElementById("pos"), box = document.getElementById("box");
+    var S = { fig: 0, step: 0, timers: [] };   // step 0 = 전체
+
+    function svgOf(i) { return document.querySelector('svg[data-fig="' + FIGS[i].id + '"]'); }
+    function parts(svgEl) { return Array.prototype.slice.call(svgEl.querySelectorAll("[data-s]")); }
+    function clearTimers() { S.timers.forEach(clearTimeout); S.timers = []; }
+
+    function drawIn(root) {                       // 선이 그려지듯이 (stroke-dashoffset)
+        var list = root.matches && root.matches(".d") ? [root] : [];
+        list = list.concat(Array.prototype.slice.call(root.querySelectorAll(".d")));
+        list.forEach(function (p) {
+            if (!p.getTotalLength) return;
+            var L; try { L = p.getTotalLength(); } catch (e) { return; }
+            if (!L) return;
+            p.style.transition = "none"; p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+            p.getBoundingClientRect();
+            p.style.transition = "stroke-dashoffset 0.9s ease"; p.style.strokeDashoffset = 0;
+            setTimeout(function () { p.style.strokeDasharray = ""; }, 1000);
+        });
+    }
+
+    function renderCap() {
+        var f = FIGS[S.fig];
+        cap.innerHTML = "";
+        f.steps.forEach(function (t, i) {
+            var li = document.createElement("li"); li.innerHTML = t;
+            if (S.step && i + 1 === S.step) li.className = "cur";
+            else if (S.step && i + 1 > S.step) li.className = "later";
+            li.addEventListener("click", function () { go(i + 1); });
+            cap.appendChild(li);
+        });
+        pos.textContent = S.step ? S.step + " / " + f.steps.length + " 단계" : "전체 " + f.steps.length + " 단계";
+    }
+
+    function apply(animateNew) {                  // 지금 단계에 맞게 보이기 · 숨기기
+        var svgEl = svgOf(S.fig);
+        parts(svgEl).forEach(function (g) {
+            var k = +g.getAttribute("data-s");
+            var wasOff = g.classList.contains("off");
+            var show = !S.step || k <= S.step;
+            g.classList.toggle("off", !show);
+            g.classList.toggle("hl", !!S.step && k === S.step);
+            if (show && wasOff && animateNew) drawIn(g);
+        });
+        renderCap();
+    }
+
+    function drawAll() {                          // 전체를 단계 순서대로 그리면서 보여 주기
+        clearTimers();
+        var svgEl = svgOf(S.fig), n = FIGS[S.fig].steps.length;
+        S.step = 0;
+        parts(svgEl).forEach(function (g) { g.classList.add("off"); g.classList.remove("hl"); });
+        drawIn(svgEl);
+        renderCap();
+        for (var k = 1; k <= n; k++) (function (k) {
+            S.timers.push(setTimeout(function () {
+                parts(svgEl).forEach(function (g) { if (+g.getAttribute("data-s") === k) { g.classList.remove("off"); drawIn(g); } });
+            }, 350 + (k - 1) * 650));
+        })(k);
+    }
+
+    function go(step) {
+        clearTimers();
+        var n = FIGS[S.fig].steps.length;
+        S.step = Math.max(1, Math.min(n, step));
+        apply(true);
+    }
+
+    function show(i, draw) {
+        clearTimers();
+        S.fig = i; S.step = 0;
+        Array.prototype.forEach.call(document.querySelectorAll("svg[data-fig]"), function (s) {   // SVG 는 .hidden 속성이 없어서 attribute 로
+            if (s.getAttribute("data-fig") === FIGS[i].id) s.removeAttribute("hidden"); else s.setAttribute("hidden", "");
+        });
+        Array.prototype.forEach.call(tabsBox.children, function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+        src.innerHTML = "📄 " + FIGS[i].src;
+        note.innerHTML = FIGS[i].note || "";
+        if (draw) drawAll(); else { parts(svgOf(i)).forEach(function (g) { g.classList.remove("off", "hl"); }); renderCap(); }
+        tell();
+    }
+
+    // 주차로 골라 보기 — ?week=5 = 그 주차 그림만 · ?weeks=1-7 = 그 범위 (주차 페이지 · 중간고사 · 기말고사 · 완전정리가 같은 그림 파일을 나눠 씀 · README 🎨)
+    (function () {
+        var q = location.search, m1 = /[?&]week=(\d+)/.exec(q), m2 = /[?&]weeks=(\d+)-(\d+)/.exec(q);
+        if (!m1 && !m2) return;
+        var lo = m1 ? +m1[1] : +m2[1], hi = m1 ? +m1[1] : +m2[2];
+        var keep = FIGS.filter(function (f) { return [].concat(f.week).some(function (w) { return w >= lo && w <= hi; }); });
+        if (keep.length) FIGS = keep;
+    })();
+
+    // 그림 검사 — 콘솔에서 figCheck() → 글자끼리 겹침 · 600 폭 밖으로 넘침 목록 (없으면 [] · 폰 폭에서도 한 번 더)
+    window.figCheck = function () {
+        var out = [];
+        Array.prototype.forEach.call(document.querySelectorAll("svg[data-fig]"), function (sv) {
+            var wasHidden = sv.hasAttribute("hidden"); sv.removeAttribute("hidden");
+            var vb = sv.viewBox.baseVal, ts = Array.prototype.map.call(sv.querySelectorAll("text"), function (t) { return { t: t, b: t.getBBox() }; });
+            ts.forEach(function (o) { if (o.b.x < -1 || o.b.x + o.b.width > vb.width + 1) out.push(sv.getAttribute("data-fig") + " 넘침: " + o.t.textContent.slice(0, 24)); });
+            for (var i = 0; i < ts.length; i++) for (var j = i + 1; j < ts.length; j++) {
+                var a = ts[i].b, c = ts[j].b, ox = Math.min(a.x + a.width, c.x + c.width) - Math.max(a.x, c.x), oy = Math.min(a.y + a.height, c.y + c.height) - Math.max(a.y, c.y);
+                if (ox > 2 && oy > 3) out.push(sv.getAttribute("data-fig") + " 겹침: " + ts[i].t.textContent.slice(0, 16) + " × " + ts[j].t.textContent.slice(0, 16));
+            }
+            if (wasHidden) sv.setAttribute("hidden", "");
+        });
+        return out;
+    };
+
+    FIGS.forEach(function (f, i) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = f.tab;
+        b.addEventListener("click", function () { show(i, true); try { history.replaceState(null, "", "#" + f.id); } catch (e) {} });
+        tabsBox.appendChild(b);
+    });
+    document.getElementById("redraw").addEventListener("click", function () { drawAll(); });
+    document.getElementById("all").addEventListener("click", function () { clearTimers(); S.step = 0; apply(false); });
+    document.getElementById("prev").addEventListener("click", function () { go(S.step ? S.step - 1 : 1); });
+    document.getElementById("next").addEventListener("click", function () { go(S.step ? S.step + 1 : 1); });
+    document.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") go(S.step + 1); else if (e.key === "ArrowLeft") go(S.step ? S.step - 1 : 1); });
+
+    // 주차 페이지 iframe 높이 맞추기 (build_weeks.py 의 🎬 와 같은 약속)
+    function tell() { try { if (parent !== window) parent.postMessage({ wkAnimH: Math.ceil(box.getBoundingClientRect().height) + 4 }, "*"); } catch (e) {} }
+    if (window.ResizeObserver) new ResizeObserver(tell).observe(box);
+    window.addEventListener("load", tell);
+
+    var start = 0, h = (location.hash || "").slice(1);
+    FIGS.forEach(function (f, i) { if (f.id === h) start = i; });
+    show(start, false);
+    // 처음 화면에 보일 때 한 번 그리면서 보여 주기
+    if (window.IntersectionObserver) {
+        var done = false;
+        new IntersectionObserver(function (es) { if (!done && es[0].isIntersecting) { done = true; drawAll(); } }, { threshold: 0.3 }).observe(document.querySelector(".stage"));
+    }
+})();
+</script>
+<script src="../../figink.js?v=202612141655"></script>
+</body>
+</html>
