@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹프로그래밍기초 2주차 · HTML 기본 다지기 — 텍스트 태그 · 목록 · 표 · 링크 · 그림 (실습 파일)</title>
+    <meta name="description" content="웹프로그래밍기초 2주차 정리 — HTML 기본 다지기 — 텍스트 태그 · 목록 · 표 · 링크 · 그림 (실습 파일)">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="웹프로그래밍기초 2주차 · HTML 기본 다지기 — 텍스트 태그 · 목록 · 표 · 링크 · 그림 (실습 파일)">
+    <meta property="og:description" content="웹프로그래밍기초 2주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../웹프로그래밍기초.html">← 웹프로그래밍기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🌐 웹프로그래밍기초 · 2주차</h1>
+        <p>HTML 기본 다지기 — 텍스트 태그 · 목록 · 표 · 링크 · 그림 (실습 파일)</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-1주차.html">‹ 이전 · <b>1주차</b><br><small>1장 기초사항 — 인터넷과 WWW · 하이퍼텍스트 · URL · HTTP · 웹 브라우저 · HTML5 · HTML · CSS · 자바스크립트 · VS Code</small></a><span></span></nav>
+
+<div class="tip">자료: 2주차 폴더 = <b>실습 파일만</b> (3/12 14:35 ~ 16:54 · 2장 PPT 없음) — <code>coffee.html</code> · <code>coffee2.html</code> · <code>textstyle.html</code> · <code>dl.html</code> · <code>link1.html</code> · <code>table_span.html</code> · 과제 폴더(<code>My Homepage.html</code> · 썸네일 <code>Hubble Image.html</code> · <code>1.html</code> · <code>2.html</code> · <code>고전 영화 리스트.html</code>) · <code>body.html</code>(파일 날짜 1/27 · 예제)<br>강의계획서 2주차 = HTML 기본 다지기 (웹 브라우저 · 웹 편집기 · HTML 기본 문서 구조 · 문서를 만들어 저장하고 확인)</div>
+<div class="tip">📅 <b>시험</b> — 중간고사 <b>8주차 4/23(목) 14:00</b> · 기말고사 기간 <b>6/16 ~ 6/22</b> (강의계획서)</div>
+<section class="card" id="s1">
+<h2>🎨 2주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/웹프로그래밍기초-그림정리.html?week=2" title="2주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/웹프로그래밍기초-그림정리.html?week=2" target="_blank" rel="noopener">🎬 2주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 글자 쓰기 — body · 문단 · 줄바꿈 (body.html)</h2>
+<ul><li>텍스트는 <code>&lt;body&gt;</code> 안에 <b>특별한 태그 없이</b> 입력할 수 있지만 → <b>단락을 사용하지 않으면 전체가 연결되어 한 줄로 표시</b> (파일 안 설명 그대로)</li><li>줄을 나누려면 <b><code>&lt;p&gt;</code> 문단</b> · <b><code>&lt;br&gt;</code> 줄바꿈</b> (<code>&lt;br&gt;</code> 은 닫는 태그 없음)</li></ul>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;                                   &lt;!-- HTML5 문서 --&gt;
+&lt;html&gt;
+&lt;body&gt;
+    안녕하세요?                                    &lt;!-- 소스에서 줄을 바꿔도 --&gt;
+    텍스트는 body태그 안에 특별한 태그 없이 입력할 수 있지만
+    단락을 사용하지 않으면 전체가 연결되어서 한줄로 표시됩니다.   &lt;!-- 화면 = 세 줄이 공백 하나로 이어져 한 줄 --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</section>
+<section class="card" id="s3">
+<h2>2. 텍스트 태그 — coffee.html</h2>
+<pre><code class="language-html">&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Web Programming&lt;/title&gt;                                   &lt;!-- 브라우저 탭 제목 --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;&lt;pre&gt;Welcome&amp;nbsp;&amp;nbsp;&amp;nbsp;to    
+the    Web    Programming!&lt;/pre&gt;&lt;/h1&gt;                              &lt;!-- pre = 쓴 그대로 (공백 · 줄바꿈 유지 · 고정폭 글꼴) --&gt;
+  &lt;a href="https://…/그림.jpg"&gt;&lt;img src="coffee.gif" width="200" height="150"&gt;&lt;/a&gt;   &lt;!-- 그림을 누르면 그림 주소로 이동 = 그림 링크 --&gt;
+  &lt;img src="https://…/그림.jpg" alt=""&gt;                            &lt;!-- 인터넷 주소의 그림도 src 에 바로 --&gt;
+  &lt;p&gt;
+    언제든지 오셔서 질문이 있으시면 올려주세요!&lt;br&gt;                &lt;!-- br = 여기서 줄바꿈 --&gt;
+    &lt;b&gt;&lt;em&gt;여러분을 환영합니다&lt;/em&gt;.&lt;/b&gt;&lt;br&gt;&lt;br&gt;                  &lt;!-- b 굵게 + em 기울임 → 굵은 기울임 · br 두 번 = 빈 줄 --&gt;
+  &lt;/p&gt;
+  &lt;p&gt;
+    언제든지 오셔서 질문이 있으시면 올려주세요!&lt;br&gt;
+    &lt;strong&gt;&lt;i&gt;여러분을 환영합니다&lt;/i&gt;.&lt;/strong&gt;                   &lt;!-- strong 굵게 + i 기울임 → 화면은 위와 똑같음 --&gt;
+  &lt;/p&gt;
+  &lt;h2&gt;내용&lt;/h2&gt;&lt;br&gt;                                                &lt;!-- h2 = 두 번째 크기 제목 --&gt;
+  &lt;p&gt;
+    HTML5, CSS, Javascript, jQuery, &lt;a href="coffee2.html"&gt;SQL, JSP, ...&lt;/a&gt;   &lt;!-- 글자 링크 → 같은 폴더의 coffee2.html 로 --&gt;
+  &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul><li>실습 파일의 그림 주소(인터넷 광고 서버 그림)는 <code>https://…/그림.jpg</code> 로 줄임</li><li><b>coffee2.html</b> = 위와 같은데 그림 두 줄을 <b><code>&lt;!-- … --&gt;</code> 주석</b> 으로 감쌈 → 화면에서 그림이 사라짐 (주석 = 화면에 안 보이는 메모)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>태그</th><th>하는 일</th><th>확인</th></tr>
+<tr><td><code>&lt;h1&gt;</code> ~ <code>&lt;h6&gt;</code></td><td>제목 · <b>숫자가 작을수록 큼</b></td><td>브라우저 기본 h1 = 2em · h2 = 1.5em · h3 = 1.17em · h4 = 1em · h5 = .83em · h6 = .67em</td></tr>
+<tr><td><code>&lt;p&gt;</code></td><td>문단 (위아래 여백)</td><td></td></tr>
+<tr><td><code>&lt;br&gt;</code></td><td>줄바꿈 · 닫는 태그 없음</td><td></td></tr>
+<tr><td><code>&lt;pre&gt;</code></td><td>쓴 그대로 — <b>공백 · 줄바꿈 유지</b> + 고정폭 글꼴</td><td>✅ 브라우저에서 확인</td></tr>
+<tr><td><code>&amp;nbsp;</code></td><td>공백 문자 (합쳐지지 않음)</td><td>✅ <code>&lt;p&gt;</code> 안 <code>Welcome&amp;nbsp;&amp;nbsp;&amp;nbsp;to    the</code> → <code>Welcome␣␣␣to␣the</code> (보통 공백 4개는 1개로)</td></tr>
+<tr><td><code>&lt;b&gt;</code> · <code>&lt;strong&gt;</code></td><td>굵게 · strong 은 “중요” 라는 뜻까지</td><td>화면은 똑같이 굵게</td></tr>
+<tr><td><code>&lt;i&gt;</code> · <code>&lt;em&gt;</code></td><td>기울임 · em 은 “강조” 라는 뜻까지</td><td>화면은 똑같이 기울임</td></tr>
+<tr><td><code>&lt;!-- --&gt;</code></td><td>주석 · 화면에 안 보임</td><td>coffee2.html</td></tr>
+</tbody></table>
+<ul><li>⚠️ <code>&lt;h1&gt;</code> 안에 <code>&lt;pre&gt;</code> — 브라우저는 보여 주지만(확인함) 문법상 h1 안에는 글자 단위 태그만 · pre 는 블록 태그 → 제목 모양을 원하면 pre 밖에 h1 을 두는 게 바른 문법</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 목록 — ul · ol · dl (textstyle.html · dl.html)</h2>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+&lt;ul type="sqare"&gt;                    &lt;!-- ul = 순서 없는 목록 · ⚠️ "sqare" 는 오타 → 무시되고 기본 ● --&gt;
+    &lt;li&gt;커피&lt;/li&gt;                     &lt;!-- li = 목록 항목 --&gt;
+    &lt;ol type="1"&gt;                    &lt;!-- ol = 번호 목록 · type="1" → 1. 2. 3. --&gt;
+    &lt;li&gt;아메리카노&lt;/li&gt;
+    &lt;li&gt;카페라떼&lt;/li&gt;
+    &lt;li&gt;아아&lt;/li&gt;
+&lt;/ol&gt;
+    &lt;li&gt;디저트&lt;/li&gt;
+    &lt;ol type="a"&gt;                    &lt;!-- type="a" → a. b. --&gt;
+    &lt;li&gt;에그타르트&lt;/li&gt;
+    &lt;li&gt;초코바&lt;/li&gt;&lt;/ol&gt;
+&lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul><li>화면: ● 커피 → 1. 아메리카노 2. 카페라떼 3. 아아 → ● 디저트 → a. 에그타르트 b. 초코바</li><li>✅ 브라우저 확인 — <code>type="sqare"</code> = 점 모양 그대로 ●(disc) · <code>type="square"</code> 로 써야 ■ · <code>type="a"</code> = a. b. c.</li><li>⚠️ 바른 문법은 목록 안의 목록을 <b><code>&lt;li&gt;</code> 안에</b> — <code>&lt;li&gt;커피 &lt;ol&gt;…&lt;/ol&gt;&lt;/li&gt;</code> (ul 바로 안엔 li 만 · 브라우저는 그래도 보여 줌)</li><li>파일 안에 <code>&lt;style&gt; * { background-color: red; } &lt;/style&gt;</code> 를 주석으로 막아 둠 → 풀면 모든 요소(<code>*</code>) 배경이 빨강</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>목록</th><th>태그</th><th>type</th></tr>
+<tr><td>순서 없는 목록</td><td><code>&lt;ul&gt;</code> + <code>&lt;li&gt;</code></td><td>disc ●(기본) · circle ○ · square ■</td></tr>
+<tr><td>번호 목록</td><td><code>&lt;ol&gt;</code> + <code>&lt;li&gt;</code></td><td><code>1</code> · <code>A</code> · <code>a</code> · <code>I</code> · <code>i</code></td></tr>
+<tr><td>정의 목록</td><td><code>&lt;dl&gt;</code> + <code>&lt;dt&gt;</code> 용어 + <code>&lt;dd&gt;</code> 설명</td><td>dd = 들여쓰기 (브라우저 기본 margin-left 40px · 확인함)</td></tr>
+</tbody></table>
+<pre><code class="language-html">&lt;dl&gt;                                          &lt;!-- dl = 정의(설명) 목록 --&gt;
+    &lt;dt&gt;에스프레소&lt;/dt&gt;                        &lt;!-- dt = 용어 --&gt;
+    &lt;dd&gt;- 커피의 기본, 커피의 원액이다.&lt;/dd&gt;    &lt;!-- dd = 설명 → 들여 써서 보임 --&gt;
+    &lt;dt&gt;아메리카노&lt;/dt&gt;
+    &lt;dd&gt;- 에스프레소에 물을 넣은 것&lt;/dd&gt;
+    &lt;dt&gt;카페라떼&lt;/dt&gt;
+    &lt;dd&gt;- 커피에 우유를 섞은 것&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+</section>
+<section class="card" id="s5">
+<h2>4. 표 — table · caption · tr · th · td (link1.html)</h2>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+    &lt;table border="1"&gt;                    &lt;!-- table = 표 · border="1" = 테두리 --&gt;
+    &lt;caption&gt;학생성적테이블&lt;/caption&gt;       &lt;!-- caption = 표 제목 (표 위 가운데) --&gt;
+        &lt;tr&gt;                              &lt;!-- tr = 한 줄 (table row) --&gt;
+            &lt;td&gt;학생이름&lt;/td&gt;              &lt;!-- td = 칸 (table data) --&gt;
+            &lt;td&gt;중간고사&lt;/td&gt;
+            &lt;td&gt;기말고사&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;홍길동&lt;/td&gt;
+            &lt;td&gt;98,98&lt;/td&gt;
+            &lt;td&gt;99,99&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;김철수&lt;/td&gt;
+            &lt;td&gt;80,80&lt;/td&gt;
+            &lt;td&gt;89,89&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul><li><code>&lt;th&gt;</code> = 머리 칸 (굵게 · 가운데) · 이 파일은 첫 줄도 <code>&lt;td&gt;</code> 라 머리 칸 모양이 아님</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 칸 합치기 — colspan · rowspan (table_span.html)</h2>
+<pre><code class="language-html">&lt;html&gt;
+&lt;body&gt;
+    &lt;table border="1"&gt;
+        &lt;tr&gt;
+            &lt;th colspan="5"&gt;시간표&lt;/th&gt;        &lt;!-- colspan="5" = 가로 5칸을 한 칸으로 --&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;th&gt;mon&lt;/th&gt;
+            &lt;th&gt;tue&lt;/th&gt;
+            &lt;th&gt;wed&lt;/th&gt;
+            &lt;th&gt;thu&lt;/th&gt;
+            &lt;th&gt;fri&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;국어&lt;/td&gt;
+            &lt;td&gt;수학&lt;/td&gt;
+            &lt;td&gt;영어&lt;/td&gt;
+            &lt;td&gt;과학&lt;/td&gt;
+            &lt;td rowspan="3"&gt;휴강&lt;/td&gt;         &lt;!-- rowspan="3" = 이 줄 + 아래 두 줄 = 세로 3칸 --&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;th colspan="4"&gt;점심시간&lt;/th&gt;       &lt;!-- 금요일 칸은 휴강이 차지 → 4칸만 --&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;국어&lt;/td&gt;
+            &lt;td&gt;수학&lt;/td&gt;
+            &lt;td&gt;영어&lt;/td&gt;
+            &lt;td&gt;과학&lt;/td&gt;                       &lt;!-- 여기도 4칸만 (5번째 자리 = 휴강) --&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul><li>✅ 브라우저 확인 — 줄마다 칸 수 = 1 · 5 · 5 · 1 · 4 · 휴강 칸이 3~5번째 줄을 세로로 차지</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 링크와 그림 — a · img</h2>
+<table class="ref">
+<tbody>
+<tr><th>태그 · 속성</th><th>뜻</th></tr>
+<tr><td><code>&lt;a href="주소"&gt;글자&lt;/a&gt;</code></td><td>링크 · href = 갈 곳 (같은 폴더 파일 · 웹 주소)</td></tr>
+<tr><td><code>&lt;a href="…"&gt;&lt;img …&gt;&lt;/a&gt;</code></td><td>그림 링크 (그림을 누르면 이동)</td></tr>
+<tr><td><code>target="_self"</code> · <code>"_blank"</code></td><td>같은 창 (기본) · 새 창</td></tr>
+<tr><td><code>&lt;img src="파일"&gt;</code></td><td>그림 · 닫는 태그 없음</td></tr>
+<tr><td><code>width</code> · <code>height</code></td><td>가로 · 세로 픽셀</td></tr>
+<tr><td><code>alt</code></td><td>그림이 안 보일 때 대신 나오는 글</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s8">
+<h2>7. 과제 — 썸네일 · My Homepage · 고전 영화 리스트 (과제 폴더 · 16:26 ~ 16:54)</h2>
+<ul><li><b>썸네일 갤러리</b> — <code>Hubble Image.html</code> 에 작은 그림 2개를 링크로 → 누르면 <code>1.html</code> · <code>2.html</code> (큰 그림)</li></ul>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Hubble Image&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hubble Image&lt;/h1&gt;
+    &lt;a href="1.html" target="_self"&gt;&lt;img src="PIA12110_hithumb.jpg"&gt;&lt;/a&gt;   &lt;!-- 작은 그림을 누르면 1.html (같은 창) --&gt;
+    &lt;a href="2.html"&gt;&lt;img src="PIA03149_hithumb.jpg"&gt;&lt;/a&gt;                  &lt;!-- target 없으면 기본도 같은 창 --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul><li><code>1.html</code> = <code>&lt;h1&gt;Hubble Image #1&lt;/h1&gt;</code> + <code>&lt;img src="PIA12110_hithumb.jpg" width="500" height="500"&gt;</code> (2.html 은 #2 · PIA03149)</li><li><b>My Homepage.html</b> — 제목 h1 · 그림 + 소개 문단 · h3 「현재 학습하고 있는 과목」 · ul 목록(C 언어 · JAVA 언어 · 웹프로그래밍 + 링크) · 시간표 표(caption · 3줄 × 4칸)<ul><li>⚠️ 링크 글자는 “W3C 사이트” 인데 <code>href="https://www.naver.com"</code> → 누르면 네이버로 감 · 보이는 글자와 주소는 따로 (W3C = <code>https://www.w3.org</code>)</li><li>⚠️ 여기도 <code>&lt;ul type="sqare"&gt;</code> 오타 → 기본 ●</li></ul></li><li><b>고전 영화 리스트.html</b> — 표 한 줄(<code>&lt;tr&gt;</code>)에 칸(<code>&lt;td&gt;</code>) 3개 · 칸마다 <code>&lt;img src="movieN.png"&gt;</code> → <b>표로 만든 그림 갤러리</b> · <code>&lt;caption&gt;고전 영화 리스트&lt;/caption&gt;</code></li></ul>
+</section>
+<section class="card" id="s9">
+<h2>8. 핵심 요약</h2>
+<ul><li>그냥 쓴 글은 <b>한 줄로 이어짐</b> → <code>&lt;p&gt;</code> 문단 · <code>&lt;br&gt;</code> 줄바꿈 · <code>&lt;pre&gt;</code> = 쓴 그대로 · <code>&amp;nbsp;</code> = 공백 그대로</li><li>제목 <code>&lt;h1&gt;</code> ~ <code>&lt;h6&gt;</code> (h1 이 가장 큼) · 굵게 <code>&lt;b&gt;</code> <code>&lt;strong&gt;</code> · 기울임 <code>&lt;i&gt;</code> <code>&lt;em&gt;</code> · 주석 <code>&lt;!-- --&gt;</code></li><li>목록 = <code>&lt;ul&gt;</code> ● · <code>&lt;ol&gt;</code> 1. a. · <code>&lt;dl&gt;</code> <code>&lt;dt&gt;</code> 용어 <code>&lt;dd&gt;</code> 설명 · 목록 안의 목록은 <code>&lt;li&gt;</code> 안에</li><li>표 = <code>&lt;table&gt;</code> <code>&lt;caption&gt;</code> <code>&lt;tr&gt;</code> <code>&lt;th&gt;</code> <code>&lt;td&gt;</code> · <b>colspan = 가로 합치기 · rowspan = 세로 합치기</b></li><li>링크 <code>&lt;a href&gt;</code> (target <code>_self</code> · <code>_blank</code>) · 그림 <code>&lt;img src width height alt&gt;</code> · 그림 링크 = a 안에 img</li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-1주차.html">‹ 이전 · <b>1주차</b><br><small>1장 기초사항 — 인터넷과 WWW · 하이퍼텍스트 · URL · HTTP · 웹 브라우저 · HTML5 · HTML · CSS · 자바스크립트 · VS Code</small></a><span></span></nav>
+
+    <p class="wk-src">「웹프로그래밍기초 · 2주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
