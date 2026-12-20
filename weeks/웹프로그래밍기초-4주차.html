@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹프로그래밍기초 4주차 · 3장 입력양식과 시맨틱 태그 (1) — 시맨틱 레이아웃 · details · meter · progress · video · form · input 종류 · 과제 Programming</title>
+    <meta name="description" content="웹프로그래밍기초 4주차 정리 — 3장 입력양식과 시맨틱 태그 (1) — 시맨틱 레이아웃 · details · meter · progress · video · form · input 종류 · 과제 Programming">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="웹프로그래밍기초 4주차 · 3장 입력양식과 시맨틱 태그 (1) — 시맨틱 레이아웃 · details · meter · progress · video · form · input 종류 · 과제 Programming">
+    <meta property="og:description" content="웹프로그래밍기초 4주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../웹프로그래밍기초.html">← 웹프로그래밍기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🌐 웹프로그래밍기초 · 4주차</h1>
+        <p>3장 입력양식과 시맨틱 태그 (1) — 시맨틱 레이아웃 · details · meter · progress · video · form · input 종류 · 과제 Programming</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-3주차.html">‹ 이전 · <b>3주차</b><br><small>2장 HTML 기본 문서 — 특수문자 · 텍스트 꾸미기 · 블록/인라인 · 앵커 · 다운로드 · target · 표 구조 · iframe</small></a><span></span></nav>
+
+<div class="tip">자료: 4주차 폴더 = 실습 파일 7개 (3/26 15:05 ~ 16:56 · <code>This is a….html</code> · <code>details,summary.html</code> · <code>login.html</code> · <code>video/video.html</code> + <code>bear.mp4</code> · 과제 <code>2번</code> · <code>3번</code> · <code>4번.html</code>) + 사진 1장 (16:01 · 교재 125쪽 3장 Programming 문제)<br>3장 PPT(<code>제3장 입력양식과 시맨틱 태그(수정).pptx</code>)는 5주차 폴더 → 5주차에서 정리 · <code>4번.html</code> 은 <b>4/23 10:10 다시 저장</b> (중간고사 당일 아침)</div>
+<div class="tip">📅 <b>시험</b> — 중간고사 <b>8주차 4/23(목) 14:00</b> · 기말고사 기간 <b>6/16 ~ 6/22</b> (강의계획서)</div>
+<section class="card" id="s1">
+<h2>🎨 4주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/웹프로그래밍기초-그림정리.html?week=4" title="4주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/웹프로그래밍기초-그림정리.html?week=4" target="_blank" rel="noopener">🎬 4주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 시맨틱 태그로 나눈 페이지 (This is a….html)</h2>
+<ul><li><b>시맨틱 태그</b> = 이름에 뜻이 있는 태그 — <code>&lt;header&gt;</code> 머리 · <code>&lt;nav&gt;</code> 메뉴 · <code>&lt;section&gt;</code> 본문 · <code>&lt;footer&gt;</code> 꼬리 (모양은 CSS 가 정함 · 태그만으로는 그냥 블록)</li></ul>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+    &lt;title&gt;This is a...&lt;/title&gt;
+    &lt;style&gt;
+        html,body { height: 100%; }               /* 높이 % 의 기준 = 브라우저 창 높이 */
+        header { background-color: yellow; }       /* 머리 = 노랑 */
+        nav {
+            width: 30%; height: 70%;               /* 가로 30% · 세로 70% */
+            background-color: green;
+            float: left;                           /* 왼쪽에 붙이기 */
+        }
+        section {
+            width: 70%; height: 70%;               /* 가로 70% → nav 30% + 70% = 100% */
+            background-color: olive;
+            float: right;                          /* 오른쪽에 붙이기 */
+        }
+        footer { background-color: rgb(125,125,194); }   /* 꼬리 = 보라 */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;This is a Header.&lt;/header&gt;
+    &lt;nav&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="https://www.naver.com"&gt;네이버&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://www.daum.net"&gt;다음&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;section&gt;
+        &lt;h3 id="love"&gt;Love me tender&lt;/h3&gt;
+        Love me tender,Love me tender,Love me tender,Love me tender,Love me tender&lt;br&gt;   &lt;!-- 실습 파일은 이 줄 × 25 --&gt;
+    &lt;/section&gt;
+    &lt;footer&gt;(주)야인소프트&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul><li>✅ 브라우저 확인 (창 높이 600 기준)<ul><li>header 아래로 nav (왼쪽 30%) · section (오른쪽 70%) 이 나란히 · 둘 다 높이 70%</li><li>⚠️ footer 에 <code>clear</code> 가 없어서 <b>footer 상자는 header 바로 밑부터</b> 시작해 float 뒤에 깔리고, <b>글자 “(주)야인소프트” 만 float 아래</b>로 내려감</li><li>⚠️ section 안 글이 25줄이라 높이 70% 를 넘어 <b>상자 밖으로 넘침</b> (overflow 기본값 visible)</li></ul></li><li>고치기 — <code>footer { clear: both; }</code> → footer 가 float 아래(nav 밑)에서 시작 (확인) · <code>section { overflow: auto; }</code> → 넘치면 스크롤</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>2. details · summary · time · meter · progress (details,summary.html)</h2>
+<pre><code class="language-html">&lt;h3&gt;details와 summary 태그&lt;/h3&gt;
+Q &amp;amp; A 리스트                                    &lt;!-- &amp;amp; → &amp; --&gt;
+&lt;hr&gt;
+&lt;details&gt;                                          &lt;!-- 처음엔 닫혀 있음 --&gt;
+    &lt;summary&gt;Question 1&lt;/summary&gt;                  &lt;!-- 보이는 제목 · 누르면 펼쳐짐 --&gt;
+    &lt;p&gt;웹 개발자가 알아야 하는 언어 3 가지?&lt;/p&gt;       &lt;!-- 펼치면 보이는 내용 --&gt;
+&lt;/details&gt;
+&lt;details&gt;
+    &lt;summary&gt;Answer 1&lt;/summary&gt;
+    &lt;p&gt;HTML5,CSS,Javascript&lt;/p&gt;
+&lt;/details&gt;
+시간은 &lt;time&gt;09:00&lt;/time&gt;&lt;br&gt;                       &lt;!-- 화면은 09:00 그대로 · 시간이라는 뜻을 붙임 --&gt;
+&lt;meter value="0.9" max="1.0"&gt;80%&lt;/meter&gt;&lt;br&gt;        &lt;!-- 범위 안의 값 막대 → 90% · 안쪽 80% 는 대체 글 --&gt;
+&lt;p&gt;자료 업로딩(20%)&lt;br&gt;
+&lt;progress value="2" max="10"&gt;&lt;/progress&gt;            &lt;!-- 진행 막대 2/10 = 20% --&gt;</code></pre>
+<ul><li>✅ 브라우저 확인 — details 처음 <code>open</code> = false → summary 클릭 → true · meter value 0.9 / max 1 (안쪽 “80%” 글자는 화면에 안 나옴) · progress position 0.2</li><li>⚠️ meter 안쪽 글은 meter 를 못 그리는 브라우저에서만 보이는 대체 글 — 값(0.9 = 90%)과 글(80%)이 다름</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 동영상 — video (video.html)</h2>
+<pre><code class="language-html">&lt;video src="bear.mp4" width="320" height="240" autoplay muted loop&gt;   &lt;!-- 자동 재생 · 소리 끔 · 반복 --&gt;
+    브라우저가 video 태그를 지원하지 않습니다.                           &lt;!-- video 를 못 보여 주는 브라우저에서만 보임 --&gt;
+&lt;/video&gt;</code></pre>
+<ul><li><code>src</code> 동영상 파일 · <code>width</code> <code>height</code> 크기 · <code>autoplay</code> 자동 재생 · <code>muted</code> 소리 끔 · <code>loop</code> 끝나면 다시</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. 입력 양식 — form · input (login.html)</h2>
+<pre><code class="language-html">&lt;form method="get" action="login.jsp"&gt;                                   &lt;!-- 입력값을 login.jsp 로 · get = 주소 뒤 ? 에 붙여 보냄 --&gt;
+    아이디:&amp;nbsp;&lt;input type="text" size="15" value="" placeholder="email 형식" maxlength="5" required&gt;&lt;br&gt;
+                                                                           &lt;!-- 흐린 안내 글 · 5글자까지 · 비면 제출 X --&gt;
+    비밀번호:&amp;nbsp;&lt;input type="password" size="15" value=""&gt;&lt;br&gt;          &lt;!-- 입력이 ●●● 로 가려짐 --&gt;
+    색상:&amp;nbsp;&lt;input type="color"&gt;&lt;br&gt;                                    &lt;!-- 색 고르기 (기본값 #000000) --&gt;
+    월:&amp;nbsp;&lt;input type="month"&gt;&lt;br&gt;                                      &lt;!-- 년-월 --&gt;
+    날짜:&amp;nbsp;&lt;input type="date"&gt;&lt;br&gt;                                     &lt;!-- 날짜 --&gt;
+    시간:&amp;nbsp;&lt;input type="time"&gt;&lt;br&gt;                                     &lt;!-- 시간 --&gt;
+    지역 시간:&amp;nbsp;&lt;input type="datetime-local"&gt;&lt;br&gt;                      &lt;!-- 날짜 + 시간 --&gt;
+    숫자:&amp;nbsp;&lt;input type="number" min="1" max="10" step="2"&gt;&lt;br&gt;        &lt;!-- 1 · 3 · 5 · 7 · 9 --&gt;
+    범위:&amp;nbsp;&lt;input type="range" min="1" max="10" step="2"&gt;&lt;br&gt;         &lt;!-- 슬라이더 · 처음 값 5 --&gt;
+    이메일:&amp;nbsp;&lt;input type="email"&gt;&lt;br&gt;                                  &lt;!-- 이메일 형식 검사 --&gt;
+    &lt;textarea rows="15" cols="50"&gt;&lt;/textarea&gt;&lt;br&gt;                         &lt;!-- 여러 줄 글 · 15줄 × 50글자 --&gt;
+    &lt;input type="submit" value="확인"&gt;                                    &lt;!-- 제출 --&gt;
+    &lt;input type="reset" value="취소"&gt;                                     &lt;!-- 처음 값으로 되돌림 --&gt;
+&lt;/form&gt;</code></pre>
+<table class="ref">
+<tbody>
+<tr><th>속성 · type</th><th>뜻</th><th>브라우저 확인</th></tr>
+<tr><td><code>required</code></td><td>비어 있으면 제출 안 됨</td><td>빈칸 → <code>valueMissing</code> · 폼 검사 false</td></tr>
+<tr><td><code>maxlength="5"</code></td><td>5글자까지</td><td>maxLength 5</td></tr>
+<tr><td><code>placeholder</code></td><td>칸 안의 흐린 안내 글</td><td></td></tr>
+<tr><td><code>step="2"</code> (min 1)</td><td>1 · 3 · 5 · 7 · 9 만</td><td>4 → <code>stepMismatch</code> · 빈칸에서 ▲ → 1</td></tr>
+<tr><td><code>type="range"</code></td><td>슬라이더</td><td>처음 값 = 5 (1 ~ 10 가운데 5.5 → 칸에 맞춰 5)</td></tr>
+<tr><td><code>type="email"</code></td><td>이메일 형식 검사</td><td><code>abc</code> → <code>typeMismatch</code></td></tr>
+<tr><td><code>type="color"</code></td><td>색 고르기</td><td>기본값 <code>#000000</code></td></tr>
+</tbody></table>
+<ul><li>⚠️ <b>login.html 의 input 에는 <code>name</code> 이 없음</b> → 제출해도 값이 <b>하나도 안 감</b> (FormData 0개 · 확인) — <code>name="userid"</code> 처럼 이름을 붙여야 <code>userid=hong</code> 으로 감 (확인)</li><li>⚠️ placeholder 는 “email 형식” 인데 <code>maxlength="5"</code> → 이메일 주소는 거의 다 5글자가 넘음</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 과제 — 교재 3장 Programming 01 ~ 04 (125쪽 사진)</h2>
+<ul><li>01. <code>&lt;iframe&gt;</code> 태그를 이용하여 2장의 동영상 재생 웹 페이지를 내부에 표시하는 HTML 소스를 작성하라</li><li>02. 테이블의 각 셀에 <code>&lt;input&gt;</code> 태그를 넣어서 사용자로부터 값을 입력받게 하라 (Contacts Us)</li><li>03. 계산기 화면 — 테이블의 각 셀에 버튼을 추가 · 버튼은 <code>&lt;input&gt;</code> 태그나 <code>&lt;button&gt;</code> 태그로</li><li>04. <code>&lt;select&gt;</code> 태그나 <code>&lt;input type="color"&gt;</code> 등의 태그를 활용 (사각형의 타입 · 색상 · 크기 · 투명도 범위)</li></ul>
+<h3>02 Contacts Us (2번.html)</h3>
+<pre><code class="language-html">&lt;h1&gt;Contacts Us&lt;/h1&gt;
+&lt;table border="1"&gt;
+    &lt;tr&gt;&lt;td&gt;이름:&lt;/td&gt;&lt;td&gt;&lt;input type="text" size="78"&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;전화번호:&lt;/td&gt;&lt;td&gt;&lt;input type="tell" size="78"&gt;&lt;/td&gt;&lt;/tr&gt;           &lt;!-- ⚠️ 오타 tell → 없는 type → text 로 보임 · 바르게 tel --&gt;
+    &lt;tr&gt;&lt;td&gt;이메일:&lt;/td&gt;&lt;td&gt;&lt;input type="email" size="78"&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;남기고 싶은 말:&lt;/td&gt;&lt;td&gt;&lt;textarea cols="80" rows="10"&gt;&lt;/textarea&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;input type="submit" value="submit"&gt;</code></pre>
+<h3>03 계산기 (3번.html)</h3>
+<pre><code class="language-html">&lt;h1&gt;나의 계산기 예제&lt;/h1&gt;&lt;br&gt;&lt;br&gt;
+&lt;table border="1"&gt;
+    &lt;tr&gt;&lt;td colspan="4"&gt;&lt;input type="txet"&gt;&lt;/td&gt;&lt;/tr&gt;                         &lt;!-- 가로 4칸 합친 입력 칸 · ⚠️ 오타 txet → text 로 보임 --&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;input type="submit" value="0"&gt;&lt;/td&gt;&lt;td&gt;&lt;input type="submit" value="1"&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;input type="submit" value="2"&gt;&lt;/td&gt;&lt;td&gt;&lt;input type="submit" value="+"&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;input type="submit" value="3"&gt;&lt;/td&gt;&lt;td&gt;&lt;input type="submit" value="4"&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;input type="submit" value="5"&gt;&lt;/td&gt;&lt;td&gt;&lt;input type="submit" value="-"&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;input type="submit" value="6"&gt;&lt;/td&gt;&lt;td&gt;&lt;input type="submit" value="7"&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;input type="submit" value="8"&gt;&lt;/td&gt;&lt;td&gt;&lt;input type="submit" value="*"&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;&lt;input type="submit" value="9"&gt;&lt;/td&gt;&lt;td&gt;&lt;input type="submit" value="C"&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;input type="submit" value="="&gt;&lt;/td&gt;&lt;td&gt;&lt;input type="submit" value="/"&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<ul><li>✅ 브라우저 확인 — <code>type="tell"</code> · <code>type="txet"</code> 처럼 없는 type 은 <code>text</code> 로 처리돼서 겉보기엔 됨 → 바른 철자는 <code>tel</code> · <code>text</code></li></ul>
+<h3>04 사각형 설정 (4번.html · 4/23 아침 저장)</h3>
+<pre><code class="language-html">사각형의 타입을 선택해주세요.
+&lt;form action=""&gt;
+    &lt;input type="submit" value="각진사각형"&gt;                                   &lt;!-- ⚠️ 문제 화면은 ▾ 드롭다운 = select --&gt;
+    사각형 색상&amp;nbsp;:&amp;nbsp;&lt;input type="color"&gt;&lt;br&gt;
+    사각형 크기&amp;nbsp;:&amp;nbsp;&lt;input type="text" size="3" value="7"&gt;&lt;br&gt;
+    투명도 범위&amp;nbsp;:&amp;nbsp;&lt;input type="range" min="1" max="10" step="2"&gt;
+&lt;/form&gt;</code></pre>
+<ul><li>⚠️ 문제 화면의 「각진사각형 ▾」 는 <b>고르는 칸(드롭다운)</b> → <code>&lt;select&gt;</code> 로 (문제 문장도 “<code>&lt;select&gt;</code> 태그 활용”)</li></ul>
+<pre><code class="language-html">&lt;select&gt;                                  &lt;!-- 드롭다운 · 처음 보이는 값 = 첫 option --&gt;
+    &lt;option&gt;각진사각형&lt;/option&gt;
+    &lt;option&gt;둥근사각형&lt;/option&gt;             &lt;!-- 두 번째 보기는 예시 --&gt;
+&lt;/select&gt;</code></pre>
+<ul><li>✅ 브라우저 확인 — select 의 처음 값 = 첫 option “각진사각형”</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 핵심 요약</h2>
+<ul><li>시맨틱 태그 = header · nav · section · footer (뜻이 있는 이름) · 나란히는 CSS <code>float</code> · 아래 줄은 <code>clear: both</code></li><li><code>details</code> + <code>summary</code> = 펼치기 · <code>meter</code> = 범위 안의 값 · <code>progress</code> = 진행 · <code>time</code> = 시간</li><li><code>video</code> = src · width · height · autoplay · muted · loop · 안쪽 글은 대체 글</li><li><code>form</code> = method(get) · action · input type = text · password · color · month · date · time · datetime-local · number · range · email + textarea · submit · reset</li><li><code>required</code> · <code>maxlength</code> · <code>placeholder</code> · <code>min</code> <code>max</code> <code>step</code> · <b>name 이 있어야 값이 감</b></li><li>없는 type(tell · txet) 은 text 로 보임 · 드롭다운은 <code>select</code> + <code>option</code></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-3주차.html">‹ 이전 · <b>3주차</b><br><small>2장 HTML 기본 문서 — 특수문자 · 텍스트 꾸미기 · 블록/인라인 · 앵커 · 다운로드 · target · 표 구조 · iframe</small></a><span></span></nav>
+
+    <p class="wk-src">「웹프로그래밍기초 · 4주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
