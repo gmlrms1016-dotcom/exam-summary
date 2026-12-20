@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612141655"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹프로그래밍기초 6주차 · 4장 CSS3 스타일 시트 기초 (1) — CSS 넣는 법 · 우선순위 · 선택자 · 색 이름 · 텍스트 꾸미기 · 과제 스마트폰 페이지 · 설문지</title>
+    <meta name="description" content="웹프로그래밍기초 6주차 정리 — 4장 CSS3 스타일 시트 기초 (1) — CSS 넣는 법 · 우선순위 · 선택자 · 색 이름 · 텍스트 꾸미기 · 과제 스마트폰 페이지 · 설문지">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="웹프로그래밍기초 6주차 · 4장 CSS3 스타일 시트 기초 (1) — CSS 넣는 법 · 우선순위 · 선택자 · 색 이름 · 텍스트 꾸미기 · 과제 스마트폰 페이지 · 설문지">
+    <meta property="og:description" content="웹프로그래밍기초 6주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612141655">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../웹프로그래밍기초.html">← 웹프로그래밍기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🌐 웹프로그래밍기초 · 6주차</h1>
+        <p>4장 CSS3 스타일 시트 기초 (1) — CSS 넣는 법 · 우선순위 · 선택자 · 색 이름 · 텍스트 꾸미기 · 과제 스마트폰 페이지 · 설문지</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-5주차.html">‹ 이전 · <b>5주차</b><br><small>3장 입력양식과 시맨틱 태그 (2) — iframe · div · 시맨틱 태그 · form · GET / POST · 입력 요소 · HTML5 입력 · 과제 쇼핑몰 #2 · 패키지 여행 신청서</small></a><span></span></nav>
+
+<div class="tip">자료: 6주차 폴더 = 실습 7개 (4/9 14:20 ~ 15:44 · <code>CSS 스타일 맛보기</code> · <code>ex4-03</code> + <code>ex4-03.css</code> · <code>ex4-04</code> · <code>ex4-10</code> · <code>ex4-11-st</code> · <code>fig4-04</code>) + 과제 = <code>6주차 과제.pptx</code> (목표 화면 그림 4장) · <code>main.html</code> · <code>sub.html</code> + 폰 그림 5장<br>4장 PPT 는 폴더에 없음 → 실습 파일 · 과제 기준 · 실습 속 예시 이름은 (이름) 으로 바꿈 · 브라우저로 실행해 본 건 (확인)</div>
+<div class="tip">📅 <b>시험</b> — 중간고사 <b>8주차 4/23(목) 14:00</b> · 기말고사 기간 <b>6/16 ~ 6/22</b> (강의계획서)</div>
+<section class="card" id="s1">
+<h2>🎨 6주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/웹프로그래밍기초-그림정리.html?week=6" title="6주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/웹프로그래밍기초-그림정리.html?week=6" target="_blank" rel="noopener">🎬 6주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. CSS 맛보기</h2>
+<pre><code class="language-html">&lt;html lang="ko"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;style&gt;                                          /* 내부 스타일 시트 = head 안 &lt;style&gt; */
+        * { background-color: mistyrose; }           /* * = 모든 요소 → html 까지 분홍 바탕 (확인) */
+        h3 { color: purple; }                        /* 모든 h3 글자 보라 */
+        hr { border: 5px solid yellowgreen; }        /* 선 두께 5px → 위아래 합쳐 높이 10px (확인) */
+        span { color: red; font-size: 20px; }        /* span 만 빨강 · 20px */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h3&gt;CSS 스타일 맛보기&lt;/h3&gt;
+    &lt;hr&gt;
+    &lt;p&gt;나는 &lt;span&gt;웹 프로그래밍&lt;/span&gt;을 좋아합니다.&lt;/p&gt;   &lt;!-- "웹 프로그래밍" 만 빨갛고 크게 --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul><li>모양 = <code>선택자 { 속성: 값; 속성: 값; }</code> · 주석은 <code>/* … */</code></li><li>⚠️ 맨 위 <code>&lt;!DOCTYPE html&gt;</code> 이 없으면 <b>쿼크 모드</b>(옛 브라우저 흉내 · compatMode = BackCompat 확인) → 맨 위에 꼭 쓰는 습관 (fig4-04 도 없음)</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>2. CSS 넣는 3가지 방법 · 누가 이기나</h2>
+<table class="ref">
+<tbody>
+<tr><th>방법</th><th>쓰는 곳</th><th>범위</th></tr>
+<tr><td>외부 스타일 시트</td><td><code>&lt;link rel="stylesheet" href="파일.css"&gt;</code> 또는 <code>&lt;style&gt;</code> 안 <code>@import url(파일.css);</code></td><td>그 파일을 쓰는 모든 페이지</td></tr>
+<tr><td>내부 스타일 시트</td><td>head 안 <code>&lt;style&gt; … &lt;/style&gt;</code></td><td>그 페이지</td></tr>
+<tr><td>인라인 스타일</td><td>태그의 <code>style="color:blue"</code> 속성</td><td>그 태그 하나</td></tr>
+</tbody></table>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;style&gt;
+    p { color : red;
+        font-size : 15px;
+    }                                              /* 모든 p = 빨강 15px */
+&lt;/style&gt;
+&lt;link rel="stylesheet" href="css.css"&gt;             &lt;!-- 외부 파일 · 실습 폴더엔 css.css 가 없음 → 적용될 게 없음 --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h3&gt;(이름)&lt;/h3&gt;
+&lt;hr&gt;
+&lt;p&gt;오페라를 좋아하고&lt;/p&gt;                             &lt;!-- 빨강 · 15px --&gt;
+&lt;p&gt;엘비스 프레슬리를 좋아하고&lt;/p&gt;                     &lt;!-- 빨강 · 15px --&gt;
+&lt;p style="color:blue"&gt;김치부침개를 좋아하고&lt;/p&gt;        &lt;!-- 인라인 color 가 이김 → 파랑 · 크기는 그대로 15px (확인) --&gt;
+&lt;p style="color:magenta; font-size:30px"&gt;축구를 좋아합니다.&lt;/p&gt;   &lt;!-- 마젠타 · 30px (확인) --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul><li>같은 속성이 부딪히면 <b>인라인 &gt; 내부 · 외부</b> · 내부와 외부끼리는 <b>나중에 쓴 것</b>이 이김 (style 뒤에 link 한 p { color: green } → 초록 · 확인) · 안 부딪힌 속성은 합쳐짐</li></ul>
+<pre><code class="language-css">/* ex4-03.css — ex4-03.html 의 &lt;style&gt; 안에서 @import url(ex4-03.css); 로 불러옴 */
+* {
+    background-color: linen;       /* 모든 요소 바탕 */
+    color: blueviolet;             /* 모든 요소 글자색 */
+    margin-left: 30px;             /* 모든 요소 왼쪽 여백 30px */
+    margin-right: 30px;            /* 오른쪽도 30px */
+}
+h3 {
+    text-align: center;            /* 제목 가운데 */
+    color: darkred;                /* h3 만 어두운 빨강 (rgb 139, 0, 0) */
+}</code></pre>
+<ul><li>⚠️ <code>*</code> 의 margin 은 html · body · p 에 <b>다 걸려 쌓임</b> → p · hr 이 왼쪽에서 <b>90px</b> (30 + 30 + 30 · 확인)</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 선택자 — 누구를 꾸밀지 (fig4-04)</h2>
+<table class="ref">
+<tbody>
+<tr><th>선택자</th><th>예</th><th>고르는 것</th></tr>
+<tr><td>태그</td><td><code>h3 { }</code></td><td>모든 h3</td></tr>
+<tr><td>그룹 <code>,</code></td><td><code>h3, li { }</code></td><td>h3 와 li 둘 다</td></tr>
+<tr><td>class <code>.</code></td><td><code>.warning { }</code></td><td>class="warning" 인 요소들</td></tr>
+<tr><td>id <code>#</code></td><td><code>#list { }</code></td><td>id="list" 인 요소 하나</td></tr>
+<tr><td>자식 <code>&gt;</code></td><td><code>div &gt; strong { }</code></td><td>div <b>바로 아래</b> strong</td></tr>
+<tr><td>자손 (공백)</td><td><code>ul strong { }</code></td><td>ul 안 <b>어디든</b> strong</td></tr>
+<tr><td>가상 클래스</td><td><code>li:hover { }</code></td><td>마우스를 올린 li</td></tr>
+<tr><td>가상 요소</td><td><code>h3:first-letter { }</code></td><td>h3 의 첫 글자</td></tr>
+</tbody></table>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;style&gt;
+    h3, li { color: brown; }                    /* 그룹 → h3 · li 갈색 */
+    .main { background-color: aliceblue; }      /* class="main" (body) 바탕 */
+    .warning { color: red; }                    /* class="warning" 빨강 */
+    #list { background-color: mistyrose; }      /* id="list" (ul) 바탕 */
+    div &gt; strong { background-color: yellow; }  /* div 의 바로 아래 strong → "학습 내용" 만 노랑 (확인) */
+    ul strong { color: blue; }                  /* ul 안 strong → "CSS" 파랑 (확인) */
+    li:hover { background-color: yellowgreen; } /* 마우스를 올린 줄만 연두 */
+    h3:first-letter { color: red; }             /* 첫 글자 W 만 빨강 (확인) */
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body class="main"&gt;
+&lt;h3&gt;Web Programming&lt;/h3&gt;
+&lt;hr&gt;
+&lt;div&gt;
+    &lt;div&gt;2학기 &lt;strong&gt;학습 내용&lt;/strong&gt;&lt;/div&gt;   &lt;!-- 부모 = div → 노란 배경 · 글자는 검정 --&gt;
+    &lt;ul id="list"&gt;
+        &lt;li&gt;HTML5&lt;/li&gt;                           &lt;!-- 갈색 --&gt;
+        &lt;li&gt;&lt;strong&gt;CSS&lt;/strong&gt;&lt;/li&gt;            &lt;!-- 부모 = li → 노랑 X · ul 자손 → 파랑 --&gt;
+        &lt;li&gt;JAVASCRIPT&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class="warning"&gt;60점 이하는 F!&lt;/div&gt;     &lt;!-- 빨강 --&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+</section>
+<section class="card" id="s5">
+<h2>4. CSS3 색 이름 (ex4-10)</h2>
+<table class="ref">
+<tbody>
+<tr><th>색 이름</th><th>16진수</th></tr>
+<tr><td>deepskyblue</td><td><code>#00BFFF</code></td></tr>
+<tr><td>brown</td><td><code>#A52A2A</code></td></tr>
+<tr><td>fuchsia</td><td><code>#FF00FF</code></td></tr>
+<tr><td>darkorange</td><td><code>#FF8C00</code></td></tr>
+<tr><td>darkcyan</td><td><code>#008B8B</code></td></tr>
+<tr><td>olivedrab</td><td><code>#6B8E23</code></td></tr>
+</tbody></table>
+<ul><li>이름으로 써도 브라우저 계산값은 위 16진수와 같음 (확인) · ex4-10 의 div = 흰 글자 · 가운데 · 좌우 30px · 아래 60px · <code>a { text-decoration: none; }</code> = 링크 밑줄 없음</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 텍스트 꾸미기 (ex4-11-st)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    p &gt; a { text-decoration: none; }          /* p 바로 아래 a → 밑줄 없음 (확인) */
+    h3 { text-align: right; }                 /* 제목 오른쪽 정렬 */
+    span { text-decoration: line-through; }   /* 취소선 (확인) */
+    strong { text-decoration: overline; }     /* 글자 위 선 (확인) */
+    .p1 { text-indent: 3em; }                 /* 첫 줄 들여쓰기 3em = 16px × 3 = 48px (확인) */
+    .p2 { text-indent: 1em;                   /* 1em = 16px */
+          text-align: center; }               /* 가운데 정렬 */
+&lt;/style&gt;
+&lt;p class="p1"&gt;HTML의 태그만으로 … 세밀한 &lt;span&gt;텍스트 제어&lt;/span&gt;를 할 수 없다.&lt;/p&gt;
+&lt;p class="p2"&gt;그러나, &lt;strong&gt;스타일 시트&lt;/strong&gt;는 이를 가능하게 한다.&lt;/p&gt;
+&lt;p&gt;&lt;a href="http://www.naver.com"&gt;밑줄이 없는 네이버 링크&lt;/a&gt;</code></pre>
+<ul><li><code>em</code> = 글자 크기의 배수 · <code>text-decoration</code> = underline · line-through · overline · none</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 과제 — 스마트폰 페이지(main) · 설문지(sub) 에 CSS 입히기</h2>
+<ul><li>6주차 과제.pptx = 스타일 없는 화면 → 목표 화면 2쌍<ul><li>main 목표 — aliceblue 바탕 · h1 가운데 갈색 · 문단 들여쓰기 · 검은 hr · 목차 ul 점선 테두리 · h2 파랑 + 빛나는 글자 그림자 · 폰 그림 5장 + caption “스마트폰샘플” · footer 주황 + 둥근 모서리 · 손글씨 느낌 글꼴</li><li>sub 목표 — h1 “설문지” 가운데 갈색 · form 분홍 바탕 · 항목 이름 파랑 굵게 · footer 주황 둥근 모서리</li></ul></li></ul>
+<pre><code class="language-css">/* 내 main.html 의 &lt;style&gt; */
+* { text-decoration: none; }                       /* 모든 요소 밑줄 없음 → 링크 밑줄도 사라짐 */
+header &gt; h1 { text-align: center; color: brown; }  /* header 바로 아래 h1 → 가운데 · 갈색 */
+body { background-color: aliceblue; }              /* 페이지 바탕 */
+footer { background-color: orange; }               /* 꼬리 주황 */
+hr { border: 1px solid; }                          /* 선 1px */
+nav &gt; ul { border: 1px dotted; }                   /* 목차 점선 테두리 */
+audio { margin-bottom: 0px; }                      /* 오디오 아래 여백 0 */
+hr { margin: 0px 0px 0px 0px; }                    /* 같은 선택자를 또 써도 앞의 border 와 합쳐짐 */
+nav&gt;ul&gt;li&gt;a, h2, .android&gt;a { color: blue; }       /* ⚠️ .android 는 class → 아래 설명 */
+p { text-indent: 2em; }                            /* 문단 첫 줄 2em 들여쓰기 */</code></pre>
+<ul><li>⚠️ <code>.android &gt; a</code> = class="android" 를 찾음 · HTML 은 <code>&lt;h2 id="android"&gt;</code> → <b>0개</b> (확인) → <code>#android &gt; a</code></li><li>h2 의 <code>color: blue</code> 는 h2 <b>안 링크엔 안 감</b> → 링크는 브라우저 기본 링크색 rgb(0, 0, 238) (확인) · nav 링크는 파랑(0, 0, 255)</li><li>⚠️ <code>&lt;p&gt;&lt;table&gt; … &lt;/table&gt;&lt;/p&gt;</code> — p 안엔 표가 못 들어감 → <b>빈 p 2개 + table</b> 로 갈라짐 (확인) · <code>&lt;caption&gt;</code> 이 tbody 뒤에 있어도 화면은 표 위 (확인 · 규칙은 table 첫 자식)</li><li>목표와 다른 곳 = 글꼴 · 글자 그림자(text-shadow) · 둥근 모서리(border-radius) 는 안 함 · audio <code>media/EmbraceableYou.mp3</code> 는 과제 폴더에 없음 (교재 화면도 0:00)</li><li>sub.html — body aliceblue · form pink · <code>.formspan</code> 파랑 · <code>span { font-weight: 600; }</code> 굵게 · <code>form &gt; p, article &gt; p</code> 좌우 20px · select 에 name 없음 · 체크박스 name 이 다 다름 · 제출 버튼 없음 (화면만 만드는 과제)</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>7. 핵심 요약</h2>
+<ul><li>CSS = <code>선택자 { 속성: 값; }</code> · 넣는 법 = 외부(link · @import) · 내부(style) · 인라인(style 속성)</li><li>부딪히면 인라인이 이김 · 같은 급이면 나중 것 · 다른 속성은 합쳐짐 · <code>*</code> 는 모든 요소 (margin 이 쌓임)</li><li>선택자 = 태그 · 그룹 , · class . · id # · 자식 &gt; · 자손 공백 · :hover · :first-letter</li><li>텍스트 = text-indent (em) · text-align · text-decoration (none · line-through · overline)</li><li>DOCTYPE 을 빼면 쿼크 모드 · p 안에 table X · class(.) 와 id(#) 헷갈리지 않기</li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-5주차.html">‹ 이전 · <b>5주차</b><br><small>3장 입력양식과 시맨틱 태그 (2) — iframe · div · 시맨틱 태그 · form · GET / POST · 입력 요소 · HTML5 입력 · 과제 쇼핑몰 #2 · 패키지 여행 신청서</small></a><span></span></nav>
+
+    <p class="wk-src">「웹프로그래밍기초 · 6주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612141655"></script>
+</body>
+</html>
