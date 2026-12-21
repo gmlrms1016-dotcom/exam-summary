@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612211204"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹프로그래밍기초 14주차 · 팀 과제 「Windows XP」 — 내 담당 4개(곰플레이어 · 곰오디오 · 그림판 · 사용자 계정) + 6장 뒤쪽(do-while · break · continue · 함수)</title>
+    <meta name="description" content="웹프로그래밍기초 14주차 정리 — 팀 과제 「Windows XP」 — 내 담당 4개(곰플레이어 · 곰오디오 · 그림판 · 사용자 계정) + 6장 뒤쪽(do-while · break · continue · 함수)">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="웹프로그래밍기초 14주차 · 팀 과제 「Windows XP」 — 내 담당 4개(곰플레이어 · 곰오디오 · 그림판 · 사용자 계정) + 6장 뒤쪽(do-while · break · continue · 함수)">
+    <meta property="og:description" content="웹프로그래밍기초 14주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612211204">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../웹프로그래밍기초.html">← 웹프로그래밍기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🌐 웹프로그래밍기초 · 14주차</h1>
+        <p>팀 과제 「Windows XP」 — 내 담당 4개(곰플레이어 · 곰오디오 · 그림판 · 사용자 계정) + 6장 뒤쪽(do-while · break · continue · 함수)</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-13주차.html">‹ 이전 · <b>13주차</b><br><small>반응형 웹 — 고정 폭 vs % 폭 · @media · grid · 반응형 이미지</small></a><span></span></nav>
+
+<div class="tip">자료: 14주차 <code>Windows XP/</code> = 팀 과제 사이트 <code>webprog-1jo/</code> (html 19개 · 6/11 14:46 저장) + 내가 쓴 정리 docx 3개 (핵심코드정리 6/7 · 작업간 어려움 6/7 · 화면코드매핑 6/8) + 발표대본 (6/10) + 최종 발표 PDF 22쪽 (6/11 13:54)<br>14주차 수업일 = 6/11(목) — 6/4(목)은 학사일정에서 5/20(수) 보강일 → 이 과목 수업 없음 · 6장 뒤쪽은 12주차 PPT 56 ~ 65쪽 (실습 파일이 없어서 예제 코드를 직접 돌려 봄) · 브라우저로 실행해 본 건 (확인)</div>
+<div class="tip">📅 <b>시험</b> — 기말고사 <b>15주차 6/18(목) 14:00</b> (학사일정 기말 기간 6/16 ~ 6/22)</div>
+<section class="card" id="s1">
+<h2>🎨 14주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/웹프로그래밍기초-그림정리.html?week=14" title="14주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/웹프로그래밍기초-그림정리.html?week=14" target="_blank" rel="noopener">🎬 14주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 화면 흐름 — 켜기 → 쓰기 → 끄기 → 다시 켜기</h2>
+<table class="ref">
+<tbody>
+<tr><th>이동</th><th>쓴 것</th><th>파일</th></tr>
+<tr><td>부팅 8초 → 로그인</td><td><code>&lt;meta http-equiv="refresh" content="8; url=login.html"&gt;</code></td><td>boot.html</td></tr>
+<tr><td>로그인 → 바탕화면</td><td><code>&lt;form action="main.html" method="get"&gt;</code> 의 제출 버튼</td><td>login.html</td></tr>
+<tr><td>아이콘 → 프로그램 창</td><td><code>&lt;a href="apps/memo.html" target="memoframe"&gt;</code> + <code>&lt;iframe name="memoframe"&gt;</code></td><td>main.html</td></tr>
+<tr><td>종료 중 4초 → 꺼진 화면</td><td><code>&lt;meta http-equiv="refresh" content="4; url=shutdown.html"&gt;</code></td><td>shutdown-progress.html</td></tr>
+<tr><td>전원 버튼 → 다시 부팅</td><td><code>&lt;a href="../boot.html"&gt;</code></td><td>shutdown.html</td></tr>
+</tbody></table>
+<ul><li><code>content="8; url=login.html"</code> = <b>8초 뒤</b> login.html 로 이동 — JS 없이 자동 이동</li><li>창 = <code>target</code> 이름과 <code>iframe</code> 의 <code>name</code> 이 같으면 그 <b>iframe 안에</b> 열림 → 바탕화면은 그대로 (3주차 iframe 과 같은 방식 · 확인)</li><li>로그인 — 비밀번호 칸에 <code>name</code> 이 없고 맞는지 검사하는 코드도 없음 → 아무거나 넣어도 main.html 로 감<ul><li><code>name</code> 이 없으면 값이 안 넘어감 → 주소 끝이 <code>main.html?</code> · <code>name="pw"</code> 를 붙이고 <code>get</code> 이면 주소에 <code>?pw=넣은값</code> 이 그대로 보임 (둘 다 확인) → 진짜 비밀번호 칸이면 <code>post</code></li></ul></li></ul>
+</section>
+<section class="card" id="s3">
+<h2>2. 곰플레이어 — 재생 · 시간 글자 · 이전 / 다음 (video.html)</h2>
+<pre><code class="language-js">function playPause() {                                 // ▶ 버튼 하나로 재생 ↔ 멈춤
+    if (video.paused || video.ended) { playVideo(); }  // 멈춰 있거나 끝까지 봤으면 → 재생
+    else { pauseVideo(); }                             // 재생 중이면 → 멈춤
+}
+function selectVideo(n) {                              // 재생목록 n번을 누르면
+    current = n;                                       // 지금 번호 = n
+    video.src = videos[n].src;                         // n번 영상 주소로 바꿔 끼우기
+    video.load();                                      // 새 영상 불러오기
+    playVideo();                                       // 바로 재생
+}
+function onVolume(val) {                               // 볼륨 막대를 움직이면 (val = "0" ~ "100" 글자)
+    video.volume = val / 100;                          // "60" / 100 = 0.6 → 소리 크기는 0 ~ 1
+    video.muted = (val == 0);                          // "0" == 0 → true = 음소거 (=== 면 자료형이 달라 false · 확인)
+}</code></pre>
+<p><b>영상 없이 해 보기 — 번호 돌리기 + 시간 글자</b> (<code>fmt</code> · <code>(current …) % 개수</code> 는 내 코드 그대로)</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;                                &lt;!-- 한글 안 깨지게 --&gt;
+&lt;h3 id="title"&gt;&lt;/h3&gt;                                  &lt;!-- 고른 영상 제목이 들어갈 자리 --&gt;
+&lt;p id="time"&gt;&lt;/p&gt;                                     &lt;!-- 영상 길이가 들어갈 자리 --&gt;
+&lt;button onclick="prevVideo()"&gt;이전&lt;/button&gt;            &lt;!-- 누르면 prevVideo() --&gt;
+&lt;button onclick="nextVideo()"&gt;다음&lt;/button&gt;            &lt;!-- 누르면 nextVideo() --&gt;
+&lt;script&gt;
+var videos = [                                        // 배열 = 영상 2개를 한 변수에
+    { title: "곰 영상", sec: 75 },                     // videos[0] · 75초
+    { title: "영화 예고편", sec: 3661 }                // videos[1] · 3661초
+];
+var current = 0;                                      // 지금 번호 = 0 (첫 영상)
+function fmt(sec) {                                   // 초 → "시:분:초"
+    if (isNaN(sec)) { return "00:00:00"; }            // 숫자가 아니면 (길이를 아직 모를 때) 0 으로
+    var h = Math.floor(sec / 3600);                   // 3661 / 3600 = 1.01… → 소수점 버림 → 1시간
+    var m = Math.floor((sec % 3600) / 60);            // 3661 % 3600 = 61 → 61 / 60 = 1.01… → 1분
+    var s = Math.floor(sec % 60);                     // 3661 % 60 = 1 → 1초
+    if (h &lt; 10) { h = "0" + h; }                      // 한 자리면 앞에 "0" → "01"
+    if (m &lt; 10) { m = "0" + m; }                      // "01"
+    if (s &lt; 10) { s = "0" + s; }                      // "01"
+    return h + ":" + m + ":" + s;                     // "01" + ":" + "01" + ":" + "01" → "01:01:01"
+}
+function show() {                                     // 지금 번호의 영상을 화면에
+    document.getElementById("title").textContent = videos[current].title;    // 제목 글자 바꾸기
+    document.getElementById("time").textContent = fmt(videos[current].sec);  // 75 → "00:01:15"
+}
+function nextVideo() {                                // 다음
+    current = (current + 1) % videos.length;          // 1번이면 (1 + 1) % 2 = 0 → 처음으로 돌아감
+    show();                                           // 바뀐 번호로 다시 보여 주기
+}
+function prevVideo() {                                // 이전
+    current = (current - 1 + videos.length) % videos.length;   // 0번이면 (0 - 1 + 2) % 2 = 1 → 마지막으로
+    show();
+}
+show();                                               // 열자마자 한 번 → 곰 영상 · 00:01:15
+&lt;/script&gt;</code></pre>
+<table class="ref">
+<tbody>
+<tr><th>넣은 값</th><th>과정</th><th>결과 (확인)</th></tr>
+<tr><td><code>fmt(75)</code></td><td>0시간 · 1분 · 15초</td><td><code>00:01:15</code></td></tr>
+<tr><td><code>fmt(59.9)</code></td><td><code>Math.floor</code> 가 소수점 버림</td><td><code>00:00:59</code></td></tr>
+<tr><td><code>fmt(36000)</code></td><td>36000 / 3600 = 10 → 두 자리라 그대로</td><td><code>10:00:00</code></td></tr>
+<tr><td><code>fmt(NaN)</code></td><td><code>isNaN</code> 이 true → 바로 return</td><td><code>00:00:00</code></td></tr>
+</tbody></table>
+<ul><li>이전 버튼에 <code>+ videos.length</code> 가 있는 이유 — 없으면 <code>(0 - 1) % 2 = -1</code> → <code>videos[-1]</code> = undefined → <code>.src</code> 에서 오류 (JS 의 <code>%</code> 는 음수면 음수가 나옴 · 확인)</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 곰오디오 — 배열로 목록 만들기 (music.html)</h2>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;                                 &lt;!-- 한글 안 깨지게 --&gt;
+&lt;ul id="list"&gt;&lt;/ul&gt;                                    &lt;!-- 목록이 들어갈 빈 ul --&gt;
+&lt;p id="now"&gt;고른 곡 없음&lt;/p&gt;                            &lt;!-- 누른 결과 --&gt;
+&lt;script&gt;
+var tracks = [ { title: "봄날의 산책" }, { title: "저녁 노을" }, { title: "밤 산책" } ];   // 곡 3개 = 0 · 1 · 2번
+var listEl = document.getElementById("list");          // 빈 ul 찾아 두기
+function selectTrack(n) {                              // n번 곡을 누르면
+    document.getElementById("now").textContent = n + "번 " + tracks[n].title;   // 1 → "1번 저녁 노을"
+}
+function buildList() {                                 // 배열 → 목록
+    listEl.innerHTML = "";                             // 먼저 비우기 (두 번 불러도 겹치지 않게)
+    for (var i = 0; i &lt; tracks.length; i++) {          // i = 0 → 1 → 2 (곡 수만큼)
+        var li = document.createElement("li");         // &lt;li&gt;&lt;/li&gt; 새로 만들기
+        li.textContent = tracks[i].title;              // 글자 = i번 곡 제목
+        li.onclick = (function (n) {                   // 함수를 만들자마자 실행 → 지금 i 를 n 으로 받아 둠
+            return function () { selectTrack(n); };    // 돌려준 함수 = 클릭 함수 · 자기 번호 n 을 기억
+        })(i);                                         // 여기서 지금 i 를 넘김
+        listEl.appendChild(li);                        // ul 맨 끝에 붙이기
+    }
+}
+buildList();                                           // 화면에 목록 그리기
+&lt;/script&gt;</code></pre>
+<ul><li>곡을 늘리려면 <code>tracks</code> 에 한 줄만 추가 → 목록은 for 가 알아서 (최종본은 곡 1개)</li><li>번호를 <code>(function (n) { … })(i)</code> 로 넘기는 이유 (0 · 1 · 2번 칸을 눌러 봄 · 확인)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>onclick 에 넣은 것</th><th>0 · 1 · 2번을 누르면</th></tr>
+<tr><td><code>var i</code> 를 그대로 — <code>function () { selectTrack(i); }</code></td><td>3 · 3 · 3 (다 끝난 뒤의 i) → <code>tracks[3]</code> 없음 → 오류</td></tr>
+<tr><td>내 코드 — <code>(function (n) { … })(i)</code></td><td>0 · 1 · 2</td></tr>
+<tr><td><code>for (let i = 0; …)</code> 로 바꾸고 그대로</td><td>0 · 1 · 2 (let 은 반복마다 새 i)</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s5">
+<h2>4. 그림판 — div 격자 + 채우기 (paint.html)</h2>
+<ul><li><code>&lt;canvas&gt;</code> 태그 없이 — 가로 40 × 세로 26 = <b>1040칸의 div</b> · 칸 색은 배열 <code>colorModel[줄][칸]</code> 에도 기억 (<code>id="canvas"</code> 는 칸을 담는 div 이름)</li></ul>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;                                          &lt;!-- 한글 안 깨지게 --&gt;
+&lt;style&gt;
+.grid-row { display: flex; }                                    /* 칸을 가로로 나란히 = 한 줄 */
+.cell { width: 22px; height: 22px; border: 1px solid #cccccc; } /* 칸 하나 (원래 그림판은 10px · 테두리 없음) */
+&lt;/style&gt;
+&lt;button onclick="tool = 'pen'"&gt;연필&lt;/button&gt;                     &lt;!-- 도구 = 연필 --&gt;
+&lt;button onclick="tool = 'fill'"&gt;채우기&lt;/button&gt;                  &lt;!-- 도구 = 페인트통 --&gt;
+&lt;div id="canvas"&gt;&lt;/div&gt;                                         &lt;!-- 칸이 들어갈 곳 --&gt;
+&lt;script&gt;
+var COLS = 12, ROWS = 8;                                        // 12 × 8 = 96칸 (원래 40 × 26)
+var tool = "pen", color = "#ff0000", isDown = false;            // 도구 · 색(빨강) · 마우스를 누르는 중인지
+var colorModel = [], cellRefs = [];                             // 칸 색 기억 · 칸 div 기억
+
+function paintCell(r, c, col) {                                 // r줄 c칸을 col 색으로
+    if (r &lt; 0 || r &gt;= ROWS || c &lt; 0 || c &gt;= COLS) { return; }   // 격자 밖이면 아무것도 안 함
+    colorModel[r][c] = col;                                     // ① 배열에 기억
+    cellRefs[r][c].style.background = col;                      // ② 화면 칸 색 바꾸기
+}
+function floodFill(sr, sc, fromCol, toCol) {                    // (sr, sc) 에서 fromCol 로 이어진 곳을 toCol 로
+    if (fromCol === toCol) { return; }                          // 이미 같은 색 → 끝 (없으면 안 멈춤 · 확인)
+    var queue = [[sr, sc]];                                     // 줄(큐)에 시작 칸 하나
+    while (queue.length &gt; 0) {                                  // 줄이 빌 때까지
+        var cell = queue.shift();                               // 맨 앞 칸 꺼내기
+        var r = cell[0], c = cell[1];                           // 줄 번호 · 칸 번호
+        if (r &lt; 0 || r &gt;= ROWS || c &lt; 0 || c &gt;= COLS) { continue; }   // 밖이면 다음 칸으로
+        if (colorModel[r][c] !== fromCol) { continue; }         // 다른 색(벽 · 이미 칠함)이면 다음 칸으로
+        paintCell(r, c, toCol);                                 // 이 칸 칠하기
+        queue.push([r + 1, c]); queue.push([r - 1, c]);         // 아래 · 위를 줄 뒤에
+        queue.push([r, c + 1]); queue.push([r, c - 1]);         // 오른쪽 · 왼쪽을 줄 뒤에
+    }
+}
+function applyTool(r, c) {                                      // 칸을 누르면
+    if (tool === "pen") { paintCell(r, c, color); }             // 연필 = 그 칸만
+    else if (tool === "fill") { floodFill(r, c, colorModel[r][c], color); }   // 채우기 = 이어진 곳 전부
+}
+function buildCanvas() {                                        // 격자 만들기
+    for (var r = 0; r &lt; ROWS; r++) {                            // 줄마다
+        colorModel[r] = []; cellRefs[r] = [];                   // 이 줄의 빈 배열
+        var row = document.createElement("div");                // 줄 div
+        row.className = "grid-row";
+        for (var c = 0; c &lt; COLS; c++) {                        // 칸마다 (이중 for)
+            var cell = document.createElement("div");           // 칸 div
+            cell.className = "cell";
+            colorModel[r][c] = "#ffffff";                       // 처음엔 흰색
+            cellRefs[r][c] = cell;                              // 나중에 색을 바꾸려고 기억
+            (function (rr, cc) {                                // 지금 r · c 를 rr · cc 로 고정 (3번과 같은 방법)
+                cell.onmousedown = function () { isDown = true; applyTool(rr, cc); };   // 누르면 칠하기
+                cell.onmouseover = function () { if (isDown &amp;&amp; tool === "pen") { paintCell(rr, cc, color); } };   // 누른 채 지나가면 계속
+            })(r, c);
+            row.appendChild(cell);                              // 줄에 칸 붙이기
+        }
+        document.getElementById("canvas").appendChild(row);     // 화면에 줄 붙이기
+    }
+    document.onmouseup = function () { isDown = false; };       // 손을 떼면 그리기 끝
+}
+buildCanvas();                                                  // 시작 = 흰 격자
+&lt;/script&gt;</code></pre>
+<ul><li>채우기 순서 = 가까운 칸부터 (줄 뒤에 넣고 앞에서 꺼냄 = 큐 · 너비 우선 탐색) — 5 × 5 가운데에서 시작하면 가운데 → 아래 → 위 → 오른쪽 → 왼쪽 → … (확인)</li><li>상 · 하 · 좌 · 우만 봄 → 벽이 대각선으로만 이어져 있어도 안 샘 (마름모 벽 안쪽 5칸만 칠해짐 · 확인)</li><li>원래 크기 빈 화면을 한 번에 채우면 1040칸 칠함 · while 은 4161번 (= 1040칸 × 4방향 + 시작 1 · 확인)</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 사용자 계정 — flex + grid 로 배치 (team.html · JS 없음)</h2>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;                                          &lt;!-- 한글 안 깨지게 --&gt;
+&lt;style&gt;
+.account-window { width: 780px; height: 360px; color: white; background-color: #6989e2;
+    display: flex; flex-direction: column; }                    /* 위 → 아래로 (툴바 · 본문) */
+.toolbar { height: 42px; color: #444444; background: linear-gradient(to bottom, #fdfdfc, #d4d0c8); }  /* 위 흰색 → 아래 회색 */
+.content-area { display: flex; flex: 1; }                       /* 왼쪽 → 오른쪽으로 · 남은 높이 다 */
+.sidebar { width: 215px; padding: 15px; background: linear-gradient(to bottom, #82a3e9, #6788df); }   /* 왼쪽 고정 폭 */
+.main-content { flex: 1; }                                      /* 남은 폭 다 */
+.main-header { padding: 10px; background: linear-gradient(to right, #4068c0 0%, #5571cd 55%, #6576d2 100%); }   /* 왼쪽 진한 남색 → 오른쪽 */
+.member-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-left: 15px; }          /* 같은 폭 2열 · 칸 사이 20px */
+&lt;/style&gt;
+&lt;div class="account-window"&gt;
+    &lt;div class="toolbar"&gt;뒤로 · 앞으로 · 홈&lt;/div&gt;
+    &lt;div class="content-area"&gt;
+        &lt;div class="sidebar"&gt;참고 항목&lt;/div&gt;
+        &lt;div class="main-content"&gt;
+            &lt;h2 class="main-header"&gt;사용자 계정&lt;/h2&gt;
+            &lt;div class="member-grid"&gt;
+                &lt;div&gt;팀원 1&lt;/div&gt; &lt;div&gt;팀원 2&lt;/div&gt;             &lt;!-- 1행 --&gt;
+                &lt;div&gt;팀원 3&lt;/div&gt; &lt;div&gt;팀원 4&lt;/div&gt;             &lt;!-- 2행 --&gt;
+                &lt;div&gt;팀원 5&lt;/div&gt;                               &lt;!-- 3행 왼쪽 · 오른쪽은 빈칸 --&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<ul><li>크롬 확인 — 사이드바 실제 폭 245px (<code>width: 215px</code> + 좌우 <code>padding</code> 15 + 15 · <code>box-sizing</code> 을 안 썼으니까) · 본문 535px = 780 - 245 · 팀원 칸은 250px 씩 2열</li><li><code>iframe</code> 안 링크에는 <code>target="_top"</code> — 안 쓰면 창(iframe) 안에서만 바뀜 (내 정리 문서 규칙 4-5)</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 내 문서의 “강의 외” 다시 확인</h2>
+<div class="tip">핵심코드정리 표에 <b>강의 외</b>로 적은 것 중 이 학기 파일에 이미 나온 게 있어서 고쳐 둠</div>
+<table class="ref">
+<tbody>
+<tr><th>내가 “강의 외” 라고 쓴 것</th><th>이 학기 파일</th></tr>
+<tr><td><code>&lt;video&gt;</code> · <code>&lt;audio&gt;</code></td><td>⚠️ 나옴 — 4주차 video · 5주차 쇼핑몰 과제의 old_pop (audio) · 9주차 shop</td></tr>
+<tr><td><code>box-shadow</code></td><td>⚠️ 나옴 — 7주차 ex4-20 (text-shadow 와 같은 모양)</td></tr>
+<tr><td><code>grid</code></td><td>⚠️ 나옴 — 13주차 rwd6 ~ rwd8</td></tr>
+<tr><td><code>getElementById</code></td><td>⚠️ 1주차 PPT 버튼 예제에 한 번 (<code>…style.backgroundColor='green'</code>)</td></tr>
+<tr><td><code>flex</code> · 배열 · <code>createElement</code> · <code>linear-gradient</code></td><td>수업 파일에선 못 찾음 (flex 는 11주차 과제 html 에만) → 강의 외 맞음</td></tr>
+</tbody></table>
+<ul><li>⚠️ 코드 주석 “document.write 는 처음 한 번만 출력 가능” → 정확히는 페이지를 <b>읽는 동안은 여러 번</b> 되고, <b>다 읽은 뒤</b> 부르면 화면이 지워지고 새 글만 남음 (확인) → 그래서 나중에 목록을 만들 땐 <code>createElement</code> + <code>appendChild</code></li></ul>
+</section>
+<section class="card" id="s8">
+<h2>7. do-while — 먼저 한 번 하고 조건 보기 (PPT 56쪽 · 예제 6-19)</h2>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;                                       &lt;!-- 한글 안 깨지게 --&gt;
+&lt;h3&gt;do-while 문으로 0에서 n까지 합&lt;/h3&gt;
+&lt;hr&gt;
+&lt;script&gt;
+let n = prompt("0보다 큰 정수를 입력하세요", 0);               // 입력칸 (처음 값 0) → 예: "5" (글자)
+n = parseInt(n);                                             // "5" → 숫자 5
+let i = 0, sum = 0;                                          // 더할 수 0 · 합 0
+do {                                                         // 일단 한 번 실행
+    sum += i;                                                // 0 → 0+1 → 1+2 → 3+3 → 6+4 → 10+5 = 15
+    i++;                                                     // 0 → 1 → … → 6
+} while (i &lt;= n);                                            // 6 &lt;= 5 거짓 → 끝 (끝에 ; 붙임)
+document.write("0에서 " + n + "까지 합은 " + sum);             // 0에서 5까지 합은 15
+&lt;/script&gt;</code></pre>
+<table class="ref">
+<tbody>
+<tr><th>입력</th><th>결과 (확인)</th></tr>
+<tr><td>5</td><td>0에서 5까지 합은 15</td></tr>
+<tr><td>100</td><td>0에서 100까지 합은 5050</td></tr>
+<tr><td>-3</td><td>0에서 -3까지 합은 0 (조건이 처음부터 거짓이어도 <b>한 번은</b> 실행 → 0 을 더함)</td></tr>
+<tr><td>abc · 취소</td><td>0에서 NaN까지 합은 0 (<code>parseInt</code> 가 NaN → <code>1 &lt;= NaN</code> 은 거짓 → 한 번만)</td></tr>
+</tbody></table>
+<ul><li><code>while</code> = 조건 먼저 → 0번일 수도 · <code>do-while</code> = 실행 먼저 → <b>적어도 1번</b></li></ul>
+</section>
+<section class="card" id="s9">
+<h2>8. break · continue (PPT 57 ~ 59쪽 · 예제 6-20 · 6-21)</h2>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;                                       &lt;!-- 한글 안 깨지게 --&gt;
+&lt;script&gt;
+let i = 0, sum = 0;                                          // 더할 수 · 합
+while (true) {                                               // 조건이 늘 참 = 무한 반복
+    sum += i;                                                // 0 + 1 + 2 + … 계속 더하기
+    if (sum &gt; 3000) break;                                   // 합이 3000 을 넘는 순간 반복문 밖으로
+    i++;                                                     // 다음 수
+}
+document.write(i + "까지 더하면 3000을 넘음 : " + sum + "&lt;br&gt;");  // 77까지 더하면 3000을 넘음 : 3003
+
+let total = 0;                                               // 두 번째 합 (예제는 sum · 한 파일이라 이름만 바꿈)
+for (let k = 1; k &lt;= 10; k++) {                              // 1 ~ 10 (예제는 i)
+    if (k % 3 != 1) continue;                                // 3 으로 나눈 나머지가 1 이 아니면 아래를 건너뛰고 k++
+    document.write(k + " ");                                 // 1 4 7 10 만 출력
+    total += k;                                              // 0 → 1 → 5 → 12 → 22
+}
+document.write("합은 " + total);                              // 1 4 7 10 합은 22
+&lt;/script&gt;</code></pre>
+<ul><li><code>break</code> = <b>가장 안쪽</b> 반복문 하나만 빠져나감 · 바깥 for 는 계속 돎</li><li><code>continue</code> = 이번 바퀴의 남은 줄만 건너뜀 → for 는 <code>i++</code> 로, while · do-while 은 조건식으로 감</li><li>⚠️ while 에서 <code>i++</code> 보다 위에 continue 를 쓰면 i 가 안 바뀌어 무한 반복이 될 수 있음 (확인)</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>9. 함수 · eval · parseInt · isNaN (PPT 60 ~ 65쪽 · 예제 6-22 ~ 6-24)</h2>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;                                       &lt;!-- 한글 안 깨지게 --&gt;
+&lt;script&gt;
+function adder(a, b) {                                       // 함수 선언 · a, b = 매개 변수
+    let sum;                                                 // 함수 안에서만 쓰는 변수
+    sum = a + b;                                             // 24567 + 98374 = 122941
+    return sum;                                              // 부른 곳으로 122941 을 돌려줌
+}
+let n = adder(24567, 98374);                                 // 호출 → n = 122941
+document.write("24567 + 98374는 " + n + "&lt;br&gt;");              // 24567 + 98374는 122941
+
+function gugudan(n) {                                        // n단 출력 함수 (매개 변수 n 은 위의 n 과 별개)
+    let m = parseInt(n);                                     // 입력 글자 → 숫자 ("6" → 6)
+    if (isNaN(m) || m &lt; 1 || m &gt; 9) {                        // 숫자가 아니거나 1 ~ 9 밖이면
+        alert("잘못입력하셨습니다.");                          // 알림 창
+        return;                                              // 여기서 함수 끝 → 아래 for 는 안 함
+    }
+    for (let i = 1; i &lt;= 9; i++) {                           // 1 ~ 9
+        document.write(m + "x" + i + "=" + m * i + "&lt;br&gt;");  // 6x1=6 … 6x9=54
+    }
+}
+gugudan(prompt("구구단 몇 단을 원하세요", ""));                // 입력값(글자)을 바로 함수에 넘김
+&lt;/script&gt;</code></pre>
+<table class="ref">
+<tbody>
+<tr><th>식</th><th>결과 (확인)</th><th>이유</th></tr>
+<tr><td><code>eval("2*3+4*6")</code></td><td>30</td><td>글자를 코드로 실행 → 6 + 24</td></tr>
+<tr><td><code>parseInt("32")</code> · <code>parseInt("0x32")</code></td><td>32 · <b>50</b></td><td>0x = 16진수 → 3 × 16 + 2</td></tr>
+<tr><td><code>parseInt("32px")</code> · <code>parseInt("3.9")</code></td><td>32 · 3</td><td>앞에서부터 숫자인 데까지만</td></tr>
+<tr><td><code>parseInt("hello")</code> · <code>parseInt("")</code></td><td>NaN</td><td>앞이 숫자가 아님</td></tr>
+<tr><td><code>isNaN(32)</code> · <code>isNaN("32")</code></td><td>false · false</td><td>숫자 · 숫자로 바꿀 수 있는 글자</td></tr>
+<tr><td><code>isNaN("hello")</code></td><td><b>true</b></td><td>숫자로 못 바꿈 (is Not a Number)</td></tr>
+<tr><td><code>gugudan("7단")</code></td><td>7단 출력</td><td><code>parseInt("7단")</code> = 7 이라 통과</td></tr>
+<tr><td><code>gugudan("10")</code> · 취소</td><td>알림 창 · 출력 없음</td><td>9 보다 큼 · 취소 = null → NaN</td></tr>
+</tbody></table>
+<ul><li><code>NaN === NaN</code> 은 <b>false</b> → NaN 검사는 꼭 <code>isNaN()</code> 으로 (확인)</li><li><code>return</code> 이 없는 함수의 결과 = <code>undefined</code> · <code>adder("10", "20")</code> 은 글자끼리라 <code>"1020"</code> (확인)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>6장 문법</th><th>우리 팀 사이트에서 쓰인 곳 (html 19개 검색)</th></tr>
+<tr><td><code>function</code> · <code>return</code></td><td>video · music · paint 의 재생 · 도구 버튼마다 (<code>onclick="playPause()"</code>)</td></tr>
+<tr><td><code>while</code> + <code>continue</code></td><td>그림판 <code>floodFill</code> · 지뢰찾기(팀 게임)</td></tr>
+<tr><td><code>isNaN</code></td><td>곰플레이어 · 곰오디오 <code>fmt</code></td></tr>
+<tr><td><code>eval</code></td><td>계산기(팀) — <code>eval("3+4*2")</code> 처럼 수식 글자를 계산 + 틀린 식은 <code>try … catch</code></td></tr>
+<tr><td><code>do-while</code> · <code>break</code> · <code>switch</code> · <code>parseInt</code></td><td>없음</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s11">
+<h2>10. 작업 간 어려움 → 해결 (내가 쓴 것)</h2>
+<table class="ref">
+<tbody>
+<tr><th>어려움</th><th>해결</th></tr>
+<tr><td><code>&lt;canvas&gt;</code> 를 안 배움 + 팀 규칙으로 금지인데 그림판이 필요</td><td>40 × 26 = 1040칸을 <b>div + 이중 for</b> 로 · 채우기는 배열을 큐처럼 (floodFill)</td></tr>
+<tr><td>배운 것만으로 안 되는 화면 (영상 · 가로세로 가운데 · 곡 목록)</td><td>① 배운 걸로 되는 건 바꿈 (<code>::before</code> 아이콘 → <code>&lt;img&gt;</code>) ② 안 되는 건 그대로 쓰고 줄마다 <code>[강의 외]</code> 주석</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s12">
+<h2>11. 핵심 요약</h2>
+<ul><li>화면 이동 — <code>meta refresh</code>(시간 뒤) · <code>form action</code>(제출) · <code>a target</code> = <code>iframe name</code>(창 안에)</li><li>순환 번호 — 다음 <code>(i + 1) % n</code> · 이전 <code>(i - 1 + n) % n</code> · JS 의 <code>%</code> 는 음수면 음수</li><li>시간 글자 — <code>Math.floor</code> + 나머지 <code>%</code> + 두 자리 맞추기 · 길이를 모르면 <code>isNaN</code> 으로 막기</li><li>반복문 안 클릭 함수 — <code>var</code> 는 마지막 값만 → <code>(function (n) { … })(i)</code> 또는 <code>let</code></li><li>채우기 — 큐에서 꺼내 칠하고 상하좌우 넣기 · 같은 색이면 처음에 return</li><li><code>do-while</code> = 적어도 1번 · <code>break</code> = 안쪽 반복 하나 탈출 · <code>continue</code> = 이번 바퀴만 건너뜀</li><li><code>isNaN("32")</code> false · <code>isNaN("hello")</code> true · <code>parseInt("0x32")</code> 50 · <code>return</code> 없으면 undefined</li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-13주차.html">‹ 이전 · <b>13주차</b><br><small>반응형 웹 — 고정 폭 vs % 폭 · @media · grid · 반응형 이미지</small></a><span></span></nav>
+
+    <p class="wk-src">「웹프로그래밍기초 · 14주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612211204"></script>
+</body>
+</html>
