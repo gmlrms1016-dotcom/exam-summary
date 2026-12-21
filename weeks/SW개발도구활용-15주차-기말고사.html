@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612211204"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SW개발도구활용 15주차 · 기말고사 정리 — 실습 2 ~ 4 · 로그 보고 명령 쓰기 (9 ~ 14주차 반영)</title>
+    <meta name="description" content="SW개발도구활용 15주차 정리 — 기말고사 정리 — 실습 2 ~ 4 · 로그 보고 명령 쓰기 (9 ~ 14주차 반영)">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SW개발도구활용 15주차 · 기말고사 정리 — 실습 2 ~ 4 · 로그 보고 명령 쓰기 (9 ~ 14주차 반영)">
+    <meta property="og:description" content="SW개발도구활용 15주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612211204">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../SW개발도구활용.html">← SW개발도구활용 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🔧 SW개발도구활용 · 15주차 · 기말고사</h1>
+        <p>기말고사 정리 — 실습 2 ~ 4 · 로그 보고 명령 쓰기 (9 ~ 14주차 반영)</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-14주차.html">‹ 이전 · <b>14주차</b><br><small>AI 로 포트폴리오 만들고 GitHub Pages 로 배포하기</small></a><span></span></nav>
+
+<div class="tip">자료: 15주차 폴더 = 내가 만든 복습 문서(Git 실습 2 · 3 · 4 · 6/12) + 연습 저장소 · 시험지 / 공지는 폴더에 없음 → 범위 · 방식은 시험 직전(6/20 ~ 6/22)에 이 사이트에 적어 둔 기록 · 명령 결과는 Git 2.54 로 직접 실행</div>
+<section class="wk-exam" aria-label="교수님 시험 안내"><div class="wk-exam-head"><span class="wk-exam-badge">📋 교수님 시험 안내</span><span class="wk-exam-when"><b>6월 22일(월) 14:00</b></span><span class="wk-exam-where">학사일정 기말고사 6/16(화) ~ 6/22(월) 의 월요일 = 15번째 모임 · 평소 수업 시간 (중간고사 4/27 도 같은 시간) · 강의실 공지는 확인 못 함</span></div><dl class="wk-exam-grid"><dt>🗂 시험 범위</dt><dd><span class="wk-chip"><b>13주차 실습 2 ~ 4</b> — 6/20 에 사이트에 적어 둔 “실습 2 ~ 4 = 기말 전체 범위” / 바탕이 되는 것 = 9 ~ 14주차 Git</span></dd><dt>✍️ 시험 방식</dt><dd><span class="wk-chip"><b>필기시험</b> (강의계획서) — <b>로그(보기)를 보고 명령어를 직접 쓰는 주관식</b> (6/20 ~ 6/22 에 “실제 시험식” 으로 연습 문제 72개를 만들어 둠)</span></dd><dt>📊 성적 비율</dt><dd><span class="wk-chip">중간고사 15%</span><span class="wk-chip"><b>기말고사 40%</b></span><span class="wk-chip">출석 30%</span><span class="wk-chip">발표 10%</span><span class="wk-chip">팀워크 5%</span></dd><dt>🔥 시험 범위로 찍어 준 것</dt><dd><ol class="wk-exam-list"><li><span class="wk-exam-wk">13주차</span>실습 2 — 내 PC 폴더를 GitHub 에 올리기 (<code>init</code> → <code>add</code> → <code>commit</code> → <code>remote add</code> → <code>push -u</code>)</li><li><span class="wk-exam-wk">13주차</span>실습 3 — 세 갈래 만들기 → rebase 두 번 → merge → push</li><li><span class="wk-exam-wk">13주차</span>실습 4 — apple 커밋 다섯 개를 <code>merge --squash</code> 로 하나로</li></ol></dd><dd class="wk-exam-note">📌 실제 시험 문제는 폴더에 없어서 그대로 나왔는지는 확인 못 함</dd></dl></section>
+<div class="wk-hot"><div class="wk-hot-h">🔥 기말고사 — 교수님이 찍어 준 문제 (9 ~ 14주차)</div>
+<div class="wk-hotwk"><div class="wk-hotwk-h"><span>13주차</span><a href="SW개발도구활용-13주차.html">13주차 페이지 ›</a></div>
+<section class="card" id="s1">
+<h2>4. 🔥 실습 2 — 내 PC 폴더를 GitHub 에 올리기 (5쪽)</h2>
+<ul><li>폴더 <code>lec13</code> 안에 <code>code1.txt</code> · <code>code2.txt</code> 만들기 → GitHub 에서 저장소 <code>lec13</code> 만들기 → 연결 → 올리기</li></ul>
+<pre><code class="language-bash">cd ~/Desktop/lec13                           # 올릴 폴더로 이동
+git init                                     # 이 폴더를 Git 저장소로 (제일 먼저!)
+git add .                                    # 파일 두 개를 스테이징
+git commit -m "add code1.txt and code2.txt"  # 첫 커밋
+git branch -M main                           # 브랜치 이름이 master 로 나오면 main 으로
+git remote add origin 저장소주소               # origin = 원격 저장소의 별명
+git push -u origin main                      # 처음 올리기 · -u = 다음부터 git push 만</code></pre>
+<ul><li>학교 PC 는 <code>git init</code> 뒤 명령 줄에 <b><code>(master)</code></b> 로 나왔음 (제출한 실습 화면) → <code>git branch -M main</code> 을 빼면 <code>src refspec main does not match any</code> (직접 확인)</li><li>GitHub 저장소는 <b>README 를 넣지 말고 빈 것</b>으로 만들기 → README 가 있으면 첫 push 가 <code>rejected (fetch first)</code> 로 막힘 (직접 확인)</li></ul>
+</section>
+<section class="card" id="s2">
+<h2>5. 🔥 실습 3 (1) — 세 갈래로 갈라지게 만들기 (6쪽)</h2>
+<ul><li>✍️ <code>git switch main</code> → 파일 수정 → <code>git add .</code> → <code>git commit -m "main 개발중"</code> → <b>똑같이 반복하기</b> function → bugfix</li><li>꼭 지킬 것 두 가지<ul><li><b>브랜치를 커밋하기 전에 먼저 만들기</b> → 셋 다 같은 커밋에서 뻗어 나감</li><li><b>브랜치마다 다른 파일</b>을 고치기 (답지: 같은 파일이면 rebase 할 때 충돌이 생길 수 있음)</li></ul></li></ul>
+<pre><code class="language-bash">git branch function                          # 지금 커밋에서 function 만들기 (이동은 안 함)
+git branch bugfix                            # 지금 커밋에서 bugfix 만들기
+git add .                                    # main.txt 를 만든 뒤 넣기
+git commit -m "main 개발중"                   # main 에 커밋
+git switch function                          # function 으로 이동
+git add .                                    # function.txt 를 만든 뒤 넣기
+git commit -m "function 개발중"               # function 에 커밋
+git switch bugfix                            # bugfix 로 이동
+git add .                                    # bugfix.txt 를 만든 뒤 넣기
+git commit -m "bug 수정"                      # bugfix 에 커밋
+git log --all --oneline --graph -n 4         # 최근 4개를 그래프로</code></pre>
+<pre><code class="language-text">* c4c7912 (HEAD -&gt; bugfix) bug 수정
+| * 102c7db (function) function 개발중
+|/
+| * b907eee (main) main 개발중
+|/
+* e28d31a (origin/main, origin/HEAD) upload two files</code></pre>
+<ul><li>main 에 커밋한 <b>뒤에</b> 만들어 버렸으면 갈라지지 않고 한 줄이 됨 → 시작점을 써 주기: <code>git switch -c bugfix origin/main</code> (제출한 실습도 이 방법)</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>6. 🔥 실습 3 (2) ~ (5) — rebase 두 번 → merge → push (6 ~ 8쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th></th><th>만들 로그 (위가 최신)</th><th>✍️ 명령</th></tr>
+<tr><td>(2)</td><td><code>main 개발중</code> 이 <code>bug 수정</code> <b>바로 위</b></td><td><code>git switch main</code> → <code>git rebase bugfix</code></td></tr>
+<tr><td>(3)</td><td><code>function 개발중</code> 이 <code>main 개발중</code> 바로 위</td><td><code>git switch function</code> → <code>git rebase main</code></td></tr>
+<tr><td>(4)</td><td><code>main</code> 이름표가 <code>function</code> 과 같은 커밋에</td><td><code>git switch main</code> → <code>git merge function</code></td></tr>
+<tr><td>(5)</td><td><code>origin/main</code> 도 맨 위로</td><td><code>git push origin main</code></td></tr>
+</tbody></table>
+<pre><code class="language-bash">git switch main                              # 옮길 브랜치로 이동
+git rebase bugfix                            # main 의 커밋을 bugfix 뒤에 다시 붙이기
+git branch -d bugfix                         # 다 쓴 이름표 지우기 → (3) 로그에 bugfix 가 없음
+git switch function                          # 옮길 브랜치로 이동
+git rebase main                              # function 의 커밋을 main 뒤에 다시 붙이기
+git switch main                              # 받을 쪽으로 이동
+git merge function                           # 안 갈라졌으니 Fast-forward
+git branch -d function                       # 이름표 지우기 → (5) 로그에 function 이 없음
+git push origin main                         # 원격에 올리기 → origin/main 이 따라옴
+git log --all --oneline --graph -n 3         # 마지막 확인</code></pre>
+<pre><code class="language-text">(2) 뒤 — main 이 bugfix 위로
+* 89f71a5 (HEAD -&gt; main) main 개발중
+* c4c7912 (bugfix) bug 수정
+| * 102c7db (function) function 개발중
+|/
+* e28d31a (origin/main, origin/HEAD) upload two files
+
+(3) 뒤 — function 이 main 위로 = 한 줄
+* 7716191 (HEAD -&gt; function) function 개발중
+* 89f71a5 (main) main 개발중
+* c4c7912 bug 수정
+* e28d31a (origin/main, origin/HEAD) upload two files
+
+(4) 뒤 — main 이름표만 맨 위로
+* 7716191 (HEAD -&gt; main, function) function 개발중
+* 89f71a5 main 개발중
+* c4c7912 bug 수정
+* e28d31a (origin/main, origin/HEAD) upload two files
+
+(5) 뒤 — origin/main 도 맨 위로
+* 7716191 (HEAD -&gt; main, origin/main, origin/HEAD) function 개발중
+* 89f71a5 main 개발중
+* c4c7912 bug 수정</code></pre>
+<ul><li>⚠️ (2)를 <b>반대로</b> <code>bugfix</code> 에서 <code>git rebase main</code> 하면 <code>bug 수정</code> 이 맨 위로 감 → 강의자료 로그와 순서가 다름 (직접 확인)</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>7. 🔥 로그를 보고 명령 찾기</h2>
+<table class="ref">
+<tbody>
+<tr><th>로그가 이렇게 바뀌면</th><th>명령</th></tr>
+<tr><td>갈래가 없어지고 내 커밋이 다른 브랜치 <b>위로</b> (번호 바뀜)</td><td>내 브랜치에서 <code>git rebase 대상</code></td></tr>
+<tr><td>커밋은 그대로 · <b>이름표만</b> 앞으로</td><td>받을 브랜치에서 <code>git merge 대상</code> (Fast-forward)</td></tr>
+<tr><td>두 갈래를 잇는 <code>*   … Merge branch</code> 가 생김</td><td><code>git merge 대상</code> (Three-way)</td></tr>
+<tr><td>커밋 여러 개 옆에 <b>새 커밋 하나</b></td><td><code>git merge --squash 대상</code> → <code>git commit -m</code></td></tr>
+<tr><td><code>origin/main</code> 이 <code>main</code> 옆으로</td><td><code>git push origin main</code></td></tr>
+<tr><td>이름표만 사라짐</td><td><code>git branch -d 이름</code> (squash 뒤에는 <code>-D</code>)</td></tr>
+</tbody></table>
+<ul><li><b>맨 위에 있어야 할 커밋의 브랜치로 먼저 이동</b>(switch) → 그 바로 아래 브랜치를 rebase 의 대상으로</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>9. 🔥 실습 4 — 커밋 다섯 개를 하나로 (9 · 10쪽)</h2>
+<ul><li>✍️ <code>git branch apple</code> → 〈파일 수정〉 → <code>git add .</code> → <code>git commit -m "apple"</code> — 뒤의 세 가지를 <b>5번 반복</b></li></ul>
+<pre><code class="language-bash">git branch apple                             # apple 만들기
+git switch apple                             # apple 로 이동
+git add .                                    # apple.txt 를 고친 뒤 넣기
+git commit -m "apple"                        # 이 두 줄을 고칠 때마다 다섯 번
+git log --all --oneline --graph -n 6         # (1) apple 다섯 개
+git switch main                              # 받을 쪽으로
+git merge --squash apple                     # 다섯 커밋의 내용을 하나로 모으기 (아직 커밋 아님)
+git commit -m "five apples"                  # 내가 커밋
+git log --all --oneline --graph -n 7         # (2) 옆에 새 커밋 하나
+git branch -D apple                          # squash 뒤에는 -d 가 막힘 → -D
+git push origin main                         # 원격에 올리기
+git log --all --oneline --graph -n 2         # (3) 마지막 확인</code></pre>
+<pre><code class="language-text">(2)
+* 9b9a033 (HEAD -&gt; main) five apples
+| * 24c94cc (apple) apple
+| * 09c80b9 apple
+| * 8732af4 apple
+| * 4126ddb apple
+| * 90db27d apple
+|/
+* 7716191 (origin/main, origin/HEAD) function 개발중
+
+(3)
+* 9b9a033 (HEAD -&gt; main, origin/main, origin/HEAD) five apples
+* 7716191 function 개발중</code></pre>
+<ul><li>(3)은 <code>apple</code> 을 지워야 똑같이 나옴 → 안 지우면 둘째 줄에 <code>| * … (apple) apple</code> 이 보임 (직접 확인)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>main 에서 한 일</th><th>로그 모양</th><th>main 에 apple 내용이 있나</th></tr>
+<tr><td><b><code>merge --squash</code> + commit</b> (답지)</td><td>옆에 새 커밋 하나</td><td><b>있음</b></td></tr>
+<tr><td>⚠️ 파일을 고쳐 <b>그냥 commit</b></td><td><b>똑같은 모양</b></td><td><b>없음</b></td></tr>
+<tr><td><code>merge --no-ff apple</code></td><td>두 갈래를 잇는 커밋</td><td>있음</td></tr>
+<tr><td><code>merge apple</code></td><td>한 줄 · apple 다섯 개 그대로</td><td>있음</td></tr>
+</tbody></table>
+<ul><li>⚠️ 그냥 commit 해도 로그는 같아 보이지만 <b>합친 게 아님</b> (직접 확인) → 문제가 “개발 내역을 <b>merge 할 때</b>” 이므로 <code>--squash</code></li></ul>
+</section>
+</div>
+</div>
+<nav class="wk-toc"><span class="wk-toc-t">바로 가기</span><a href="#s1">4. 🔥 실습 2 — 내 PC 폴더를 GitHub 에 올리기 (5쪽)</a><a href="#s2">5. 🔥 실습 3 (1) — 세 갈래로 갈라지게 만들기 (6쪽)</a><a href="#s3">6. 🔥 실습 3 (2) ~ (5) — rebase 두 번 → merge → push (6 ~ 8쪽)</a><a href="#s4">7. 🔥 로그를 보고 명령 찾기</a><a href="#s5">9. 🔥 실습 4 — 커밋 다섯 개를 하나로 (9 · 10쪽)</a><a href="#s6">✍️ 외울 순서 한 장 — 실습 2 · 3 · 4</a><a href="#s7">🧭 엉뚱한 브랜치에 커밋했을 때</a><a href="#s8">🆘 오류 글자로 찾기 — 내 복습 문서 + 13주차</a><a href="#s9">⚖️ 헷갈리는 짝</a><a href="#s10">⌨️ 명령어 총정리 (9 ~ 14주차)</a><a href="#s11">📋 9 ~ 14주차 핵심 한눈에</a><a href="#s12">🎨 그림으로 정리 — 9 ~ 15주차</a><a href="#s13">✏️ 문제로 확인하기</a></nav>
+<section class="card" id="s6">
+<h2>✍️ 외울 순서 한 장 — 실습 2 · 3 · 4</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/SW개발도구활용-그림정리.html?week=15" title="15주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/SW개발도구활용-그림정리.html?week=15" target="_blank" rel="noopener">🎬 15주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+<table class="ref">
+<tbody>
+<tr><th>문제</th><th>로그가 이렇게</th><th>치는 순서 (앞에 <code>git</code>)</th></tr>
+<tr><td>실습 2</td><td>빈 폴더 → GitHub 까지</td><td><code>init</code> → <code>add .</code> → <code>commit -m</code> → <code>branch -M main</code> → <code>remote add origin 주소</code> → <code>push -u origin main</code></td></tr>
+<tr><td>실습 3 (1)</td><td>한 줄 → <b>세 갈래</b></td><td><code>branch function</code> → <code>branch bugfix</code> → 커밋 → <code>switch function</code> → 커밋 → <code>switch bugfix</code> → 커밋</td></tr>
+<tr><td>실습 3 (2)</td><td>main 이 bugfix <b>위로</b></td><td><code>switch main</code> → <code>rebase bugfix</code> → <code>branch -d bugfix</code></td></tr>
+<tr><td>실습 3 (3)</td><td>function 이 main <b>위로</b> (한 줄)</td><td><code>switch function</code> → <code>rebase main</code></td></tr>
+<tr><td>실습 3 (4)</td><td>main 이름표가 맨 위로</td><td><code>switch main</code> → <code>merge function</code> → <code>branch -d function</code></td></tr>
+<tr><td>실습 3 (5)</td><td>origin/main 도 맨 위로</td><td><code>push origin main</code></td></tr>
+<tr><td>실습 4 (1)</td><td>apple 커밋 다섯 개</td><td><code>branch apple</code> → <code>switch apple</code> → (고치기 → <code>add .</code> → <code>commit -m "apple"</code>) × 5</td></tr>
+<tr><td>실습 4 (2)</td><td>옆에 five apples 하나</td><td><code>switch main</code> → <code>merge --squash apple</code> → <code>commit -m "five apples"</code></td></tr>
+<tr><td>실습 4 (3)</td><td>apple 이 사라지고 원격까지</td><td><code>branch -D apple</code> → <code>push origin main</code></td></tr>
+</tbody></table>
+<ul><li>커밋 = 늘 <b>고치기 → <code>git add .</code> → <code>git commit -m "메시지"</code></b> 세 단계 (안 고치고 하면 <code>nothing to commit</code>)</li><li>⚠️ 내 복습 문서의 실습 4 (2) 는 main 에서 파일을 고치고 <b>그냥 commit</b> — 로그 모양은 같지만 main 에 <code>apple.txt</code> 가 없음 (직접 확인) → 답지는 <b><code>git merge --squash apple</code></b></li></ul>
+</section>
+<section class="card" id="s7">
+<h2>🧭 엉뚱한 브랜치에 커밋했을 때</h2>
+<ul><li><code>git branch apple</code> 은 <b>만들기만</b> 함 → 이동(<code>git switch apple</code>)을 안 하고 커밋하면 main 에 들어감 (내가 겪은 것 · 다시 해 봄)</li><li>순서는 늘 <b>이동 → 고치기 → add → commit</b></li></ul>
+<pre><code class="language-bash">git branch apple            # apple 이름표만 만듦 (나는 아직 main)
+git add .                   # 파일을 고친 뒤 넣기
+git commit -m "apple"       # main 에 들어가 버림
+git switch apple            # ① apple 로 이동
+git merge main              # ② apple 이름표를 그 커밋까지 앞으로 (Fast-forward)
+git switch main             # ③ main 으로 이동
+git reset --hard HEAD~1     # ④ main 만 커밋 하나 전으로</code></pre>
+<pre><code class="language-text">사고 난 뒤
+* b5e64db (HEAD -&gt; main) apple
+* 43bf9b9 (apple) first
+
+고친 뒤
+* b5e64db (apple) apple
+* 43bf9b9 (HEAD -&gt; main) first</code></pre>
+<ul><li>⚠️ <b>push 하기 전</b>에만 — 이미 올린 커밋을 <code>reset</code> 하면 다음 push 가 막힘 (<a href="SW개발도구활용-10주차.html">10주차</a>)</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>🆘 오류 글자로 찾기 — 내 복습 문서 + 13주차</h2>
+<table class="ref">
+<tbody>
+<tr><th>화면에 나온 글자</th><th>왜</th><th>이렇게</th></tr>
+<tr><td><code>fatal: not a git repository</code></td><td><code>git init</code> 전에 다른 명령</td><td><code>git init</code> 먼저</td></tr>
+<tr><td><code>Author identity unknown</code></td><td>이름 · 메일이 없음</td><td><code>git config --global user.name "이름"</code> · <code>user.email "메일"</code></td></tr>
+<tr><td><code>src refspec main does not match any</code></td><td>브랜치 이름이 <code>master</code></td><td><code>git branch -M main</code></td></tr>
+<tr><td><code>rejected … (fetch first)</code></td><td>원격에 내게 없는 커밋(README 등)</td><td>빈 저장소로 만들기 · <code>git pull</code> 먼저</td></tr>
+<tr><td><code>has no upstream branch</code></td><td>처음 올리는데 <code>-u</code> 가 없음</td><td><code>git push -u origin main</code></td></tr>
+<tr><td><code>nothing to commit, working tree clean</code></td><td>안 고치고 commit</td><td>파일 고치고 저장 → <code>git add .</code></td></tr>
+<tr><td><code>CONFLICT (content)</code></td><td>같은 파일의 같은 곳을 고침</td><td>고치기 → <code>git add .</code> → <code>git rebase --continue</code> (그만두기 = <code>--abort</code>)</td></tr>
+<tr><td><code>the branch 'apple' is not fully merged</code></td><td>squash 뒤에 <code>-d</code></td><td><code>git branch -D apple</code></td></tr>
+<tr><td><code>fatal: bad object refs/heads/main 2</code></td><td>iCloud 폴더가 <code>.git</code> 안의 파일을 <code>main 2</code> 로 <b>복제</b></td><td>그 복제 파일 지우기 → 작업 폴더를 iCloud 밖으로</td></tr>
+</tbody></table>
+<ul><li>⚠️ 복습 문서는 <code>main 2</code> 를 “여러 줄을 한꺼번에 붙여 넣어서” 라고 적었지만, 그렇게 하면 <code>'main 2' is not a valid branch name</code> 이라고만 나오고 브랜치가 안 생김 · <code>.git/refs/heads</code> 에 <code>main 2</code> 파일을 복사해 두면 <b>똑같은 오류</b>가 남 (둘 다 직접 해 봄)</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>⚖️ 헷갈리는 짝</h2>
+<table class="ref">
+<tbody>
+<tr><th>이것</th><th>저것</th><th>다른 점</th></tr>
+<tr><td><code>git branch apple</code></td><td><code>git switch -c apple</code></td><td>만들기만 ↔ 만들고 <b>이동까지</b></td></tr>
+<tr><td><code>git branch -d</code></td><td><code>git branch -D</code></td><td>합쳐진 것만 지움 ↔ <b>강제로</b> 지움</td></tr>
+<tr><td><code>git push</code></td><td><code>git push -u origin main</code></td><td>두 번째부터 ↔ <b>처음 한 번</b></td></tr>
+<tr><td><code>git clone</code></td><td><code>git pull</code></td><td>통째로 새 폴더에 ↔ 있는 폴더에 새 것만</td></tr>
+<tr><td><code>git merge</code></td><td><code>git rebase</code></td><td>번호 그대로 ↔ <b>한 줄</b> · 번호가 바뀜</td></tr>
+<tr><td><code>merge --squash</code></td><td><code>merge --no-ff</code></td><td>새 커밋 하나(따로 commit) ↔ 두 갈래를 잇는 커밋</td></tr>
+<tr><td><code>git commit</code></td><td><code>git rebase --continue</code></td><td>merge 충돌을 고친 뒤 ↔ <b>rebase 충돌</b>을 고친 뒤</td></tr>
+<tr><td><code>reset --soft</code></td><td><code>reset --hard</code></td><td>커밋만 취소 ↔ <b>파일까지</b> 취소</td></tr>
+<tr><td><code>&gt;</code></td><td><code>&gt;&gt;</code></td><td>덮어쓰기 ↔ 뒤에 <b>추가</b></td></tr>
+<tr><td><code>HEAD</code></td><td><code>origin/main</code></td><td>지금 내 자리 ↔ 내가 마지막으로 알아 둔 원격의 자리</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s10">
+<h2>⌨️ 명령어 총정리 (9 ~ 14주차)</h2>
+<table class="ref">
+<tbody>
+<tr><th>하고 싶은 것</th><th>명령</th><th>주차</th></tr>
+<tr><td>이 폴더를 저장소로</td><td><code>git init</code></td><td><a href="SW개발도구활용-9주차.html">9</a></td></tr>
+<tr><td>이름 · 메일 등록</td><td><code>git config --global user.name "이름"</code> · <code>user.email "메일"</code></td><td>9</td></tr>
+<tr><td>원격 저장소 받기</td><td><code>git clone 주소</code></td><td>9</td></tr>
+<tr><td>원격 연결 · 보기</td><td><code>git remote add origin 주소</code> · <code>git remote -v</code></td><td>9</td></tr>
+<tr><td>준비 → 기록 → 올리기</td><td><code>git add .</code> → <code>git commit -m "메시지"</code> → <code>git push</code></td><td>9</td></tr>
+<tr><td>원격의 새 것 받기</td><td><code>git pull</code></td><td>9</td></tr>
+<tr><td>지금 상태 · 바뀐 줄</td><td><code>git status</code> · <code>git diff</code></td><td><a href="SW개발도구활용-10주차.html">10</a></td></tr>
+<tr><td>이력 그래프</td><td><code>git log --all --oneline --graph</code> (<code>-n 4</code> = 최근 4개)</td><td>10</td></tr>
+<tr><td>마지막 메시지 고치기</td><td><code>git commit --amend -m "새 메시지"</code></td><td>10</td></tr>
+<tr><td>add 취소 · 커밋 취소</td><td><code>git reset</code> · <code>git reset --soft HEAD^</code> (<code>--mixed</code> · <code>--hard</code>)</td><td>10</td></tr>
+<tr><td>브랜치 만들기 · 이동</td><td><code>git branch 이름</code> · <code>git switch 이름</code> (<code>-c</code> = 둘 다)</td><td><a href="SW개발도구활용-11주차.html">11</a></td></tr>
+<tr><td>합치기</td><td><code>git merge 이름</code></td><td>11</td></tr>
+<tr><td>브랜치 지우기</td><td><code>git branch -d 이름</code> · 원격 = <code>git push origin -d 이름</code></td><td>11</td></tr>
+<tr><td>한 줄로 옮기기</td><td><code>git rebase 이름</code></td><td><a href="SW개발도구활용-12주차.html">12</a></td></tr>
+<tr><td>여러 커밋을 하나로</td><td><code>git merge --squash 이름</code> → <code>git commit -m "…"</code></td><td>12</td></tr>
+<tr><td>GitHub 에서 합치기</td><td>Pull Request → 리뷰 → Merge</td><td>12</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s11">
+<h2>📋 9 ~ 14주차 핵심 한눈에</h2>
+<table class="ref">
+<tbody>
+<tr><th>주차</th><th>주제</th><th>꼭 알 것</th></tr>
+<tr><td><a href="SW개발도구활용-9주차.html">9</a></td><td>Git 시작</td><td>네 구역 · <code>init</code> · <code>add</code> · <code>commit</code> · <code>push</code> · <code>clone</code> · <code>pull</code> · main 과 master</td></tr>
+<tr><td><a href="SW개발도구활용-10주차.html">10</a></td><td>상태 · 되돌리기</td><td>파일의 네 상태 · <code>.gitignore</code> · <code>status</code> · <code>diff</code> · <code>log</code> · <code>reset</code></td></tr>
+<tr><td><a href="SW개발도구활용-11주차.html">11</a></td><td>브랜치</td><td>브랜치 = 이름표 · <code>switch</code> · Fast-forward ↔ Three-way</td></tr>
+<tr><td><a href="SW개발도구활용-12주차.html">12</a></td><td>충돌 · PR</td><td>충돌 표시 세 줄 · <code>rebase</code> · <code>squash</code> · Pull Request</td></tr>
+<tr><td><a href="SW개발도구활용-13주차.html">13</a></td><td>종합 실습</td><td><b>실습 1 ~ 4</b> · 로그 보고 명령 찾기</td></tr>
+<tr><td><a href="SW개발도구활용-14주차.html">14</a></td><td>배포</td><td><code>내아이디.github.io</code> · <code>index.html</code> · Public</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s12">
+<h2>🎨 그림으로 정리 — 9 ~ 15주차</h2>
+<div class="tip">탭을 누르면 선이 그려지면서 나타나고 <b>다음 ▶</b> 으로 한 단계씩 · 그림 위 📄 줄 = 어느 수업 · 수업자료 쪽인지</div>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/SW개발도구활용-그림정리.html?weeks=9-15" title="SW개발도구활용 그림 정리" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/SW개발도구활용-그림정리.html?weeks=9-15" target="_blank" rel="noopener">🎬 SW개발도구활용 그림 정리 — 새 창으로 크게 보기</a></p></div>
+</section>
+<section class="card" id="s13">
+<h2>✏️ 문제로 확인하기</h2>
+<ul><li><a href="../SW개발도구활용.html#cmdwrite">로그 보고 명령 쓰기 72문제</a> — 실제 시험식 (보기 1 → 보기 2)</li><li><a href="../SW개발도구활용.html#quiz">주차별 퀴즈</a></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-14주차.html">‹ 이전 · <b>14주차</b><br><small>AI 로 포트폴리오 만들고 GitHub Pages 로 배포하기</small></a><span></span></nav>
+
+    <p class="wk-src">「SW개발도구활용」 주차 정리의 시험 포인트를 모은 정리입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612211204"></script>
+</body>
+</html>

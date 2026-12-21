@@ -124,55 +124,9 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 <div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/SW개발도구활용-그림정리.html?week=13" title="13주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/SW개발도구활용-그림정리.html?week=13" target="_blank" rel="noopener">🎬 13주차 그림 — 새 창으로 크게 보기</a></p></div>
 <script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
 </section>
-<section class="card" id="s2">
-<h2>1. 기본 흐름 한 장 (3쪽)</h2>
-<ul><li><b>보통의 개발 흐름</b> = <b>수정 → add → commit → push → (pull) → 협업 / 반복</b></li></ul>
-<table class="ref">
-<tbody>
-<tr><th>순서</th><th>명령</th><th>하는 일</th></tr>
-<tr><td>1</td><td><code>git init</code></td><td>새 Git 저장소로 만들기</td></tr>
-<tr><td>2</td><td><code>git add .</code></td><td>바뀐 파일을 <b>스테이징 영역</b>(Index)에 올리기</td></tr>
-<tr><td>3</td><td><code>git commit -m "메시지"</code></td><td>스테이징된 것을 <b>커밋 하나</b>로 저장 → 지역 저장소</td></tr>
-<tr><td>4</td><td><code>git push origin main</code></td><td>지역 저장소의 커밋을 <b>원격</b>에 올리기</td></tr>
-<tr><td>5</td><td><code>git pull origin main</code></td><td>원격 것을 받아 와서 합치기 (<b>fetch + merge</b>)</td></tr>
-<tr><td>6</td><td><code>git clone 주소</code></td><td>원격 저장소를 통째로 복제</td></tr>
-</tbody></table>
-<ul><li><b>작업 디렉터리</b> = 실제 파일을 고치는 곳 · <b>스테이징 영역</b> = 커밋할 것을 준비하는 곳 · <b>지역 저장소</b> = 커밋 이력이 쌓이는 곳</li></ul>
-</section>
-<section class="card" id="s3">
-<h2>2. GitHub Copilot — 학생 혜택 (2쪽)</h2>
-<ul><li><b>GitHub Copilot</b> = 코드를 쓰고 이해하는 걸 도와주는 <b>AI 도우미</b></li><li>학생은 <b>GitHub Education</b> 인증을 받으면 무료로 씀 → 2쪽 주소 <code>github.com/settings/education/benefits</code> → <b>Start an application</b></li><li>인증에는 기간이 있음 (2쪽 화면에 끝나는 날짜가 나옴) → 끝나면 다시 신청</li></ul>
-</section>
-<section class="card" id="s4">
-<h2>3. 실습 1 — 네 명이 각자 브랜치로 PR (4쪽)</h2>
-<table class="ref">
-<tbody>
-<tr><th>개발자</th><th>브랜치</th><th>할 일</th></tr>
-<tr><td>개발자 1 (나)</td><td><code>bug</code></td><td><code>code1.txt</code> 에 내용 추가</td></tr>
-<tr><td>개발자 2</td><td><code>feat1</code></td><td><code>code2.txt</code> 에 내용 추가</td></tr>
-<tr><td>개발자 3</td><td><code>feat2</code></td><td><code>code3.txt</code> 에 내용 추가</td></tr>
-<tr><td>개발자 4</td><td><code>refact</code></td><td><code>code4.txt</code> 에 내용 추가</td></tr>
-</tbody></table>
-<pre><code class="language-bash">git clone 팀저장소주소                         # 팀 저장소 받기
-cd TeamProject                               # 받은 폴더로 이동
-git switch -c bug                            # 내 브랜치 만들고 이동 (= git checkout -b bug)
-git add code1.txt                            # code1.txt 를 만든 뒤 넣기
-git commit -m "code1.txt 파일에 내용 추가"      # 내 브랜치에 커밋
-git push origin bug                          # main 이 아니라 bug 를 올리기</code></pre>
-<ul><li>GitHub 에서: ① Compare &amp; pull request → <code>base: main</code> ← <code>compare: bug</code> → <b>Create</b> ② 다른 사람이 <b>코드 리뷰 · 댓글</b> (예시: “개발 내용 확인하였으며 이상 없음”) ③ <b>Merge</b> — 네 브랜치 모두</li></ul>
-<pre><code class="language-bash">git switch main                              # main 으로 돌아오기
-git pull origin main                         # 네 명 것이 합쳐진 main 을 내 PC 로
-git log --all --oneline --graph              # 통합 커밋 네 개가 보이면 성공</code></pre>
-<pre><code class="language-text">*   6e3561e (HEAD -&gt; main, origin/main, origin/HEAD) Merge pull request #4 from team/refact
-|\
-| * f877c18 code4.txt 파일에 내용 추가
-* |   54a1c49 Merge pull request #3 from team/feat2
-|\ \
-(아래로 #2 · #1 도 같은 모양)</code></pre>
-<ul><li>위 로그는 GitHub 의 Merge 를 내 PC 에서 흉내 내 돌려 본 것 (<code>--no-ff</code>) · 번호 순서는 먼저 만든 PR 이 #1</li><li>네 명이 <b>서로 다른 파일</b>을 고쳤기 때문에 충돌이 하나도 안 남</li></ul>
-</section>
-<section class="card" id="s5">
-<h2>4. 실습 2 — 내 PC 폴더를 GitHub 에 올리기 (5쪽)</h2>
+<div class="wk-hot"><div class="wk-hot-h">🔥 기말고사 — 교수님이 찍어 준 문제</div>
+<section class="card wk-hot-sec" id="s2">
+<h2>4. 🔥 실습 2 — 내 PC 폴더를 GitHub 에 올리기 (5쪽)</h2>
 <ul><li>폴더 <code>lec13</code> 안에 <code>code1.txt</code> · <code>code2.txt</code> 만들기 → GitHub 에서 저장소 <code>lec13</code> 만들기 → 연결 → 올리기</li></ul>
 <pre><code class="language-bash">cd ~/Desktop/lec13                           # 올릴 폴더로 이동
 git init                                     # 이 폴더를 Git 저장소로 (제일 먼저!)
@@ -183,8 +137,8 @@ git remote add origin 저장소주소               # origin = 원격 저장소�
 git push -u origin main                      # 처음 올리기 · -u = 다음부터 git push 만</code></pre>
 <ul><li>학교 PC 는 <code>git init</code> 뒤 명령 줄에 <b><code>(master)</code></b> 로 나왔음 (제출한 실습 화면) → <code>git branch -M main</code> 을 빼면 <code>src refspec main does not match any</code> (직접 확인)</li><li>GitHub 저장소는 <b>README 를 넣지 말고 빈 것</b>으로 만들기 → README 가 있으면 첫 push 가 <code>rejected (fetch first)</code> 로 막힘 (직접 확인)</li></ul>
 </section>
-<section class="card" id="s6">
-<h2>5. 실습 3 (1) — 세 갈래로 갈라지게 만들기 (6쪽)</h2>
+<section class="card wk-hot-sec" id="s3">
+<h2>5. 🔥 실습 3 (1) — 세 갈래로 갈라지게 만들기 (6쪽)</h2>
 <ul><li>✍️ <code>git switch main</code> → 파일 수정 → <code>git add .</code> → <code>git commit -m "main 개발중"</code> → <b>똑같이 반복하기</b> function → bugfix</li><li>꼭 지킬 것 두 가지<ul><li><b>브랜치를 커밋하기 전에 먼저 만들기</b> → 셋 다 같은 커밋에서 뻗어 나감</li><li><b>브랜치마다 다른 파일</b>을 고치기 (답지: 같은 파일이면 rebase 할 때 충돌이 생길 수 있음)</li></ul></li></ul>
 <pre><code class="language-bash">git branch function                          # 지금 커밋에서 function 만들기 (이동은 안 함)
 git branch bugfix                            # 지금 커밋에서 bugfix 만들기
@@ -205,8 +159,8 @@ git log --all --oneline --graph -n 4         # 최근 4개를 그래프로</code
 * e28d31a (origin/main, origin/HEAD) upload two files</code></pre>
 <ul><li>main 에 커밋한 <b>뒤에</b> 만들어 버렸으면 갈라지지 않고 한 줄이 됨 → 시작점을 써 주기: <code>git switch -c bugfix origin/main</code> (제출한 실습도 이 방법)</li></ul>
 </section>
-<section class="card" id="s7">
-<h2>6. 실습 3 (2) ~ (5) — rebase 두 번 → merge → push (6 ~ 8쪽)</h2>
+<section class="card wk-hot-sec" id="s4">
+<h2>6. 🔥 실습 3 (2) ~ (5) — rebase 두 번 → merge → push (6 ~ 8쪽)</h2>
 <table class="ref">
 <tbody>
 <tr><th></th><th>만들 로그 (위가 최신)</th><th>✍️ 명령</th></tr>
@@ -250,8 +204,8 @@ git log --all --oneline --graph -n 3         # 마지막 확인</code></pre>
 * c4c7912 bug 수정</code></pre>
 <ul><li>⚠️ (2)를 <b>반대로</b> <code>bugfix</code> 에서 <code>git rebase main</code> 하면 <code>bug 수정</code> 이 맨 위로 감 → 강의자료 로그와 순서가 다름 (직접 확인)</li></ul>
 </section>
-<section class="card" id="s8">
-<h2>7. 로그를 보고 명령 찾기</h2>
+<section class="card wk-hot-sec" id="s5">
+<h2>7. 🔥 로그를 보고 명령 찾기</h2>
 <table class="ref">
 <tbody>
 <tr><th>로그가 이렇게 바뀌면</th><th>명령</th></tr>
@@ -264,21 +218,8 @@ git log --all --oneline --graph -n 3         # 마지막 확인</code></pre>
 </tbody></table>
 <ul><li><b>맨 위에 있어야 할 커밋의 브랜치로 먼저 이동</b>(switch) → 그 바로 아래 브랜치를 rebase 의 대상으로</li></ul>
 </section>
-<section class="card" id="s9">
-<h2>8. 같은 파일을 고쳤다면 — rebase 충돌</h2>
-<ul><li>function 과 main 이 <b>둘 다 <code>code1.txt</code></b> 를 고쳤으면 (3)에서 <code>CONFLICT</code> (직접 확인)</li></ul>
-<pre><code class="language-text">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-main 개발
-=======
-function 개발
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; aebf3b7 (function 개발중)</code></pre>
-<ul><li>rebase 에서는 <b>위쪽(HEAD) = 붙을 자리(main)</b> · <b>아래쪽 = 옮기는 내 커밋</b> → merge 때와 반대로 보임</li></ul>
-<pre><code class="language-bash">git add .                                    # 표시 세 줄을 지우고 저장한 뒤 넣기
-git rebase --continue                        # 이어서 진행 (commit 이 아님)
-git rebase --abort                           # 그만두고 rebase 전으로 (위 두 줄 대신)</code></pre>
-</section>
-<section class="card" id="s10">
-<h2>9. 실습 4 — 커밋 다섯 개를 하나로 (9 · 10쪽)</h2>
+<section class="card wk-hot-sec" id="s6">
+<h2>9. 🔥 실습 4 — 커밋 다섯 개를 하나로 (9 · 10쪽)</h2>
 <ul><li>✍️ <code>git branch apple</code> → 〈파일 수정〉 → <code>git add .</code> → <code>git commit -m "apple"</code> — 뒤의 세 가지를 <b>5번 반복</b></li></ul>
 <pre><code class="language-bash">git branch apple                             # apple 만들기
 git switch apple                             # apple 로 이동
@@ -315,6 +256,67 @@ git log --all --oneline --graph -n 2         # (3) 마지막 확인</code></pre>
 <tr><td><code>merge apple</code></td><td>한 줄 · apple 다섯 개 그대로</td><td>있음</td></tr>
 </tbody></table>
 <ul><li>⚠️ 그냥 commit 해도 로그는 같아 보이지만 <b>합친 게 아님</b> (직접 확인) → 문제가 “개발 내역을 <b>merge 할 때</b>” 이므로 <code>--squash</code></li></ul>
+</section>
+</div>
+<section class="card" id="s7">
+<h2>1. 기본 흐름 한 장 (3쪽)</h2>
+<ul><li><b>보통의 개발 흐름</b> = <b>수정 → add → commit → push → (pull) → 협업 / 반복</b></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>순서</th><th>명령</th><th>하는 일</th></tr>
+<tr><td>1</td><td><code>git init</code></td><td>새 Git 저장소로 만들기</td></tr>
+<tr><td>2</td><td><code>git add .</code></td><td>바뀐 파일을 <b>스테이징 영역</b>(Index)에 올리기</td></tr>
+<tr><td>3</td><td><code>git commit -m "메시지"</code></td><td>스테이징된 것을 <b>커밋 하나</b>로 저장 → 지역 저장소</td></tr>
+<tr><td>4</td><td><code>git push origin main</code></td><td>지역 저장소의 커밋을 <b>원격</b>에 올리기</td></tr>
+<tr><td>5</td><td><code>git pull origin main</code></td><td>원격 것을 받아 와서 합치기 (<b>fetch + merge</b>)</td></tr>
+<tr><td>6</td><td><code>git clone 주소</code></td><td>원격 저장소를 통째로 복제</td></tr>
+</tbody></table>
+<ul><li><b>작업 디렉터리</b> = 실제 파일을 고치는 곳 · <b>스테이징 영역</b> = 커밋할 것을 준비하는 곳 · <b>지역 저장소</b> = 커밋 이력이 쌓이는 곳</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>2. GitHub Copilot — 학생 혜택 (2쪽)</h2>
+<ul><li><b>GitHub Copilot</b> = 코드를 쓰고 이해하는 걸 도와주는 <b>AI 도우미</b></li><li>학생은 <b>GitHub Education</b> 인증을 받으면 무료로 씀 → 2쪽 주소 <code>github.com/settings/education/benefits</code> → <b>Start an application</b></li><li>인증에는 기간이 있음 (2쪽 화면에 끝나는 날짜가 나옴) → 끝나면 다시 신청</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>3. 실습 1 — 네 명이 각자 브랜치로 PR (4쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>개발자</th><th>브랜치</th><th>할 일</th></tr>
+<tr><td>개발자 1 (나)</td><td><code>bug</code></td><td><code>code1.txt</code> 에 내용 추가</td></tr>
+<tr><td>개발자 2</td><td><code>feat1</code></td><td><code>code2.txt</code> 에 내용 추가</td></tr>
+<tr><td>개발자 3</td><td><code>feat2</code></td><td><code>code3.txt</code> 에 내용 추가</td></tr>
+<tr><td>개발자 4</td><td><code>refact</code></td><td><code>code4.txt</code> 에 내용 추가</td></tr>
+</tbody></table>
+<pre><code class="language-bash">git clone 팀저장소주소                         # 팀 저장소 받기
+cd TeamProject                               # 받은 폴더로 이동
+git switch -c bug                            # 내 브랜치 만들고 이동 (= git checkout -b bug)
+git add code1.txt                            # code1.txt 를 만든 뒤 넣기
+git commit -m "code1.txt 파일에 내용 추가"      # 내 브랜치에 커밋
+git push origin bug                          # main 이 아니라 bug 를 올리기</code></pre>
+<ul><li>GitHub 에서: ① Compare &amp; pull request → <code>base: main</code> ← <code>compare: bug</code> → <b>Create</b> ② 다른 사람이 <b>코드 리뷰 · 댓글</b> (예시: “개발 내용 확인하였으며 이상 없음”) ③ <b>Merge</b> — 네 브랜치 모두</li></ul>
+<pre><code class="language-bash">git switch main                              # main 으로 돌아오기
+git pull origin main                         # 네 명 것이 합쳐진 main 을 내 PC 로
+git log --all --oneline --graph              # 통합 커밋 네 개가 보이면 성공</code></pre>
+<pre><code class="language-text">*   6e3561e (HEAD -&gt; main, origin/main, origin/HEAD) Merge pull request #4 from team/refact
+|\
+| * f877c18 code4.txt 파일에 내용 추가
+* |   54a1c49 Merge pull request #3 from team/feat2
+|\ \
+(아래로 #2 · #1 도 같은 모양)</code></pre>
+<ul><li>위 로그는 GitHub 의 Merge 를 내 PC 에서 흉내 내 돌려 본 것 (<code>--no-ff</code>) · 번호 순서는 먼저 만든 PR 이 #1</li><li>네 명이 <b>서로 다른 파일</b>을 고쳤기 때문에 충돌이 하나도 안 남</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>8. 같은 파일을 고쳤다면 — rebase 충돌</h2>
+<ul><li>function 과 main 이 <b>둘 다 <code>code1.txt</code></b> 를 고쳤으면 (3)에서 <code>CONFLICT</code> (직접 확인)</li></ul>
+<pre><code class="language-text">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+main 개발
+=======
+function 개발
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; aebf3b7 (function 개발중)</code></pre>
+<ul><li>rebase 에서는 <b>위쪽(HEAD) = 붙을 자리(main)</b> · <b>아래쪽 = 옮기는 내 커밋</b> → merge 때와 반대로 보임</li></ul>
+<pre><code class="language-bash">git add .                                    # 표시 세 줄을 지우고 저장한 뒤 넣기
+git rebase --continue                        # 이어서 진행 (commit 이 아님)
+git rebase --abort                           # 그만두고 rebase 전으로 (위 두 줄 대신)</code></pre>
 </section>
 <section class="card" id="s11">
 <h2>10. 막히면</h2>
