@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612211204"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SW개발도구활용 11주차 · 브랜치와 통합 — branch · switch · HEAD → merge (Fast-forward · Three-way) + 원격 브랜치 올리고 지우기</title>
+    <meta name="description" content="SW개발도구활용 11주차 정리 — 브랜치와 통합 — branch · switch · HEAD → merge (Fast-forward · Three-way) + 원격 브랜치 올리고 지우기">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SW개발도구활용 11주차 · 브랜치와 통합 — branch · switch · HEAD → merge (Fast-forward · Three-way) + 원격 브랜치 올리고 지우기">
+    <meta property="og:description" content="SW개발도구활용 11주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612211204">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../SW개발도구활용.html">← SW개발도구활용 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🔧 SW개발도구활용 · 11주차</h1>
+        <p>브랜치와 통합 — branch · switch · HEAD → merge (Fast-forward · Three-way) + 원격 브랜치 올리고 지우기</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-10주차.html">‹ 이전 · <b>10주차</b><br><small>상태 보기와 되돌리기 — 파일의 네 가지 상태 · .gitignore · git status · diff · log · amend · reset + 협업 시작</small></a><span></span></nav>
+
+<div class="tip">자료: 11주차 폴더 <code>lecture11.pdf</code>(39쪽 · 펜 필기 없음) · 제출한 실습 워드(실습 1 ~ 8 화면) · 명령 결과는 Git 2.54 로 직접 돌려 봄 (커밋 번호는 컴퓨터마다 다름)</div>
+<section class="card" id="s1">
+<h2>🎨 11주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/SW개발도구활용-그림정리.html?week=11" title="11주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/SW개발도구활용-그림정리.html?week=11" target="_blank" rel="noopener">🎬 11주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 브랜치란 (10 · 11쪽)</h2>
+<ul><li><b>브랜치(branch)</b> = 기준 코드인 <code>main</code> 에서 <b>따로 떨어진 작업 공간</b>을 만드는 기능 — 나무에서 가지가 뻗는 모양</li><li><code>main</code> = 중심이 되는 큰 가지 (예전 이름 <code>master</code>) → <b>늘 잘 돌아가는 코드</b>만 두는 곳</li><li>흐름: 처음 코드를 다 같이 clone → 각자 브랜치에서 고침 → <b>통합</b> → 다시 다 같이 나눠 가짐</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>언제 쓰나 (11쪽)</th><th>왜</th></tr>
+<tr><td><b>새 기능</b> 추가</td><td>완성될 때까지 <code>main</code> 을 안 건드리려고</td></tr>
+<tr><td><b>버그 수정</b></td><td>고친 게 맞는지 따로 시험해 보고 통합</td></tr>
+<tr><td><b>병합 · 리베이스 연습</b></td><td>되돌리기 어려울 수 있으니 임시 브랜치에서 먼저</td></tr>
+<tr><td><b>예전 코드 개선</b></td><td>로직을 바꿔 보고 괜찮으면 통합</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s3">
+<h2>2. 브랜치의 정체 = 커밋을 가리키는 이름표 (12 ~ 17쪽)</h2>
+<ul><li>브랜치는 폴더를 복사한 게 아니라 <b>커밋 하나를 가리키는 포인터</b> — “그 이상 그 이하도 아님” (15쪽)</li><li><b>HEAD</b> = <b>지금 내가 있는 브랜치</b>를 가리키는 화살표 → <code>git switch</code> 하면 HEAD 가 옮겨 감</li><li>커밋하면 <b>HEAD 가 있는 브랜치만</b> 새 커밋으로 한 칸 이동 · 다른 브랜치는 그 자리</li></ul>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>한 일</th><th>main</th><th>featureA</th><th>HEAD</th></tr>
+<tr><td>처음</td><td>Commit 2</td><td>—</td><td>main</td></tr>
+<tr><td><code>git branch featureA</code></td><td>Commit 2</td><td>Commit 2 (같은 곳)</td><td>main (<b>안 옮겨 감</b>)</td></tr>
+<tr><td>main 에서 커밋</td><td><b>Commit 3</b></td><td>Commit 2</td><td>main</td></tr>
+<tr><td><code>git switch featureA</code></td><td>Commit 3</td><td>Commit 2</td><td><b>featureA</b></td></tr>
+<tr><td>featureA 에서 커밋</td><td>Commit 3</td><td><b>Commit 4</b></td><td>featureA</td></tr>
+</tbody></table>
+<ul><li>마지막 줄 = main 과 featureA 가 서로 다른 커밋을 가짐 → <b>갈라짐(분기 · divergence)</b></li><li>⚠️ <code>git branch 이름</code> 은 <b>만들기만</b> 함 → 옮겨 가려면 <code>git switch</code> 를 따로 (한 번에 = <code>git switch -c 이름</code>)</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 브랜치 명령 모음 (12 · 15 · 20쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>하고 싶은 일</th><th>명령</th><th>알아 둘 것</th></tr>
+<tr><td>만들기</td><td><code>git branch 이름</code></td><td><b>지금 있는 커밋</b>에서 갈라짐</td></tr>
+<tr><td>옮겨 가기</td><td><code>git switch 이름</code> / <code>git checkout 이름</code></td><td>없는 이름이면 오류</td></tr>
+<tr><td>만들고 바로 가기</td><td><code>git switch -c 이름</code> / <code>git checkout -b 이름</code></td><td>두 명령을 한 번에</td></tr>
+<tr><td>목록</td><td><code>git branch</code> (원격까지 <code>-a</code>)</td><td><code>*</code> 이 붙은 게 지금 브랜치</td></tr>
+<tr><td>지우기</td><td><code>git branch -d 이름</code></td><td><b>합친 브랜치만</b> 지워짐 (안전)</td></tr>
+<tr><td>강제로 지우기</td><td><code>git branch -D 이름</code></td><td>안 합쳤어도 지움 → <b>그 커밋을 잃을 수 있음</b></td></tr>
+<tr><td>원격 브랜치 지우기</td><td><code>git push origin -d 이름</code></td><td>합치지 않았어도 지워짐</td></tr>
+</tbody></table>
+<ul><li>지금 서 있는 브랜치는 못 지움 → 먼저 <code>git switch main</code> (<code>cannot delete branch …</code>)</li><li>이동할 때 <b>커밋 안 한 수정</b>이 있으면 (직접 확인)<ul><li>두 브랜치에서 내용이 같은 파일 → 수정한 게 <b>따라옴</b> (<code>M	code1.txt</code>)</li><li>내용이 다른 파일 → <code>Your local changes … would be overwritten</code> 으로 막힘 → 먼저 커밋하기</li></ul></li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. 실습 1 — 새 파일 올리고, 지운 것도 올리기 (5쪽)</h2>
+<pre><code class="language-bash">git clone 저장소주소                 # 지난 시간 newproject 를 내 PC 로 받기
+cd newproject                       # 받은 폴더 안으로 들어가기
+echo "hi" &gt; new.txt                 # 새 파일 만들기 (메모장으로 만들어도 됨)
+git add new.txt                     # 스테이징에 넣기
+git commit -m "add new txt"         # 기록 → 1 file changed · create mode … new.txt
+git push origin main                # GitHub 에 new.txt 가 생김
+rm new.txt                          # 내 PC 에서 파일 지우기 → status 에 “deleted: new.txt”
+git add .                           # “지웠다” 는 사실도 스테이징에 넣기 → D  new.txt
+git commit -m "remove new txt"      # 기록 → delete mode … new.txt
+git push origin main                # GitHub 에서도 사라짐</code></pre>
+<ul><li>포인트: <b>지우는 것도 바뀐 것</b> → 만들 때와 똑같이 add → commit → push</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 실습 3 — main 과 test 에서 따로 고치기 (18쪽)</h2>
+<pre><code class="language-bash">git branch test                              # 지금 커밋에서 test 브랜치 만들기
+echo "main 에서" &gt;&gt; important.txt            # main 에서 한 줄 추가
+git add .                                    # 스테이징에 넣기
+git commit -m "main branch commit"           # main 만 한 칸 앞으로
+git switch test                              # test 로 이동 → important.txt 가 예전 내용으로 보임
+echo "test 에서" &gt;&gt; important.txt            # test 에서 다른 한 줄 추가
+git add .                                    # 스테이징에 넣기
+git commit -m "test branch commit"           # test 만 한 칸 앞으로 → 두 갈래
+git log --oneline --all --graph -n 3         # 두 브랜치를 선으로 보기</code></pre>
+<pre><code class="language-text">* df7df99 (HEAD -&gt; test) test branch commit
+| * 47f85a6 (main) main branch commit
+|/
+* edd1668 (origin/main, origin/HEAD) remove new txt</code></pre>
+<ul><li>읽는 법: 위가 최신 · <code>*</code> = 커밋 하나 · <code>|</code> = 이어지는 줄 · <b><code>|/</code> = 이 커밋에서 둘로 갈라짐</b></li><li>브랜치를 옮기면 <b>폴더 속 파일 내용이 바뀜</b> — test 에서는 <code>test 에서</code>, main 에서는 <code>main 에서</code> 만 보임 (직접 확인)</li><li><code>--all</code> 을 빼면 지금 브랜치 줄만 나옴</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 실습 4 · 5 — 원격에 올리고 지우기 (19 · 21쪽)</h2>
+<pre><code class="language-bash">git push origin main          # 원격의 main 에 main 의 커밋 올리기
+git push origin test          # 원격에 test 가 새로 생김 → [new branch] test -&gt; test
+git switch main               # 지울 브랜치에서 나오기
+git branch -d test            # 실패 → error: the branch 'test' is not fully merged
+git branch -D test            # 강제로 지우기 → Deleted branch test (was df7df99).
+git push origin -d test       # 원격에서도 지우기 → - [deleted] test</code></pre>
+<ul><li><code>-d</code> 가 막히는 까닭 = test 의 커밋을 <b>main 에 아직 안 합쳤기 때문</b> → 버려도 되는 연습용이라 <code>-D</code></li><li>로컬과 원격은 <b>따로</b> 지워야 함 — 한쪽만 지우면 다른 쪽에 남음</li><li>GitHub 에서 보기: 저장소 첫 화면의 <code>main ▾</code> 버튼 → Branches 목록 · 새로 올리면 “test had recent pushes” 노란 줄이 뜸 (Pull request 는 12주차)</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>7. 통합 — merge (22 ~ 25 · 28쪽)</h2>
+<ul><li><b>merge</b> = 다른 브랜치에서 한 일을 <b>지금 브랜치로 가져와 합치기</b></li><li>순서는 늘 같음 → ① <b>받을 브랜치로 이동</b> ② <code>git merge 가져올브랜치</code> ③ 다 쓴 브랜치 지우기</li></ul>
+<pre><code class="language-bash">git switch main               # ① 받을 쪽(main)으로 이동
+git merge featureA            # ② featureA 의 커밋을 main 으로 가져와 합치기
+git branch -d featureA        # ③ 합쳤으니 -d 로 지워짐</code></pre>
+<ul><li>⚠️ 반대로 featureA 에 선 채 <code>git merge main</code> 하면 main 은 그대로 (featureA 에 새것이 없으면 <code>Already up to date.</code> · 직접 확인)</li><li>어려운 말: <b>changeset</b> = 커밋에 담긴 변경 내용 · <b>revision</b> = 커밋을 가리키는 번호(ID)</li><li>합치는 방식은 두 가지 → <b>갈라졌나, 안 갈라졌나</b>에 따라 Git 이 알아서 고름</li></ul>
+<table class="ref">
+<tbody>
+<tr><th></th><th><b>Fast-forward</b></th><th><b>Three-way</b></th></tr>
+<tr><td>언제</td><td><code>main</code> 이 그대로 있었음 (안 갈라짐)</td><td>두 쪽 모두 새 커밋이 있음 (갈라짐)</td></tr>
+<tr><td>하는 일</td><td>main 이름표만 <b>앞으로 옮김</b></td><td>셋을 비교해 <b>새 커밋을 하나 더</b> 만듦</td></tr>
+<tr><td>새 커밋</td><td>없음</td><td>있음 — <code>Merge branch '…'</code></td></tr>
+<tr><td>화면에 뜨는 말</td><td><code>Fast-forward</code></td><td><code>Merge made by the 'ort' strategy.</code></td></tr>
+<tr><td>로그 모양</td><td>한 줄</td><td>갈라졌다 다시 모임</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s9">
+<h2>8. Fast-forward + 실습 6 (26 · 27 · 29쪽)</h2>
+<pre><code class="language-bash">git switch -c test                           # test 만들고 바로 이동
+echo "b" &gt;&gt; important.txt                    # 개발하기
+git add .                                    # 스테이징에 넣기
+git commit -m "test branch 개발중"            # test 만 한 칸 앞으로
+git log --oneline --all --graph -n 2         # ① 화면
+git switch main                              # 받을 쪽으로 이동
+git merge test                               # Updating 673990e..4535462 / Fast-forward
+git log --oneline --all --graph -n 2         # ② 화면
+git branch -d test                           # 합쳤으므로 -d 로 지워짐
+git log --oneline --all --graph -n 2         # ③ 화면</code></pre>
+<pre><code class="language-text">① 개발한 뒤
+* 4535462 (HEAD -&gt; test) test branch 개발중
+* 673990e (origin/main, main) update important
+
+② 통합한 뒤 — main 이 위로 올라옴
+* 4535462 (HEAD -&gt; main, test) test branch 개발중
+* 673990e (origin/main) update important
+
+③ test 를 지운 뒤 — 이름표만 사라지고 커밋은 그대로
+* 4535462 (HEAD -&gt; main) test branch 개발중
+* 673990e (origin/main) update important</code></pre>
+<ul><li><code>origin/main</code> 이 아래에 남은 까닭 = 아직 push 를 안 했음</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>9. Three-way (30 ~ 34쪽)</h2>
+<ul><li>여럿이 한 저장소에서 각자 브랜치로 일하면 <b>자연스럽게</b> 생기는 상황</li><li>비교하는 <b>세 지점</b></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>이름</th><th>뜻</th><th>33쪽 그림에서</th></tr>
+<tr><td><b>Base</b></td><td>두 브랜치가 갈라진 곳 (공통 조상)</td><td>Commit 1</td></tr>
+<tr><td><b>Target</b></td><td>합쳐져 들어갈 쪽 (지금 브랜치)</td><td>Commit 3 (main)</td></tr>
+<tr><td><b>Source</b></td><td>가져올 쪽</td><td>Commit 2 (featureA)</td></tr>
+</tbody></table>
+<ul><li>Base → Source 에서 바뀐 것 + Base → Target 에서 바뀐 것을 견줘서 둘 다 담은 <b>새 커밋(Commit 4)</b> 을 만듦</li><li>31 ~ 34쪽 순서: featureB 먼저 합침(= Fast-forward → main 이 Commit 3 으로) → 그다음 featureA 를 합치면 이미 갈라졌으므로 <b>Three-way</b></li><li>같은 파일이라도 <b>다른 줄</b>이면 알아서 합쳐짐 · <b>같은 줄</b>이면 <code>CONFLICT</code> → 12주차 (둘 다 직접 확인)</li></ul>
+</section>
+<section class="card" id="s11">
+<h2>10. 실습 7 · 8 — 두 기능을 만들고 차례로 합치기 (35 ~ 39쪽)</h2>
+<pre><code class="language-bash">git branch feat1                       # main 의 지금 커밋에서 feat1
+git branch feat2                       # 같은 커밋에서 feat2 (둘 다 main 에 있을 때 만들기)
+git switch feat1                       # feat1 로 이동
+echo "f1" &gt;&gt; code1.txt                 # code1.txt 고치기
+git add .                              # 스테이징에 넣기
+git commit -m "update by feat1"        # feat1 만 앞으로
+git switch feat2                       # feat2 로 이동
+echo "f2" &gt;&gt; code2.txt                 # code2.txt 고치기
+git add .                              # 스테이징에 넣기
+git commit -m "update by feat2"        # feat2 만 앞으로 → 두 갈래
+git switch main                        # 받을 쪽으로 이동
+git merge feat1                        # 1단계 → Fast-forward
+git merge feat2                        # 2단계 → Merge made by the 'ort' strategy.
+git branch -d feat1                    # 3단계 → 다 쓴 브랜치 지우기
+git branch -d feat2                    # 3단계 → 하나 더
+git push origin main                   # 마지막 → origin/main 도 맨 위로
+git log --oneline --all --graph        # 전체 모양 보기</code></pre>
+<pre><code class="language-text">(실습 7 · 갈라진 모양)
+* 51a8a7e (HEAD -&gt; feat2) update by feat2
+| * 8b93448 (feat1) update by feat1
+|/
+* 2f3d247 (main) update code1.txt
+
+(실습 8 · 2단계까지 합친 뒤)
+*   f249eaf (HEAD -&gt; main) Merge branch 'feat2'
+|\
+| * 51a8a7e (feat2) update by feat2
+* | 8b93448 (feat1) update by feat1
+|/
+* 2f3d247 update code1.txt</code></pre>
+<ul><li><code>|\</code> = 두 갈래가 <b>이 커밋에서 만남</b> → <code>Merge branch 'feat2'</code> 커밋은 <b>부모가 둘</b> (8b93448 · 51a8a7e)</li><li>1단계가 Fast-forward 인 까닭 = feat1 을 만든 뒤 main 에 새 커밋이 없었음 · 2단계는 main 이 이미 feat1 만큼 앞서서 갈라진 상태</li><li>2단계에서 <b>편집 화면</b>(<code>Merge branch 'feat2'</code> 글이 적힌 창)이 뜨면 → <code>:wq</code> + Enter 로 저장하고 나오기 (메시지를 그대로 쓰겠다는 뜻)</li><li>39쪽 정리: <code>HEAD -&gt; main</code> 의 main = <b>내 PC</b> 의 main · <code>origin/main</code> = <b>원격</b>의 main → push 해야 둘이 같은 줄에</li></ul>
+</section>
+<section class="card" id="s12">
+<h2>11. 프로젝트 공유 · 실습 2 (7 ~ 9쪽)</h2>
+<ul><li>저장소 → Settings → Collaborators → Add people → 상대 메일 넣기 → 목록에 <b>Pending invite</b> 로 뜸 → 상대가 수락하면 끝 (10주차 13번)</li><li>실습 2 = 알려 준 메일 주소를 개발자로 추가하고 화면 캡처 (메일 주소는 안 옮김)</li></ul>
+</section>
+<section class="card" id="s13">
+<h2>12. 막히면 — 오류 글자로 찾기</h2>
+<table class="ref">
+<tbody>
+<tr><th>화면에 나온 글</th><th>왜</th><th>이렇게</th></tr>
+<tr><td><code>the branch 'test' is not fully merged</code></td><td>아직 안 합친 브랜치</td><td>합치거나 · 버릴 거면 <code>-D</code></td></tr>
+<tr><td><code>cannot delete branch …</code></td><td>지금 서 있는 브랜치</td><td><code>git switch main</code> 먼저</td></tr>
+<tr><td><code>fatal: invalid reference: nope</code></td><td>없는 브랜치로 이동</td><td><code>git branch</code> 로 이름 확인</td></tr>
+<tr><td><code>a branch named 'test' already exists</code></td><td>이미 있음</td><td><code>git switch test</code></td></tr>
+<tr><td><code>'orgin' does not appear to be a git repository</code></td><td>origin 오타 (실습 때 실제로 나옴)</td><td><code>origin</code> 으로</td></tr>
+<tr><td><code>remote ref does not exist</code></td><td>원격에 없는 브랜치를 지움 (실습 때 실제로 나옴)</td><td>올린 적 없으면 안 지워도 됨</td></tr>
+<tr><td><code>ambiguous argument '–n'</code></td><td>슬라이드에서 복사한 <b>긴 줄표</b> <code>–</code></td><td>자판의 <code>-</code> 로 다시 치기</td></tr>
+<tr><td><code>Already up to date.</code></td><td>가져올 게 없음 · 방향이 반대</td><td>받을 브랜치로 옮긴 뒤 merge</td></tr>
+</tbody></table>
+<ul><li>😱 <code>git branch –d test</code> 처럼 긴 줄표를 복사하면 오류도 없이 <b><code>–d</code> 라는 이름의 브랜치가 생김</b> (직접 확인) → <code>git branch -d "–d"</code> 로 지우기</li><li>feat1 에 <b>선 채로</b> feat2 를 만들면 feat2 안에 feat1 의 커밋도 들어감 → 두 갈래가 안 되고 한 줄이 됨 (직접 확인) → 항상 <code>git switch main</code> 뒤에 만들기</li></ul>
+</section>
+<section class="card" id="s14">
+<h2>13. 핵심 요약</h2>
+<ul><li>브랜치 = <b>커밋을 가리키는 포인터</b> · HEAD = <b>지금 브랜치</b>를 가리킴 · 커밋하면 HEAD 가 있는 브랜치만 이동</li><li>만들기 <code>git branch 이름</code> · 이동 <code>git switch 이름</code> · 한 번에 <code>git switch -c 이름</code></li><li>지우기 <code>-d</code>(합친 것만) · <code>-D</code>(강제) · 원격은 <code>git push origin -d 이름</code></li><li>merge = <b>받을 쪽으로 이동한 뒤</b> <code>git merge 가져올것</code></li><li><b>Fast-forward</b> = 안 갈라짐 · 이름표만 이동 · 새 커밋 없음</li><li><b>Three-way</b> = 갈라짐 · Base · Target · Source 비교 · <code>Merge branch</code> 커밋이 생김</li><li>로그 = <code>git log --oneline --all --graph -n 숫자</code></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-10주차.html">‹ 이전 · <b>10주차</b><br><small>상태 보기와 되돌리기 — 파일의 네 가지 상태 · .gitignore · git status · diff · log · amend · reset + 협업 시작</small></a><span></span></nav>
+
+    <p class="wk-src">「SW개발도구활용 · 11주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612211204"></script>
+</body>
+</html>
