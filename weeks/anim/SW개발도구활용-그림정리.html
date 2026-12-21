@@ -980,24 +980,24 @@
   <g data-s="4">
     <rect x="12" y="330" width="576" height="54" rx="7" style="fill:var(--inh);fill-opacity:0.09;stroke:var(--inh);stroke-width:1.5"/>
     <text x="26" y="363" text-anchor="start" class="s b" style="font-size:13.5px;fill:var(--inh)">진행률</text>
-    <text x="110" y="353" text-anchor="start" class="m" style="font-size:13px">if(prop("구매여부"), "100%", "0%")</text>
-    <text x="110" y="374" text-anchor="start" class="s b" style="font-size:12.5px">게이밍마우스: ☑ 참 → 100%</text>
+    <text x="110" y="353" text-anchor="start" class="m" style="font-size:13px">toNumber(prop("구매여부")) * 100 + "%"</text>
+    <text x="110" y="374" text-anchor="start" class="s b" style="font-size:12.5px">게이밍마우스: ☑ → 1 → 1 × 100 → 100%</text>
   </g>
   <g data-s="5">
     <rect x="12" y="392" width="576" height="54" rx="7" style="fill:var(--pa);fill-opacity:0.09;stroke:var(--pa);stroke-width:1.5"/>
     <text x="26" y="425" text-anchor="start" class="s b" style="font-size:13.5px;fill:var(--pa)">Done/Todo</text>
-    <text x="110" y="415" text-anchor="start" class="m" style="font-size:13px">if(prop("구매여부"), "done", "todo")</text>
-    <text x="110" y="436" text-anchor="start" class="s b" style="font-size:12.5px">게이밍마우스: ☑ 참 → done</text>
+    <text x="110" y="415" text-anchor="start" class="m" style="font-size:13px">if(toNumber(prop("구매여부")) &gt;= 1, "done", "todo")</text>
+    <text x="110" y="436" text-anchor="start" class="s b" style="font-size:12.5px">게이밍마우스: ☑ → 1 → 1 &gt;= 1 참 → done</text>
   </g>
   <g data-s="6">
     <rect x="12" y="464" width="576" height="58" rx="7" style="fill:var(--ap);fill-opacity:0.07;stroke:var(--ap);stroke-width:1.6"/>
     <text x="26" y="488" text-anchor="start" class="s b" style="font-size:13px;fill:var(--ap)">× 같다 비교를 = 하나로 쓴다</text>
-    <text x="26" y="507" text-anchor="start" class="s b" style="font-size:13px;fill:var(--te)">○ 노션 공식 문서의 같다 = == (등호 두 개)</text>
+    <text x="26" y="507" text-anchor="start" class="s b" style="font-size:13px;fill:var(--te)">○ 같다 = == (공식 문서 · 교수님 정답 체크수==5)</text>
   </g>
 </svg>
 
 <!-- 5주차 ③ 진행현황 막대 (실습 3) -->
-<svg data-fig="sw5progress" viewBox="0 0 600 582" role="img" aria-label="체크박스 다섯 개를 숫자로 바꿔 더하고 repeat 로 진행률과 진행현황 막대를 만드는 과정 · 체크수 1 에서 5 까지 결과 표" hidden>
+<svg data-fig="sw5progress" viewBox="0 0 600 582" role="img" aria-label="체크박스 다섯 개를 숫자로 바꿔 더하고 substring 으로 잘라 진행률과 진행현황 막대를 만드는 과정 · 체크수 1 에서 5 까지 결과 표" hidden>
   <text x="12" y="26" class="b" style="font-size:16px">실습 3 — 체크 개수로 막대 그리기 (체크 3개일 때)</text>
   <g data-s="1">
     <rect x="12" y="42" width="108" height="54" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
@@ -1022,7 +1022,7 @@
     <text x="300.0" y="162.4" text-anchor="middle" class="m" style="font-size:15px">1 + 1 + 1 + 0 + 0 = 3</text>
   </g>
   <g data-s="3">
-    <text x="12" y="204" text-anchor="start" class="s b" style="font-size:13.5px">진행률 = "_" 3번 + "■" + "_" 2번 (5 − 3)</text>
+    <text x="12" y="204" text-anchor="start" class="s b" style="font-size:13.5px">진행률 = "_____" 앞 3칸 + "■" + "_____" 앞 2칸 (5 − 3)</text>
     <rect x="12" y="216" width="44" height="36" rx="6" style="fill:var(--inh);fill-opacity:0.16;stroke:var(--inh);stroke-width:2"/><text x="34.0" y="239.5" text-anchor="middle" class="m" style="font-size:15px">_</text>
     <rect x="60" y="216" width="44" height="36" rx="6" style="fill:var(--inh);fill-opacity:0.16;stroke:var(--inh);stroke-width:2"/><text x="82.0" y="239.5" text-anchor="middle" class="m" style="font-size:15px">_</text>
     <rect x="108" y="216" width="44" height="36" rx="6" style="fill:var(--inh);fill-opacity:0.16;stroke:var(--inh);stroke-width:2"/><text x="130.0" y="239.5" text-anchor="middle" class="m" style="font-size:15px">_</text>
@@ -1032,7 +1032,7 @@
     <text x="316" y="240" text-anchor="start" class="m" style="font-size:15px">→  ___■__</text>
   </g>
   <g data-s="4">
-    <text x="12" y="282" text-anchor="start" class="s b" style="font-size:13.5px">진행현황 = "●" 3×2 = 6번 + "○" 10 − 6 = 4번</text>
+    <text x="12" y="282" text-anchor="start" class="s b" style="font-size:13.5px">진행현황 = ● 10개에서 앞 6개 (3×2) + ○ 10개에서 앞 4개</text>
     <circle cx="30" cy="306" r="10" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
     <circle cx="60" cy="306" r="10" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
     <circle cx="90" cy="306" r="10" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
@@ -1206,21 +1206,21 @@
             "데이터베이스 하나를 <b>표 · 갤러리 · 리스트 · 캘린더 · 보드</b> 로 바꿔 봄",
             "<b>초대</b> = 정한 사람만 · <b>게시</b> = 웹에 공개" ],
           note: "" },
-        { id: "sw5formula", week: 5, tab: "② 데이터베이스 수식 · 실습 2", src: "5주차 강의자료(lecture05) 20 ~ 24쪽 · 노션 공식 문서",
+        { id: "sw5formula", week: 5, tab: "② 데이터베이스 수식 · 실습 2", src: "5주차 강의자료(lecture05) 20 ~ 24쪽 · 정답 = 6주차 4쪽",
           steps: [
             "색칠한 4칸 = 수식이 채움 · 나머지는 직접 입력",
             "<b>substring(글, 0, 3)</b> = 0번부터 3번 앞까지 → 앞 3글자",
             "<b>prop(\"이름\")</b> = 그 줄의 다른 열 값",
-            "<b>if(조건, 참일 때, 거짓일 때)</b> — 체크박스는 그대로 조건이 됨",
-            "글자도 결과로 쓸 수 있음",
-            "⚠️ 슬라이드는 = 로 적었지만 공식 문서는 <b>==</b>" ],
+            "<b>toNumber(☑) = 1</b> → 100 을 곱하고 \"%\" 붙이기",
+            "<b>if(조건, 참일 때, 거짓일 때)</b> — 1 이상이면 done",
+            "⚠️ 23쪽은 = 로 적었지만 공식 문서 · 교수님 정답은 <b>==</b>" ],
           note: "" },
-        { id: "sw5progress", week: 5, tab: "③ 진행현황 Progress Bar · 실습 3", src: "5주차 강의자료(lecture05) 28쪽 · 같은 계산을 파이썬으로 확인",
+        { id: "sw5progress", week: 5, tab: "③ 진행현황 Progress Bar · 실습 3", src: "5주차 강의자료(lecture05) 28쪽 · 정답 = 6주차 5쪽",
           steps: [
             "체크박스는 참/거짓 → <b>toNumber</b> 로 1 / 0",
             "모두 더하면 <b>체크수 = 3</b>",
-            "<b>repeat(\"_\", 3) + \"■\" + repeat(\"_\", 5 − 3)</b>",
-            "<b>repeat(\"●\", 3 × 2) + repeat(\"○\", 10 − 3 × 2)</b>",
+            "<b>substring(\"_____\", 0, 3) + \"■\" + substring(\"_____\", 0, 5 − 3)</b>",
+            "<b>substring(\"●●●●●●●●●●\", 0, 3 × 2) + substring(\"○○○○○○○○○○\", 0, 10 − 3 × 2)</b>",
             "체크수가 늘수록 ■ 는 오른쪽으로 · ● 는 2개씩 늘어남",
             "5개를 다 체크하면 <b>✓</b> 만 보이게 if 로" ],
           note: "" },
