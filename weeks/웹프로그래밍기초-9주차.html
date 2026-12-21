@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612211204"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹프로그래밍기초 9주차 · CSS 실습 (4장 이어서) — 상자 보기 · 링크 상태 · 가로 메뉴 · float 레이아웃 · 표 테두리 · 입력 칸 꾸미기 · 숨기기</title>
+    <meta name="description" content="웹프로그래밍기초 9주차 정리 — CSS 실습 (4장 이어서) — 상자 보기 · 링크 상태 · 가로 메뉴 · float 레이아웃 · 표 테두리 · 입력 칸 꾸미기 · 숨기기">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="웹프로그래밍기초 9주차 · CSS 실습 (4장 이어서) — 상자 보기 · 링크 상태 · 가로 메뉴 · float 레이아웃 · 표 테두리 · 입력 칸 꾸미기 · 숨기기">
+    <meta property="og:description" content="웹프로그래밍기초 9주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612211204">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../웹프로그래밍기초.html">← 웹프로그래밍기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🌐 웹프로그래밍기초 · 9주차</h1>
+        <p>CSS 실습 (4장 이어서) — 상자 보기 · 링크 상태 · 가로 메뉴 · float 레이아웃 · 표 테두리 · 입력 칸 꾸미기 · 숨기기</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-8주차-중간고사.html">‹ 이전 · <b>8주차 중간고사</b><br><small>중간고사 시험문제 정리 (1 ~ 7주차 반영)</small></a><span></span></nav>
+
+<div class="tip">자료: 9주차 폴더 = 수업 실습 8개 (4/30 14:22 ~ 15:58 · <code>boxmodel1</code> · <code>link1</code> · <code>link2</code> · <code>liststyle2_0</code> · <code>shop/index0.html</code> + <code>index0.css</code> · <code>css_table</code> · <code>input1</code> · <code>Opacity 속성</code>) · 같은 폴더의 1월 · 6 ~ 8월 날짜 파일은 교재 예제 복사본 → 수업 날 아님 · <code>10주차/실습/9주차 예제/</code> = 교재 4장 예제 40개 (<code>ex4-01</code> ~ <code>ex4-21</code> · <code>fig4-…</code> · 파일 날짜가 모두 개강 전 = 수업 날 저장한 파일 없음) · <code>shopping_mall/</code> = 4/30 밤 22:45 ~ 23:26 · 5/2 에 만든 쇼핑몰 사이트<br>9주차 PPT 는 폴더에 없음 → 실습 파일 기준 · 브라우저로 실행해 본 건 (확인)</div>
+<div class="tip">📅 <b>시험</b> — 기말고사 <b>15주차 6/18(목) 14:00</b> (학사일정 기말 기간 6/16 ~ 6/22)</div>
+<section class="card" id="s1">
+<h2>🎨 9주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/웹프로그래밍기초-그림정리.html?week=9" title="9주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/웹프로그래밍기초-그림정리.html?week=9" target="_blank" rel="noopener">🎬 9주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 모든 요소에 테두리 — 상자 구조 보기 (boxmodel1.html)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    * {                          /* * = 모든 요소 선택 (h1 · p · strong · ul · li …) */
+        border: 1px solid red;   /* 1px 빨간 실선 → 요소마다 상자가 보임 */
+    }
+&lt;/style&gt;
+&lt;h1&gt;쇼핑 리스트&lt;/h1&gt;                                       &lt;!-- 블록 요소 → 줄 전체 폭 상자 --&gt;
+&lt;p&gt;특히 다음을 &lt;strong&gt;반드시&lt;/strong&gt; 사와야 함.&lt;/p&gt;       &lt;!-- p 상자 안에 strong 상자 → 인라인이라 글자 폭만큼 --&gt;
+&lt;ul&gt;                                                        &lt;!-- 목록 전체 상자 --&gt;
+    &lt;li&gt;우유&lt;/li&gt;                                           &lt;!-- li 마다 상자 --&gt;
+    &lt;li&gt;토마토&lt;/li&gt;                                         &lt;!-- li 상자 --&gt;
+    &lt;li&gt;수박&lt;/li&gt;                                           &lt;!-- li 상자 --&gt;
+&lt;/ul&gt;                                                       &lt;!-- 목록 끝 --&gt;</code></pre>
+<ul><li>블록(h1 · p · ul · li) = 줄 전체 폭 상자 · 인라인(strong) = 글자 폭만큼 (<a href="웹프로그래밍기초-3주차.html">3주차 블록 · 인라인</a>)</li><li><a href="웹프로그래밍기초-7주차.html">7주차 박스 모델</a>(margin · border · padding · content)을 눈으로 보는 방법</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>2. 링크 4가지 상태 (link1.html)</h2>
+<pre><code class="language-html">&lt;style&gt;
+  a:link    { color: red; }      /* 안 가 본 링크 → 빨강 */
+  a:visited { color: green; }    /* 가 본 링크 → 초록 */
+  a:hover   { color: blue; }     /* 마우스를 올리면 → 파랑 */
+  a:active  { color: yellow; }   /* 누르는 순간 → 노랑 */
+&lt;/style&gt;
+&lt;p&gt;&lt;a href="https://www.example.com" target="_blank"&gt;여기가 링크입니다.&lt;/a&gt;&lt;/p&gt;   &lt;!-- target="_blank" → 새 탭에 열림 --&gt;</code></pre>
+<ul><li>순서 = <b>:link → :visited → :hover → :active</b> (외우기 LoVe HAte — 관례 암기법) · 세기가 같은 규칙은 <b>뒤에 쓴 게 이김</b> → 순서가 바뀌면 안 보이는 상태가 생김 (<a href="웹프로그래밍기초-7주차.html">7주차 과제</a>: :hover 를 :link 앞에 쓰면 안 가 본 링크는 올려도 빨강 · 확인)</li><li>🤖 :visited · :active 는 스크립트로 흉내 낼 수 없어 직접 확인은 못 함 (표준 동작)</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 클래스마다 다른 링크 (link2.html)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    a.style1:link    { color: #ff0000; }        /* style1 · 안 가 봄 → 빨강 */
+    a.style1:visited { color: #0000ff; }        /* style1 · 가 봄 → 파랑 */
+    a.style1:hover   { font-size: 150%; }       /* style1 · 올리면 → 글자 1.5배 */
+    a.style2:link    { color: #ff0000; }        /* style2 · 안 가 봄 → 빨강 */
+    a.style2:visited { color: #0000ff; }        /* style2 · 가 봄 → 파랑 */
+    a.style2:hover   { background: #66ff66; }   /* style2 · 올리면 → 연두 바탕 */
+&lt;/style&gt;
+&lt;p&gt;마우스를 올려놓으면 스타일이 변경됩니다.&lt;/p&gt;                                       &lt;!-- 안내 글 --&gt;
+&lt;p&gt;&lt;a class="style1" href="index.html" target="_blank"&gt;폰트크기를 변경하는 링크&lt;/a&gt;&lt;/p&gt;   &lt;!-- class style1 → 위 style1 규칙만 --&gt;
+&lt;p&gt;&lt;a class="style2" href="index.html" target="_blank"&gt;배경색을 변경하는 링크&lt;/a&gt;&lt;/p&gt;     &lt;!-- class style2 → 위 style2 규칙만 --&gt;</code></pre>
+<ul><li><code>a.style1:hover</code> = <b>a 태그 + class 가 style1 + 마우스를 올렸을 때</b> — 띄어쓰기 없이 붙여 씀 (띄우면 “안에 있는 요소” 라는 뜻이 됨)</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. 세로 목록 → 가로 메뉴 (liststyle2_0.html)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    ul {
+        list-style: none;                 /* ● 점 없앰 */
+        text-align: center;               /* 메뉴를 가운데로 */
+        border-top: 1px solid red;        /* 위 빨간 줄 */
+        border-bottom: 1px solid red;     /* 아래 빨간 줄 */
+        padding: 10px 0px;                /* 위아래 10px · 좌우 0 */
+    }
+    ul li {
+        padding: 0px 10px;                /* 항목 좌우 10px */
+        display: inline;                  /* 세로 목록 → 가로 한 줄 */
+        text-transform: uppercase;        /* Home → HOME */
+        letter-spacing: 10px;             /* 글자 사이 10px */
+    }
+    ul li a {
+        text-decoration: none;            /* 링크 밑줄 없앰 */
+        color: black;                     /* 링크 글자 검정 */
+    }
+    ul li a:hover {
+        text-decoration: underline;       /* 올렸을 때만 밑줄 */
+    }
+&lt;/style&gt;
+&lt;ul&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;         &lt;!-- → HOME --&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Blog&lt;/a&gt;&lt;/li&gt;         &lt;!-- → BLOG --&gt;
+    &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;        &lt;!-- → ABOUT --&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;      &lt;!-- → CONTACT --&gt;
+&lt;/ul&gt;</code></pre>
+<ul><li>크롬 확인 — li 4개의 위치(top)가 모두 같음 = 한 줄 · 글자 <code>HOME BLOG ABOUT CONTACT</code> · letter-spacing 10px</li><li>핵심 = <b><code>li { display: inline; }</code></b> — 블록(li)을 인라인으로 바꿔 옆으로 나란히</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 쇼핑몰 레이아웃 — float (shop/index0.html + index0.css)</h2>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Web shop Page&lt;/title&gt;
+&lt;link rel="stylesheet" href="index0.css"&gt;            &lt;!-- 바깥 CSS 파일 연결 --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;&lt;h1&gt;&lt;img src="shop.png" width="50" height="50"&gt;&lt;a href="index.html"&gt;Web Shop&lt;/a&gt;&lt;/h1&gt;&lt;/header&gt;   &lt;!-- 로고 + 이름 --&gt;
+&lt;nav&gt;&lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;            &lt;!-- 가로 메뉴 (4번과 같은 방법) --&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;About Us&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Contacts&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;&lt;/nav&gt;
+&lt;aside id="left"&gt;&lt;h4&gt;카테고리&lt;/h4&gt;&lt;ul&gt;
+    &lt;li&gt;&lt;a target="iframe1" href="computer.html"&gt;컴퓨터&lt;/a&gt;&lt;/li&gt;   &lt;!-- target = iframe 이름 → 가운데 칸에 열림 --&gt;
+    &lt;li&gt;&lt;a target="iframe1" href="clothing.html"&gt;의류&lt;/a&gt;&lt;/li&gt;     &lt;!-- 의류 페이지도 가운데 칸에 --&gt;
+&lt;/ul&gt;&lt;/aside&gt;
+&lt;section id="main"&gt;&lt;article id="article1"&gt;
+    &lt;iframe name="iframe1" src="computer.html" width="440" height="300" seamless&gt;&lt;/iframe&gt;   &lt;!-- 처음엔 computer.html --&gt;
+&lt;/article&gt;&lt;/section&gt;
+&lt;aside id="right"&gt;
+    &lt;div id="shopcart"&gt;&lt;h4&gt;Shopping Cart&lt;/h4&gt;현재 쇼핑카트에 물품이 없습니다.&lt;br&gt;&lt;a href="shopcart.html"&gt;쇼핑카트 보기&lt;/a&gt;&lt;/div&gt;
+    &lt;div id="login"&gt;&lt;h4&gt;Log In&lt;/h4&gt;&lt;form action="#"&gt;아이디 &lt;input type="text"&gt;&lt;br&gt;패스워드 &lt;input type="password"&gt;&lt;br&gt;
+        &lt;input type="submit" value="로그인"&gt; &lt;input type="reset" value="초기화"&gt;&lt;/form&gt;&lt;/div&gt;   &lt;!-- 로그인 폼 --&gt;
+&lt;/aside&gt;
+&lt;footer&gt;Copyright (c) 2023 Web Shop&lt;/footer&gt;          &lt;!-- 맨 아래 --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre><code class="language-css">* { padding: 0px; margin: 0px; }                         /* 모든 요소 기본 여백 0 */
+body { background-color: #F3F1E9; }                      /* 연한 베이지 바탕 */
+header { height: 60px; margin: 1px; }                    /* 머리 높이 60px */
+nav ul { border: 1px solid red; text-align: center; }    /* 메뉴 띠 · 가운데 */
+nav ul li { display: inline; padding: 0px 50px; }        /* 가로 한 줄 · 항목 좌우 50px */
+nav ul li a { text-decoration: none; color: black; letter-spacing: 10px; text-transform: uppercase; }   /* 밑줄 X · 대문자 · 간격 */
+nav ul li a:hover { text-decoration: underline; }        /* 올리면 밑줄 */
+aside#left { width: 175px; margin-top: 20px; float: left; }   /* 왼쪽 칸 175px → 왼쪽으로 띄움 */
+#left ul { font-family: Arial; list-style: none; text-indent: 15px; font-size: 15px; }   /* 점 없음 · 들여쓰기 15 */
+#left li { background-color: black; line-height: 28px; border-bottom: 1px solid #333; }  /* 검정 칸 · 줄 높이 28 */
+#left li a { text-decoration: none; color: white; }      /* 흰 글자 */
+#left li:hover { background-color: red; }                /* 올리면 칸이 빨강 */
+#main { float: left; }                                   /* 가운데 칸도 띄움 → 왼쪽 칸 옆에 */
+#right { padding: 0px; margin-left: 10px; width: 200px; float: left; }   /* 오른쪽 칸 200px · 10px 띄고 옆에 */
+footer { clear: both; }                                  /* float 들 밑으로 내려감 */</code></pre>
+<ul><li>위 코드는 메뉴 · 카테고리를 몇 개만 남긴 것 (원본 = 메뉴 5개 · 카테고리 7개 · 로그인 아래 회원가입 · 비밀번호분실 링크)</li><li>크롬 확인 (1000px 창) — 왼쪽 칸 0 · 가운데 175 · 오른쪽 629(= 175 + 444 + 10) · footer 는 세 칸 밑</li><li>⚠️ 창이 <b>829px</b>(175 + 444 + 10 + 200)보다 좁으면 오른쪽 칸이 다음 줄로 떨어짐 (800px 에서 확인)</li><li>⚠️ <code>clear: both</code> 를 빼면 footer 가 맨 위(top 0)로 올라가 float 들 뒤에 깔림 (확인)</li><li>⚠️ <code>seamless</code> 는 브라우저가 지원하지 않는 속성 → iframe 테두리(inset 2px)가 그대로 → 폭 440 + 2 + 2 = 444 (확인)</li><li>상품 페이지(computer.html · clothing.html) = <code>#product1, #product2 { width: 200px; float: left; border: 1px dotted red; }</code> → 상품 상자 둘이 옆으로 나란히</li><li><code>mystyle1.css</code> = 같은 레이아웃의 다른 판 (#main 530px · 카테고리 a 에 <code>display: block</code> → 칸 전체가 링크)</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 표 테두리 합치기 (css_table.html)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    * { text-align: center; }                    /* 모든 글자 가운데 */
+    table { border-collapse: collapse; }         /* 칸 테두리를 한 줄로 합침 */
+    table, td, th { border: 1px solid blue; }    /* 표 · 칸 모두 파란 1px 테두리 */
+&lt;/style&gt;
+&lt;table&gt;
+    &lt;thead&gt;                                      &lt;!-- 머리 줄 묶음 --&gt;
+        &lt;tr&gt;&lt;th&gt;학번&lt;/th&gt;&lt;th&gt;이름&lt;/th&gt;&lt;th&gt;성적&lt;/th&gt;&lt;th&gt;학점&lt;/th&gt;&lt;/tr&gt;   &lt;!-- th = 굵게 · 가운데 --&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;                                      &lt;!-- 몸통 묶음 --&gt;
+        &lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;Bill&lt;/td&gt;&lt;td&gt;98&lt;/td&gt;&lt;td&gt;A+&lt;/td&gt;&lt;/tr&gt;          &lt;!-- 1행 --&gt;
+        &lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;Steve&lt;/td&gt;&lt;td&gt;89&lt;/td&gt;&lt;td&gt;B+&lt;/td&gt;&lt;/tr&gt;         &lt;!-- 2행 --&gt;
+        &lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;Larry&lt;/td&gt;&lt;td&gt;93&lt;/td&gt;&lt;td&gt;A-&lt;/td&gt;&lt;/tr&gt;         &lt;!-- 3행 --&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+<ul><li><code>border-collapse</code> 를 빼면(기본 separate) 칸마다 테두리가 따로 · 칸 사이 2px (border-spacing 2px · 확인) → 두 줄로 보임 · collapse = 사이 0 (확인)</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>7. 입력 칸 꾸미기 — 속성 선택자 (input1.html)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    input[type=text] { color: blue; border: 2px solid red; }   /* type 이 text 인 칸만 → 파란 글 · 빨간 2px 테두리 */
+    input[type=text]:hover { background-color: bisque; }       /* 올리면 연한 살구색 바탕 */
+    input[type=text]:focus { font-size: 1.2em; }               /* 커서가 들어가면 글자 1.2배 */
+    input[type=submit] {                                       /* 제출 버튼만 */
+        background-color: #04AA6D;                             /* 초록 바탕 */
+        border: none;                                          /* 테두리 없음 */
+        color: white;                                          /* 흰 글자 */
+        padding: 16px 32px;                                    /* 위아래 16 · 좌우 32 */
+    }
+&lt;/style&gt;
+&lt;h2&gt;상품 평&lt;/h2&gt;
+&lt;p&gt;받으신 상품을 평가해주세요.&lt;/p&gt;
+&lt;form action="process.jsp"&gt;                                    &lt;!-- 제출하면 process.jsp 로 --&gt;
+    &lt;label for="name"&gt;이름&lt;/label&gt;                             &lt;!-- for = 아래 칸의 id → 글자를 눌러도 그 칸에 커서 --&gt;
+    &lt;input type="text" id="name" name="name" placeholder="이름"&gt;&lt;br&gt;
+    &lt;label for="email"&gt;이메일&lt;/label&gt;
+    &lt;input type="text" id="email" name="email" placeholder="이메일"&gt;&lt;br&gt;   &lt;!-- 이메일 칸도 type="text" → 같이 꾸며짐 --&gt;
+    &lt;label for="subject"&gt;상품 평&lt;/label&gt;
+    &lt;textarea id="subject" name="subject" placeholder="상품을 평가해주세요." style="height:100px"&gt;&lt;/textarea&gt;&lt;br&gt;   &lt;!-- 인라인 style 로 높이 100px --&gt;
+    &lt;input type="submit" value="Submit"&gt;                       &lt;!-- 초록 버튼 --&gt;
+&lt;/form&gt;</code></pre>
+<ul><li><code>input[type=text]</code> = <b>속성 선택자</b> — 그 속성값을 가진 요소만 · <code>type="email"</code> 칸은 안 바뀜 (기본 회색 테두리 그대로 · 확인)</li><li><code>&lt;label for="name"&gt;</code> 을 누르면 <code>id="name"</code> 칸에 커서가 들어감 (확인) · 버튼 바탕 rgb(4, 170, 109) = #04AA6D (확인)</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>8. 숨기기 — visibility (Opacity 속성.html)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    #A { visibility: hidden; border: 1px dotted red; }    /* A 를 안 보이게 → 자리는 그대로 남음 */
+    #B { visibility: visible; border: 1px dotted red; }   /* B 는 보임 (기본값) */
+&lt;/style&gt;
+&lt;h1&gt;Opacity 속성&lt;/h1&gt;
+&lt;img id="A" src="lion.png" width="150" height="120"&gt;     &lt;!-- 안 보이지만 150 × 120 자리 차지 --&gt;
+&lt;img id="B" src="audio.png" width="150" height="120"&gt;    &lt;!-- A 자리 다음에 놓임 --&gt;</code></pre>
+<ul><li>크롬 확인 — <code>visibility: hidden</code> 이면 B 가 왼쪽에서 160px (A 자리가 남음) · <code>display: none</code> 으로 바꾸면 B 가 8px (자리까지 없어짐)</li><li>파일 이름은 “Opacity 속성” 인데 쓴 건 visibility · opacity 는 투명도 (0 = 투명 ~ 1 = 그대로 · 이 파일엔 없음)</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>9. 쇼핑몰 사이트 — shopping_mall 폴더 (4/30 밤 · 5/2)</h2>
+<ul><li>“Daily Select | 데일리 쇼핑몰” — index · event · guide · notice + category 3개 · product 6개 · style.css · script.js</li><li>수업에서 아직 안 배운 문법이 많음 — CSS grid · flex · 변수(<code>--bg</code>) · transition · 자바스크립트(addEventListener · dataset · classList · reduce · toLocaleString · setTimeout) → 자바스크립트는 12주차 6장</li><li>과제 안내 파일은 폴더에 없음 → 무슨 과제였는지는 확인 못 함</li></ul>
+</section>
+<section class="card" id="s11">
+<h2>10. 핵심 요약</h2>
+<ul><li><code>*</code> 에 테두리 = 상자 구조 보기 · 블록 = 줄 전체 · 인라인 = 글자 폭</li><li>링크 <code>:link → :visited → :hover → :active</code> (뒤에 쓴 게 이김) · <code>a.클래스:상태</code> = 그 클래스 링크만</li><li>가로 메뉴 = <code>list-style: none</code> + <b><code>li { display: inline; }</code></b> (+ uppercase · letter-spacing)</li><li><code>float: left</code> 로 칸 나란히 · <code>footer { clear: both; }</code> · 창이 좁으면 칸이 떨어짐</li><li>표 <code>border-collapse: collapse</code> = 한 줄 테두리 (기본은 칸 사이 2px)</li><li><code>input[type=text]</code> = 속성 선택자 · <code>:hover</code> · <code>:focus</code> · <code>label for</code> = 칸의 id</li><li><code>visibility: hidden</code> 자리 남김 ↔ <code>display: none</code> 자리 없앰</li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-8주차-중간고사.html">‹ 이전 · <b>8주차 중간고사</b><br><small>중간고사 시험문제 정리 (1 ~ 7주차 반영)</small></a><span></span></nav>
+
+    <p class="wk-src">「웹프로그래밍기초 · 9주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612211204"></script>
+</body>
+</html>
