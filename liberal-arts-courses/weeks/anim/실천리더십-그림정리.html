@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>실천리더십 · 그림 정리</title>
+<script>
+    // 사이트와 같은 테마 (theme.js 의 저장값 "exam-summary-theme" — 없으면 다크)
+    (function () {
+        function pick() { try { return localStorage.getItem("exam-summary-theme") === "light" ? "light" : "dark"; } catch (e) { return "dark"; } }
+        var forced = /[?&]theme=(light|dark)\b/.exec(location.search);
+        document.documentElement.setAttribute("data-theme", forced ? forced[1] : pick());
+        window.addEventListener("storage", function (e) { if (e.key === "exam-summary-theme") document.documentElement.setAttribute("data-theme", pick()); });
+    })();
+</script>
+<style>
+    :root{--bg:#f4f6f4;--card:#fff;--line:#d7ddd7;--ink:#1d241e;--ink2:#5d6a60;--main:#2d6a4f;
+          --cell:#7c6ae6;--myelin:#e0a838;--astro:#e0862b;--oligo:#0f9f74;--micro:#d9363e;--schwann:#2b8fd1;--vessel:#d9363e;
+          --ex:#16a34a;--inh:#2563eb;--ap:#e5484d;--fore:#e0862b;--mid:#c9b48a;--hind:#a0522d;
+          --fr:#8b7cf6;--pa:#ec5f9e;--te:#22b07d;--oc:#e9b52c;--light:#f5a524;--eye:#eef4fb;--nerve:#e8a3a3;--hl:#f59e0b;}
+    html[data-theme=dark]{--bg:#0c1014;--card:#13171b;--line:#262a2f;--ink:#f5f5f5;--ink2:#a8a8a8;--main:#4cb5f9;
+          --cell:#a596f5;--myelin:#f0c35a;--astro:#f5a04a;--oligo:#34d399;--micro:#ff6369;--schwann:#5ab8f0;--vessel:#ff6369;
+          --ex:#4cc38a;--inh:#6b9cff;--ap:#ff6369;--fore:#f5a04a;--mid:#d9c79c;--hind:#d07a4f;
+          --fr:#a596f5;--pa:#f27db3;--te:#4cc38a;--oc:#f5c84a;--light:#ffb547;--eye:#1c2733;--nerve:#c97878;--hl:#ffb547;}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;}
+    .box{max-width:780px;margin:0 auto;padding:10px 12px 14px;}
+    .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 8px;}
+    .tabs button{min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 4px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1.25;}
+    .tabs button[aria-pressed=true]{border-color:var(--main);color:var(--main);box-shadow:inset 0 0 0 1px var(--main);}
+    .src{margin:0 0 6px;font-size:13px;color:var(--ink2);}
+    .src b{color:var(--main);}
+    .stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;}
+    svg{display:block;width:100%;height:auto;}
+    svg[hidden]{display:none;}
+    svg text{fill:var(--ink);font-family:inherit;font-size:19px;}
+    svg text.s{font-size:15px;fill:var(--ink2);}
+    svg text.b{font-weight:800;}
+    svg text.w{fill:#fff;}
+    svg text.m{font-family:Menlo,Consolas,"D2Coding",monospace;}
+    svg .ln{stroke:var(--ink2);stroke-width:1.6;fill:none;}
+    svg .ax{stroke:var(--ink2);stroke-width:2;fill:none;}
+    svg .dash{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 5;fill:none;}
+    svg [data-s]{transition:opacity .45s ease;}
+    svg [data-s].off{opacity:0;}
+    svg [data-s].dim{opacity:.28;}
+    svg [data-s].hl{filter:drop-shadow(0 0 5px var(--hl));}
+    .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0;}
+    .ctl button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+    .ctl button.main{border-color:var(--main);color:var(--main);}
+    .ctl .pos{margin-left:auto;font-size:13px;color:var(--ink2);}
+    ol.cap{margin:8px 0 0;padding:9px 12px 9px 34px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14.5px;line-height:1.65;}
+    ol.cap li{margin:2px 0;padding:1px 4px;border-radius:6px;cursor:pointer;}
+    ol.cap li b{color:var(--main);}
+    ol.cap li.cur{background:color-mix(in srgb,var(--hl) 22%,transparent);}
+    ol.cap li.later{opacity:.45;}
+    .note{margin:6px 0 0;font-size:13px;color:var(--ink2);line-height:1.6;}
+    .note a{color:var(--main);}
+    @media (max-width:560px){ .tabs{grid-template-columns:repeat(3,minmax(0,1fr));} .tabs button{font-size:12px;} ol.cap{font-size:14px;padding-left:28px;}
+        /* 폰: 그림이 작아지니 그림 속 글자를 키움 (긴 줄도 600 폭 안에 들어가는 크기까지만) */
+        svg text{font-size:22px;} svg text.s{font-size:17px;} .stage{padding:3px;} }
+</style>
+</head>
+<body>
+<div class="box" id="box">
+    <div class="tabs" id="tabs" role="group" aria-label="그림 고르기"></div>
+    <p class="src" id="src"></p>
+    <div class="stage">
+
+<!-- 2주차 관리자 vs 리더 -->
+<svg data-fig="ld2mgr" viewBox="0 0 600 504" role="img" aria-label="관리자와 리더를 여섯 가지로 비교하고 효과성과 효율성, 관리의 다섯 요소를 정리한 그림" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">관리자 vs 리더 — 시험문제</text>
+  <g data-s="1">
+    <rect x="100" y="44" width="226" height="36" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="213.0" y="67.04" text-anchor="middle" class="s b" style="font-size:14px">관리자 = 일을 옳게</text>
+    <rect x="350" y="44" width="226" height="36" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="463.0" y="67.04" text-anchor="middle" class="s b" style="font-size:14px">리더 = 옳은 일을</text>
+  </g>
+  <g data-s="2">
+    <text x="20" y="113" text-anchor="start" class="s b" style="font-size:13.5px">목표</text>
+    <rect x="100" y="92" width="226" height="30" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="213.0" y="111.86" text-anchor="middle" class="s" style="font-size:13.5px">책임 수행</text>
+    <rect x="350" y="92" width="226" height="30" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="463.0" y="111.86" text-anchor="middle" class="s" style="font-size:13.5px">혁신과 변화</text>
+    <text x="20" y="151" text-anchor="start" class="s b" style="font-size:13.5px">초점</text>
+    <rect x="100" y="130" width="226" height="30" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="213.0" y="149.86" text-anchor="middle" class="s" style="font-size:13.5px">시스템 · 규율</text>
+    <rect x="350" y="130" width="226" height="30" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="463.0" y="149.86" text-anchor="middle" class="s" style="font-size:13.5px">사람 · 비전</text>
+    <text x="20" y="189" text-anchor="start" class="s b" style="font-size:13.5px">권한</text>
+    <rect x="100" y="168" width="226" height="30" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="213.0" y="187.86" text-anchor="middle" class="s" style="font-size:13.5px">직위</text>
+    <rect x="350" y="168" width="226" height="30" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="463.0" y="187.86" text-anchor="middle" class="s" style="font-size:13.5px">영향력</text>
+    <text x="20" y="227" text-anchor="start" class="s b" style="font-size:13.5px">시간</text>
+    <rect x="100" y="206" width="226" height="30" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="213.0" y="225.86" text-anchor="middle" class="s" style="font-size:13.5px">단기 목표</text>
+    <rect x="350" y="206" width="226" height="30" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="463.0" y="225.86" text-anchor="middle" class="s" style="font-size:13.5px">장기 비전</text>
+    <text x="20" y="265" text-anchor="start" class="s b" style="font-size:13.5px">위험</text>
+    <rect x="100" y="244" width="226" height="30" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="213.0" y="263.86" text-anchor="middle" class="s" style="font-size:13.5px">피하기(유지)</text>
+    <rect x="350" y="244" width="226" height="30" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="463.0" y="263.86" text-anchor="middle" class="s" style="font-size:13.5px">도전</text>
+    <text x="20" y="303" text-anchor="start" class="s b" style="font-size:13.5px">소통</text>
+    <rect x="100" y="282" width="226" height="30" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="213.0" y="301.86" text-anchor="middle" class="s" style="font-size:13.5px">지시 · 명령</text>
+    <rect x="350" y="282" width="226" height="30" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="463.0" y="301.86" text-anchor="middle" class="s" style="font-size:13.5px">소통 · 경청</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="342" text-anchor="start" class="b" style="font-size:15px">효과성 vs 효율성</text>
+    <rect x="12" y="356" width="276" height="58" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="150.0" y="380.11" text-anchor="middle" class="s b" style="font-size:13.5px">효과성 = 목표 달성</text>
+    <text x="150.0" y="399.61" text-anchor="middle" class="s b" style="font-size:13.5px">맛있는 피자 → 매출 증가</text>
+    <rect x="312" y="356" width="276" height="58" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="450.0" y="380.11" text-anchor="middle" class="s b" style="font-size:13.5px">효율성 = 자원 절약</text>
+    <text x="450.0" y="399.61" text-anchor="middle" class="s b" style="font-size:13.5px">조리 시간 · 재료비 줄이기</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="442" text-anchor="start" class="b" style="font-size:15px">관리의 5요소 (Fayol)</text>
+    <rect x="12" y="456" width="92" height="34" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="58.0" y="478.04" text-anchor="middle" class="s b" style="font-size:14px">계획</text>
+    <path d="M105.0 473.0L120.0 473.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="129.0,473.0 120.0,478.0 120.0,468.0" style="fill:var(--ink2)"/>
+    <rect x="130" y="456" width="92" height="34" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="176.0" y="478.04" text-anchor="middle" class="s b" style="font-size:14px">조직</text>
+    <path d="M223.0 473.0L238.0 473.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="247.0,473.0 238.0,478.0 238.0,468.0" style="fill:var(--ink2)"/>
+    <rect x="248" y="456" width="92" height="34" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="294.0" y="478.04" text-anchor="middle" class="s b" style="font-size:14px">지휘</text>
+    <path d="M341.0 473.0L356.0 473.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="365.0,473.0 356.0,478.0 356.0,468.0" style="fill:var(--ink2)"/>
+    <rect x="366" y="456" width="92" height="34" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="412.0" y="478.04" text-anchor="middle" class="s b" style="font-size:14px">조정</text>
+    <path d="M459.0 473.0L474.0 473.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="483.0,473.0 474.0,478.0 474.0,468.0" style="fill:var(--ink2)"/>
+    <rect x="484" y="456" width="92" height="34" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="530.0" y="478.04" text-anchor="middle" class="s b" style="font-size:14px">통제</text>
+  </g>
+</svg>
+
+    </div>
+    <div class="ctl">
+        <button type="button" id="redraw" class="main" title="처음부터 다시 그리기">✏️ 다시 그리기</button>
+        <button type="button" id="prev" title="이전 단계">◀ 이전</button>
+        <button type="button" id="next" title="다음 단계">다음 ▶</button>
+        <button type="button" id="all" title="모두 보기">전체</button>
+        <span class="pos" id="pos"></span>
+    </div>
+    <ol class="cap" id="cap"></ol>
+    <p class="note" id="note"></p>
+</div>
+<script>
+(function () {
+    "use strict";
+    // 그림마다: 탭 이름 · 강의자료 출처 · 단계 설명 (단계 번호 = SVG 의 data-s) · 아래 메모
+    var FIGS = [
+        { id: "ld2mgr", week: 2, tab: "관리자 vs 리더", src: "1장 서론 14 · 15 · 24 · 30 · 31쪽 · 펜 필기 “시험문제”(24쪽)",
+          steps: [
+            "관리자 = <b>일을 옳게</b> · 리더 = <b>옳은 일을</b>",
+            "여섯 가지 비교",
+            "효과성 = <b>목표</b> · 효율성 = <b>자원</b>",
+            "계획 → 조직 → 지휘 → 조정 → 통제" ],
+          note: "" },
+    ];
+
+    var tabsBox = document.getElementById("tabs"), cap = document.getElementById("cap"), src = document.getElementById("src"),
+        note = document.getElementById("note"), pos = document.getElementById("pos"), box = document.getElementById("box");
+    var S = { fig: 0, step: 0, timers: [] };   // step 0 = 전체
+
+    function svgOf(i) { return document.querySelector('svg[data-fig="' + FIGS[i].id + '"]'); }
+    function parts(svgEl) { return Array.prototype.slice.call(svgEl.querySelectorAll("[data-s]")); }
+    function clearTimers() { S.timers.forEach(clearTimeout); S.timers = []; }
+
+    function drawIn(root) {                       // 선이 그려지듯이 (stroke-dashoffset)
+        var list = root.matches && root.matches(".d") ? [root] : [];
+        list = list.concat(Array.prototype.slice.call(root.querySelectorAll(".d")));
+        list.forEach(function (p) {
+            if (!p.getTotalLength) return;
+            var L; try { L = p.getTotalLength(); } catch (e) { return; }
+            if (!L) return;
+            p.style.transition = "none"; p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+            p.getBoundingClientRect();
+            p.style.transition = "stroke-dashoffset 0.9s ease"; p.style.strokeDashoffset = 0;
+            setTimeout(function () { p.style.strokeDasharray = ""; }, 1000);
+        });
+    }
+
+    function renderCap() {
+        var f = FIGS[S.fig];
+        cap.innerHTML = "";
+        f.steps.forEach(function (t, i) {
+            var li = document.createElement("li"); li.innerHTML = t;
+            if (S.step && i + 1 === S.step) li.className = "cur";
+            else if (S.step && i + 1 > S.step) li.className = "later";
+            li.addEventListener("click", function () { go(i + 1); });
+            cap.appendChild(li);
+        });
+        pos.textContent = S.step ? S.step + " / " + f.steps.length + " 단계" : "전체 " + f.steps.length + " 단계";
+    }
+
+    function apply(animateNew) {                  // 지금 단계에 맞게 보이기 · 숨기기
+        var svgEl = svgOf(S.fig);
+        parts(svgEl).forEach(function (g) {
+            var k = +g.getAttribute("data-s");
+            var wasOff = g.classList.contains("off");
+            var show = !S.step || k <= S.step;
+            g.classList.toggle("off", !show);
+            g.classList.toggle("hl", !!S.step && k === S.step);
+            if (show && wasOff && animateNew) drawIn(g);
+        });
+        renderCap();
+    }
+
+    function drawAll() {                          // 전체를 단계 순서대로 그리면서 보여 주기
+        clearTimers();
+        var svgEl = svgOf(S.fig), n = FIGS[S.fig].steps.length;
+        S.step = 0;
+        parts(svgEl).forEach(function (g) { g.classList.add("off"); g.classList.remove("hl"); });
+        drawIn(svgEl);
+        renderCap();
+        for (var k = 1; k <= n; k++) (function (k) {
+            S.timers.push(setTimeout(function () {
+                parts(svgEl).forEach(function (g) { if (+g.getAttribute("data-s") === k) { g.classList.remove("off"); drawIn(g); } });
+            }, 350 + (k - 1) * 650));
+        })(k);
+    }
+
+    function go(step) {
+        clearTimers();
+        var n = FIGS[S.fig].steps.length;
+        S.step = Math.max(1, Math.min(n, step));
+        apply(true);
+    }
+
+    function show(i, draw) {
+        clearTimers();
+        S.fig = i; S.step = 0;
+        Array.prototype.forEach.call(document.querySelectorAll("svg[data-fig]"), function (s) {   // SVG 는 .hidden 속성이 없어서 attribute 로
+            if (s.getAttribute("data-fig") === FIGS[i].id) s.removeAttribute("hidden"); else s.setAttribute("hidden", "");
+        });
+        Array.prototype.forEach.call(tabsBox.children, function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+        src.innerHTML = "📄 " + FIGS[i].src;
+        note.innerHTML = FIGS[i].note || "";
+        if (draw) drawAll(); else { parts(svgOf(i)).forEach(function (g) { g.classList.remove("off", "hl"); }); renderCap(); }
+        tell();
+    }
+
+    // 주차로 골라 보기 — ?week=5 = 그 주차 그림만 · ?weeks=1-7 = 그 범위 (주차 페이지 · 중간고사 · 기말고사 · 완전정리가 같은 그림 파일을 나눠 씀 · README 🎨)
+    (function () {
+        var q = location.search, m1 = /[?&]week=(\d+)/.exec(q), m2 = /[?&]weeks=(\d+)-(\d+)/.exec(q);
+        if (!m1 && !m2) return;
+        var lo = m1 ? +m1[1] : +m2[1], hi = m1 ? +m1[1] : +m2[2];
+        var keep = FIGS.filter(function (f) { return [].concat(f.week).some(function (w) { return w >= lo && w <= hi; }); });
+        if (keep.length) FIGS = keep;
+    })();
+
+    // 그림 검사 — 콘솔에서 figCheck() → 글자끼리 겹침 · 600 폭 밖으로 넘침 목록 (없으면 [] · 폰 폭에서도 한 번 더)
+    window.figCheck = function () {
+        var out = [];
+        Array.prototype.forEach.call(document.querySelectorAll("svg[data-fig]"), function (sv) {
+            var wasHidden = sv.hasAttribute("hidden"); sv.removeAttribute("hidden");
+            var vb = sv.viewBox.baseVal, ts = Array.prototype.map.call(sv.querySelectorAll("text"), function (t) { return { t: t, b: t.getBBox() }; });
+            ts.forEach(function (o) { if (o.b.x < -1 || o.b.x + o.b.width > vb.width + 1) out.push(sv.getAttribute("data-fig") + " 넘침: " + o.t.textContent.slice(0, 24)); });
+            for (var i = 0; i < ts.length; i++) for (var j = i + 1; j < ts.length; j++) {
+                var a = ts[i].b, c = ts[j].b, ox = Math.min(a.x + a.width, c.x + c.width) - Math.max(a.x, c.x), oy = Math.min(a.y + a.height, c.y + c.height) - Math.max(a.y, c.y);
+                if (ox > 2 && oy > 3) out.push(sv.getAttribute("data-fig") + " 겹침: " + ts[i].t.textContent.slice(0, 16) + " × " + ts[j].t.textContent.slice(0, 16));
+            }
+            if (wasHidden) sv.setAttribute("hidden", "");
+        });
+        return out;
+    };
+
+    FIGS.forEach(function (f, i) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = f.tab;
+        b.addEventListener("click", function () { show(i, true); try { history.replaceState(null, "", "#" + f.id); } catch (e) {} });
+        tabsBox.appendChild(b);
+    });
+    document.getElementById("redraw").addEventListener("click", function () { drawAll(); });
+    document.getElementById("all").addEventListener("click", function () { clearTimers(); S.step = 0; apply(false); });
+    document.getElementById("prev").addEventListener("click", function () { go(S.step ? S.step - 1 : 1); });
+    document.getElementById("next").addEventListener("click", function () { go(S.step ? S.step + 1 : 1); });
+    document.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") go(S.step + 1); else if (e.key === "ArrowLeft") go(S.step ? S.step - 1 : 1); });
+
+    // 주차 페이지 iframe 높이 맞추기 (build_weeks.py 의 🎬 와 같은 약속)
+    function tell() { try { if (parent !== window) parent.postMessage({ wkAnimH: Math.ceil(box.getBoundingClientRect().height) + 4 }, "*"); } catch (e) {} }
+    if (window.ResizeObserver) new ResizeObserver(tell).observe(box);
+    window.addEventListener("load", tell);
+
+    var start = 0, h = (location.hash || "").slice(1);
+    FIGS.forEach(function (f, i) { if (f.id === h) start = i; });
+    show(start, false);
+    // 처음 화면에 보일 때 한 번 그리면서 보여 주기
+    if (window.IntersectionObserver) {
+        var done = false;
+        new IntersectionObserver(function (es) { if (!done && es[0].isIntersecting) { done = true; drawAll(); } }, { threshold: 0.3 }).observe(document.querySelector(".stage"));
+    }
+})();
+</script>
+<script src="../../../figink.js?v=202612211204"></script>
+</body>
+</html>
