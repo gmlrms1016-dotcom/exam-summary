@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SW개발도구활용 · 그림 정리</title>
+<script>
+    // 사이트와 같은 테마 (theme.js 의 저장값 "exam-summary-theme" — 없으면 다크)
+    (function () {
+        function pick() { try { return localStorage.getItem("exam-summary-theme") === "light" ? "light" : "dark"; } catch (e) { return "dark"; } }
+        var forced = /[?&]theme=(light|dark)\b/.exec(location.search);
+        document.documentElement.setAttribute("data-theme", forced ? forced[1] : pick());
+        window.addEventListener("storage", function (e) { if (e.key === "exam-summary-theme") document.documentElement.setAttribute("data-theme", pick()); });
+    })();
+</script>
+<style>
+    :root{--bg:#f4f6f4;--card:#fff;--line:#d7ddd7;--ink:#1d241e;--ink2:#5d6a60;--main:#2d6a4f;
+          --cell:#7c6ae6;--myelin:#e0a838;--astro:#e0862b;--oligo:#0f9f74;--micro:#d9363e;--schwann:#2b8fd1;--vessel:#d9363e;
+          --ex:#16a34a;--inh:#2563eb;--ap:#e5484d;--fore:#e0862b;--mid:#c9b48a;--hind:#a0522d;
+          --fr:#8b7cf6;--pa:#ec5f9e;--te:#22b07d;--oc:#e9b52c;--light:#f5a524;--eye:#eef4fb;--nerve:#e8a3a3;--hl:#f59e0b;}
+    html[data-theme=dark]{--bg:#0c1014;--card:#13171b;--line:#262a2f;--ink:#f5f5f5;--ink2:#a8a8a8;--main:#4cb5f9;
+          --cell:#a596f5;--myelin:#f0c35a;--astro:#f5a04a;--oligo:#34d399;--micro:#ff6369;--schwann:#5ab8f0;--vessel:#ff6369;
+          --ex:#4cc38a;--inh:#6b9cff;--ap:#ff6369;--fore:#f5a04a;--mid:#d9c79c;--hind:#d07a4f;
+          --fr:#a596f5;--pa:#f27db3;--te:#4cc38a;--oc:#f5c84a;--light:#ffb547;--eye:#1c2733;--nerve:#c97878;--hl:#ffb547;}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;}
+    .box{max-width:780px;margin:0 auto;padding:10px 12px 14px;}
+    .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 8px;}
+    .tabs button{min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 4px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1.25;}
+    .tabs button[aria-pressed=true]{border-color:var(--main);color:var(--main);box-shadow:inset 0 0 0 1px var(--main);}
+    .src{margin:0 0 6px;font-size:13px;color:var(--ink2);}
+    .src b{color:var(--main);}
+    .stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;}
+    svg{display:block;width:100%;height:auto;}
+    svg[hidden]{display:none;}
+    svg text{fill:var(--ink);font-family:inherit;font-size:19px;}
+    svg text.s{font-size:15px;fill:var(--ink2);}
+    svg text.b{font-weight:800;}
+    svg text.w{fill:#fff;}
+    svg text.m{font-family:Menlo,Consolas,"D2Coding",monospace;}
+    svg .ln{stroke:var(--ink2);stroke-width:1.6;fill:none;}
+    svg .ax{stroke:var(--ink2);stroke-width:2;fill:none;}
+    svg .dash{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 5;fill:none;}
+    svg [data-s]{transition:opacity .45s ease;}
+    svg [data-s].off{opacity:0;}
+    svg [data-s].dim{opacity:.28;}
+    svg [data-s].hl{filter:drop-shadow(0 0 5px var(--hl));}
+    .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0;}
+    .ctl button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+    .ctl button.main{border-color:var(--main);color:var(--main);}
+    .ctl .pos{margin-left:auto;font-size:13px;color:var(--ink2);}
+    ol.cap{margin:8px 0 0;padding:9px 12px 9px 34px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14.5px;line-height:1.65;}
+    ol.cap li{margin:2px 0;padding:1px 4px;border-radius:6px;cursor:pointer;}
+    ol.cap li b{color:var(--main);}
+    ol.cap li.cur{background:color-mix(in srgb,var(--hl) 22%,transparent);}
+    ol.cap li.later{opacity:.45;}
+    .note{margin:6px 0 0;font-size:13px;color:var(--ink2);line-height:1.6;}
+    .note a{color:var(--main);}
+    @media (max-width:560px){ .tabs{grid-template-columns:repeat(3,minmax(0,1fr));} .tabs button{font-size:12px;} ol.cap{font-size:14px;padding-left:28px;}
+        /* 폰: 그림이 작아지니 그림 속 글자를 키움 (긴 줄도 600 폭 안에 들어가는 크기까지만) */
+        svg text{font-size:22px;} svg text.s{font-size:17px;} .stage{padding:3px;} }
+</style>
+</head>
+<body>
+<div class="box" id="box">
+    <div class="tabs" id="tabs" role="group" aria-label="그림 고르기"></div>
+    <p class="src" id="src"></p>
+    <div class="stage">
+
+<!-- 1주차 ① 로컬 vs 클라우드 -->
+<svg data-fig="sw1cloud" viewBox="0 0 600 627" role="img" aria-label="로컬과 클라우드의 저장 위치와 장점 비교 · 온디바이스 AI · 클라이언트와 서버의 요청과 응답 · 프론트엔드와 백엔드 표" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">어디서 처리하나 — 로컬 · 클라우드 · 온디바이스</text>
+  <g data-s="1">
+    <rect x="12" y="40" width="280" height="128" rx="8" style="fill:var(--te);fill-opacity:0.06;stroke:var(--te);stroke-width:1.6"/>
+    <text x="26" y="64" text-anchor="start" class="b" style="font-size:14px;fill:var(--te)">로컬 (Local) = 내 기기</text>
+    <rect x="28" y="76" width="108" height="40" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="82.0" y="91.25" text-anchor="middle" class="s b" style="font-size:12.5px">내 컴퓨터</text>
+    <text x="82.0" y="109.75" text-anchor="middle" class="s b" style="font-size:12.5px">저장 · 처리</text>
+    <text x="150" y="90" text-anchor="start" class="s b" style="font-size:13px">빠른 속도</text>
+    <text x="150" y="110" text-anchor="start" class="s b" style="font-size:13px">오프라인에서도 사용</text>
+    <text x="28" y="146" text-anchor="start" class="s" style="font-size:12.5px">예: 내 컴퓨터에 저장한 파일</text>
+  </g>
+  <g data-s="2">
+    <rect x="308" y="40" width="280" height="128" rx="8" style="fill:var(--inh);fill-opacity:0.06;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="322" y="64" text-anchor="start" class="b" style="font-size:14px;fill:var(--inh)">클라우드 (Cloud) = 원격 서버</text>
+    <rect x="324" y="76" width="108" height="40" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="378.0" y="91.25" text-anchor="middle" class="s b" style="font-size:12.5px">멀리 있는 서버</text>
+    <text x="378.0" y="109.75" text-anchor="middle" class="s b" style="font-size:12.5px">저장 · 처리</text>
+    <text x="446" y="90" text-anchor="start" class="s b" style="font-size:13px">협업 · 자동 백업</text>
+    <text x="446" y="110" text-anchor="start" class="s b" style="font-size:13px">넉넉한 저장 공간</text>
+    <text x="324" y="146" text-anchor="start" class="s" style="font-size:12.5px">예: 구글 드라이브 · 노션</text>
+  </g>
+  <g data-s="3">
+    <rect x="12" y="182" width="576" height="96" rx="8" style="fill:var(--oc);fill-opacity:0.07;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="26" y="206" text-anchor="start" class="b" style="font-size:14px;fill:var(--oc)">온디바이스 AI = 서버로 안 보내고 기기 안에서 바로 AI 처리</text>
+    <rect x="28" y="218" width="72" height="44" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="64.0" y="235.25" text-anchor="middle" class="s b" style="font-size:12.5px">NPU</text>
+    <text x="64.0" y="253.75" text-anchor="middle" class="s b" style="font-size:12.5px">AI 계산</text>
+    <text x="114" y="236" text-anchor="start" class="s" style="font-size:12.5px">데스크톱: 데이터 분석 · 고성능 모델 · 높은 보안</text>
+    <text x="114" y="257" text-anchor="start" class="s" style="font-size:12.5px">모바일: 실시간 번역 · 사진 보정 · 저전력 · 오프라인</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="308" text-anchor="start" class="b" style="font-size:14.5px">서버와 클라이언트</text>
+    <rect x="12" y="322" width="150" height="62" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="87.0" y="348.11" text-anchor="middle" class="s b" style="font-size:13.5px">클라이언트</text>
+    <text x="87.0" y="367.61" text-anchor="middle" class="s b" style="font-size:13.5px">요청하는 쪽</text>
+    <rect x="438" y="322" width="150" height="62" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="513.0" y="348.11" text-anchor="middle" class="s b" style="font-size:13.5px">서버</text>
+    <text x="513.0" y="367.61" text-anchor="middle" class="s b" style="font-size:13.5px">응답하는 쪽</text>
+    <path d="M168.0 340.0L423.0 340.0" style="fill:none;stroke:var(--oc);stroke-width:1.8"/><polygon points="432.0,340.0 423.0,345.0 423.0,335.0" style="fill:var(--oc)"/>
+    <text x="300" y="332" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--oc)">요청: 웹사이트 · 데이터 · 파일</text>
+    <path d="M432.0 366.0L177.0 366.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="168.0,366.0 177.0,361.0 177.0,371.0" style="fill:var(--te)"/>
+    <text x="300" y="385" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--te)">응답: 웹페이지 · 데이터 · 서비스</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="410" text-anchor="start" class="b" style="font-size:13.5px">화면을 만드는 사람 vs 뒤를 만드는 사람</text>
+    <rect x="12" y="420" width="576" height="27" rx="3" style="fill:var(--oc);fill-opacity:0.18;stroke:var(--oc);stroke-width:1.2"/>
+    <text x="67.0" y="438.0" text-anchor="middle" class="s b" style="font-size:12.5px"></text>
+    <text x="238.5" y="438.0" text-anchor="middle" class="s b" style="font-size:12.5px">프론트엔드</text>
+    <text x="471.5" y="438.0" text-anchor="middle" class="s b" style="font-size:12.5px">백엔드</text>
+    <text x="67.0" y="465.0" text-anchor="middle" class="s" style="font-size:12.5px">만드는 것</text>
+    <rect x="124" y="449" width="229" height="23" rx="3" style="fill:var(--oc);fill-opacity:0.18;stroke:var(--oc);stroke-width:1"/>
+    <text x="238.5" y="465.0" text-anchor="middle" class="s" style="font-size:12.5px;fill:var(--oc)">사용자가 보는 화면 · 상호작용</text>
+    <rect x="357" y="449" width="229" height="23" rx="3" style="fill:var(--te);fill-opacity:0.18;stroke:var(--te);stroke-width:1"/>
+    <text x="471.5" y="465.0" text-anchor="middle" class="s" style="font-size:12.5px;fill:var(--te)">서버 로직 · 데이터베이스 · API</text>
+    <path d="M12 447L588 447" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="67.0" y="492.0" text-anchor="middle" class="s" style="font-size:12.5px">하는 일</text>
+    <text x="238.5" y="492.0" text-anchor="middle" class="s" style="font-size:12.5px">디자인 · 사용자 경험(UI/UX)</text>
+    <text x="471.5" y="492.0" text-anchor="middle" class="s" style="font-size:12.5px">서버 관리 · 데이터 처리 · 보안</text>
+    <path d="M12 474L588 474" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+  </g>
+  <g data-s="6">
+    <rect x="12" y="515" width="576" height="102" rx="7" style="fill:var(--ap);fill-opacity:0.07;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="26" y="539" text-anchor="start" class="s b" style="font-size:13px;fill:var(--ap)">× 클라우드 저장 공간은 무제한이다</text>
+    <text x="26" y="558" text-anchor="start" class="s b" style="font-size:13px;fill:var(--te)">○ 서비스 · 요금제마다 용량 한도가 있음 (슬라이드는 단순하게 쓴 말)</text>
+    <text x="26" y="583" text-anchor="start" class="s b" style="font-size:13px;fill:var(--ap)">× AI 가 코드를 짜 주니 어디서 도는지 몰라도 된다</text>
+    <text x="26" y="602" text-anchor="start" class="s b" style="font-size:13px;fill:var(--te)">○ 그 코드가 어디서 · 어떻게 실행되는지는 개발자가 알아야 함</text>
+  </g>
+</svg>
+
+<!-- 1주차 ② 개발 도구 5종류 -->
+<svg data-fig="sw1tools" viewBox="0 0 600 520" role="img" aria-label="개발 도구 다섯 종류와 예 · 하는 일 · Git 과 GitHub 의 차이 · feature 브랜치에서 작업해 Pull Request 로 합치는 순서" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">개발 도구 5종류 — 팀이 함께 일하려고 쓰는 도구</text>
+  <g data-s="1">
+    <rect x="12" y="42" width="576" height="42" rx="7" style="fill:var(--ap);fill-opacity:0.07;stroke:var(--ap);stroke-width:1.5"/>
+    <text x="26" y="69" text-anchor="start" class="b" style="font-size:13.5px;fill:var(--ap)">버전 관리 (VCS)</text>
+    <text x="168" y="69" text-anchor="start" class="s b" style="font-size:13px">Git · Bitbucket</text>
+    <text x="576" y="69" text-anchor="end" class="s" style="font-size:12.5px">브랜치 · 병합 · 변경 기록 · PR</text>
+  </g>
+  <g data-s="2">
+    <rect x="12" y="92" width="576" height="42" rx="7" style="fill:var(--oc);fill-opacity:0.07;stroke:var(--oc);stroke-width:1.5"/>
+    <text x="26" y="119" text-anchor="start" class="b" style="font-size:13.5px;fill:var(--oc)">이슈 · 프로젝트</text>
+    <text x="168" y="119" text-anchor="start" class="s b" style="font-size:13px">Jira · Trello · Asana</text>
+    <text x="576" y="119" text-anchor="end" class="s" style="font-size:12.5px">할 일 나누기 · 상태 추적</text>
+  </g>
+  <g data-s="3">
+    <rect x="12" y="142" width="576" height="42" rx="7" style="fill:var(--te);fill-opacity:0.07;stroke:var(--te);stroke-width:1.5"/>
+    <text x="26" y="169" text-anchor="start" class="b" style="font-size:13.5px;fill:var(--te)">문서 · 지식</text>
+    <text x="168" y="169" text-anchor="start" class="s b" style="font-size:13px">Notion · Google Workspace</text>
+    <text x="576" y="169" text-anchor="end" class="s" style="font-size:12.5px">기술 명세 · 설계 문서 · 회의록</text>
+  </g>
+  <g data-s="4">
+    <rect x="12" y="192" width="576" height="42" rx="7" style="fill:var(--inh);fill-opacity:0.07;stroke:var(--inh);stroke-width:1.5"/>
+    <text x="26" y="219" text-anchor="start" class="b" style="font-size:13.5px;fill:var(--inh)">소통</text>
+    <text x="168" y="219" text-anchor="start" class="s b" style="font-size:13px">Discord · Teams · Slack · Zoom</text>
+    <text x="576" y="219" text-anchor="end" class="s" style="font-size:12.5px">실시간 메시지 · 화상 회의</text>
+  </g>
+  <g data-s="5">
+    <rect x="12" y="242" width="576" height="42" rx="7" style="fill:var(--hl);fill-opacity:0.07;stroke:var(--hl);stroke-width:1.5"/>
+    <text x="26" y="269" text-anchor="start" class="b" style="font-size:13.5px">코드 리뷰 · CI/CD</text>
+    <text x="168" y="269" text-anchor="start" class="s b" style="font-size:13px">Git · Jenkins</text>
+    <text x="576" y="269" text-anchor="end" class="s" style="font-size:12.5px">자동 테스트 · 빌드</text>
+  </g>
+  <g data-s="6">
+    <text x="12" y="322" text-anchor="start" class="b" style="font-size:14.5px">Git 과 GitHub 는 다른 것</text>
+    <rect x="12" y="334" width="280" height="64" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="152.0" y="361.18" text-anchor="middle" class="s b" style="font-size:13px">Git</text>
+    <text x="152.0" y="380.18" text-anchor="middle" class="s b" style="font-size:13px">버전 관리 프로그램 (내 컴퓨터에 설치)</text>
+    <rect x="308" y="334" width="280" height="64" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="448.0" y="361.18" text-anchor="middle" class="s b" style="font-size:13px">GitHub</text>
+    <text x="448.0" y="380.18" text-anchor="middle" class="s b" style="font-size:13px">Git 프로젝트를 올려 두는 서비스</text>
+    <text x="300" y="424" text-anchor="middle" class="s" style="font-size:12.5px">Pull Request · 코드 리뷰 화면은 Git 명령이 아니라 GitHub 쪽에 있음 (12주차)</text>
+  </g>
+  <g data-s="7">
+    <text x="12" y="456" text-anchor="start" class="b" style="font-size:14.5px">메인에 바로 푸시 X — 팀에서 코드를 합치는 순서</text>
+    <rect x="12" y="468" width="100" height="38" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="62.0" y="491.5" text-anchor="middle" class="s b" style="font-size:12.5px">feature 브랜치</text>
+    <rect x="129" y="468" width="100" height="38" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="179.0" y="491.5" text-anchor="middle" class="s b" style="font-size:12.5px">작업 · 커밋</text>
+    <path d="M114.0 487.0L118.0 487.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="127.0,487.0 118.0,492.0 118.0,482.0" style="fill:var(--ink2)"/>
+    <rect x="246" y="468" width="100" height="38" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="296.0" y="491.5" text-anchor="middle" class="s b" style="font-size:12.5px">Pull Request</text>
+    <path d="M231.0 487.0L235.0 487.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="244.0,487.0 235.0,492.0 235.0,482.0" style="fill:var(--ink2)"/>
+    <rect x="363" y="468" width="100" height="38" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="413.0" y="491.5" text-anchor="middle" class="s b" style="font-size:12.5px">리뷰</text>
+    <path d="M348.0 487.0L352.0 487.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="361.0,487.0 352.0,492.0 352.0,482.0" style="fill:var(--ink2)"/>
+    <rect x="480" y="468" width="100" height="38" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="530.0" y="491.5" text-anchor="middle" class="s b" style="font-size:12.5px">메인에 합침</text>
+    <path d="M465.0 487.0L469.0 487.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="478.0,487.0 469.0,492.0 469.0,482.0" style="fill:var(--ink2)"/>
+  </g>
+</svg>
+
+<!-- 1주차 ③ 평가 · 개발자의 시간 -->
+<svg data-fig="sw1grade" viewBox="0 0 600 502" role="img" aria-label="평가 비율 막대 기말 40 출석 30 중간 15 발표 10 팀워크 5 · 시험 날짜와 방식 · 개발자가 일마다 쓰는 시간 막대그래프" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">이 과목 평가 · 개발자는 무엇에 시간을 쓰나</text>
+  <g data-s="1">
+    <text x="12" y="56" text-anchor="start" class="b" style="font-size:14px">평가 비율 (강의계획서 · 14쪽)</text>
+    <rect x="12" y="66" width="228.4" height="40" rx="3" style="fill:var(--ap);fill-opacity:0.22;stroke:var(--ap);stroke-width:1.5"/>
+    <text x="126.2" y="81" text-anchor="middle" class="s b" style="font-size:12px">기말</text>
+    <text x="126.2" y="95" text-anchor="middle" class="m" style="font-size:12px">40%</text>
+    <rect x="242.4" y="66" width="170.8" height="40" rx="3" style="fill:var(--te);fill-opacity:0.22;stroke:var(--te);stroke-width:1.5"/>
+    <text x="327.8" y="81" text-anchor="middle" class="s b" style="font-size:12px">출석</text>
+    <text x="327.8" y="95" text-anchor="middle" class="m" style="font-size:12px">30%</text>
+    <rect x="415.20000000000005" y="66" width="84.4" height="40" rx="3" style="fill:var(--oc);fill-opacity:0.22;stroke:var(--oc);stroke-width:1.5"/>
+    <text x="457.40000000000003" y="81" text-anchor="middle" class="s b" style="font-size:12px">중간</text>
+    <text x="457.40000000000003" y="95" text-anchor="middle" class="m" style="font-size:12px">15%</text>
+    <rect x="501.6" y="66" width="55.6" height="40" rx="3" style="fill:var(--inh);fill-opacity:0.22;stroke:var(--inh);stroke-width:1.5"/>
+    <text x="529.4" y="81" text-anchor="middle" class="s b" style="font-size:12px">발표</text>
+    <text x="529.4" y="95" text-anchor="middle" class="m" style="font-size:12px">10%</text>
+    <rect x="559.2" y="66" width="26.8" height="40" rx="3" style="fill:var(--hl);fill-opacity:0.22;stroke:var(--hl);stroke-width:1.5"/>
+    <text x="572.6" y="81" text-anchor="middle" class="s b" style="font-size:12px">팀</text>
+    <text x="572.6" y="95" text-anchor="middle" class="m" style="font-size:12px">5%</text>
+  </g>
+  <g data-s="2">
+    <rect x="12" y="118" width="280" height="56" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="152.0" y="141.18" text-anchor="middle" class="s b" style="font-size:13px">중간 15% = 실습시험</text>
+    <text x="152.0" y="160.18" text-anchor="middle" class="s b" style="font-size:13px">4/27(월) 14:00</text>
+    <rect x="308" y="118" width="280" height="56" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="448.0" y="141.18" text-anchor="middle" class="s b" style="font-size:13px">기말 40% = 필기시험</text>
+    <text x="448.0" y="160.18" text-anchor="middle" class="s b" style="font-size:13px">6/22(월) 14:00</text>
+  </g>
+  <g data-s="3">
+    <rect x="12" y="186" width="576" height="54" rx="7" style="fill:var(--ap);fill-opacity:0.07;stroke:var(--ap);stroke-width:1.5"/>
+    <text x="26" y="208" text-anchor="start" class="s b" style="font-size:12.5px">⚠️ 공적 사유 결석 = 앱 신청 + 기한 안에 서류 제출 (안 하면 결석)</text>
+    <text x="26" y="229" text-anchor="start" class="s b" style="font-size:12.5px">⚠️ 시험 결시 = 0점 (당일 입원처럼 움직일 수 없는 경우만 예외)</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="272" text-anchor="start" class="b" style="font-size:14px">개발자가 쓰는 시간 (12쪽)</text>
+    <text x="118" y="299" text-anchor="end" class="s b" style="font-size:12.5px">코딩</text>
+    <rect x="126" y="284" width="384" height="20" rx="3" style="fill:var(--ap);fill-opacity:0.3;stroke:var(--ap);stroke-width:1.3"/>
+    <text x="518" y="299" text-anchor="start" class="m" style="font-size:12.5px">32%</text>
+    <text x="118" y="325" text-anchor="end" class="s b" style="font-size:12.5px">회의 · 관리</text>
+    <rect x="126" y="310" width="276" height="20" rx="3" style="fill:var(--oc);fill-opacity:0.3;stroke:var(--oc);stroke-width:1.3"/>
+    <text x="410" y="325" text-anchor="start" class="m" style="font-size:12.5px">23%</text>
+    <text x="118" y="351" text-anchor="end" class="s b" style="font-size:12.5px">코드 유지보수</text>
+    <rect x="126" y="336" width="228" height="20" rx="3" style="fill:var(--te);fill-opacity:0.3;stroke:var(--te);stroke-width:1.3"/>
+    <text x="362" y="351" text-anchor="start" class="m" style="font-size:12.5px">19%</text>
+    <text x="118" y="377" text-anchor="end" class="s b" style="font-size:12.5px">테스트</text>
+    <rect x="126" y="362" width="144" height="20" rx="3" style="fill:var(--inh);fill-opacity:0.3;stroke:var(--inh);stroke-width:1.3"/>
+    <text x="278" y="377" text-anchor="start" class="m" style="font-size:12.5px">12%</text>
+    <text x="118" y="403" text-anchor="end" class="s b" style="font-size:12.5px">그 밖의 일</text>
+    <rect x="126" y="388" width="108" height="20" rx="3" style="fill:var(--ink2);fill-opacity:0.3;stroke:var(--ink2);stroke-width:1.3"/>
+    <text x="242" y="403" text-anchor="start" class="m" style="font-size:12.5px">9%</text>
+    <text x="118" y="429" text-anchor="end" class="s b" style="font-size:12.5px">보안 문제</text>
+    <rect x="126" y="414" width="60" height="20" rx="3" style="fill:var(--hl);fill-opacity:0.3;stroke:var(--hl);stroke-width:1.3"/>
+    <text x="194" y="429" text-anchor="start" class="m" style="font-size:12.5px">5%</text>
+  </g>
+  <g data-s="5">
+    <rect x="12" y="450" width="576" height="40" rx="7" style="fill:var(--te);fill-opacity:0.08;stroke:var(--te);stroke-width:1.6"/>
+    <text x="26" y="475" text-anchor="start" class="s b" style="font-size:13px">코딩은 3분의 1쯤 — 나머지는 회의 · 고치기 · 테스트 → 그래서 협업 도구를 배움</text>
+  </g>
+</svg>
+
+    </div>
+    <div class="ctl">
+        <button type="button" id="redraw" class="main" title="처음부터 다시 그리기">✏️ 다시 그리기</button>
+        <button type="button" id="prev" title="이전 단계">◀ 이전</button>
+        <button type="button" id="next" title="다음 단계">다음 ▶</button>
+        <button type="button" id="all" title="모두 보기">전체</button>
+        <span class="pos" id="pos"></span>
+    </div>
+    <ol class="cap" id="cap"></ol>
+    <p class="note" id="note"></p>
+</div>
+<script>
+(function () {
+    "use strict";
+    // 그림마다: 탭 이름 · 강의자료 출처 · 단계 설명 (단계 번호 = SVG 의 data-s) · 아래 메모
+    var FIGS = [
+        { id: "sw1cloud", week: 1, tab: "① 로컬 vs 클라우드 · 서버와 클라이언트", src: "1주차 강의자료(lecture01) 7 · 8쪽",
+          steps: [
+            "<b>로컬</b> = 내 기기에 저장 · 처리 → 빠르고 <b>오프라인</b>에서도 됨",
+            "<b>클라우드</b> = 멀리 있는 서버에 저장 · 처리 → <b>협업 · 자동 백업 · 넉넉한 공간</b>",
+            "<b>온디바이스 AI</b> = 서버로 보내지 않고 기기 안(<b>NPU</b>)에서 바로 처리 → 개인정보가 밖으로 안 나감 · 오프라인에서도 됨",
+            "<b>클라이언트</b>가 <b>요청</b>하면 → <b>서버</b>가 <b>응답</b>",
+            "<b>프론트엔드</b> = 보이는 화면 · <b>백엔드</b> = 서버 로직 · DB · API",
+            "× 클라우드는 무제한 · × AI 가 짜 주면 몰라도 됨 → ○ 용량 한도 있음 · ○ 어디서 도는지는 개발자가 알아야 함" ],
+          note: "" },
+        { id: "sw1tools", week: 1, tab: "② 개발 도구 5종류 · Git vs GitHub", src: "1주차 강의자료(lecture01) 4 · 10 · 11쪽",
+          steps: [
+            "<b>버전 관리(VCS)</b> = 브랜치 · 병합 · 변경 기록 · Pull Request → <b>Git</b> · Bitbucket",
+            "<b>이슈 · 프로젝트 관리</b> = 할 일 나누기 · 상태 추적 → <b>Jira</b> · Trello · Asana",
+            "<b>문서 · 지식 관리</b> = 기술 명세 · 설계 문서 · 회의록 → <b>Notion</b> · Google Workspace",
+            "<b>소통</b> = 실시간 메시지 · 화상 회의 → <b>Discord</b> · Teams · Slack · Zoom",
+            "<b>코드 리뷰 · CI/CD</b> = 자동 테스트 · 빌드 → Git · <b>Jenkins</b>(자동화 서버)",
+            "⚠️ 팩트체크 — <b>Git</b> = 버전 관리 프로그램 · <b>GitHub</b> = Git 프로젝트를 올려 두는 서비스 (Bitbucket 도 플랫폼)",
+            "슬라이드 대화 “메인에 바로 푸시?” → “<b>feature 브랜치</b>에서 작업했고 <b>Pull Request</b> 올렸습니다. 리뷰 부탁”" ],
+          note: "" },
+        { id: "sw1grade", week: 1, tab: "③ 평가 비율 · 개발자의 시간", src: "1주차 강의자료(lecture01) 12 · 14쪽 · 강의계획서",
+          steps: [
+            "기말 <b>40</b> · 출석 <b>30</b> · 중간 <b>15</b> · 기타 15(발표 <b>10</b> + 팀 = 팀워크 <b>5</b>) · 과제 0",
+            "중간 = <b>실습시험</b>(Practical) · 기말 = <b>필기시험</b>(Written)",
+            "공적 사유 결석은 <b>앱 신청 + 서류</b> 를 기한 안에 · 시험 결시 = <b>0점</b>",
+            "코딩 32 · 회의 23 · 유지보수 19 · 테스트 12 · 그 밖 9 · 보안 5 (%)",
+            "코딩만 하는 게 아님 → 소통 · 문서 · 버전 관리 도구를 같이 배우는 이유" ],
+          note: "" },
+    ];
+
+    var tabsBox = document.getElementById("tabs"), cap = document.getElementById("cap"), src = document.getElementById("src"),
+        note = document.getElementById("note"), pos = document.getElementById("pos"), box = document.getElementById("box");
+    var S = { fig: 0, step: 0, timers: [] };   // step 0 = 전체
+
+    function svgOf(i) { return document.querySelector('svg[data-fig="' + FIGS[i].id + '"]'); }
+    function parts(svgEl) { return Array.prototype.slice.call(svgEl.querySelectorAll("[data-s]")); }
+    function clearTimers() { S.timers.forEach(clearTimeout); S.timers = []; }
+
+    function drawIn(root) {                       // 선이 그려지듯이 (stroke-dashoffset)
+        var list = root.matches && root.matches(".d") ? [root] : [];
+        list = list.concat(Array.prototype.slice.call(root.querySelectorAll(".d")));
+        list.forEach(function (p) {
+            if (!p.getTotalLength) return;
+            var L; try { L = p.getTotalLength(); } catch (e) { return; }
+            if (!L) return;
+            p.style.transition = "none"; p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+            p.getBoundingClientRect();
+            p.style.transition = "stroke-dashoffset 0.9s ease"; p.style.strokeDashoffset = 0;
+            setTimeout(function () { p.style.strokeDasharray = ""; }, 1000);
+        });
+    }
+
+    function renderCap() {
+        var f = FIGS[S.fig];
+        cap.innerHTML = "";
+        f.steps.forEach(function (t, i) {
+            var li = document.createElement("li"); li.innerHTML = t;
+            if (S.step && i + 1 === S.step) li.className = "cur";
+            else if (S.step && i + 1 > S.step) li.className = "later";
+            li.addEventListener("click", function () { go(i + 1); });
+            cap.appendChild(li);
+        });
+        pos.textContent = S.step ? S.step + " / " + f.steps.length + " 단계" : "전체 " + f.steps.length + " 단계";
+    }
+
+    function apply(animateNew) {                  // 지금 단계에 맞게 보이기 · 숨기기
+        var svgEl = svgOf(S.fig);
+        parts(svgEl).forEach(function (g) {
+            var k = +g.getAttribute("data-s");
+            var wasOff = g.classList.contains("off");
+            var show = !S.step || k <= S.step;
+            g.classList.toggle("off", !show);
+            g.classList.toggle("hl", !!S.step && k === S.step);
+            if (show && wasOff && animateNew) drawIn(g);
+        });
+        renderCap();
+    }
+
+    function drawAll() {                          // 전체를 단계 순서대로 그리면서 보여 주기
+        clearTimers();
+        var svgEl = svgOf(S.fig), n = FIGS[S.fig].steps.length;
+        S.step = 0;
+        parts(svgEl).forEach(function (g) { g.classList.add("off"); g.classList.remove("hl"); });
+        drawIn(svgEl);
+        renderCap();
+        for (var k = 1; k <= n; k++) (function (k) {
+            S.timers.push(setTimeout(function () {
+                parts(svgEl).forEach(function (g) { if (+g.getAttribute("data-s") === k) { g.classList.remove("off"); drawIn(g); } });
+            }, 350 + (k - 1) * 650));
+        })(k);
+    }
+
+    function go(step) {
+        clearTimers();
+        var n = FIGS[S.fig].steps.length;
+        S.step = Math.max(1, Math.min(n, step));
+        apply(true);
+    }
+
+    function show(i, draw) {
+        clearTimers();
+        S.fig = i; S.step = 0;
+        Array.prototype.forEach.call(document.querySelectorAll("svg[data-fig]"), function (s) {   // SVG 는 .hidden 속성이 없어서 attribute 로
+            if (s.getAttribute("data-fig") === FIGS[i].id) s.removeAttribute("hidden"); else s.setAttribute("hidden", "");
+        });
+        Array.prototype.forEach.call(tabsBox.children, function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+        src.innerHTML = "📄 " + FIGS[i].src;
+        note.innerHTML = FIGS[i].note || "";
+        if (draw) drawAll(); else { parts(svgOf(i)).forEach(function (g) { g.classList.remove("off", "hl"); }); renderCap(); }
+        tell();
+    }
+
+    // 주차로 골라 보기 — ?week=5 = 그 주차 그림만 · ?weeks=1-7 = 그 범위 (주차 페이지 · 중간고사 · 기말고사 · 완전정리가 같은 그림 파일을 나눠 씀 · README 🎨)
+    (function () {
+        var q = location.search, m1 = /[?&]week=(\d+)/.exec(q), m2 = /[?&]weeks=(\d+)-(\d+)/.exec(q);
+        if (!m1 && !m2) return;
+        var lo = m1 ? +m1[1] : +m2[1], hi = m1 ? +m1[1] : +m2[2];
+        var keep = FIGS.filter(function (f) { return [].concat(f.week).some(function (w) { return w >= lo && w <= hi; }); });
+        if (keep.length) FIGS = keep;
+    })();
+
+    // 그림 검사 — 콘솔에서 figCheck() → 글자끼리 겹침 · 600 폭 밖으로 넘침 목록 (없으면 [] · 폰 폭에서도 한 번 더)
+    window.figCheck = function () {
+        var out = [];
+        Array.prototype.forEach.call(document.querySelectorAll("svg[data-fig]"), function (sv) {
+            var wasHidden = sv.hasAttribute("hidden"); sv.removeAttribute("hidden");
+            var vb = sv.viewBox.baseVal, ts = Array.prototype.map.call(sv.querySelectorAll("text"), function (t) { return { t: t, b: t.getBBox() }; });
+            ts.forEach(function (o) { if (o.b.x < -1 || o.b.x + o.b.width > vb.width + 1) out.push(sv.getAttribute("data-fig") + " 넘침: " + o.t.textContent.slice(0, 24)); });
+            for (var i = 0; i < ts.length; i++) for (var j = i + 1; j < ts.length; j++) {
+                var a = ts[i].b, c = ts[j].b, ox = Math.min(a.x + a.width, c.x + c.width) - Math.max(a.x, c.x), oy = Math.min(a.y + a.height, c.y + c.height) - Math.max(a.y, c.y);
+                if (ox > 2 && oy > 3) out.push(sv.getAttribute("data-fig") + " 겹침: " + ts[i].t.textContent.slice(0, 16) + " × " + ts[j].t.textContent.slice(0, 16));
+            }
+            if (wasHidden) sv.setAttribute("hidden", "");
+        });
+        return out;
+    };
+
+    FIGS.forEach(function (f, i) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = f.tab;
+        b.addEventListener("click", function () { show(i, true); try { history.replaceState(null, "", "#" + f.id); } catch (e) {} });
+        tabsBox.appendChild(b);
+    });
+    document.getElementById("redraw").addEventListener("click", function () { drawAll(); });
+    document.getElementById("all").addEventListener("click", function () { clearTimers(); S.step = 0; apply(false); });
+    document.getElementById("prev").addEventListener("click", function () { go(S.step ? S.step - 1 : 1); });
+    document.getElementById("next").addEventListener("click", function () { go(S.step ? S.step + 1 : 1); });
+    document.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") go(S.step + 1); else if (e.key === "ArrowLeft") go(S.step ? S.step - 1 : 1); });
+
+    // 주차 페이지 iframe 높이 맞추기 (build_weeks.py 의 🎬 와 같은 약속)
+    function tell() { try { if (parent !== window) parent.postMessage({ wkAnimH: Math.ceil(box.getBoundingClientRect().height) + 4 }, "*"); } catch (e) {} }
+    if (window.ResizeObserver) new ResizeObserver(tell).observe(box);
+    window.addEventListener("load", tell);
+
+    var start = 0, h = (location.hash || "").slice(1);
+    FIGS.forEach(function (f, i) { if (f.id === h) start = i; });
+    show(start, false);
+    // 처음 화면에 보일 때 한 번 그리면서 보여 주기
+    if (window.IntersectionObserver) {
+        var done = false;
+        new IntersectionObserver(function (es) { if (!done && es[0].isIntersecting) { done = true; drawAll(); } }, { threshold: 0.3 }).observe(document.querySelector(".stage"));
+    }
+})();
+</script>
+<script src="../../figink.js?v=202612211204"></script>
+</body>
+</html>
