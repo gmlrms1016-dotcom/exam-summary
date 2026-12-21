@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612211204"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹프로그래밍기초 13주차 · 반응형 웹 — 고정 폭 vs % 폭 · @media · grid · 반응형 이미지</title>
+    <meta name="description" content="웹프로그래밍기초 13주차 정리 — 반응형 웹 — 고정 폭 vs % 폭 · @media · grid · 반응형 이미지">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="웹프로그래밍기초 13주차 · 반응형 웹 — 고정 폭 vs % 폭 · @media · grid · 반응형 이미지">
+    <meta property="og:description" content="웹프로그래밍기초 13주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612211204">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../웹프로그래밍기초.html">← 웹프로그래밍기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🌐 웹프로그래밍기초 · 13주차</h1>
+        <p>반응형 웹 — 고정 폭 vs % 폭 · @media · grid · 반응형 이미지</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-12주차.html">‹ 이전 · <b>12주차</b><br><small>6장 자바스크립트 언어 (1) — 코드 위치 · document.write · 다이얼로그 · if · switch · for · while + 과제 3개</small></a><span></span></nav>
+
+<div class="tip">자료: 13주차 <code>실습/</code> = 예제 html 13개 — <code>rwd1</code> ~ <code>rwd8</code> · <code>rwd1(p541)</code> (파일 날짜 2022 ~ 2023 = 개강 전 파일) + <code>image1</code> ~ <code>image4</code> (5/28 14:23 ~ 14:24 저장) + <code>media/</code> 그림 7개<br>이번 주는 PPT · 과제 · 펜 필기 없음 → 파일 코드 + 크롬에서 창 폭을 바꿔 가며 재 본 결과 (확인) · 긴 영어 글(Alice …)은 줄임</div>
+<div class="tip">📅 <b>시험</b> — 기말고사 <b>15주차 6/18(목) 14:00</b> (학사일정 기말 기간 6/16 ~ 6/22)</div>
+<section class="card" id="s1">
+<h2>🎨 13주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/웹프로그래밍기초-그림정리.html?week=13" title="13주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/웹프로그래밍기초-그림정리.html?week=13" target="_blank" rel="noopener">🎬 13주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 고정 폭 vs % 폭 (rwd1 · rwd1(p541) · rwd2)</h2>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;meta charset="utf-8"&gt;                          &lt;!-- 한글 안 깨지게 --&gt;
+&lt;style&gt;
+body {
+    font: 1.2em Helvetica, Arial, sans-serif;   /* 글자 1.2배 · 글꼴 */
+    margin: 20px;                               /* 바깥 여백 20px */
+    padding: 0;
+    background-color: rgb(233, 225, 225);       /* 연한 회분홍 바탕 */
+}
+.container {
+    width: 960px;                               /* ⚠️ 전체 폭 960px 고정 */
+    margin: 2em auto;                           /* 위아래 2em · 좌우 auto = 가운데 */
+}
+.column1 {
+    width: 300px;                               /* 왼쪽 단 300px */
+    float: left;                                /* 왼쪽에 띄움 */
+    background-color: #fff;
+}
+.column2 {
+    width: 600px;                               /* 오른쪽 단 600px */
+    float: right;                               /* 오른쪽에 띄움 */
+    background-color: #fff;
+}
+&lt;/style&gt;
+&lt;div class="container"&gt;
+    &lt;div class="column1"&gt;
+        &lt;p&gt;이것은 고정된 크기를 사용하는  레이아웃의 예입니다. 브라우저 윈도우를 좁게하면 어떤 일이 발생할까요?&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="column2"&gt;
+        &lt;p&gt;Alice was beginning to get very tired of sitting by her sister on the bank, …&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>파일</th><th>.container · .column1 · .column2</th><th>viewport 줄</th><th>크롬 확인</th></tr>
+<tr><td>rwd1</td><td>960px · 300px · 600px</td><td>없음</td><td>창 1100 = 나란히 · 창 700 = 오른쪽 단이 창 밖 → 가로 스크롤</td></tr>
+<tr><td>rwd1(p541)</td><td>375px · 200px · 150px</td><td>있음</td><td>창 800 = 나란히 · 창 375 = 가로 스크롤 (body 여백 20px + 375px &gt; 375)</td></tr>
+<tr><td>rwd2</td><td><b>90% · 25% · 70%</b></td><td>있음</td><td>창 1100 · 375 모두 스크롤 없음 → 창 따라 같이 줄어듦</td></tr>
+</tbody></table>
+<ul><li><code>px</code> 고정 = 창이 좁으면 넘침 · <code>%</code> = 부모 폭에 맞춰 줄어듦 → 반응형의 시작</li><li><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> = 폰 브라우저가 화면 폭을 기기 폭으로 잡고 1배로 보여 주게 하는 줄 (MDN · 폰으로는 안 해 봄)</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>2. @media — 창 폭마다 다른 CSS (rwd3)</h2>
+<pre><code class="language-html">&lt;meta charset="utf-8"&gt;                                                     &lt;!-- 한글 안 깨지게 --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;   &lt;!-- 폰에서 기기 폭으로 --&gt;
+&lt;style&gt;
+body {
+    background-color: lightgreen;                /* 기본 = 연두 */
+}
+@media screen and (max-width: 1024px) {          /* 화면 폭 1024 이하일 때만 */
+    body {
+        background-color: rgb(241, 232, 99);     /* → 노랑 */
+    }
+}
+@media screen and (max-width: 768px) {           /* 768 이하 (= 1024 이하에도 맞음) */
+    body {
+        background-color: rgb(177, 210, 230);    /* → 하늘 · 뒤에 써서 노랑을 이김 */
+    }
+}
+&lt;/style&gt;</code></pre>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>창 폭</th><th>1200 · 1025</th><th>1024 · 769</th><th>768 · 600</th></tr>
+<tr><td>바탕 (크롬 확인)</td><td>lightgreen (연두)</td><td>rgb(241, 232, 99) 노랑</td><td>rgb(177, 210, 230) 하늘</td></tr>
+</tbody></table>
+<ul><li><code>max-width: 1024px</code> = 1024 <b>이하</b> (1024 포함) · <code>min-width</code> = 그 폭 <b>이상</b></li><li>768 이하는 두 @media 가 다 맞음 → 같은 선택자 <code>body</code> 라 <b>뒤에 쓴 규칙</b>이 이김 (하늘 · 확인)</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. @media 로 단 바꾸기 (rwd4 · rwd5)</h2>
+<pre><code class="language-html">&lt;meta charset="utf-8"&gt;                                                     &lt;!-- 한글 안 깨지게 --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;   &lt;!-- 폰에서 기기 폭으로 --&gt;
+&lt;style&gt;
+* { box-sizing: border-box; }          /* width = padding · border 포함 크기 (여기선 padding 이 없어 차이 없음) */
+.left {
+    background-color: #1012b6;         /* 파랑 */
+    float: left;                       /* 왼쪽부터 나란히 */
+    width: 20%;
+}
+.main {
+    background-color: #c3cf14;         /* 연두 노랑 */
+    float: left;
+    width: 60%;
+}
+.right {
+    background-color: #b91a1a;         /* 빨강 */
+    float: left;
+    width: 20%;                        /* 20 + 60 + 20 = 100% → 한 줄에 셋 */
+}
+@media screen and (max-width: 500px) { /* 폭 500 이하일 때만 */
+    .left,
+    .main,
+    .right {
+        width: 100%;                   /* 셋 다 한 줄을 꽉 → 세로로 쌓임 */
+    }
+}
+&lt;/style&gt;
+&lt;div class="left"&gt; &lt;p&gt;왼쪽 메뉴&lt;/p&gt; &lt;/div&gt;
+&lt;div class="main"&gt; &lt;p&gt;메인 콘텐츠&lt;/p&gt; &lt;/div&gt;
+&lt;div class="right"&gt; &lt;p&gt;오른쪽 메뉴&lt;/p&gt; &lt;/div&gt;</code></pre>
+<ul><li>크롬 확인 — 창 800 = 156 · 468 · 156px 나란히 · 501 = 나란히 · 500 · 375 = 셋 다 100% 로 세로 (위에서 8 → 60 → 111px)</li></ul>
+<p><b>rwd5 — 페이지 틀</b> (<code>#header</code> · <code>#main</code> · <code>#sidebar</code> · <code>#footer</code>)</p>
+<pre><code class="language-css">@media screen and (max-width: 2000px) {   /* 폭 2000 이하 = 보통 창 */
+    #page { padding: 5px; margin: 20px auto; width: 94%; }   /* 전체 틀 94% · 가운데 */
+    #main { width: 65%; float: left; }                       /* 본문 65% 왼쪽 */
+    #sidebar { width: 30%; float: right; }                   /* 옆 30% 오른쪽 */
+    #footer { clear: both; }                                 /* float 아래로 내려옴 */
+}
+@media screen and (max-width: 480px) {    /* 폭 480 이하 = 폰 */
+    #header { padding: 5px; margin: 20px auto; }
+    #main { width: 100%; }                                   /* 본문 한 줄 꽉 */
+    #sidebar { width: 100%; }                                /* 옆도 꽉 → 본문 아래로 */
+}</code></pre>
+<ul><li>크롬 확인 — 창 1000 = Main 599px 왼쪽 · Sidebar 276px 오른쪽 같은 높이 · 480 · 400 = 둘 다 100% → Sidebar 가 Main 아래로</li><li>⚠️ 창 2100 (2000 보다 넓음) = 첫 @media 도 안 맞음 → float · 폭이 다 빠져 위아래로 쌓이고 폭 꽉 (확인)</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. grid — 격자로 칸 나누기 (rwd6 · rwd7 · rwd8)</h2>
+<pre><code class="language-html">&lt;style&gt;
+.container {
+    display: grid;                                  /* 자식들을 격자로 배치 */
+    grid-template-columns: auto auto auto;          /* 열 3개 (폭은 자동) */
+    background-color: #f7ef7e;                      /* 노랑 바탕 */
+    padding: 3px;
+}
+.item {
+    background-color: rgb(255, 255, 255);           /* 흰 칸 */
+    border: 1px solid rgb(0, 0, 0);                 /* 검은 테두리 */
+    padding: 20px;
+    font-size: 30px;
+    text-align: center;                             /* 숫자 가운데 */
+}
+&lt;/style&gt;
+&lt;div class="container"&gt;
+    &lt;div class="item"&gt;1&lt;/div&gt;                       &lt;!-- 1행 1열 --&gt;
+    &lt;div class="item"&gt;2&lt;/div&gt;                       &lt;!-- 1행 2열 --&gt;
+    &lt;div class="item"&gt;3&lt;/div&gt;                       &lt;!-- 1행 3열 --&gt;
+    &lt;div class="item"&gt;4&lt;/div&gt;                       &lt;!-- 열 3개가 다 차서 → 2행 1열 --&gt;
+    &lt;div class="item"&gt;5&lt;/div&gt;                       &lt;!-- 2행 2열 --&gt;
+    &lt;div class="item"&gt;6&lt;/div&gt;                       &lt;!-- 2행 3열 --&gt;
+&lt;/div&gt;</code></pre>
+<ul><li>크롬 확인 (창 600) — 1 · 2 · 3 한 줄 · 4 · 5 · 6 다음 줄 · 칸 폭 192 · 191 · 192px</li></ul>
+<p><b>rwd8 — 영역 이름으로 배치 + @media</b> (rwd7 = 같은 틀을 @media 없이 늘 3 × 3)</p>
+<pre><code class="language-html">&lt;style&gt;
+.item1 { grid-area: header;  background-color: #2ea155; }   /* 이 칸 이름 = header */
+.item2 { grid-area: menu;    background-color: #605ece; }   /* menu */
+.item3 { grid-area: article; background-color: #ee79b4; }   /* article */
+.item4 { grid-area: sidebar; background-color: #bff35e; }   /* sidebar */
+.item5 { grid-area: footer;  background-color: #f3db72; }   /* footer */
+.container {
+    display: grid;
+    gap: 5px;                                   /* 칸 사이 5px */
+    background-color: #ece6af;
+    grid-template-columns: 1fr;                 /* 기본(좁은 창) = 1열 */
+    grid-template-areas:
+        'header'
+        'menu'
+        'article'
+        'sidebar'
+        'footer';                               /* 한 줄에 하나씩 → 세로 5칸 */
+    height: 300px;
+    padding: 5px;
+}
+@media (min-width: 800px) {                     /* 창 800 이상일 때만 */
+    .container {
+        grid-template-columns: 1fr 1fr 1fr;     /* 3열 똑같이 (fr = 남은 공간을 나눈 몫) */
+        grid-template-rows: 1fr 1fr 1fr;        /* 3행 똑같이 */
+        grid-template-areas:
+            'header header header'              /* 1행 = header 가 3칸 다 */
+            'menu article sidebar'              /* 2행 = 셋이 한 칸씩 */
+            'menu footer footer';               /* 3행 = menu 는 2 ~ 3행 · footer 는 2칸 */
+    }
+}
+&lt;/style&gt;
+&lt;div class="container"&gt;
+    &lt;div class="item1"&gt;Header&lt;/div&gt;
+    &lt;div class="item2"&gt;Menu&lt;/div&gt;
+    &lt;div class="item3"&gt;Main&lt;/div&gt;
+    &lt;div class="item4"&gt;Right&lt;/div&gt;
+    &lt;div class="item5"&gt;Footer&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<ul><li>크롬 확인 — 창 900 = Header 870 × 97 한 줄 꽉 · Menu 287 × 198 (두 행) · Main · Right 287 × 97 · Footer 578 × 97 (두 칸) / 창 799 = 다섯 칸 모두 769 × 56 세로 → 800 ↔ 799 에서 바뀜</li><li><code>grid-template-areas</code> 의 글자 모양 그대로 칸이 그려짐 — 같은 이름을 이어 쓰면 칸을 합침</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 반응형 이미지 (image1 ~ image4 · 5/28 14:23)</h2>
+<pre><code class="language-html">&lt;style&gt;
+.container {
+    width: 80%;                       /* 글 상자 = 부모(body) 폭의 80% */
+}
+img {
+    width: 80%;                       /* 그림 폭 = 부모 폭의 80% → 창 따라 줄어듦 */
+    height: auto;                     /* 높이는 원래 비율대로 */
+}
+&lt;/style&gt;
+&lt;img src="media/forest.jpg" alt="alice" width="500px"&gt;   &lt;!-- width 속성 500 보다 CSS width 가 이김 --&gt;
+&lt;div class="container"&gt;
+    &lt;p&gt;Alice was beginning to get very tired of sitting by her sister on the bank, …&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+<pre><code class="language-html">&lt;meta charset="utf-8"&gt;                                                     &lt;!-- 한글 안 깨지게 --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;   &lt;!-- 폰에서 기기 폭으로 --&gt;
+&lt;style&gt;
+body {
+    background-repeat: no-repeat;                   /* 배경 그림 한 번만 */
+    background-image: url('media/small.png');       /* 기본 = 작은 그림 */
+}
+@media screen and (min-width: 600px) {              /* 폭 600 이상이면 */
+    body {
+        background-image: url('media/normal.jpg');  /* → 큰 그림으로 바꿈 */
+    }
+}
+&lt;/style&gt;
+&lt;p&gt; 브라우저의 너비를 조절하면 이미지가 변경됩니다. &lt;/p&gt;</code></pre>
+<pre><code class="language-html">&lt;meta charset="utf-8"&gt;                                                     &lt;!-- 한글 안 깨지게 --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;   &lt;!-- 폰에서 기기 폭으로 --&gt;
+&lt;picture&gt;                                                          &lt;!-- 조건에 맞는 그림 하나를 고르는 틀 --&gt;
+    &lt;source srcset="media/small.png" media="(max-width: 600px)"&gt;   &lt;!-- 600 이하면 이것 --&gt;
+    &lt;source srcset="media/normal.jpg"&gt;                             &lt;!-- 아니면 이것 --&gt;
+    &lt;img src="media/normal.jpg" style="width:auto;"&gt;               &lt;!-- 고른 그림이 보이는 자리 --&gt;
+&lt;/picture&gt;
+&lt;p&gt;브라우저 너비를 변경해보세요.&lt;/p&gt;</code></pre>
+<table class="ref">
+<tbody>
+<tr><th>파일</th><th>쓴 것</th><th>크롬 확인</th></tr>
+<tr><td>image1</td><td><code>&lt;img width="500px"&gt;</code> · <code>.container { width: 640px; }</code></td><td>창 폭과 상관없이 그림 500px · 글 상자 640px → 좁으면 넘침</td></tr>
+<tr><td>image2</td><td><code>img { width: 80%; height: auto; }</code></td><td>CSS width 가 width 속성을 이김 · 높이는 비율대로</td></tr>
+<tr><td>image3</td><td><code>@media (min-width: 600px)</code> 배경 바꾸기</td><td>600 = normal.jpg · 599 = small.png</td></tr>
+<tr><td>image4</td><td><code>&lt;picture&gt;</code> + <code>&lt;source media="(max-width: 600px)"&gt;</code></td><td>열 때 창 601 = normal · 600 = small (위에서부터 처음 맞는 source) · 연 뒤 폭만 바꿨을 때는 확인 못 함</td></tr>
+</tbody></table>
+<ul><li>⚠️ 경계 1px 차이 — image3 은 600 이 normal (<code>min-width: 600px</code> = 600 이상) · image4 는 600 이 small (<code>max-width: 600px</code> = 600 이하)</li><li>HTML <code>width</code> 속성은 숫자만 쓰는 게 표준 (<code>width="500"</code>) · <code>"500px"</code> 도 크롬은 500 으로 읽음 (확인)</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 핵심 요약</h2>
+<ul><li>px 고정 = 좁은 창에서 가로 스크롤 · % = 창 따라 줄어듦 · viewport 줄 = 폰에서 기기 폭으로</li><li><code>@media (max-width: N)</code> = N 이하 · <code>(min-width: N)</code> = N 이상 (경계 포함) · 둘 다 맞으면 뒤 규칙</li><li>좁아지면 <code>width: 100%</code> → 세로로 쌓기 (rwd4 · rwd5)</li><li>grid — <code>grid-template-columns</code> 로 열 · <code>grid-template-areas</code> 에 이름으로 칸 그리기 · @media 로 1열 ↔ 3열</li><li>이미지 — <code>width: %</code> + <code>height: auto</code> · @media 로 배경 바꾸기 · <code>&lt;picture&gt;</code> 의 <code>&lt;source media&gt;</code></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-12주차.html">‹ 이전 · <b>12주차</b><br><small>6장 자바스크립트 언어 (1) — 코드 위치 · document.write · 다이얼로그 · if · switch · for · while + 과제 3개</small></a><span></span></nav>
+
+    <p class="wk-src">「웹프로그래밍기초 · 13주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612211204"></script>
+</body>
+</html>
