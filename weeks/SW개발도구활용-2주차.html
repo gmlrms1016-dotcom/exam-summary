@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612211204"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SW개발도구활용 2주차 · 생성형 AI — SDLC 5단계 · AI ⊃ 머신러닝 ⊃ 딥러닝 · Transformer 와 LLM · 토큰 뽑기 · 환각 · 파이썬으로 Gemini API</title>
+    <meta name="description" content="SW개발도구활용 2주차 정리 — 생성형 AI — SDLC 5단계 · AI ⊃ 머신러닝 ⊃ 딥러닝 · Transformer 와 LLM · 토큰 뽑기 · 환각 · 파이썬으로 Gemini API">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SW개발도구활용 2주차 · 생성형 AI — SDLC 5단계 · AI ⊃ 머신러닝 ⊃ 딥러닝 · Transformer 와 LLM · 토큰 뽑기 · 환각 · 파이썬으로 Gemini API">
+    <meta property="og:description" content="SW개발도구활용 2주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612211204">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../SW개발도구활용.html">← SW개발도구활용 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🔧 SW개발도구활용 · 2주차</h1>
+        <p>생성형 AI — SDLC 5단계 · AI ⊃ 머신러닝 ⊃ 딥러닝 · Transformer 와 LLM · 토큰 뽑기 · 환각 · 파이썬으로 Gemini API</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-1주차.html">‹ 이전 · <b>1주차</b><br><small>오리엔테이션 — 개발자 대화 · 로컬 vs 클라우드 · 서버와 클라이언트 · 협업 도구 5종류 · 평가 방법</small></a><a class="next" href="SW개발도구활용-3주차.html">다음 · <b>3주차</b> ›<br><small>Discord — 파이썬 실행 · 라이브러리 · API · 객체 다시 보기 → 디스코드 서버 · 채널 · 봇 만들기</small></a></nav>
+
+<div class="tip">자료: 2주차 폴더 <code>lecture02.pdf</code>(50쪽 · 펜 필기 없음) + <code>lecture02_expr.zip</code>(프롬프트 예시 <code>expr1 ~ 3.txt</code> · 파이썬 코드 2개)</div>
+<section class="card" id="s1">
+<h2>🎨 2주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/SW개발도구활용-그림정리.html?week=2" title="2주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/SW개발도구활용-그림정리.html?week=2" target="_blank" rel="noopener">🎬 2주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 소프트웨어 개발 순서 — SDLC (6쪽)</h2>
+<ul><li><b>SDLC</b> = Software Development Life Cycle · 소프트웨어 개발 생명 주기</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>순서</th><th>단계</th><th>하는 일</th></tr>
+<tr><td>1</td><td><b>문제 정의</b></td><td>요구사항 분석 · 목표 설정 · 제약 조건 파악</td></tr>
+<tr><td>2</td><td><b>설계</b></td><td>시스템 아키텍처 · UI/UX 디자인 · 데이터베이스 설계</td></tr>
+<tr><td>3</td><td><b>구현</b> (Implementation)</td><td>코드 작성 · 기능 개발 · 프로그래밍</td></tr>
+<tr><td>4</td><td><b>테스트</b></td><td>단위 · 통합 테스트 · 버그 수정 · 품질 보증</td></tr>
+<tr><td>5</td><td><b>배포</b> (Deployment)</td><td>사용자에게 출시 · 서버 업로드 · 시스템 운영</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s3">
+<h2>2. 실습 1 — 서비스 제안서 쓰기 (7 ~ 10쪽 · 생성형 AI 사용 금지)</h2>
+<ul><li>대학생의 일상 문제를 해결하는 <b>간단한 소프트웨어 서비스</b> 를 기획 → PPT 제안서로 제출</li><li>주제 예: 공부 시간 관리 · 운동 기록 · 일정 관리 · 학교 생활 정보 · 팀 프로젝트 관리 · 식단 관리</li><li>제안서에 넣을 6가지: <b>서비스 이름 → 해결하려는 문제 → 주요 사용자 → 핵심 기능(3개 이상) → 화면 구성 → 기대 효과</b><ul><li>화면 구성은 <b>와이어프레임</b>(칸만 그린 간단한 화면 설계도)으로 — 메인 · 기록 입력 · 활동 목록 화면</li></ul></li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 개발에 AI 를 쓰는 이유 (11쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>힘든 점</th><th>AI 가 돕는 것</th></tr>
+<tr><td>코드 작성에 시간이 걸림</td><td><b>코드 생성</b></td></tr>
+<tr><td>UI 디자인은 경험이 필요</td><td><b>UI 디자인 도움</b></td></tr>
+<tr><td>데이터 분석은 전문 지식이 필요</td><td><b>데이터 시각화</b></td></tr>
+<tr><td>문서 · 테스트는 반복 작업</td><td><b>문서 생성</b></td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s5">
+<h2>4. 생성형 AI 란 — 전통 AI 와 다른 점 (12 · 13쪽)</h2>
+<ul><li><b>생성형 AI</b> = 기존 데이터에서 배운 <b>패턴</b>으로 <b>새로운 내용을 만들어 내는</b> AI — 글(문서 · 요약 · 코드) · 그림 · 소리 · 영상 · 합성 데이터</li></ul>
+<table class="ref">
+<tbody>
+<tr><th></th><th>전통 AI</th><th>생성형 AI</th></tr>
+<tr><td>하는 일</td><td><b>분류 · 예측</b></td><td><b>내용 생성</b></td></tr>
+<tr><td>예</td><td>스팸 메일인지 아닌지 고르기</td><td>메일 답장 써 주기</td></tr>
+</tbody></table>
+<ul><li>포함 관계 (13쪽 동그라미 그림): <b>AI ⊃ 머신러닝(ML) ⊃ 딥러닝(DL) ⊃ 생성형 AI</b><ul><li>AI = 사람의 지능을 흉내 내는 시스템을 만드는 넓은 분야</li><li>머신러닝 = 데이터에서 <b>패턴을 배우는</b> 알고리즘</li><li>딥러닝 = 큰 데이터로 학습한 <b>신경망</b> 모델 (층을 여러 겹 쌓은 신경망)</li></ul></li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. AI 가 걸어온 길 (14 · 15쪽)</h2>
+<ul><li>1940년대 — 사람 뇌 구조에서 힌트를 얻은 <b>신경망</b> 연구로 시작<ul><li>🤖 참고 — ‘인공지능’ 이라는 이름은 <b>1956년 다트머스 회의</b>로 널리 알려짐 (<a href="https://en.wikipedia.org/wiki/Dartmouth_workshop">위키백과</a> · 2학기 인공지능과뇌인지과학 9주차)</li></ul></li><li>머신러닝 → <b>2010년 무렵 딥러닝</b> 이 크게 주목 (컴퓨터 성능 ↑ · 데이터 ↑)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>초기 딥러닝 모델</th><th>쓰는 곳</th><th>슬라이드 그림</th></tr>
+<tr><td><b>CNN</b> (합성곱 신경망)</td><td><b>이미지</b> 인식 · 컴퓨터 비전</td><td>고양이 · 공 사진</td></tr>
+<tr><td><b>GAN</b> (생성적 적대 신경망)</td><td><b>진짜 같은 그림</b> · 합성 데이터 만들기</td><td>생성자 ↔ 판별자</td></tr>
+<tr><td><b>AE</b> (오토인코더)</td><td><b>압축</b> · 특징 뽑기</td><td>숫자 6 → 압축 → 흐린 6</td></tr>
+<tr><td><b>RNN</b> (순환 신경망)</td><td>글 · 음성처럼 <b>순서가 있는</b> 데이터</td><td>J → A → Z → Z</td></tr>
+</tbody></table>
+<ul><li><b>GAN</b> (17쪽): 무작위 잡음 → <b>생성자(Generator)</b> 가 가짜 그림을 만듦 → <b>판별자(Discriminator)</b> 가 진짜(학습 데이터) / 가짜를 가림 → 둘이 겨루며 가짜가 점점 진짜 같아짐</li><li><b>AE</b> (18쪽): 원본 → <b>인코더</b> → 압축된 표현 → <b>디코더</b> → 다시 만든 그림 (원본과 비슷)</li><li><b>RNN</b> (19쪽): 앞 글자의 결과를 다음 칸으로 <b>넘겨주며</b> 순서대로 읽음 — LLM 이전에 글 · 음성 · 시계열 데이터에 가장 많이 씀</li></ul>
+<h3>컴퓨터 비전으로 하는 일 (16쪽)</h3>
+<table class="ref">
+<tbody>
+<tr><th>이름</th><th>무엇을 하나</th><th>고양이 사진 예</th></tr>
+<tr><td>객체 인식 (object recognition)</td><td>무엇인지</td><td>“Cat”</td></tr>
+<tr><td>객체 탐지 (object detection)</td><td>무엇이 <b>어디에</b> 있는지 네모로</td><td>cat 네모 + ball 네모</td></tr>
+<tr><td>의미 분할 (semantic segmentation)</td><td><b>픽셀마다</b> 무엇인지 색칠</td><td>빨강 = 고양이 · 초록 = 공 · 파랑 = 배경</td></tr>
+<tr><td>이미지 캡셔닝 (image captioning)</td><td>사진 → <b>설명 문장</b></td><td>“A cat is playing a ball.”</td></tr>
+<tr><td>이미지 질문 답하기 (VQA)</td><td>사진 + 질문 → 답</td><td>“공이 몇 개?” → “One.”</td></tr>
+<tr><td>이미지 생성</td><td>문장 → <b>그림</b></td><td>위 문장으로 고양이 그림</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s7">
+<h2>6. RNN 의 한계 → Transformer → LLM (20 · 21 · 25쪽)</h2>
+<ul><li>RNN 의 문제 = <b>멀리 떨어진 단어를 기억하기 어려움</b> (long-range dependency)</li><li>슬라이드 예문: “철수는 아침에 시장에 가서 <b>사과</b> 를 샀습니다. (손 씻기 · 방 청소 · TV 드라마 세 편 · 라면 …) 잠들기 전, 아까 아침에 사온 <b>[ ? ]</b> 를 깎아먹었습니다.” → 답은 맨 앞의 <b>사과</b> — 글이 길어지면 RNN 은 앞을 잊기 쉬움</li><li><b>Transformer</b> = 문장 안의 단어끼리 관계를 한꺼번에 보는 구조(self-attention) → 지금 생성형 AI 의 바탕 — 2017년 논문 「Attention Is All You Need」 (<a href="https://arxiv.org/abs/1706.03762">arXiv</a>)</li><li>이어지는 순서 (25쪽): <b>Transformer</b>(기본 구조) → <b>LLM</b>(그 위에 만든 큰 언어 모델) → <b>멀티모달 LLM</b>(글 · 그림 · 소리도 다룸) → <b>AI 비서</b>(ChatGPT · Claude · Gemini 같은 앱)</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>7. LLM — 회사와 할 수 있는 일 (22 ~ 24쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>회사</th><th>모델</th><th>슬라이드 설명</th></tr>
+<tr><td><b>OpenAI</b></td><td>GPT (ChatGPT)</td><td>대화형 AI 를 널리 퍼뜨림</td></tr>
+<tr><td><b>Anthropic</b></td><td><b>Claude</b></td><td>2021년 OpenAI 출신들이 세움 · 코딩 도움에 많이 씀</td></tr>
+<tr><td><b>Google</b></td><td><b>Gemini</b></td><td>구글의 큰 언어 모델</td></tr>
+<tr><td><b>xAI</b></td><td>Grok</td><td>일론 머스크가 세움</td></tr>
+</tbody></table>
+<ul><li><b>LLM (Large Language Model)</b> = 아주 많은 글로 학습한 언어 모델 — 언어 이해 · 글 생성 · 요약 · 번역 · 질문 답하기 · 코드 생성<ul><li>실제 예: 메일 분류(스팸 · 자동 라벨) · 쇼핑몰 상품 설명 · 메신저 실시간 번역 · 홈페이지 FAQ</li></ul></li><li><b>멀티모달 AI</b> = 글만 다루던 모델이 <b>글 · 그림 · 소리 · 영상</b> 여러 종류를 이해하고 만들어 내는 것 — 예: 사진 설명 · 의료 영상 분석 · 영상 분석 · AI 과외</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>8. 토큰을 고르는 두 방법 — Greedy vs Sampling (26 ~ 28쪽)</h2>
+<ul><li>생성형 AI = <b>입력(프롬프트) → 모델 처리 → 출력</b> · 한 번에 문장을 만드는 게 아니라 <b>다음 토큰(글 조각)을 확률로 하나씩</b> 고름</li></ul>
+<table class="ref">
+<tbody>
+<tr><th></th><th>Greedy Decoding</th><th>Sampling</th></tr>
+<tr><td>고르는 법</td><td><b>항상 확률이 가장 높은</b> 토큰</td><td>확률에 따라 <b>무작위로 뽑기</b></td></tr>
+<tr><td>결과</td><td>같은 입력 = 같은 출력 · 단순하고 빠름</td><td>낮은 확률도 가끔 나옴 → <b>다양하고 창의적</b></td></tr>
+<tr><td>단점</td><td>반복되거나 덜 창의적</td><td>가끔 엉뚱한 답</td></tr>
+<tr><td>실제 AI 비서</td><td>순수 greedy 는 거의 X</td><td><b>대부분 이 방식</b></td></tr>
+</tbody></table>
+<ul><li>⚠️ 팩트체크 — “greedy 는 같은 입력이면 항상 같은 출력” 은 <b>이론상</b> · 실제 서비스는 온도(temperature)를 0 으로 해도 “대부분 같지만 작은 차이는 생길 수 있음” (<a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/adjust-parameter-values">구글 문서</a>)</li><li>슬라이드 예: “The capital of France is ___” → Paris 0.72 · Lyon 0.10 · Marseille 0.05 — 이 확률 그대로 파이썬으로 1,000번 뽑아 보면</li></ul>
+<pre><code class="language-python">import random                                                     # 무작위로 뽑는 도구
+
+tokens = ["Paris", "Lyon", "Marseille", "(그 밖)"]                 # 다음에 올 수 있는 토큰 4개
+probs = [0.72, 0.10, 0.05, 0.13]                                  # 확률 → 0.72 + 0.10 + 0.05 + 0.13 = 1.00 (그 밖 = 나머지)
+
+best = max(probs)                                                 # 가장 큰 확률 → 0.72
+print("Greedy:", tokens[probs.index(best)])                       # 0.72 는 0번 칸 → tokens[0] = Paris (몇 번을 해도 같음)
+
+random.seed(1)                                                    # 연습용으로 무작위 순서를 고정 (지우면 매번 달라짐)
+picks = random.choices(tokens, weights=probs, k=1000)             # Sampling: 확률대로 1,000번 뽑아 리스트에 담음
+for t in tokens:                                                  # Paris → Lyon → Marseille → (그 밖) 차례로
+    print(t, picks.count(t))                                      # 그 토큰이 몇 번 뽑혔는지 (확률 × 1000 에 가까움)</code></pre>
+<pre class="io"><code class="language-text">Greedy: Paris
+Paris 702
+Lyon 101
+Marseille 59
+(그 밖) 138</code></pre>
+<ul><li>Paris 가 가장 많지만 <b>Lyon 도 100번쯤</b> 나옴 = 슬라이드의 “Lyon or Marseille may occasionally be selected” (직접 돌려 봄)</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>9. 환각 — Hallucination (29쪽)</h2>
+<ul><li><b>환각</b> = 생성형 AI 가 <b>그럴듯하지만 틀린 · 지어낸</b> 내용을 만드는 것</li><li>이유: 사실인지 확인하는 게 아니라 학습 데이터의 <b>확률 패턴</b>으로 만들기 때문 · 학습 데이터가 부족하거나 오래됨 · 프롬프트가 애매함</li><li>그래서 — 숫자 · 날짜 · 출처는 꼭 직접 확인</li></ul>
+</section>
+<section class="card" id="s11">
+<h2>10. 슬라이드 · 대시보드 만들기 — 프롬프트 쓰는 법 (32 ~ 38쪽)</h2>
+<ul><li>Gemini 의 <b>Canvas</b> 로 슬라이드 · 웹페이지를 만들고 → 구글 슬라이드로 내보내기</li><li>좋은 프롬프트의 5가지 칸 (예시 <code>expr1.txt</code> · <code>expr2.txt</code> 를 뜯어보면)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>칸</th><th>예시에서 쓴 말</th></tr>
+<tr><td><b>역할</b></td><td>“당신은 톱티어 경영 컨설턴트이자 UI/UX 기획자입니다”</td></tr>
+<tr><td><b>내용</b></td><td>타겟 고객 · 핵심 문제 · 해결책 · 핵심 기능</td></tr>
+<tr><td><b>구성</b></td><td>7 ~ 8장 · 타이틀 → 문제 → 해결책 → 기능 1 → 기능 2 → 기대 효과 → 마무리</td></tr>
+<tr><td><b>디자인</b></td><td>다크 배경 + 네온 색 · 컨설팅 회사 같은 배치 · 색 코드(<code>#05070A</code>)까지</td></tr>
+<tr><td><b>기술</b> (웹일 때)</td><td>한 HTML 파일 · Tailwind CSS · Chart.js · FontAwesome · 데이터 추가 시 다시 그리기</td></tr>
+</tbody></table>
+<ul><li><code>expr2.txt</code> 로 만든 결과 = 운동 기록을 넣으면 막대 · 도넛 차트와 숫자가 바로 바뀌는 <b>대시보드</b> (38쪽)</li></ul>
+</section>
+<section class="card" id="s12">
+<h2>11. 파이썬으로 Gemini 에게 물어보기 (39 ~ 42쪽)</h2>
+<ul><li>순서: Google AI Studio 에서 <b>API 키 만들기</b> → <code>pip install google-genai</code> → 코드에서 키로 연결 → 질문 → 답 출력</li><li>요금: 슬라이드 = OpenAI 유료 · <b>Gemini 무료</b>(무료 등급) — 등급 · 한도는 <a href="https://ai.google.dev/gemini-api/docs/pricing?hl=ko">요금 문서</a></li></ul>
+<pre><code class="language-python">from google import genai                                          # Gemini 를 쓰는 모듈 불러오기
+
+client = genai.Client(api_key="API 키 입력")                       # 내 API 키로 구글 서버와 연결할 준비
+
+response = client.models.generate_content(                        # 서버에 질문을 보내고 답을 받아 response 에 담음
+    model="gemini-3-flash-preview",                               # 어떤 모델에게 물을지
+    contents="파이썬의 장점 3가지만 알려줘."                          # 질문(프롬프트)
+)
+
+print(response.text)                                              # 답에서 글만 꺼내 출력</code></pre>
+<ul><li>이어서 대화하기 — <code>chat</code> 은 앞 대화를 기억함</li></ul>
+<pre><code class="language-python">from google import genai                                          # Gemini 모듈
+
+client = genai.Client(api_key="API 키 입력")                       # 내 키로 연결
+chat = client.chats.create(model="gemini-3-flash-preview")        # 대화방 하나 만들기 (앞에서 한 말을 기억)
+
+while True:                                                       # 끝낼 때까지 계속 반복
+    user_input = input("나: ")                                    # 키보드로 질문 입력
+    if user_input.lower() in ['exit', 'quit']: break              # 소문자로 바꿔 exit · quit 이면 → 반복 끝 (EXIT 도 됨)
+
+    response = chat.send_message(user_input)                      # 대화방에 보내고 답 받기
+    print(f"AI: {response.text}")                                 # AI 의 답 출력
+    print("\n" + "-"*30)                                          # 빈 줄 + '-' 30개로 구분</code></pre>
+<ul><li>⚠️ <b>API 키 = 비밀번호</b> — 슬라이드처럼 코드에 직접 쓰면 GitHub 에 같이 올라감 → 환경 변수 <code>GEMINI_API_KEY</code> 에 넣고 <code>genai.Client()</code> 만 쓰기 · 소스 저장소에 절대 올리지 않기 (<a href="https://aistudio.google.com/docs/api-key">Gemini 문서</a>)</li><li>반복 · 종료 흐름은 가짜 응답으로 직접 확인(<code>EXIT</code> 도 종료됨) · 진짜 Gemini 답은 키가 필요해서 안 돌려 봄 · 2026년 12월 문서의 예제는 <code>client.interactions.create(...)</code> 라는 새 방식 → 수업 코드 모양과 다를 수 있음</li></ul>
+</section>
+<section class="card" id="s13">
+<h2>12. 프론트엔드 ↔ 백엔드 ↔ AI — CampusFit 만들기 (43 ~ 48쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th></th><th>프론트엔드 (Client-Side)</th><th>백엔드 (Server-Side)</th></tr>
+<tr><td>하는 일</td><td>화면 보여 주기 · 입력 받기 · 백엔드에 요청 · 결과 표시</td><td>로직 처리 · DB 저장 · 요청(API) 처리 · 바깥 서비스(AI) 연결</td></tr>
+<tr><td>기술</td><td>웹 HTML · CSS · JavaScript / 모바일 Swift · Kotlin · Flutter / 데스크톱 Electron · JavaFX · .NET</td><td>Python(Flask · FastAPI · Django) · Node.js · Java/Spring · DB(MySQL · PostgreSQL · MongoDB)</td></tr>
+</tbody></table>
+<ul><li><code>expr3.txt</code> = “헬스장에서 레그프레스 20분 했어” 같은 <b>보통 문장</b>을 넣으면 AI 가 분석해서 기록해 주는 앱 (45쪽 그림의 흐름)<ol><li>화면(<code>index.html</code>)에서 문장 입력 → [기록하기]</li><li>자바스크립트 <code>fetch</code> 가 백엔드에 <b>POST</b> 요청 (JSON)</li><li><b>Flask</b> 서버의 <code>/api/ai-log</code> 가 받음</li><li>시스템 지시(응답은 꼭 JSON 으로) + 문장을 합쳐 <b>Gemini API</b> 호출</li><li>답 = <code>{type, category, duration, baseCal, feedback}</code> JSON → <code>json.loads</code> 로 읽기</li><li>프론트엔드가 받아서 화면 갱신 → 레그프레스 · 20분 · 100 kcal · 기록 1개 (48쪽 화면)</li></ol></li></ul>
+</section>
+<section class="card" id="s14">
+<h2>13. 실습 2 — 생성형 AI 로 제안서 · 개발 (49쪽 · AI 적극 사용)</h2>
+<ul><li>실습 1 에서 고른 주제로 → Canvas 로 <b>제안서 슬라이드</b> + 만든 프로그램 화면을 슬라이드에 추가 → 구글 슬라이드를 <b>PPT 파일로 저장</b>해 제출</li></ul>
+</section>
+<section class="card" id="s15">
+<h2>14. 핵심 요약</h2>
+<ul><li>SDLC = <b>문제 정의 → 설계 → 구현 → 테스트 → 배포</b></li><li><b>AI ⊃ ML ⊃ DL ⊃ 생성형 AI</b> · 전통 AI = 분류 · 예측 / 생성형 AI = 만들기</li><li>CNN 이미지 · GAN 가짜 그림(생성자 ↔ 판별자) · AE 압축 · RNN 순서 데이터(먼 단어를 잊음) → <b>Transformer</b> 가 해결 → LLM</li><li>토큰 고르기 = <b>Greedy</b>(가장 높은 확률) / <b>Sampling</b>(확률대로 뽑기 · 대부분 AI 비서)</li><li><b>환각</b> = 그럴듯한 틀린 답 · 확률로 만들어서 생김 → 직접 확인</li><li>API 흐름 = 키 만들기 → <code>genai.Client</code> → <code>generate_content</code> → <code>response.text</code> · 키는 비밀번호처럼</li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-1주차.html">‹ 이전 · <b>1주차</b><br><small>오리엔테이션 — 개발자 대화 · 로컬 vs 클라우드 · 서버와 클라이언트 · 협업 도구 5종류 · 평가 방법</small></a><a class="next" href="SW개발도구활용-3주차.html">다음 · <b>3주차</b> ›<br><small>Discord — 파이썬 실행 · 라이브러리 · API · 객체 다시 보기 → 디스코드 서버 · 채널 · 봇 만들기</small></a></nav>
+
+    <p class="wk-src">「SW개발도구활용 · 2주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612211204"></script>
+</body>
+</html>

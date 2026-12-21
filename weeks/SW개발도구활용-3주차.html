@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612211204"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SW개발도구활용 3주차 · Discord — 파이썬 실행 · 라이브러리 · API · 객체 다시 보기 → 디스코드 서버 · 채널 · 봇 만들기</title>
+    <meta name="description" content="SW개발도구활용 3주차 정리 — Discord — 파이썬 실행 · 라이브러리 · API · 객체 다시 보기 → 디스코드 서버 · 채널 · 봇 만들기">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SW개발도구활용 3주차 · Discord — 파이썬 실행 · 라이브러리 · API · 객체 다시 보기 → 디스코드 서버 · 채널 · 봇 만들기">
+    <meta property="og:description" content="SW개발도구활용 3주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612211204">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../SW개발도구활용.html">← SW개발도구활용 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🔧 SW개발도구활용 · 3주차</h1>
+        <p>Discord — 파이썬 실행 · 라이브러리 · API · 객체 다시 보기 → 디스코드 서버 · 채널 · 봇 만들기</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-2주차.html">‹ 이전 · <b>2주차</b><br><small>생성형 AI — SDLC 5단계 · AI ⊃ 머신러닝 ⊃ 딥러닝 · Transformer 와 LLM · 토큰 뽑기 · 환각 · 파이썬으로 Gemini API</small></a><span></span></nav>
+
+<div class="tip">자료: 3주차 폴더 <code>lecture03.pdf</code>(38쪽 · 펜 필기 없음) · 봇 전체 코드는 5 ~ 7주차 폴더의 <code>test_discord.py</code> · <code>discord_bot.py</code> 참고</div>
+<div class="tip">📅 다음 주(4주차) = <b>개인 발표 5분</b> · 슬라이드는 수업 시작 전까지 제출 · 평가 = 준비 5 + 시간 2 + 동료 3 (4쪽)</div>
+<section class="card" id="s1">
+<h2>🎨 3주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/SW개발도구활용-그림정리.html?week=3" title="3주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/SW개발도구활용-그림정리.html?week=3" target="_blank" rel="noopener">🎬 3주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 파이썬 코드 실행 — 인터프리터 vs 컴파일러 (7쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>방법</th><th>설명</th></tr>
+<tr><td><b>인터프리터</b></td><td>코드를 <b>한 줄씩</b> 실행 (<b>Python</b>) — 파일을 위에서 아래로 읽음</td></tr>
+<tr><td><b>컴파일러</b></td><td>프로그램 <b>전체</b>를 먼저 기계어로 번역 (C 등)</td></tr>
+</tbody></table>
+<ul><li>실행 = 터미널에서 <code>python 파일이름.py</code></li><li>⚠️ 팩트체크 — “한 줄씩” 은 단순하게 쓴 말 · 파이썬도 실행 전에 파일 전체를 <b>바이트코드</b>로 바꿈 (<a href="https://docs.python.org/3/glossary.html">파이썬 용어집</a>) → 직접 돌려 보니<ul><li>셋째 줄에 <b>문법 오류</b>(괄호 안 닫음) → 첫 줄 · 둘째 줄도 <b>아예 출력 안 됨</b> (<code>SyntaxError</code>)</li><li>셋째 줄에 <b>실행 오류</b>(없는 변수) → 첫 줄 · 둘째 줄은 출력되고 셋째 줄에서 멈춤 (<code>NameError</code>)</li></ul></li></ul>
+</section>
+<section class="card" id="s3">
+<h2>2. 라이브러리 (9쪽)</h2>
+<ul><li><b>라이브러리</b> = 쓸모 있는 기능을 <b>미리 만들어 둔 코드 모음</b> → <code>import</code> 로 불러와서 씀</li><li>설치 = 터미널에서 <code>pip install 이름</code></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>라이브러리</th><th>설치</th><th>하는 일</th></tr>
+<tr><td>Google Gen AI</td><td><code>pip install google-genai</code></td><td>파이썬 ↔ Gemini 연결 · 프롬프트 보내기 · 답 받기</td></tr>
+<tr><td>discord.py</td><td><code>pip install discord.py</code></td><td>디스코드 봇 만들기 (23쪽)</td></tr>
+<tr><td>Flask</td><td><code>pip install flask</code></td><td>웹 서버(백엔드) (18쪽)</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s4">
+<h2>3. API 와 API 키 (10쪽)</h2>
+<ul><li><b>API (Application Programming Interface)</b> = 다른 프로그램의 기능을 불러 쓰는 <b>약속된 창구</b></li><li>예제에서 AI 모델은 <b>내 파이썬 안에서 도는 게 아니라 구글 서버</b>에서 돎<ul><li>파이썬 프로그램 → <b>API 요청</b> → 구글 Gemini 서버 → 모델이 처리 → <b>응답</b> → 파이썬</li></ul></li><li><b>API 키가 필요한 이유 3가지</b> — <b>인증</b>(누구인지) · <b>사용량 추적</b> · <b>요금 관리</b></li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. 객체 — 데이터 + 함수 묶음 (11 · 12쪽)</h2>
+<ul><li><b>객체(object)</b> = <b>데이터와 함수를 함께 담은</b> 것 · 점(<code>.</code>)으로 꺼내 씀</li><li><code>car.engine</code> = 데이터(괄호 없음) · <code>car.start()</code> = 그 객체의 함수 실행(괄호 있음)</li></ul>
+<pre><code class="language-python">class Car:                                                        # 자동차 설계도(클래스)
+    def __init__(self):                                           # 자동차를 만들 때 자동으로 실행
+        self.engine = "V6"                                        # 데이터: engine = "V6"
+
+    def start(self):                                              # 함수(메서드) start
+        return "출발"                                              # 부르면 "출발" 을 돌려줌
+
+    def brake(self):                                              # 함수(메서드) brake
+        return "멈춤"                                              # 부르면 "멈춤" 을 돌려줌
+
+car = Car()                                                       # 설계도로 자동차 객체 하나 만들기
+print(car.engine)                                                 # 데이터 꺼내기 (괄호 X) → V6
+print(car.start())                                                # 함수 실행 (괄호 O) → 출발
+print(car.brake())                                                # 함수 실행 → 멈춤</code></pre>
+<pre class="io"><code class="language-text">V6
+출발
+멈춤</code></pre>
+<ul><li>괄호를 틀리면 (직접 확인) — <code>print(car.start)</code> 는 실행이 아니라 <code>&lt;bound method …&gt;</code> 가 찍힘 · <code>car.engine()</code> 은 <code>TypeError: 'str' object is not callable</code></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>말</th><th>뜻</th><th>Gemini 코드에서</th></tr>
+<tr><td>Import</td><td>바깥 라이브러리 불러오기</td><td><code>from google import genai</code></td></tr>
+<tr><td>Variable (변수)</td><td>데이터 저장</td><td><code>client</code> · <code>response</code></td></tr>
+<tr><td>Function call (함수 호출)</td><td>함수 실행</td><td><code>generate_content()</code></td></tr>
+<tr><td>Object (객체)</td><td>데이터 + 함수를 담은 구조</td><td><code>client</code> · <code>response</code></td></tr>
+<tr><td>Attribute access (속성 접근)</td><td>객체 안의 값 꺼내기</td><td><code>response.text</code></td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s6">
+<h2>5. 입력과 반복 — 이어서 대화하기 (13 ~ 15쪽)</h2>
+<ul><li><code>input()</code> = 키보드로 친 글을 읽어 <b>문자열로</b> 돌려주는 함수</li><li><code>while True:</code> = 계속 반복 · 사용자가 <code>exit</code> · <code>quit</code> 을 치면 <code>break</code> 로 끝 — <code>.lower()</code> 덕분에 <code>EXIT</code> 도 됨</li></ul>
+<table class="ref">
+<tbody>
+<tr><th></th><th>한 번 묻기</th><th>이어서 대화</th></tr>
+<tr><td>함수</td><td><code>client.models.generate_content(model=…, contents=…)</code></td><td><code>chat = client.chats.create(model=…)</code> → <code>chat.send_message(질문)</code></td></tr>
+<tr><td>앞 대화</td><td>기억 안 함</td><td><b>기억함</b></td></tr>
+<tr><td>답</td><td><code>response.text</code></td><td><code>response.text</code></td></tr>
+</tbody></table>
+<ul><li>전체 코드 · 실행 흐름은 <a href="SW개발도구활용-2주차.html">2주차 11절</a></li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 꼭 알 용어 (16쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>용어</th><th>뜻</th></tr>
+<tr><td><b>GPT</b></td><td><b>G</b>enerative(만들어 냄) <b>P</b>re-trained(미리 학습함) <b>T</b>ransformer(self-attention 구조)</td></tr>
+<tr><td><b>Prompt (프롬프트)</b></td><td>AI 에게 주는 질문 · 지시</td></tr>
+<tr><td><b>LLM</b></td><td>많은 글로 학습해 말을 이해하고 만드는 큰 언어 모델</td></tr>
+<tr><td><b>Token (토큰)</b></td><td>언어 모델이 글을 다루는 가장 작은 조각</td></tr>
+<tr><td><b>Hallucination (환각)</b></td><td>그럴듯하지만 틀리거나 지어낸 답</td></tr>
+<tr><td><b>Multimodal (멀티모달)</b></td><td>글 · 그림 · 소리 등 여러 종류를 다루는 AI</td></tr>
+<tr><td><b>Transformer</b></td><td>GPT 같은 요즘 언어 모델의 신경망 구조</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s8">
+<h2>7. 실습 1 — 문장으로 쓰는 가계부 (17 · 18쪽)</h2>
+<ul><li>“오늘 커피 4500원 썼어” · “점심에 라면 6000원 결제했어” · “마트에서 장보기 35000원 사용” 같은 <b>보통 문장</b>을 AI 가 분석 → 가계부 데이터 + 차트</li><li>조건: 프론트엔드 = HTML · CSS · JavaScript / 백엔드 = Python · <b>Flask</b> · Google GenAI (<code>pip install flask</code>)</li><li>구조는 2주차 CampusFit 과 같음 — 화면에서 [기록하기] → 백엔드의 <code>chat.send_message(user_input)</code> → 결과를 화면에</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>8. Discord — 서버와 채널 (19 ~ 21 · 37쪽)</h2>
+<ul><li><b>Discord</b> = <b>서버</b>라는 공동체 안에서 <b>텍스트 · 음성 · 영상 채널</b>로 소통하는 온라인 플랫폼</li><li>개발자가 쓰는 이유 5가지: <b>실시간 소통</b> · <b>커뮤니티 협업</b>(오픈 소스) · <b>지식 공유</b>(코드 · 문서) · <b>프로젝트 정리</b>(채널별) · <b>봇 연동</b>(자동화 · AI)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>하고 싶은 것</th><th>누르는 순서</th></tr>
+<tr><td>서버 만들기</td><td>왼쪽 <b>＋(서버 추가하기)</b> → 직접 만들기 → “나와 친구들을 위한 서버” 등 고르기 → 서버 이름 → 만들기</td></tr>
+<tr><td>채널 만들기</td><td>채팅 채널 옆 <b>＋</b> → 채널 유형 → 이름 → (비공개면 스위치 켜기) → 채널 만들기</td></tr>
+<tr><td>멤버에게 운영자 권한</td><td>서버 이름 ▾ → <b>서버 설정</b> → <b>멤버</b> → 그 사람 줄의 <b>⋮</b> → <b>역할</b> → 역할 체크</td></tr>
+</tbody></table>
+<ul><li>채널 유형 3가지 (21쪽): <b>텍스트</b>(메시지 · 이미지 · 의견) · <b>음성</b>(음성 · 영상 · 화면 공유) · <b>포럼</b>(주제별 토론)</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>9. Discord 봇 만드는 순서 (22 ~ 36쪽)</h2>
+<ul><li><b>봇</b> = 디스코드 서버에서 사용자와 주고받으며 <b>정해진 일을 자동으로</b> 하는 프로그램</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>순서</th><th>할 일</th><th>쪽</th></tr>
+<tr><td>1</td><td><code>pip install discord.py</code></td><td>23</td></tr>
+<tr><td>2</td><td>생성형 AI 에게 봇 코드를 시키기 (조건을 번호로 적은 프롬프트) → <code>app.py</code> 로 저장</td><td>24 · 26</td></tr>
+<tr><td>3</td><td><a href="https://discord.com/developers/applications">Discord 개발자 포털</a> → <b>신규 애플리케이션</b> → 이름 <code>mybot</code> → 약관 체크 → 만들기</td><td>27</td></tr>
+<tr><td>4</td><td>왼쪽 <b>봇</b> → <b>토큰 초기화</b> → 복사 → 코드의 <code>DISCORD_TOKEN</code> 에 붙여 넣기 (토큰은 <b>그때 한 번만</b> 보임)</td><td>28 · 29</td></tr>
+<tr><td>5</td><td>봇 화면의 <b>Privileged Intents 3개</b> 켜기 (Presence · Server Members · <b>Message Content</b>) → <b>변경 사항 저장</b></td><td>31 · 32</td></tr>
+<tr><td>6</td><td>왼쪽 <b>OAuth2</b> → URL 생성기에서 범위 <b>bot</b> 체크 → 봇 권한 <b>메시지 보내기</b> 체크</td><td>33</td></tr>
+<tr><td>7</td><td>생성된 URL 복사 → 브라우저에서 열기 → 서버 고르기 → <b>계속하기 → 승인</b></td><td>34 · 35</td></tr>
+<tr><td>8</td><td><code>python app.py</code> 실행 → 채널에서 <code>!hello</code></td><td>30 · 36</td></tr>
+</tbody></table>
+<ul><li><b>OAuth2</b> = 다른 서비스가 내 <b>비밀번호 없이도 정해진 권한</b>을 대신 쓰게 하는 인증 방식 — 디스코드에서는 <b>봇을 서버에 초대할 때</b> 씀 (33쪽 빨간 글씨)</li><li>프롬프트에 적은 조건 (24쪽): 답이 길면 <b>1900자</b>에서 자르기 · 오류가 나면 채널에 오류 메시지 · <code>discord.ext.commands</code> 구조 · intents 에서 <code>message_content</code> 켜기 · 파일 하나로<ul><li>1900자인 이유 = 디스코드 메시지는 <b>2000자까지</b> (<a href="https://docs.discord.com/developers/resources/message">Discord 문서</a>) → 여유를 두고 자름</li></ul></li><li>만들어진 챗봇은 <b>공개 채널에서만</b> 작동 (36쪽) — 🤖 비공개 채널에서 쓰려면 봇에게 그 채널 권한을 따로 줘야 하는 것으로 알고 있음 (확인 못 함)</li></ul>
+</section>
+<section class="card" id="s11">
+<h2>10. 봇 코드 한 줄씩 (25 · 26 · 29쪽)</h2>
+<pre><code class="language-python">import discord                                                    # 디스코드 라이브러리
+from discord.ext import commands                                  # !명령어 를 쉽게 만드는 도구
+import google.generativeai as genai                               # Gemini (슬라이드 코드의 예전 라이브러리)
+
+DISCORD_TOKEN = "본인의 Discord Token"                             # 봇의 비밀번호 (남에게 보이면 안 됨)
+GEMINI_API_KEY = "본인의 API KEY"                                  # Gemini 키 (역시 비밀)
+
+genai.configure(api_key=GEMINI_API_KEY)                           # Gemini 에 내 키 등록
+model = genai.GenerativeModel("gemini-3-flash-preview")           # 쓸 모델 고르기
+
+intents = discord.Intents.default()                               # 봇이 받을 소식 종류의 기본값
+intents.message_content = True                                    # 메시지 내용 읽기 켜기 (기본값은 False → 꼭 켜기)
+
+bot = commands.Bot(command_prefix="!", intents=intents)           # ! 로 시작하는 말을 명령으로 받는 봇
+
+@bot.event                                                        # 어떤 일이 생기면 실행되는 함수
+async def on_ready():                                             # 봇이 정상으로 로그인되면
+    print(f"봇 로그인됨: {bot.user}")                               # 터미널에 봇 이름 출력
+
+@bot.command()                                                    # 아래 함수 이름이 명령어가 됨 → !hello
+async def hello(ctx):                                             # ctx = 누가 · 어느 채널에서 불렀는지 담긴 정보
+    await ctx.send("안녕하세요!")                                   # 그 채널에 답장
+
+@bot.command()                                                    # → !ask 질문
+async def ask(ctx, *, question):                                  # * 뒤의 question = 띄어쓰기까지 나머지 글 전부
+    await ctx.send("생각 중...")                                   # 먼저 기다리라고 알림
+    try:                                                          # 오류가 날 수 있는 부분
+        response = model.generate_content(question)               # Gemini 에게 질문 → 답
+        answer = response.text                                    # 답에서 글만
+        if len(answer) &gt; 1900:                                    # 1900자보다 길면
+            answer = answer[:1900]                                # 앞 1900자만 (디스코드 한도 2000자)
+        await ctx.send(answer)                                    # 채널에 답 보내기
+    except Exception as e:                                        # 오류가 나면 멈추지 않고
+        await ctx.send(f"오류 발생: {e}")                           # 무슨 오류인지 채널에 알림
+
+bot.run(DISCORD_TOKEN)                                            # 토큰으로 로그인 → 계속 켜져 있음</code></pre>
+<ul><li>서버에 접속하지 않고 <b>discord.py 2.7.1</b> 로 명령 해석만 직접 돌려 본 결과</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>채팅</th><th>봇</th></tr>
+<tr><td><code>안녕</code></td><td>반응 없음 (<code>!</code> 로 시작 안 함)</td></tr>
+<tr><td><code>!hello</code></td><td><code>안녕하세요!</code></td></tr>
+<tr><td><code>!Hello</code></td><td>반응 없음 (명령 이름은 <b>대소문자를 가림</b> — 기본값)</td></tr>
+<tr><td><code>!ask AI 에 대해 설명해줘</code></td><td>question = <code>AI 에 대해 설명해줘</code> (띄어쓰기까지 통째로)</td></tr>
+<tr><td><code>!ask</code></td><td><code>MissingRequiredArgument</code> 오류 (질문이 비었음)</td></tr>
+</tbody></table>
+<ul><li><code>*</code> 를 빼고 <code>async def ask(ctx, question)</code> 으로 쓰면 → <code>!ask AI 에 대해 설명해줘</code> 의 question 은 <b><code>AI</code> 한 단어만</b> (직접 확인) → 그래서 <code>*,</code> 가 필요</li><li>⚠️ 30쪽 화면의 경고 — <code>google.generativeai</code> 는 <b>지원이 끝난 라이브러리</b> (2025-11-30 종료 · <a href="https://github.com/google-gemini/deprecated-generative-ai-python">GitHub</a>) → 새 코드는 <code>google-genai</code> (<code>from google import genai</code>) 로</li></ul>
+</section>
+<section class="card" id="s12">
+<h2>11. 실습 2 (38쪽)</h2>
+<ul><li>신입생 <b>기초학습능력진단 검사(수리 영역)</b> 를 마치고 완료 화면을 캡처해 제출 — 시험 내용 아님</li></ul>
+</section>
+<section class="card" id="s13">
+<h2>12. 핵심 요약</h2>
+<ul><li>인터프리터 = 한 줄씩(Python) · 컴파일러 = 전체를 먼저 번역</li><li>라이브러리 = 미리 만든 코드 모음 · <code>pip install</code> → <code>import</code></li><li><b>API</b> = 요청 → 서버 → 응답 · 키 = 인증 · 사용량 · 요금</li><li>객체 = 데이터(<code>response.text</code>) + 함수(<code>generate_content()</code>) · 괄호로 구분</li><li>디스코드 = 서버 → 채널(텍스트 · 음성 · 포럼) · 봇 = 자동으로 일하는 프로그램</li><li>봇 순서 = 설치 → 코드 → 애플리케이션 → <b>토큰</b> → <b>Intents 켜기</b> → <b>OAuth2 URL 로 초대</b> → 실행</li><li><code>command_prefix="!"</code> · <code>*, question</code> = 나머지 글 전부 · 답은 2000자 한도</li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-2주차.html">‹ 이전 · <b>2주차</b><br><small>생성형 AI — SDLC 5단계 · AI ⊃ 머신러닝 ⊃ 딥러닝 · Transformer 와 LLM · 토큰 뽑기 · 환각 · 파이썬으로 Gemini API</small></a><span></span></nav>
+
+    <p class="wk-src">「SW개발도구활용 · 3주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612211204"></script>
+</body>
+</html>
