@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612211204"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SW개발도구활용 6주차 · Google Workspace + Notion API — !write 로 노션에 할 일 추가 · 드라이브 · 시트 · 설문 · Apps Script 메일 알림</title>
+    <meta name="description" content="SW개발도구활용 6주차 정리 — Google Workspace + Notion API — !write 로 노션에 할 일 추가 · 드라이브 · 시트 · 설문 · Apps Script 메일 알림">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SW개발도구활용 6주차 · Google Workspace + Notion API — !write 로 노션에 할 일 추가 · 드라이브 · 시트 · 설문 · Apps Script 메일 알림">
+    <meta property="og:description" content="SW개발도구활용 6주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612211204">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../SW개발도구활용.html">← SW개발도구활용 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🔧 SW개발도구활용 · 6주차</h1>
+        <p>Google Workspace + Notion API — !write 로 노션에 할 일 추가 · 드라이브 · 시트 · 설문 · Apps Script 메일 알림</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-5주차.html">‹ 이전 · <b>5주차</b><br><small>Notion — 페이지 · 데이터베이스 · 수식 · 팀스페이스 + Discord 봇 기능 추가 (!roll · !pick · !fighting)</small></a><span></span></nav>
+
+<div class="tip">자료: 6주차 폴더 <code>lecture06.pdf</code>(35쪽 · 펜 필기 없음) · <code>notion.py</code> · <code>discord_bot.py</code> · <code>apps_script.txt</code> (키 · 페이지 ID 는 비밀이라 여기엔 안 옮김)</div>
+<section class="card" id="s1">
+<h2>🎨 6주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/SW개발도구활용-그림정리.html?week=6" title="6주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/SW개발도구활용-그림정리.html?week=6" target="_blank" rel="noopener">🎬 6주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 지난 실습 정답 (4 · 5쪽)</h2>
+<ul><li>5주차 실습 2 · 3 의 수식 정답 → <a href="SW개발도구활용-5주차.html">5주차 6 · 7절</a>에 넣어 둠 (<code>substring</code> · <code>toNumber</code> · <code>if</code>)</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>2. Notion API 준비하기 (6 ~ 12쪽)</h2>
+<ul><li><b>Notion API</b> = 파이썬 같은 프로그램이 노션 페이지를 읽고 쓰는 창구</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>순서</th><th>할 일</th><th>쪽</th></tr>
+<tr><td>1</td><td>자동으로 글을 쓸 <b>노션 페이지</b> 만들기 (개인 페이지 · 팀스페이스 둘 다 됨)</td><td>6</td></tr>
+<tr><td>2</td><td>notion.so/profile/integrations → <b>새 API 통합</b> → 이름 · 워크스페이스 고르기 → <b>생성하기</b></td><td>7 · 8</td></tr>
+<tr><td>3</td><td><b>API 키(시크릿)</b> 복사 → 코드의 <code>auth</code> 에</td><td>9</td></tr>
+<tr><td>4</td><td><b>콘텐츠 사용 권한</b> → 편집 권한 → 쓸 <b>페이지 고르기</b></td><td>10 · 11</td></tr>
+<tr><td>5</td><td>페이지 주소 끝의 영문 · 숫자 32글자 = <b>Page ID</b> 복사 → 코드의 <code>page_id</code> 에</td><td>12</td></tr>
+<tr><td>6</td><td><code>pip install notion_client</code> → <code>python notion.py</code></td><td>13</td></tr>
+</tbody></table>
+<ul><li>4번을 빼먹으면 키가 있어도 그 페이지에 못 씀 — <b>통합(봇)에게 페이지를 열어 주는 단계</b></li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. notion.py 한 줄씩 (13쪽)</h2>
+<pre><code class="language-python">from notion_client import Client                                  # 노션 API 라이브러리
+
+notion = Client(auth="본인의 NOTION API 키")                        # 내 키로 노션에 연결 (키 = 비밀번호처럼 숨기기)
+page_id = "본인의 PAGE ID"                                         # 글을 쓸 페이지 번호 (주소 끝 32글자)
+
+notion.blocks.children.append(                                    # 그 페이지 맨 아래에 블록 추가
+    block_id=page_id,                                             # 어디에 → 이 페이지
+    children=[                                                    # 무엇을 → 블록 목록 (여러 개도 됨)
+        {
+            "object": "block",                                    # 블록 하나
+            "type": "to_do",                                      # 종류 = 할 일(체크박스)
+            "to_do": {
+                "rich_text": [                                    # 체크박스 옆 글
+                    {"type": "text", "text": {"content": "할 일 항목입니다."}}
+                ],
+                "checked": False                                  # 체크 안 된 상태로 (True 면 ☑)
+            }
+        }
+    ]
+)</code></pre>
+<ul><li>실행하면 페이지에 <code>☐ 할 일 항목입니다.</code> 가 한 줄 생김</li><li>노션에 접속하지 않고 라이브러리가 보내는 것만 가로채 보니 <code>PATCH /v1/blocks/&lt;페이지ID&gt;/children</code> 로 위 <code>children</code> 이 그대로 감 (직접 확인)</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. 실습 1 — 디스코드 <code>!write</code> 로 노션에 할 일 추가 (14쪽)</h2>
+<ul><li>설치: <code>pip install google.generativeai discord.py notion_client</code></li><li><code>!write SW개발도구활용 과제하기</code> → 봇이 노션 페이지에 <code>☐ SW개발도구활용 과제하기</code> 추가 → 채널에 “📝 Notion에 추가됨”</li></ul>
+<pre><code class="language-python">@bot.command()                                                    # → !write 할 일
+async def write(ctx, *, content: str):                            # * 뒤 content = 띄어쓰기까지 나머지 글 전부
+    try:                                                          # 키 · 권한이 틀리면 오류가 날 수 있음
+        notion.blocks.children.append(                            # 3절과 같은 함수
+            block_id=page_id,
+            children=[{
+                "object": "block", "type": "to_do",
+                "to_do": {
+                    "rich_text": [{"type": "text", "text": {"content": content}}],  # 채팅으로 받은 글
+                    "checked": False                              # 체크 안 된 상태
+                }
+            }]
+        )
+        await ctx.send(f"📝 Notion에 추가됨: **{content}**")         # 성공 → 채널에 알림
+    except Exception as e:                                        # 실패 → 봇이 꺼지지 않고
+        await ctx.send(f"❌ Notion 추가 중 오류 발생: {e}")          # 오류 내용을 채널에</code></pre>
+<ul><li>3주차 봇 코드 맨 위에 <code>from notion_client import Client</code> · <code>notion = Client(auth=…)</code> · <code>page_id = …</code> 도 같이 넣기</li><li>흐름: 디스코드 채널 → 내 파이썬 봇 → <b>노션 API</b> → 노션 페이지 (한 봇이 Gemini API 와 노션 API 를 둘 다 씀)</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 구글 드라이브 — 공유 (15 ~ 17쪽)</h2>
+<ul><li><b>드라이브</b> = 구글의 파일 저장 · 공유 플랫폼 (웹 · 데스크톱 · 모바일) · 새 공유 폴더 = <b>신규 → 새 폴더</b></li><li>공유: 폴더 우클릭 → <b>공유</b> → 대상 고르기 → <b>완료</b></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>일반 액세스</th><th>누가 보나</th></tr>
+<tr><td>제한됨</td><td>이름 · 이메일로 <b>추가한 사람만</b></td></tr>
+<tr><td>같은 도메인 (동양미래대학교)</td><td><b>학교 계정(dongyang.ac.kr)</b> 으로 로그인한 사람 — 개인 gmail 에는 없는 항목</td></tr>
+<tr><td>링크가 있는 모든 사용자</td><td>주소를 아는 <b>누구나</b></td></tr>
+</tbody></table>
+<ul><li>⚠️ 학교 계정에 둔 파일은 <b>졸업 뒤 사라질 수 있음 → 미리 백업</b> (15쪽)</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 구글 도구 한눈에 (18 ~ 27쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>도구</th><th>하는 일</th><th>알아둘 것</th></tr>
+<tr><td>스프레드시트</td><td>엑셀 모양 문서 (클라우드)</td><td>칸에 <b><code>@</code></b> → 날짜 · 드롭다운 · 등급(★) · 이모티콘 · 파일 · 사용자</td></tr>
+<tr><td>슬라이드</td><td>발표 자료 만들기 (클라우드)</td><td></td></tr>
+<tr><td>비즈(Vids)</td><td>영상 편집</td><td>자막 · AI 아바타 · 음성 해설</td></tr>
+<tr><td><b>Apps Script</b></td><td><b>JavaScript</b> 코드를 무료로 배포 · 실행</td><td>예약 페이지 · 설문 응답 알림 등 자동화</td></tr>
+<tr><td><b>설문(Forms)</b></td><td>설문 · 퀴즈 만들기 · 공유</td><td>응답 → <b>Sheets 에 연결</b>하면 제출할 때마다 시트에 기록</td></tr>
+<tr><td>AI Studio</td><td>구글 최신 AI 를 시험하는 개발 환경</td><td>무료 API 키 발급 · 일부 최신 기능은 유료(Paid)</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s8">
+<h2>7. 시트에 쓰면 메일 오기 — Apps Script (28 ~ 33쪽)</h2>
+<ul><li>순서: 스프레드시트 <b>확장 프로그램 → Apps Script</b> → 코드 붙여넣기 → <b>Ctrl+S</b> → 권한 승인 → 왼쪽 <b>트리거(⏰)</b> → 새 트리거 → 실행할 함수 <b>onEdit</b> · 이벤트 유형 <b>수정 시</b> → 저장 → 권한 허용</li></ul>
+<pre><code class="language-javascript">function onEdit(e) {                                              // e = 방금 고친 일의 정보
+  const sheet = e.source.getActiveSheet();                        // 고친 시트
+  const row = e.range.getRow();                                   // 고친 칸의 행 번호 (예: 2)
+  const col = e.range.getColumn();                                // 고친 칸의 열 번호 (A=1 · B=2)
+
+  if (col !== 1) return;                                          // A열이 아니면 여기서 끝 → 메일 X
+
+  const rowData = sheet.getRange(row, 1, 1, sheet.getLastColumn()).getValues()[0]; // 그 줄 전체 → ["홍길동", "20", "축구"]
+
+  const email = "본인메일주소";                                     // 받을 메일
+  const subject = "[알림] 새 응답 추가됨";                          // 제목
+  const body = `
+새로운 데이터가 추가되었습니다:
+
+${rowData.join(" | ")}
+`;                                                                // 본문: 칸 사이에 " | " 넣어 이어 붙이기
+
+  GmailApp.sendEmail(email, subject, body);                       // 지메일로 보내기
+}</code></pre>
+<ul><li>가짜 시트로 직접 돌려 본 결과 (이름 · 나이 · 취미 3칸)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>한 일</th><th><code>col</code></th><th>메일 본문</th></tr>
+<tr><td>A2 에 <code>홍길동</code> 쓰기</td><td>1</td><td><code>홍길동 |  | </code> (나머지 칸은 아직 빔)</td></tr>
+<tr><td>B2 에 <code>20</code> 쓰기</td><td>2</td><td>메일 안 감 (<code>return</code>)</td></tr>
+<tr><td>다 채운 뒤 A2 를 다시 고치기</td><td>1</td><td><code>홍길동 | 20 | 축구</code></td></tr>
+</tbody></table>
+<ul><li>33쪽의 “A 만 올 수 있음” = 첫째 줄 상황 — A 칸을 쓰는 <b>즉시</b> 메일이 가서 뒤 칸이 비어 있음</li><li><b>왜 트리거를 따로 만드나?</b> 이름이 <code>onEdit</code> 이면 저장만 해도 고칠 때 실행되지만(단순 트리거), 단순 트리거는 <b>권한이 필요한 서비스(메일 보내기)를 못 씀</b> → 트리거 메뉴에서 만든 <b>설치형 트리거</b>는 됨 (<a href="https://developers.google.com/apps-script/guides/triggers">Apps Script 문서</a>)</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>8. 실습 2 — 설문 결과를 메일로 받기 (34 · 35쪽)</h2>
+<ul><li>설문 항목: <b>이름 · 나이 · 취미 · 관심 진로</b> → 제출하면 메일 알림 → 그 메일 화면을 캡처해 제출</li><li>푸는 순서: 설문 만들기 → <b>응답 → Sheets 에 연결</b> → 그 시트에서 Apps Script 열기 → 메일 보내는 함수 → 트리거 이벤트 유형을 <b>양식 제출 시</b> 로 → 설문 배포 → 직접 제출 → 메일 확인<ul><li>설문 제출용 트리거(form submit)가 시트용 · 설문용으로 따로 있음 (Apps Script 문서) — 🤖 위 순서는 슬라이드 내용 + 문서로 정리한 것 · 구글 화면에서 다시 돌려 보진 않음</li></ul></li></ul>
+</section>
+<section class="card" id="s10">
+<h2>9. 핵심 요약</h2>
+<ul><li>Notion API = 통합 만들기 → <b>키</b> → <b>페이지 권한</b> → <b>Page ID</b> → <code>notion.blocks.children.append(…)</code></li><li><code>"type": "to_do"</code> = 체크박스 · <code>"checked": False</code> = 안 된 상태</li><li>드라이브 공유 = 제한됨 / 같은 도메인 / 링크가 있는 모든 사용자</li><li>Forms 응답 → Sheets 연결 · Apps Script = JavaScript 로 자동화</li><li><code>onEdit(e)</code>: <code>col !== 1</code> 이면 끝(A열만) → 그 줄을 <code>join(" | ")</code> → <code>GmailApp.sendEmail</code></li><li>메일은 권한이 필요 → <b>설치형 트리거</b>(트리거 메뉴에서 만들기)</li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-5주차.html">‹ 이전 · <b>5주차</b><br><small>Notion — 페이지 · 데이터베이스 · 수식 · 팀스페이스 + Discord 봇 기능 추가 (!roll · !pick · !fighting)</small></a><span></span></nav>
+
+    <p class="wk-src">「SW개발도구활용 · 6주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612211204"></script>
+</body>
+</html>
