@@ -1546,10 +1546,12 @@ def page_name(subject, week):
 #   원고 문법 (한 줄에 하나):
 #     @pick 5 22 🔥딕셔너리요약   = 5주차 원고 「## 22.」 절 · 칩 이름
 #     @pick 5 24 🔥update | 그림 dictflow   = … + 절 끝에 그림 정리의 그 그림 (2학기처럼 .wk-anim iframe · 여러 개면 띄어 쓰기)
+#     @pick 8 ~교재_표_4개 ★표4개 = 번호 없는 절(중간 · 기말 정리) — ~제목에 든 글자(띄어쓰기 = _)
 #     @chip #p1 grade(학점)       = 손으로 쓴 칸으로 가는 칩
 #     :::mcq 5  (Q: · A: · B: · C: · D: · 정답: · 해설:)  :::      객관식
 #     :::sa 5   (Q: · 답: 정답|다른 표현 · 해설:)  :::              주관식 (Q 안에 ```python 코드``` 가능)
 #     @oq 6 21 1 제목            = 6주차 「## 21.」 절 1번째 python 코드 + 바로 뒤 출력 (주석은 빼고 · 정답 = 원고의 실제 실행 결과)
+#     :::oq 12 제목 → ```html 코드 ``` → ```output 결과 ``` → 해설: … → :::   직접 쓴 출력 맞히기 (파이썬이 아닌 과목 · 결과는 브라우저에서 실행한 값만)
 # ---------------------------------------------------------------------------
 SUM_MARKS = {"body": ("<!-- @완전정리 -->", "<!-- /@완전정리 -->"),
              "toc": ("<!-- @키워드 -->", "<!-- /@키워드 -->"),
@@ -1632,15 +1634,36 @@ def _sum_blocks(md):
     i = 0
     while i < len(lines):
         line = lines[i].rstrip()
-        m = re.match(r"^@pick\s+(\d+)\s+(\d+)\s+(.+?)(?:\s*\|\s*그림\s+(.+))?$", line)
+        m = re.match(r"^@pick\s+(\d+)\s+(\d+|~\S+)\s+(.+?)(?:\s*\|\s*그림\s+(.+))?$", line)
         if m:
-            items.append(("pick", int(m.group(1)), int(m.group(2)), m.group(3).strip(), (m.group(4) or "").split()))
+            n = m.group(2)                             # 절 번호 · 번호 없는 절(중간 · 기말 정리)은 ~제목조각 (띄어쓰기 = _)
+            items.append(("pick", int(m.group(1)), int(n) if n.isdigit() else n[1:].replace("_", " "),
+                          m.group(3).strip(), (m.group(4) or "").split()))
         m2 = re.match(r"^@chip\s+(#\S+)\s+(.+)$", line)
         if m2:
             items.append(("chip", m2.group(1), m2.group(2).strip()))
         m3 = re.match(r"^@oq\s+(\d+)\s+(\d+)\s+(\d+)\s+(.+)$", line)
         if m3:
             items.append(("oq", int(m3.group(1)), int(m3.group(2)), int(m3.group(3)), m3.group(4).strip()))
+        m5 = re.match(r"^:::oq\s+(\d+)\s+(.+)$", line)
+        if m5:                                         # 원고에 직접 쓴 출력 맞히기 — ```언어 코드 → ```output 결과 → 해설: (파이썬이 아닌 과목용)
+            blocks, lang, buf, fence, why = [], "", [], False, ""
+            i += 1
+            while i < len(lines) and (fence or lines[i].strip() != ":::"):
+                raw = lines[i]
+                if raw.startswith("```"):
+                    fence = not fence
+                    if fence:
+                        lang, buf = raw[3:].strip(), []
+                    else:
+                        blocks.append((lang, "\n".join(buf)))
+                elif fence:
+                    buf.append(raw)
+                elif raw.startswith("해설:"):
+                    why = raw[3:].strip()
+                i += 1
+            assert len(blocks) == 2 and blocks[1][0] == "output", ":::oq 는 코드 칸 하나 + ```output 칸 하나: %s" % line
+            items.append(("oqx", int(m5.group(1)), m5.group(2).strip(), blocks[0], blocks[1][1], why))
         m4 = re.match(r"^:::(mcq|sa)\s+(\d+)\s*$", line)
         if m4:
             fields, key, code, fence = {}, None, [], False
@@ -1673,7 +1696,7 @@ def build_summary(base, subject, SRC):
     if not (os.path.exists(src) and os.path.exists(page_path)):
         return None
     items = _sum_blocks(open(src, encoding="utf-8").read())
-    cache = {}
+    cache, loose = {}, {}
 
     def week(w):
         if w not in cache:
@@ -1690,6 +1713,7 @@ def build_summary(base, subject, SRC):
                 if n:
                     mdsec[int(n.group(1))] = part
             cache[w] = (num, mdsec)
+            loose[w] = secs
         return cache[w]
 
     body, chips, k, anim = [], [], 0, ""
@@ -1700,8 +1724,13 @@ def build_summary(base, subject, SRC):
         if it[0] == "pick":
             _, w, n, chip, figs = it
             num, _ = week(w)
-            assert n in num, "%s %d주차 원고에 「## %d.」 절이 없습니다" % (subject, w, n)
-            sid, h2, sec = num[n]
+            if isinstance(n, int):
+                assert n in num, "%s %d주차 원고에 「## %d.」 절이 없습니다" % (subject, w, n)
+                sid, h2, sec = num[n]
+            else:                                      # 번호 없는 절 = 제목에 그 글자가 든 절 하나
+                hit = [x for x in loose[w] if n in html.unescape(re.sub(r"<[^>]+>", "", x[1]))]
+                assert len(hit) == 1, "%s %d주차 원고에 제목에 「%s」 가 든 절이 %d개" % (subject, w, n, len(hit))
+                sid, h2, sec = hit[0]
             k += 1
             got = ANIM_SIZE.search(sec)
             if got:
@@ -1709,8 +1738,10 @@ def build_summary(base, subject, SRC):
             sec = ANIM_SIZE.sub("", sec)
             sec = _to_root(sec, subject, w)
             sec = re.sub(r'<section class="card" id="s\d+">', '<section class="card" id="s%d">' % k, sec, count=1)
-            sec = re.sub(r"<h2>\s*\d+\.\s*(.*?)</h2>",
+            sec = re.sub(r"<h2>\s*(?:\d+\.\s*)?(.*?)</h2>",
                          lambda m: '<h2>%d. %s<span class="week">%d주차</span></h2>' % (k, m.group(1), w), sec, count=1, flags=re.S)
+            if figs:                                   # 절 안의 주차 그림 통째로(?week=N)는 빼고 아래 주제 그림만 (같은 그림 두 번 X)
+                sec = re.sub(r'<div class="wk-anim"[^>]*><iframe src="[^"#]*\?week=\d+"[^>]*></iframe>.*?</div>\n?', "", sec, flags=re.S)
             for fid in figs:                           # 2학기 과목 페이지처럼 절 끝에 그 주제 그림
                 assert fid in fig_week, "%s 그림 정리에 「%s」 그림이 없습니다" % (subject, fid)
                 fig = ('        <div class="wk-anim" style="margin:12px 0 4px;"><iframe src="weeks/anim/%s-그림정리.html?week=%d#%s" title="그림 — %s" '
@@ -1754,7 +1785,21 @@ def build_summary(base, subject, SRC):
                        '            <input type="text" placeholder="답 입력" spellcheck="false" autocomplete="off">\n'
                        '            <div class="quiz-btns"><button class="quiz-btn check" type="button">확인</button><button class="quiz-btn ghost show" type="button">정답 보기</button></div>\n'
                        '            <div class="quiz-feedback"></div>\n        </div>'
-                       % (html.escape(f["답"], quote=True), full, html.escape(f.get("해설", ""), quote=True), no, w, inline(f["Q"]), code_html(f)))
+                       % (html.escape(f["답"], quote=True), full, html.escape(re.sub(r"`([^`]*)`", r"\1", f.get("해설", "")), quote=True),   # 해설 = 글자 그대로 나오는 칸 → 백틱만 빼기 (** 는 파이썬 거듭제곱 · 키워드 인자라 그대로)
+                          no, w, inline(f["Q"]), code_html(f)))
+        elif it[0] == "oqx":
+            _, w, title, (lang, code), out, why = it
+            assert "</script" not in out.lower()
+            xno = sum(1 for x in oqs if 'id="oq-w%d-x' % w in x) + 1
+            oqs.append('        <div class="oq" id="oq-w%d-x%d">\n'
+                       '            <p class="oq-q"><span class="oq-no">%d</span>%s<span class="oq-tag">%d주차</span></p>\n'
+                       '            <pre><code class="language-%s">%s</code></pre>\n'
+                       '            <script type="text/plain" class="oq-expect">\n%s\n</script>\n'
+                       '            <div class="oq-why">💡 %s<br>자세히 = <a href="weeks/%s.html" target="_blank" rel="noopener">%d주차 정리</a></div>\n'
+                       '        </div>'
+                       % (w, xno, len(oqs) + 1, html.escape(title, quote=False), w, html.escape(lang or "html", quote=True),
+                          html.escape(code, quote=False), out, inline(why),
+                          html.escape(page_name(subject, w), quote=True), w))
         elif it[0] == "oq":
             _, w, n, j, title = it
             num, mdsec = week(w)
@@ -1786,14 +1831,15 @@ def build_summary(base, subject, SRC):
                     % (len(mcqs), len(sas), span(weeks_used), "\n".join(mcqs), "\n".join(sas)))
         chips.append('<a href="#quiz">✏️퀴즈</a>')
     if oqs:
-        ows = sorted({it[1] for it in items if it[0] == "oq"})
+        ows = sorted({it[1] for it in items if it[0] in ("oq", "oqx")})
         quiz.append('    <section class="card" id="output">\n'
                     '        <h2>🖥️ 출력 결과 맞히기 — 코드를 읽고 실행 결과 쓰기<span class="week">%s</span></h2>\n'
                     '        <div class="tip">📝 시험의 <b>“실행결과를 쓰시오”</b> 대비 — 코드를 눈으로 따라가며 화면에 찍힐 결과를 적고 <b>확인</b>을 누르세요. '
                     '줄마다 <b>Enter</b> · 띄어쓰기 개수 · 빈 줄은 채점에서 무시하고 <b>글자 · 숫자 · 기호</b>는 그대로 봅니다. '
-                    '코드 = 주차 정리의 예제에서 주석만 뺀 것 · 정답 = 실제로 실행한 결과</div>\n'
+                    '코드 = %s · 정답 = 실제로 실행한 결과</div>\n'
                     '        <div id="oq-score"></div>\n%s\n    </section>'
-                    % (span(ows), "\n".join(oqs)))
+                    % (span(ows), "수업에서 배운 문법으로 만든 짧은 예제" if any(it[0] == "oqx" for it in items) else "주차 정리의 예제에서 주석만 뺀 것",
+                       "\n".join(oqs)))
         chips.append('<a href="#output">🖥️출력맞히기</a>')
 
     text = open(page_path, encoding="utf-8").read()
