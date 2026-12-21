@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612211204"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹프로그래밍기초 10주차 · 5장 CSS3 고급 활용 (1) — display · position · float · z-index · visibility · overflow · 리스트 · 표 · 폼 꾸미기 · 과제 3개</title>
+    <meta name="description" content="웹프로그래밍기초 10주차 정리 — 5장 CSS3 고급 활용 (1) — display · position · float · z-index · visibility · overflow · 리스트 · 표 · 폼 꾸미기 · 과제 3개">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="웹프로그래밍기초 10주차 · 5장 CSS3 고급 활용 (1) — display · position · float · z-index · visibility · overflow · 리스트 · 표 · 폼 꾸미기 · 과제 3개">
+    <meta property="og:description" content="웹프로그래밍기초 10주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612211204">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../웹프로그래밍기초.html">← 웹프로그래밍기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🌐 웹프로그래밍기초 · 10주차</h1>
+        <p>5장 CSS3 고급 활용 (1) — display · position · float · z-index · visibility · overflow · 리스트 · 표 · 폼 꾸미기 · 과제 3개</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-9주차.html">‹ 이전 · <b>9주차</b><br><small>CSS 실습 (4장 이어서) — 상자 보기 · 링크 상태 · 가로 메뉴 · float 레이아웃 · 표 테두리 · 입력 칸 꾸미기 · 숨기기</small></a><span></span></nav>
+
+<div class="tip">자료: 10주차 폴더 = 수업 실습 10개 (5/7 14:15 ~ 15:46 · <code>display_block</code> · <code>up,down</code> · <code>christmastree/ex5-03</code> · <code>ex5-05</code> · <code>card/card</code> · <code>ex5-07</code> · <code>ex5-08</code> · <code>커피 메뉴</code> · <code>fig5-13</code> · <code>이름</code>) + <code>5장.CSS3고급활용_ST.pptx</code> (35쪽 · 펜 필기 없음) + 과제 = <code>과제/20260507_10주차과제.pptx</code> (목표 화면 그림 3장) · 풀이 html 3개 (16:33 ~ 16:39) · 같은 폴더 <code>9주차 예제/</code> = 4장 교재 예제 (<a href="웹프로그래밍기초-9주차.html">9주차</a>)<br>PPT 1쪽 강의 목표의 애니메이션 · 전환 · 변환은 이 PPT(35쪽)엔 없음 · 브라우저로 실행해 본 건 (확인)</div>
+<div class="tip">📅 <b>시험</b> — 기말고사 <b>15주차 6/18(목) 14:00</b> (학사일정 기말 기간 6/16 ~ 6/22)</div>
+<section class="card" id="s1">
+<h2>🎨 10주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/웹프로그래밍기초-그림정리.html?week=10" title="10주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/웹프로그래밍기초-그림정리.html?week=10" target="_blank" rel="noopener">🎬 10주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 박스 유형 — display (display_block.html · PPT 3 ~ 8쪽)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    span {
+        background: yellow;        /* 노란 바탕 → 상자 크기가 보임 */
+        display: inline-block;     /* 줄 안에 나란히 + width · height 적용 */
+        width: 100px;              /* 폭 100 */
+        height: 60px;              /* 높이 60 */
+    }
+&lt;/style&gt;
+&lt;div&gt;
+    &lt;span&gt; block span &lt;/span&gt;과 &lt;span&gt; block span &lt;/span&gt;입니다.   &lt;!-- 노란 100 × 60 상자 두 개가 한 줄에 --&gt;
+&lt;/div&gt;</code></pre>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>display</th><th>줄</th><th>width · height</th><th>예</th></tr>
+<tr><td><code>block</code></td><td>새 줄에서 시작 · 줄을 통째로</td><td>적용</td><td>div · p · h1 · ul · li</td></tr>
+<tr><td><code>inline</code></td><td>줄 안 · 옆에 나란히</td><td>무시</td><td>span · a · strong</td></tr>
+<tr><td><code>inline-block</code></td><td>줄 안 · 옆에 나란히</td><td>적용</td><td>위 실습</td></tr>
+<tr><td><code>none</code></td><td>자리까지 없음</td><td>—</td><td>숨기기</td></tr>
+</tbody></table>
+<ul><li>크롬 확인 — 위 코드 = 두 상자 같은 줄 · 100 × 60 / <code>display: block</code> 으로 바꾸면(PPT 5쪽) 상자마다 새 줄 / inline span 에 width 100 · height 60 을 줘도 글자만큼(36 × 20) / <code>display: none</code> = 0 × 0</li><li>⚠️ 파일 이름은 <code>display_block</code> 인데 쓴 값은 <code>inline-block</code> (PPT 5쪽 원래 예는 <code>block</code>)</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>2. 상대 배치 — position: relative (up,down.html · PPT 10 ~ 12쪽)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    div {
+        display: inline-block;              /* 글자 상자들을 한 줄에 */
+        background-color: red;              /* 빨간 바탕 */
+        color: yellow;                      /* 노란 글자 */
+        width: 50px;                        /* 폭 50 */
+        height: 50px;                       /* 높이 50 */
+        text-align: center;                 /* 글자 가운데 */
+        border: 1px solid lightgray;        /* 연회색 테두리 */
+    }
+    #down:hover {                           /* h 에 마우스를 올리면 */
+        position: relative;                 /* 원래 자리 기준으로 */
+        left: 20px;                         /* 왼쪽에서 20 밀기 → 오른쪽으로 20 */
+        top: 20px;                          /* 위에서 20 밀기 → 아래로 20 */
+        background-color: green;            /* 초록으로 */
+    }
+    #up:hover {                             /* k 에 마우스를 올리면 */
+        position: relative;                 /* 원래 자리 기준으로 */
+        right: 20px;                        /* 오른쪽에서 20 밀기 → 왼쪽으로 20 */
+        bottom: 20px;                       /* 아래에서 20 밀기 → 위로 20 */
+        background-color: green;            /* 초록으로 */
+    }
+&lt;/style&gt;
+&lt;h3&gt;상대 배치, relative&lt;/h3&gt;
+h와 k 글자에 마우스를 올려 보세요
+&lt;hr&gt;
+&lt;div&gt;T&lt;/div&gt;&lt;div id="down"&gt;h&lt;/div&gt;&lt;div&gt;a&lt;/div&gt;&lt;div&gt;n&lt;/div&gt;&lt;div id="up"&gt;k&lt;/div&gt;&lt;div&gt;s&lt;/div&gt;   &lt;!-- T h a n k s --&gt;</code></pre>
+<ul><li>크롬 확인 — h 는 오른쪽 20 · 아래 20 / k 는 왼쪽 20 · 위 20 / 옆 칸 <code>a</code> 는 그대로 (0, 0) → <b>원래 자리는 비워 둔 채</b> 그림만 옮겨짐</li><li><code>left: 20px</code> = “왼쪽에서 20 만큼 밀어라” → 오른쪽으로 · <code>right: 20px</code> = “오른쪽에서 밀어라” → 왼쪽으로 (방향 헷갈림 주의)</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 절대 배치 — position: absolute (christmastree/ex5-03.html · PPT 13쪽)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    div {
+        display: inline-block;              /* 그림 크기만큼의 상자 */
+        position: absolute;                 /* 절대 배치 → 안의 p 들이 이 div 를 기준으로 삼음 */
+        border: 1px solid lightgray;        /* 연회색 테두리 */
+    }
+    div &gt; p {                               /* div 의 자식 p */
+        display: inline-block;              /* 글자 칸 */
+        position: absolute;                 /* 절대 배치 → div 안 left · top 자리로 */
+        height: 20px;                       /* 높이 20 */
+        width: 15px;                        /* 폭 15 */
+        background: lightgray;              /* 연회색 칸 */
+    }
+&lt;/style&gt;
+&lt;h3&gt;Merry Christmas!&lt;/h3&gt;
+&lt;hr&gt;
+&lt;p&gt;예수님이 탄생하셨습니다.&lt;/p&gt;
+&lt;div&gt;
+    &lt;img src="christmastree.png" width="200" height="200" alt="크리스마스 트리"&gt;   &lt;!-- 200 × 200 트리 그림 --&gt;
+    &lt;p style="left:50px; top:30px"&gt;M&lt;/p&gt;     &lt;!-- div 기준 오른쪽 50 · 아래 30 --&gt;
+    &lt;p style="left:100px; top:0px"&gt;E&lt;/p&gt;     &lt;!-- 오른쪽 100 · 맨 위 --&gt;
+    &lt;p style="left:100px; top:80px"&gt;R&lt;/p&gt;    &lt;!-- 오른쪽 100 · 아래 80 --&gt;
+    &lt;p style="left:150px; top:110px"&gt;R&lt;/p&gt;   &lt;!-- 오른쪽 150 · 아래 110 --&gt;
+    &lt;p style="left:30px; top:130px"&gt;Y&lt;/p&gt;    &lt;!-- 오른쪽 30 · 아래 130 --&gt;
+&lt;/div&gt;</code></pre>
+<ul><li>absolute 의 기준 = <b>position 이 있는 가장 가까운 부모</b> → 여기서는 div (div 도 absolute)</li><li>⚠️ 크롬 확인 — M 은 div 바깥 기준 오른쪽 51 · 아래 47 = 테두리 1 + left 50 / 테두리 1 + <b>p 기본 margin 위 16px</b> + top 30 → p 의 기본 여백 때문에 글자가 16px 더 내려감 (E 도 0 이 아니라 17)</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. 고정 배치 — position: fixed (PPT 14쪽 · 수업 파일 없음)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    #fixed {
+        position: fixed;          /* 브라우저 창 기준 */
+        bottom: 10px;             /* 창 아래에서 10 */
+        right: 10px;              /* 창 오른쪽에서 10 */
+        width: 100px;             /* 폭 100 */
+        padding: 5px;             /* 안쪽 여백 5 */
+        background: red;          /* 빨간 바탕 */
+        color: white;             /* 흰 글자 */
+    }
+&lt;/style&gt;
+&lt;div id="fixed"&gt;예수님이 탄생하셨습니다.&lt;/div&gt;   &lt;!-- 스크롤해도 창 오른쪽 아래에 붙어 있음 --&gt;</code></pre>
+<ul><li>크롬 확인 — 긴 페이지에서 800px 스크롤한 뒤에도 창 오른쪽 · 아래 10px 그대로</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. float — 오른쪽에 띄우기 (ex5-05.html · PPT 15쪽)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    #yhg {
+        float: right;                   /* 오른쪽에 붙임 → 뒤 글이 왼쪽으로 돌아 흐름 */
+        border: 1px dotted black;       /* 점선 테두리 */
+        width: 7em;                     /* 글자 7개 폭 (16px × 7 = 112px) */
+        padding: 0.25em;                /* 안쪽 여백 4px */
+        margin: 1em;                    /* 바깥 여백 16px */
+    }
+&lt;/style&gt;
+&lt;h3&gt;학기말 공지&lt;/h3&gt;
+&lt;hr&gt;
+&lt;div&gt;
+    &lt;p id="yhg"&gt;24일은 피아니스트의 크리스마스 특별 연주가 있습니다.&lt;/p&gt;   &lt;!-- 오른쪽 점선 상자 --&gt;
+    &lt;p&gt;이제 곧 겨울 방학이 시작됩니다. 학기 중 못다한 Java, C++ 프로그래밍 열심히 하기 바랍니다.
+       인턴을 준비하는 학생들은 프로젝트 개발에 더욱 힘쓰세요. 그럼 다음 학기에 만나요.&lt;/p&gt;   &lt;!-- 상자 둘레로 흐름 --&gt;
+&lt;/div&gt;</code></pre>
+<ul><li>크롬 확인 — 상자 폭 122px = 112 + 패딩 4 × 2 + 테두리 1 × 2 · 오른쪽 끝 = 창 − body 여백 8 − margin 16 · 옆 글은 상자 왼쪽까지만 오다가 상자 밑부터 다시 끝까지</li><li>PPT 15쪽은 <code>id="float"</code> · <code>width: 8em</code> → 수업 파일은 id 와 폭을 바꿔서 씀 (연주자 이름은 여기선 뺌)</li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 겹치는 순서 — z-index (card/card.html · PPT 16쪽)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    div { position: absolute; }                                   /* 카드들을 담는 상자 */
+    img { position: absolute; }                                   /* 카드마다 절대 배치 → 서로 겹침 */
+    #spadeA { z-index: -3; left: 10px; top: 20px; }               /* -3 = 가장 아래 */
+    #spade2 { z-index: 2;  left: 40px; top: 30px; }               /* 2 */
+    #spade3 { z-index: 3;  left: 80px; top: 40px; }               /* 3 */
+    #spade7 { z-index: 7;  left: 120px; top: 50px; }              /* 7 = 가장 위 */
+&lt;/style&gt;
+&lt;h3&gt;z-index 프로퍼티&lt;/h3&gt;
+&lt;hr&gt;
+&lt;div&gt;
+    &lt;img id="spadeA" src="spade-A.png" width="100" height="140"&gt;  &lt;!-- 맨 아래 카드 --&gt;
+    &lt;img id="spade2" src="spade-2.png" width="100" height="140"&gt;  &lt;!-- 그 위 --&gt;
+    &lt;img id="spade3" src="spade-3.png" width="100" height="140"&gt;  &lt;!-- 그 위 --&gt;
+    &lt;img id="spade7" src="spade-7.png" width="100" height="140"&gt;  &lt;!-- 맨 위 --&gt;
+&lt;/div&gt;</code></pre>
+<ul><li><b>숫자가 클수록 위</b> — 크롬에서 색 카드로 그려 확인: A(−3) → 2 → 3 → 7 순서로 쌓임 · −3 인 A 도 화면에 보임</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>7. 숨기기 — visibility (ex5-07.html · PPT 17쪽)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    span { visibility: hidden; }     /* 글자는 안 보이고 자리는 남김 */
+&lt;/style&gt;
+&lt;h3&gt;다음 빈 곳에 숨은 단어?&lt;/h3&gt;
+&lt;hr&gt;
+&lt;ul&gt;
+    &lt;li&gt;I (&lt;span&gt;love&lt;/span&gt;) you.&lt;/li&gt;                          &lt;!-- I (      ) you. --&gt;
+    &lt;li&gt;CSS is Cascading (&lt;span&gt;Style&lt;/span&gt;) Sheet.&lt;/li&gt;         &lt;!-- 괄호 안이 빈칸 --&gt;
+    &lt;li&gt;응답하라 (&lt;span&gt;1988&lt;/span&gt;).&lt;/li&gt;                         &lt;!-- 응답하라 (    ). --&gt;
+&lt;/ul&gt;</code></pre>
+<ul><li>크롬 확인 — 숨긴 <code>love</code> 자리 폭 28px 그대로 → 괄호 사이가 빈칸 · <code>display: none</code> 이면 자리까지 없어짐 (<a href="웹프로그래밍기초-9주차.html">9주차 8번</a>)</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>8. 넘치는 내용 — overflow (ex5-08.html · PPT 18쪽)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    p { width: 15em; height: 3em; border: 1px solid lightgray; }   /* 240 × 48 상자 */
+    .hidden  { overflow: hidden; }    /* 넘친 부분을 잘라 냄 */
+    .visible { overflow: visible; }   /* 상자 밖으로 그대로 보임 (기본값) */
+    .scroll  { overflow: scroll; }    /* 스크롤 막대를 붙임 */
+&lt;/style&gt;
+&lt;h3&gt;overflow 프로퍼티&lt;/h3&gt;
+&lt;hr&gt;
+&lt;p class="hidden"&gt;overflow에 hidden 값을 적용하면 박스를 넘어가는 내용이 잘려 보이지 않습니다.&lt;/p&gt;&lt;br&gt;
+&lt;p class="visible"&gt;overflow에 visible 값을 적용하면 콘텐트가 박스를 넘어가서도 출력됩니다&lt;/p&gt;&lt;br&gt;
+&lt;p class="scroll"&gt;overflow에 scroll 값을 적용하면 박스에 스크롤바를 붙여 출력합니다.&lt;/p&gt;</code></pre>
+<ul><li>크롬 확인 (이 맥) — hidden 글은 3줄(높이 60) → 상자 48 밖 셋째 줄 아래가 잘림 · visible · scroll 글은 2줄이라 상자를 안 넘음 → 넘치는 모양을 보려면 글을 늘려야 함</li><li>scroll 막대는 이 맥 크롬에선 스크롤할 때만 나타남(자리 0px) · 윈도우는 안 해 봄</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>9. 리스트로 가로 메뉴 — 커피 메뉴 (커피 메뉴.html · PPT 19 ~ 25쪽)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    h1 { text-align: center; }                       /* 제목 가운데 */
+    ul {
+        background-color: olive;                     /* 올리브색 띠 */
+        padding: 10px 10px 10px 50px;                /* 위 10 · 오른쪽 10 · 아래 10 · 왼쪽 50 */
+        list-style-image: url("marker.png");         /* 그림 마커 (→ li 가 inline 이라 안 보임) */
+        float: left;                                 /* 왼쪽에 띄움 */
+        width: 100%;                                 /* 폭 = 부모 폭 100% (+ 패딩 60 → 넘침) */
+        height: auto;                                /* 높이 = 내용만큼 */
+        text-transform: uppercase;                   /* 모두 대문자 */
+        letter-spacing: 1px;                         /* 글자 사이 1px */
+    }
+    ul li {
+        margin-bottom: 5px;                          /* 아래 여백 5 */
+        display: inline;                             /* 가로 한 줄로 */
+        margin-left: 50px;                           /* 항목 왼쪽 50 */
+        margin-right: 50px;                          /* 항목 오른쪽 50 */
+    }
+    a { color: yellow; text-decoration: none; }      /* 노란 글 · 밑줄 없음 */
+    a:hover { color: pink; }                         /* 올리면 분홍 */
+&lt;/style&gt;
+&lt;h1&gt;커피 메뉴&lt;/h1&gt;
+&lt;hr&gt;
+&lt;ul&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;                    &lt;!-- HOME --&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Espresso&lt;/a&gt;&lt;/li&gt;                &lt;!-- ESPRESSO --&gt;
+    &lt;li&gt;&lt;a href="#"&gt;cappuccino&lt;/a&gt;&lt;/li&gt;              &lt;!-- CAPPUCCINO --&gt;
+    &lt;li&gt;&lt;a href="#"&gt;cafe latte&lt;/a&gt;&lt;/li&gt;              &lt;!-- CAFE LATTE --&gt;
+    &lt;li&gt;&lt;a href="#"&gt;F.A.Q&lt;/a&gt;&lt;/li&gt;                   &lt;!-- F.A.Q --&gt;
+&lt;/ul&gt;</code></pre>
+<ul><li>⚠️ 크롬 확인 (창 800) — ul 폭 840 = body 780 + 패딩 60 → <b>페이지가 옆으로 넘쳐 가로 스크롤</b> (width: 100% 는 패딩을 빼지 않음)</li><li>⚠️ <code>li { display: inline; }</code> 이면 마커(marker.png)가 안 나옴 — 마커는 <code>display: list-item</code> 일 때만 · 5개째 F.A.Q 는 창 800 에서 다음 줄로</li><li>PPT 21 ~ 24쪽 리스트 꾸미기: ul · li 에 <code>background</code> · 마커 자리 = 왼쪽 padding · <code>list-style-position: inside</code>(마커를 항목 안쪽으로 · 기본 outside) · <code>list-style-type</code>: <code>circle</code> ○ · <code>square</code> ■ · <code>decimal</code> 1. · <code>upper-roman</code> I. · <code>lower-alpha</code> a. · <code>none</code> · <code>list-style-image: url(…)</code></li><li>PPT 25쪽 예제 5-9 메뉴 = <code>li { display: inline-block; list-style-type: none; padding: 0px 15px; }</code> + <code>ul { width: 567px; }</code>(모든 항목이 한 줄에 들어가는 폭) — 수업 파일은 inline + float + width 100% 로 바꿔 씀</li></ul>
+</section>
+<section class="card" id="s11">
+<h2>10. 표 꾸미기 (fig5-13.html · PPT 26 ~ 32쪽)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    * { text-align: center; }                                   /* 모든 글자 가운데 */
+    table { border: 1px solid blue; border-collapse: collapse; } /* 파란 바깥 테두리 · 겹친 테두리 합치기 */
+    td, th {
+        border: 1px dotted green;                               /* 칸마다 초록 점선 */
+        height: 20PX;                                           /* 높이 20 (단위 대문자 PX 도 됨) */
+        width: 100PX;                                           /* 폭 100 */
+        padding: 10PX;                                          /* 안쪽 여백 10 */
+    }
+    thead th { width: 100PX; height: 20PX; }                    /* 머리 칸 크기 */
+    thead { background-color: darkgray; color: yellow; }        /* 머리 줄 = 진회색 바탕 · 노란 글 */
+    tfoot { border-bottom: 1px solid gray; background-color: darkgray; color: yellow; }   /* 바닥 줄도 같게 */
+    tbody tr:nth-child(even) { background-color: aliceblue; }   /* 몸통 짝수 째 줄 = 연한 하늘색 줄무늬 */
+    tbody tr:hover { background-color: pink; }                  /* 마우스 올린 줄 = 분홍 */
+&lt;/style&gt;
+&lt;h3&gt;1학기 성적&lt;/h3&gt;
+&lt;hr&gt;
+&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;&lt;th&gt;이름&lt;/th&gt;&lt;th&gt;HTML&lt;/th&gt;&lt;th&gt;CSS&lt;/th&gt;&lt;/tr&gt;        &lt;!-- 머리 줄 --&gt;
+    &lt;/thead&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;&lt;th&gt;합&lt;/th&gt;&lt;th&gt;175&lt;/th&gt;&lt;th&gt;169&lt;/th&gt;&lt;/tr&gt;           &lt;!-- 바닥 줄 (tbody 앞에 써도 맨 아래) --&gt;
+    &lt;/tfoot&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;홍길동&lt;/td&gt;&lt;td&gt;80&lt;/td&gt;&lt;td&gt;70&lt;/td&gt;&lt;/tr&gt;          &lt;!-- 1째 줄 --&gt;
+        &lt;tr&gt;&lt;td&gt;김철수&lt;/td&gt;&lt;td&gt;95&lt;/td&gt;&lt;td&gt;99&lt;/td&gt;&lt;/tr&gt;          &lt;!-- 2째 줄 = 짝수 → 줄무늬 --&gt;
+        &lt;tr&gt;&lt;td&gt;이영희&lt;/td&gt;&lt;td&gt;80&lt;/td&gt;&lt;td&gt;70&lt;/td&gt;&lt;/tr&gt;          &lt;!-- 3째 줄 --&gt;
+        &lt;tr&gt;&lt;td&gt;박민수&lt;/td&gt;&lt;td&gt;95&lt;/td&gt;&lt;td&gt;99&lt;/td&gt;&lt;/tr&gt;          &lt;!-- 4째 줄 = 짝수 → 줄무늬 --&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+<ul><li>이름은 예시 이름으로 바꿔 씀 (파일 · PPT 는 교재 예제 이름)</li><li>크롬 확인 — tfoot 을 tbody <b>앞에</b> 썼는데도 맨 아래 줄 · 줄무늬 = 2째 · 4째 줄 · td 높이 20px · 폭 100px (대문자 <code>PX</code> 그대로 됨)</li><li>⚠️ 합 175 · 169 = 위 두 줄(80 + 95 · 70 + 99)만 더한 값 — 교재 표에 줄 두 개를 더 붙여서 네 줄이면 350 · 338 · <b>HTML 은 계산을 안 함</b> (쓴 숫자 그대로 보임)</li><li>PPT 27 ~ 31쪽: <code>border-collapse: collapse</code> = 두 줄 테두리 → 한 줄 · <code>thead th</code> 만 높이 40 같은 <b>자손 선택자</b> · <code>padding</code> · <code>text-align</code> · <code>nth-child(even)</code> 줄무늬</li></ul>
+</section>
+<section class="card" id="s12">
+<h2>11. 폼 꾸미기 — :focus (이름.html · PPT 33 ~ 35쪽)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    input[type=text]:focus {            /* text 칸에 커서가 들어가면 */
+        color: red;                     /* 빨간 글자 */
+        border: 2px solid skyblue;      /* 하늘색 2px 테두리 */
+        border-radius: 5px;             /* 둥근 모서리 5 */
+        background-color: aliceblue;    /* 연한 하늘색 바탕 */
+        font-size: 150%;                /* 글자 1.5배 */
+    }
+&lt;/style&gt;
+&lt;label for=""&gt;이름:&lt;input type="text" placeholder="Elvis"&gt;&lt;/label&gt;   &lt;!-- for="" (빈 값) → 연결 끊김 --&gt;</code></pre>
+<ul><li>⚠️ 크롬 확인 — <code>for=""</code> 처럼 <b>빈 for</b> 가 있으면 안에 든 칸과도 연결이 끊김(label.control = null) → “이름:” 글자를 눌러도 커서 안 들어감 · PPT 33쪽처럼 <code>&lt;label&gt;</code> 만 쓰면 누르면 커서 들어감 · for 를 쓰려면 칸의 id 를 써야 함 (<a href="웹프로그래밍기초-9주차.html">9주차 7번</a>)</li><li>PPT 34 ~ 35쪽: <code>:hover</code> = 마우스를 올릴 때 · <code>:focus</code> = 커서(포커스)를 받을 때 · <code>input:hover, textarea:hover</code> 처럼 쉼표로 여러 개</li></ul>
+</section>
+<section class="card" id="s13">
+<h2>12. 과제 3개 — 목표 화면 따라 만들기 (20260507_10주차과제.pptx)</h2>
+<ul><li>과제 pptx = 쪽마다 목표 화면 그림 한 장 (글 없음) → 풀이 = <code>과제/</code> html 3개 (5/7 16:33 ~ 16:39)</li></ul>
+<h3>12-1. 카푸치노 만드는 순서 (카푸치노.html)</h3>
+<pre><code class="language-html">&lt;style&gt;
+    div { border: 2px solid peru; width: 300px; }                      /* 갈색 2px 상자 · 폭 300 */
+    ol { padding: 0px 20px; list-style: none; }                        /* 기본 번호(1. 2.) 없앰 · 좌우 20 */
+    li { font: bold italic 35px Helvetica; margin-bottom: 10px; padding-left: 5px; }   /* 굵은 기울임 35px → span 번호가 물려받음 */
+    span { position: absolute; color: olivedrab; }                     /* 번호를 띄움 → 자리를 안 차지 · 위치는 원래 자리 */
+    p { font: 14px Helvetica, Sans-Serif; padding-left: 50px; }        /* 설명은 14px · 왼쪽 50 비워서 번호 옆으로 */
+    h3 { text-align: left; }                                           /* 제목 왼쪽 */
+&lt;/style&gt;
+&lt;h3&gt;카푸치노&lt;/h3&gt;
+&lt;hr&gt;
+&lt;div&gt;
+    &lt;h3&gt;카푸치노 만드는 순서&lt;/h3&gt;
+    &lt;ol&gt;
+        &lt;li&gt;&lt;span&gt;1.&lt;/span&gt;&lt;p&gt;에스프레소를 추출한다. 반드시 에스프레소 콩을 사용해야 제맛이 난다.&lt;/p&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;2.&lt;/span&gt;&lt;p&gt;적당한 용기에 우유를 넣어 중탕을 하거나 끓기 직전까지 데운다.&lt;/p&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;3.&lt;/span&gt;&lt;p&gt;몇초간 저어 충분히 거품을 낸다. 거품이 충분하지 않으면 풍미가 떨어진다.&lt;/p&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;4.&lt;/span&gt;&lt;p&gt;컵에 계피 막대를 꽂고 커피를 부은후 우유 거품을 붓는다. 휘핑크림을 얹고 계피가루를 뿌린다&lt;/p&gt;&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/div&gt;</code></pre>
+<ul><li>크롬 확인 — 번호 span 과 p 가 같은 자리에서 시작(span 은 떠 있어서 자리를 안 차지) · 글은 padding 50 만큼 오른쪽에서 시작 → 번호 옆에 글</li><li>⚠️ 목표 그림은 상자 안 제목 “카푸치노 만드는 순서” 가 가운데 · 풀이는 <code>h3 { text-align: left; }</code> 라 왼쪽 → 가운데로 하려면 <code>div h3 { text-align: center; }</code></li></ul>
+<h3>12-2. 3개의 div 활용 (3개의 div 활용.html)</h3>
+<pre><code class="language-html">&lt;style&gt;
+    div {
+        display: inline;                   /* 블록 div → 줄 안에 이어서 */
+        border: 2px solid yellowgreen;     /* 연두 2px 테두리 */
+        margin-right: 10px;                /* 상자 사이 10 */
+    }
+&lt;/style&gt;
+&lt;h3&gt;3개의 div 활용&lt;/h3&gt;
+&lt;hr&gt;
+&lt;div&gt;캔버스에 이미지를 그리기 위해서는 이미지를 담을 객체가 먼저 필요하다.&lt;/div&gt;&lt;div&gt;image 객체의 src 프로퍼티를 이용하여 비트맵을 로드한다.&lt;/div&gt;&lt;div&gt;이미지 로딩이 끝나면 그때 비로소 이미지의 너비와 높이가 제대로 알려진다.&lt;/div&gt;</code></pre>
+<ul><li>크롬 확인 (창 800) — 둘째 div 는 줄이 넘어가 <b>테두리가 2조각</b> (inline 상자는 줄마다 끊김) · 목표 그림과 같은 모양</li></ul>
+<h3>12-3. 오디오 재생 리스트 (오디오 재생 리스트.html)</h3>
+<pre><code class="language-html">&lt;style&gt;
+    .number { border: 1px solid yellowgreen; }    /* 번호 칸만 연두 테두리 */
+    th {
+        border-bottom: 1px solid black;           /* 곡 이름 밑줄 */
+        text-align: left;                         /* th 기본 가운데 → 왼쪽 */
+        width: 200px;                             /* 곡 이름 칸 200 */
+    }
+&lt;/style&gt;
+&lt;h1&gt;오디오 재생 리스트&lt;/h1&gt;
+&lt;hr&gt;
+&lt;table&gt;
+    &lt;tr&gt;&lt;td class="number"&gt;1&lt;/td&gt;&lt;th&gt;애국가&lt;/th&gt;&lt;td&gt;&lt;input type="submit" value="재생"&gt;&lt;/td&gt;&lt;td&gt;&lt;input type="submit" value="중지"&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td class="number"&gt;2&lt;/td&gt;&lt;th&gt;Moon Glow&lt;/th&gt;&lt;td&gt;&lt;input type="submit" value="재생"&gt;&lt;/td&gt;&lt;td&gt;&lt;input type="submit" value="중지"&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td class="number"&gt;3&lt;/td&gt;&lt;th&gt;Embraceable You&lt;/th&gt;&lt;td&gt;&lt;input type="submit" value="재생"&gt;&lt;/td&gt;&lt;td&gt;&lt;input type="submit" value="중지"&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<ul><li>곡 이름을 <code>th</code> 로 → 굵게(700) + <code>text-align: left</code> 로 왼쪽 (크롬 확인)</li><li>버튼이 form 밖이라 <code>input.form</code> = null → 눌러도 제출 안 됨 (확인) · 화면용 버튼은 <code>type="button"</code> 이 흔한 방법 (관례 · 필수 아님)</li></ul>
+</section>
+<section class="card" id="s14">
+<h2>13. 핵심 요약</h2>
+<ul><li><code>display</code> = block(새 줄) · inline(크기 무시) · inline-block(나란히 + 크기) · none(자리 없음)</li><li><code>position</code> = relative(원래 자리 기준 · 자리 남김) · absolute(position 있는 부모 기준) · fixed(창 기준 · 스크롤해도 고정)</li><li><code>float: right</code> = 오른쪽에 붙고 글이 돌아 흐름 · <code>z-index</code> 큰 숫자가 위</li><li><code>visibility: hidden</code> 자리 남김 · <code>overflow</code> hidden 잘림 · visible 넘침 · scroll 막대</li><li>리스트 메뉴 = <code>li { display: inline; }</code> (마커 안 보임) · <code>width: 100%</code> + 패딩 = 넘침</li><li>표 = thead · tbody · tfoot(어디 써도 맨 아래) · <code>tr:nth-child(even)</code> 줄무늬 · 합은 계산 안 됨</li><li><code>input[type=text]:focus</code> · <code>&lt;label for=""&gt;</code> 빈 값이면 연결 끊김</li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-9주차.html">‹ 이전 · <b>9주차</b><br><small>CSS 실습 (4장 이어서) — 상자 보기 · 링크 상태 · 가로 메뉴 · float 레이아웃 · 표 테두리 · 입력 칸 꾸미기 · 숨기기</small></a><span></span></nav>
+
+    <p class="wk-src">「웹프로그래밍기초 · 10주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612211204"></script>
+</body>
+</html>
