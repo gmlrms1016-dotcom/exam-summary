@@ -17,7 +17,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <script src="../theme.js?v=202612211204"></script>
+    <script src="../theme.js?v=202612220318"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1b4d39">
     <meta name="description" content="동양미래대학교 교양 시험 정리 — 과목별 남은 시간 실시간 카운트다운">
@@ -36,7 +36,7 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-    <script src="../schedule.js?v=202612211204"></script>
+    <script src="../schedule.js?v=202612220318"></script>
     <style>
         :root {
             --main:#2d6a4f; --main-d:#1b4d39; --point:#ad5410;
@@ -334,9 +334,10 @@
              JS(placeSemBtns)가 알아서: 그 학년 2학기 기말고사가 끝나면 → 끝난 학년은 밑으로 · 다음 학년 1·2학기 버튼이 위에 회색 '개강 전'(안 눌림)
              → 그 학년 3월 1일부터 눌림 · 버튼의 학기 = 그 화면(data-go)의 data-term · 아직 안 온 학년 버튼은 숨김(hidden) -->
         <div class="biggrid sem-now" id="sem-now">
-            <button class="bigbtn soon" type="button" disabled aria-disabled="true" data-term="2026-1" title="교양 1학기는 정리하지 않아요">
+            <button class="bigbtn" type="button" data-go="sem1">
                 <span class="bb-ic g1"><svg viewBox="0 0 24 24" fill="none"><path d="M12 6.6C9.8 5 6.4 4.6 3.5 5.1A1 1 0 0 0 2.7 6.1v11.3a1 1 0 0 0 1.2 1c2.5-.5 5.6-.1 8.1 1.5 2.5-1.6 5.6-2 8.1-1.5a1 1 0 0 0 1.2-1V6.1a1 1 0 0 0-.8-1C17.6 4.6 14.2 5 12 6.6Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 6.6V20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-                <span class="bb-body"><span class="bb-t">1학년 1학기 <span class="tag-done">잠김</span></span></span>
+                <span class="bb-body"><span class="bb-t">1학년 1학기</span></span>
+                <span class="bb-go" aria-hidden="true">›</span>
             </button>
             <button class="bigbtn" type="button" data-go="sem2">
                 <span class="bb-ic g1"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3.5h11.5a1 1 0 0 1 1 1v15.4a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 17.3h14.5" stroke="currentColor" stroke-width="1.3"/><path d="M9 3.5v6l2-1.4 2 1.4v-6" fill="currentColor" fill-opacity=".45" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
@@ -419,6 +420,22 @@
            → 내 중간고사가 모두 끝나면(마지막 시험 시작 +1시간 · 카드가 없으면 학사일정 중간고사 마지막 날) 기말고사로 바뀜
          · 과목 카드는 한 벌: data-mid = 중간고사 시작 · data-final = 기말고사 시작 → JS 가 지금 시험 시각을 data-exam 으로 넣음
          · 옛 주소 #semN-mid · #semN-final 은 #semN 으로 열림 · 자세히는 README "학기 화면" -->
+
+    <!-- ════════ 1학년 1학기 ════════ -->
+    <section class="screen" id="sem1" data-term="2026-1" hidden>
+        <div class="head">
+            <button class="backbtn" type="button" data-back="home">‹ 학기 선택</button>
+            <h1 data-term-title="1학기">1학기 기말고사</h1>
+            <div class="sub" data-term-cd></div>
+        </div>
+        <div class="subjects" id="sem1-list">
+            <a class="subject" data-file="실천리더십.html" data-mid="2026-04-22T11:00:00" data-final="2026-06-17T11:00:00" href="실천리더십.html">
+                <span class="subj-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21V4.2" stroke="#2d6a4f" stroke-width="1.5" stroke-linecap="round"/><path d="M12 4.6h7.4l-2 2.9 2 2.9H12V4.6Z" fill="#d9772b" fill-opacity=".85" stroke="#d9772b" stroke-width="1.2" stroke-linejoin="round"/><circle cx="6.4" cy="12.4" r="2.2" fill="#d7ebe0" stroke="#2d6a4f" stroke-width="1.5"/><path d="M2.6 20.6c.3-2.8 1.8-4.4 3.8-4.4s3.5 1.6 3.8 4.4" stroke="#2d6a4f" stroke-width="1.5" stroke-linecap="round"/><path d="M14.4 20.6c.3-2.2 1.4-3.5 3-3.5s2.8 1.3 3.1 3.5" stroke="#2d6a4f" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+                <span class="subj-body"><span class="subj-name">실천리더십</span><span class="subj-desc"><b>수 11:00</b> · 관리자 vs 리더 · 피들러 · 변혁적 리더십 · LMX · 팀 리더십</span></span>
+                <span class="subj-state"></span>
+            </a>
+        </div>
+    </section>
 
     <!-- ════════ 1학년 2학기 ════════ -->
     <section class="screen" id="sem2" data-term="2026-2" hidden>
