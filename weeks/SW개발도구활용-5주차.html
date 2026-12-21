@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612211204"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SW개발도구활용 5주차 · Notion — 페이지 · 데이터베이스 · 수식 · 팀스페이스 + Discord 봇 기능 추가 (!roll · !pick · !fighting)</title>
+    <meta name="description" content="SW개발도구활용 5주차 정리 — Notion — 페이지 · 데이터베이스 · 수식 · 팀스페이스 + Discord 봇 기능 추가 (!roll · !pick · !fighting)">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SW개발도구활용 5주차 · Notion — 페이지 · 데이터베이스 · 수식 · 팀스페이스 + Discord 봇 기능 추가 (!roll · !pick · !fighting)">
+    <meta property="og:description" content="SW개발도구활용 5주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612211204">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../SW개발도구활용.html">← SW개발도구활용 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🔧 SW개발도구활용 · 5주차</h1>
+        <p>Notion — 페이지 · 데이터베이스 · 수식 · 팀스페이스 + Discord 봇 기능 추가 (!roll · !pick · !fighting)</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-4주차.html">‹ 이전 · <b>4주차</b><br><small>기술 세미나 — 개인 발표 “AI, AX 활용” (AX 최신 동향 6주제)</small></a><span></span></nav>
+
+<div class="tip">자료: 5주차 폴더 <code>lecture05.pdf</code>(29쪽 · 펜 필기 없음) · <code>lecture05_expr.txt</code>(교수님 봇 코드) · <code>test_discord.py</code>(내가 만든 봇 코드)</div>
+<section class="card" id="s1">
+<h2>🎨 5주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/SW개발도구활용-그림정리.html?week=5" title="5주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/SW개발도구활용-그림정리.html?week=5" target="_blank" rel="noopener">🎬 5주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 지난 실습 다시 보기 (3쪽)</h2>
+<ul><li>3주차에 만든 봇: <code>!hello</code> → 안녕하세요! · <code>!ask 질문</code> → Gemini 가 답변</li><li>구조: <b>프론트엔드 = Discord 채널</b> / <b>백엔드 = 내 Python 서버</b> — 사용자가 채널에 입력 → 파이썬이 받아 정해 둔 기능 실행 → 채널에 결과</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>2. 실습 1 — 봇에 기능 3개 더하기 (4 · 5쪽)</h2>
+<table class="ref">
+<tbody>
+<tr><th>명령</th><th>하는 일</th></tr>
+<tr><td><code>!roll</code></td><td>주사위 — 1 ~ 6 중 숫자 하나</td></tr>
+<tr><td><code>!pick 짜장면 짬뽕 볶음밥</code></td><td>적은 것 중 <b>무작위로 하나</b> 고르기</td></tr>
+<tr><td><code>!fighting</code></td><td>미리 적어 둔 응원 문구 중 하나</td></tr>
+</tbody></table>
+<ul><li>붙이는 곳: 맨 윗줄에 <code>import random</code> · 나머지는 <a href="SW개발도구활용-3주차.html">3주차 봇 코드</a>의 <code>hello</code> · <code>ask</code> 아래(<code>bot.run</code> 보다 위)</li></ul>
+<pre><code class="language-python">import random                                                     # 무작위 도구 (봇 코드 맨 윗줄에 추가)
+
+@bot.command()                                                    # → !roll  또는  !roll 20
+async def roll(ctx, number: int = 6):                             # 숫자를 안 쓰면 number = 6 (기본값)
+    result = random.randint(1, number)                            # 1 이상 number 이하 정수 하나 (양 끝 포함)
+    await ctx.send(f"🎲 주사위 결과: **{result}**")                 # 채널에 결과 (** ** = 디스코드에서 굵게)
+
+@bot.command()                                                    # → !pick 짜장면 짬뽕 볶음밥
+async def pick(ctx, *, choices: str):                             # * 뒤 = 나머지 글 전부 "짜장면 짬뽕 볶음밥"
+    options = choices.split()                                     # 띄어쓰기로 나누기 → ['짜장면', '짬뽕', '볶음밥']
+    if len(options) &lt; 2:                                          # 고를 것이 2개보다 적으면
+        return await ctx.send("🤔 최소 2개 이상 입력해 주세요!")      # 안내만 하고 여기서 끝(return)
+    result = random.choice(options)                               # 목록에서 하나 고르기
+    await ctx.send(f"✅ 제 선택은... **{result}**입니다!")          # 고른 것 보내기
+
+@bot.command()                                                    # → !fighting
+async def fighting(ctx):                                          # 추가 입력 없음
+    messages = ["오늘 하루도 고생 많았어요! 🌈", "지금 잘하고 있어요. ✨"]  # 응원 문구 목록 (원본은 5개)
+    await ctx.send(f"📢 **{ctx.author.name}님!** {random.choice(messages)}")  # 부른 사람 이름 + 문구 하나</code></pre>
+<ul><li>명령 해석만 <b>discord.py 2.7.1</b> 로 직접 돌려 본 결과 (서버 접속 없이)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>채팅</th><th>위 코드 (교수님)</th><th>내 코드 (<code>roll(ctx)</code> · <code>pick(ctx, *choices)</code>)</th></tr>
+<tr><td><code>!roll</code></td><td>1 ~ 6</td><td>1 ~ 6</td></tr>
+<tr><td><code>!roll 20</code></td><td>1 ~ <b>20</b></td><td>1 ~ <b>6</b> (20 은 무시)</td></tr>
+<tr><td><code>!roll 스무</code></td><td><code>BadArgument</code> 오류 (숫자가 아님)</td><td>1 ~ 6 (무시)</td></tr>
+<tr><td><code>!pick 짜장면</code></td><td>“최소 2개 이상” 안내</td><td><code>짜장면</code> 을 고름 (하나뿐)</td></tr>
+<tr><td><code>!pick</code></td><td><code>MissingRequiredArgument</code> 오류</td><td>“항목을 입력해주세요” 안내</td></tr>
+<tr><td><code>!pick "볶음 짬뽕" 탕수육</code></td><td>띄어쓰기로 나눔 → <code>"볶음</code> · <code>짬뽕"</code> · <code>탕수육</code></td><td>따옴표가 한 덩어리 → <code>볶음 짬뽕</code> · <code>탕수육</code></td></tr>
+</tbody></table>
+<ul><li><b><code>*, choices</code></b> = 나머지 글 전체를 <b>문자열 하나</b>로 → 직접 <code>split()</code> / <b><code>*choices</code></b> = 단어마다 나눠 <b>튜플</b>로</li><li><code>random.randint(1, 6)</code> 은 <b>6 도 나옴</b> — 6,000번 뽑아 보니 1 ~ 6 이 각각 968 ~ 1,065번 (직접 확인)</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. Notion 시작하기 (7 ~ 12쪽)</h2>
+<ul><li>템플릿 모음: <a href="https://www.notion.com/ko/templates">notion.com/ko/templates</a></li><li>가입: Google 로 계속하기 → <b>학교 계정</b> 이메일 → 용도는 <b>학교용</b></li><li><b>교육용 플러스 요금제</b> 무료 업그레이드 — 학교 이메일로 로그인 · 무료 요금제일 때 · 워크스페이스 멤버가 나 한 명 · 데스크톱이나 웹에서 → 설정 → 요금제 업그레이드 → 교육 요금제 사용하기</li><li>새 페이지: 왼쪽 <b>개인 페이지</b> 옆 <b>＋</b> → <b>빈 페이지</b></li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. 슬래시(/) 명령으로 내용 쓰기 (13 ~ 18쪽)</h2>
+<ul><li>빈 줄에 <b><code>/</code></b> 를 치고 이름 앞부분만 쓰면 목록이 뜸 (영어 · 한글 다 됨)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>입력</th><th>만들어지는 것</th><th>알아둘 것</th></tr>
+<tr><td><code>/check</code> · <code>/할 일</code></td><td><b>할 일 목록</b>(체크박스)</td><td>엔터를 치면 체크박스가 이어짐</td></tr>
+<tr><td><code>/call</code> · <code>/콜아웃</code></td><td><b>콜아웃</b>(강조 상자)</td><td>엔터를 쳐도 상자 안에 이어서 씀</td></tr>
+<tr><td><code>/tog</code> · <code>/토글</code></td><td><b>토글 목록</b> · 제목 토글 1 ~ 3</td><td>화살표로 숨기기 ↔ 펼치기</td></tr>
+<tr><td><code>/file</code> · <code>/파일</code></td><td><b>파일</b></td><td>내 PC 파일 업로드 또는 링크 임베드</td></tr>
+<tr><td><code>/google</code></td><td>Google Docs · Drive · Maps</td><td>드라이브는 구글 계정 연동 · 지도는 링크 붙여넣기</td></tr>
+<tr><td><code>/data</code> · <code>/데이터</code></td><td><b>데이터베이스</b></td><td>보기를 고르고 → 새 데이터베이스</td></tr>
+</tbody></table>
+<ul><li>데이터베이스 <b>보기 5가지</b>: <b>표 · 갤러리 · 리스트 · 캘린더 · 보드</b> — 같은 데이터를 모양만 다르게 보여 줌 (보드 = 할 일 → 진행 중 → 완료 칸)</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 데이터베이스 수식 (20 ~ 23쪽)</h2>
+<ul><li><b>수식(formula)</b> = 데이터베이스의 <b>속성(열)</b> 값으로 계산하는 속성 — <b>엑셀 수식과 비슷</b></li><li>만들기: 표에서 속성 추가 <b>＋</b> → <b>수식</b> → 수식 편집에 식 쓰기 · 다른 열은 <b><code>prop("속성 이름")</code></b> 으로 부름</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>식</th><th>결과</th><th>설명</th></tr>
+<tr><td><code>"ab" + "cd"</code></td><td><code>abcd</code></td><td>글자끼리는 <b><code>+</code> 만</b> (이어 붙이기) — <code>-</code> <code>*</code> <code>/</code> 는 안 됨</td></tr>
+<tr><td><code>5 &gt; 3</code> · <code>5 &gt;= 5</code></td><td>☑ (참)</td><td>비교 결과는 <b>체크박스</b>(참/거짓)</td></tr>
+<tr><td><code>toNumber(5 &gt; 3)</code></td><td><code>1</code></td><td>참을 숫자로 바꾸면 1</td></tr>
+</tbody></table>
+<ul><li>⚠️ 팩트체크 — 슬라이드는 비교 기호를 <code>&gt;</code> <code>&lt;</code> <code>=</code> <code>&gt;=</code> <code>&lt;=</code> 로 적었지만, 노션 공식 문서의 <b>같다</b> 는 <b><code>==</code></b> (등호 두 개) → <a href="https://www.notion.com/help/formula-syntax">수식 문법</a></li></ul>
+<table class="ref">
+<tbody>
+<tr><th>함수</th><th>하는 일</th><th>공식 문서의 예</th></tr>
+<tr><td><code>if(조건, a, b)</code></td><td>조건이 참이면 a · 아니면 b</td><td><code>if(true, 1, 2)</code> → <code>1</code></td></tr>
+<tr><td><code>substring(글, 시작, 끝)</code></td><td>글자 일부 — <b>0번부터</b> · 끝 번호는 빼고</td><td><code>substring("Notion", 0, 3)</code> → <code>Not</code></td></tr>
+<tr><td><code>toNumber(값)</code></td><td>숫자로 바꾸기</td><td><code>toNumber(true)</code> → <code>1</code></td></tr>
+<tr><td><code>repeat(글, 횟수)</code></td><td>같은 글을 여러 번</td><td><code>repeat("0", 4)</code> → <code>0000</code></td></tr>
+<tr><td><code>round(값, 자릿수)</code></td><td>반올림</td><td><code>round(1.234, 2)</code> → <code>1.23</code></td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s7">
+<h2>6. 실습 2 — 수식으로 채우는 구매 목록 (24쪽)</h2>
+<table class="ref">
+<tbody style="min-width:657px;">
+<tr><th>항목</th><th>품목약자</th><th>가격</th><th>수량</th><th>총액</th><th>구매여부</th><th>진행률</th><th>Done/Todo</th></tr>
+<tr><td>3D게이밍모니터</td><td><b>3D게</b></td><td>50</td><td>3</td><td><b>150</b></td><td>☐</td><td><b>0%</b></td><td><b>todo</b></td></tr>
+<tr><td>게이밍마우스</td><td><b>게이밍</b></td><td>30</td><td>8</td><td><b>240</b></td><td>☑</td><td><b>100%</b></td><td><b>done</b></td></tr>
+<tr><td>4090TI</td><td><b>409</b></td><td>20</td><td>2</td><td><b>40</b></td><td>☐</td><td><b>0%</b></td><td><b>todo</b></td></tr>
+<tr><td>노이즈캔슬링헤드폰</td><td><b>노이즈</b></td><td>40</td><td>1</td><td><b>40</b></td><td>☑</td><td><b>100%</b></td><td><b>done</b></td></tr>
+</tbody></table>
+<ul><li>굵은 4칸이 수식 — 🤖 아래 식은 공식 문서의 함수로 만든 것 · 같은 계산을 파이썬으로 돌려 슬라이드 표와 값이 모두 같음 (노션 화면에서는 안 해 봄)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>속성</th><th>수식</th><th>게이밍마우스 줄 풀이</th></tr>
+<tr><td>품목약자 (앞 3글자)</td><td><code>substring(prop("항목"), 0, 3)</code></td><td>0 · 1 · 2번 글자 → 게 · 이 · 밍 → <code>게이밍</code></td></tr>
+<tr><td>총액</td><td><code>prop("가격") * prop("수량")</code></td><td>30 × 8 → <code>240</code></td></tr>
+<tr><td>진행률</td><td><code>if(prop("구매여부"), "100%", "0%")</code></td><td>☑ = 참 → <code>100%</code></td></tr>
+<tr><td>Done/Todo</td><td><code>if(prop("구매여부"), "done", "todo")</code></td><td>☑ = 참 → <code>done</code></td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s8">
+<h2>7. 실습 3 — 업무 진행현황 Progress Bar (28쪽)</h2>
+<ul><li>체크박스 5개(검토 · 투자 · 리서치 · 개발 · 평가)를 세어 막대를 그림 — 체크수 · 진행률 · 진행현황 3칸이 수식</li></ul>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>체크수</th><th>진행률</th><th>진행현황</th><th>계산</th></tr>
+<tr><td>1</td><td><code>_■____</code></td><td>●●○○○○○○○○</td><td><code>_</code> 1개 + ■ + <code>_</code> 4개 / ● 1×2=2개 + ○ 8개</td></tr>
+<tr><td>2</td><td><code>__■___</code></td><td>●●●●○○○○○○</td><td><code>_</code> 2개 + ■ + <code>_</code> 3개 / ● 4개 + ○ 6개</td></tr>
+<tr><td>3</td><td><code>___■__</code></td><td>●●●●●●○○○○</td><td><code>_</code> 3개 + ■ + <code>_</code> 2개 / ● 6개 + ○ 4개</td></tr>
+<tr><td>4</td><td><code>____■_</code></td><td>●●●●●●●●○○</td><td><code>_</code> 4개 + ■ + <code>_</code> 1개 / ● 8개 + ○ 2개</td></tr>
+<tr><td>5</td><td><code>_____■</code></td><td>✓</td><td>다 끝나면 ✓ 하나만</td></tr>
+</tbody></table>
+<pre><code class="language-text">체크수   = toNumber(prop("검토")) + toNumber(prop("투자")) + toNumber(prop("리서치")) + toNumber(prop("개발")) + toNumber(prop("평가"))
+진행률   = repeat("_", prop("체크수")) + "■" + repeat("_", 5 - prop("체크수"))
+진행현황 = if(prop("체크수") == 5, "✓", repeat("●", prop("체크수") * 2) + repeat("○", 10 - prop("체크수") * 2))</code></pre>
+<ul><li>읽는 법 — ☑ 를 <code>toNumber</code> 로 1 로 바꿔 더하면 <b>체크한 개수</b> → <code>repeat</code> 로 그 수만큼 기호를 반복 → 나머지 칸은 전체에서 뺀 만큼</li><li>🤖 이 식도 공식 문서 함수로 만들고 같은 계산을 파이썬으로 확인한 것 (노션 화면에서는 안 해 봄)</li></ul>
+</section>
+<section class="card" id="s9">
+<h2>8. 팀스페이스 (25 ~ 27쪽)</h2>
+<ul><li><b>팀스페이스</b> = 팀이 함께 쓰는 페이지 묶음</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>하고 싶은 것</th><th>누르는 순서</th></tr>
+<tr><td>만들기</td><td>팀스페이스 <b>⋯</b> → <b>새 팀스페이스</b> (처음이면 “팀스페이스 생성”) → 이름 · 설명 → <b>팀스페이스 만들기</b></td></tr>
+<tr><td>게스트 초대</td><td>오른쪽 위 <b>공유</b> → 이메일 입력 → <b>초대</b></td></tr>
+<tr><td>웹 페이지로 공개</td><td><b>공유</b> → <b>게시</b> 탭 → <b>게시</b> 버튼 → <b>사이트 보기</b></td></tr>
+</tbody></table>
+<ul><li>초대 = 정한 사람만 / 게시 = <b>링크를 아는 누구나</b> 웹 페이지로 볼 수 있음 → 개인정보가 있는 페이지는 게시하지 않기</li></ul>
+</section>
+<section class="card" id="s10">
+<h2>9. 실습 4 (29쪽)</h2>
+<ul><li>신입생 기초학습능력진단 검사(<b>영어 영역</b>) 완료 화면 캡처 제출 — 시험 내용 아님</li></ul>
+</section>
+<section class="card" id="s11">
+<h2>10. 핵심 요약</h2>
+<ul><li>봇: <code>random.randint(1, 6)</code> 양 끝 포함 · <code>random.choice(목록)</code> 하나 고르기 · <code>*, choices</code> = 통째로 문자열 / <code>*choices</code> = 튜플</li><li>노션: <b><code>/</code></b> = 블록 만들기 · 데이터베이스 보기 5가지 = 표 · 갤러리 · 리스트 · 캘린더 · 보드</li><li>수식: <code>prop("이름")</code> 으로 열 부르기 · 글자는 <code>+</code> 만 · 비교 결과는 체크박스 · 같다 = <code>==</code></li><li><code>if</code> · <code>substring(글, 0, 3)</code> · <code>toNumber(☑)=1</code> · <code>repeat</code> 만 알면 실습 2 · 3 끝</li><li>팀스페이스 = 초대(정한 사람) vs 게시(웹에 공개)</li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-4주차.html">‹ 이전 · <b>4주차</b><br><small>기술 세미나 — 개인 발표 “AI, AX 활용” (AX 최신 동향 6주제)</small></a><span></span></nav>
+
+    <p class="wk-src">「SW개발도구활용 · 5주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612211204"></script>
+</body>
+</html>
