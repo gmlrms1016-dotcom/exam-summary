@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영어회화 그림 정리</title>
+<script>
+    // 사이트와 같은 테마 (theme.js 의 저장값 "exam-summary-theme" — 없으면 다크)
+    (function () {
+        function pick() { try { return localStorage.getItem("exam-summary-theme") === "light" ? "light" : "dark"; } catch (e) { return "dark"; } }
+        var forced = /[?&]theme=(light|dark)\b/.exec(location.search);
+        document.documentElement.setAttribute("data-theme", forced ? forced[1] : pick());
+        window.addEventListener("storage", function (e) { if (e.key === "exam-summary-theme") document.documentElement.setAttribute("data-theme", pick()); });
+    })();
+</script>
+<style>
+    :root{--bg:#f4f6f4;--card:#fff;--line:#d7ddd7;--ink:#1d241e;--ink2:#5d6a60;--main:#2d6a4f;
+          --cell:#7c6ae6;--myelin:#e0a838;--astro:#e0862b;--oligo:#0f9f74;--micro:#d9363e;--schwann:#2b8fd1;--vessel:#d9363e;
+          --ex:#16a34a;--inh:#2563eb;--ap:#e5484d;--fore:#e0862b;--mid:#c9b48a;--hind:#a0522d;
+          --fr:#8b7cf6;--pa:#ec5f9e;--te:#22b07d;--oc:#e9b52c;--light:#f5a524;--eye:#eef4fb;--nerve:#e8a3a3;--hl:#f59e0b;}
+    html[data-theme=dark]{--bg:#0c1014;--card:#13171b;--line:#262a2f;--ink:#f5f5f5;--ink2:#a8a8a8;--main:#4cb5f9;
+          --cell:#a596f5;--myelin:#f0c35a;--astro:#f5a04a;--oligo:#34d399;--micro:#ff6369;--schwann:#5ab8f0;--vessel:#ff6369;
+          --ex:#4cc38a;--inh:#6b9cff;--ap:#ff6369;--fore:#f5a04a;--mid:#d9c79c;--hind:#d07a4f;
+          --fr:#a596f5;--pa:#f27db3;--te:#4cc38a;--oc:#f5c84a;--light:#ffb547;--eye:#1c2733;--nerve:#c97878;--hl:#ffb547;}
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;}
+    .box{max-width:780px;margin:0 auto;padding:10px 12px 14px;}
+    .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 8px;}
+    .tabs button{min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 4px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1.25;}
+    .tabs button[aria-pressed=true]{border-color:var(--main);color:var(--main);box-shadow:inset 0 0 0 1px var(--main);}
+    .src{margin:0 0 6px;font-size:13px;color:var(--ink2);}
+    .src b{color:var(--main);}
+    .stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;}
+    svg{display:block;width:100%;height:auto;}
+    svg[hidden]{display:none;}
+    svg text{fill:var(--ink);font-family:inherit;font-size:19px;}
+    svg text.s{font-size:15px;fill:var(--ink2);}
+    svg text.b{font-weight:800;}
+    svg text.w{fill:#fff;}
+    svg text.m{font-family:Menlo,Consolas,"D2Coding",monospace;}
+    svg .ln{stroke:var(--ink2);stroke-width:1.6;fill:none;}
+    svg .ax{stroke:var(--ink2);stroke-width:2;fill:none;}
+    svg .dash{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 5;fill:none;}
+    svg [data-s]{transition:opacity .45s ease;}
+    svg [data-s].off{opacity:0;}
+    svg [data-s].dim{opacity:.28;}
+    svg [data-s].hl{filter:drop-shadow(0 0 5px var(--hl));}
+    .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0;}
+    .ctl button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;}
+    .ctl button.main{border-color:var(--main);color:var(--main);}
+    .ctl .pos{margin-left:auto;font-size:13px;color:var(--ink2);}
+    ol.cap{margin:8px 0 0;padding:9px 12px 9px 34px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14.5px;line-height:1.65;}
+    ol.cap li{margin:2px 0;padding:1px 4px;border-radius:6px;cursor:pointer;}
+    ol.cap li b{color:var(--main);}
+    ol.cap li.cur{background:color-mix(in srgb,var(--hl) 22%,transparent);}
+    ol.cap li.later{opacity:.45;}
+    .note{margin:6px 0 0;font-size:13px;color:var(--ink2);line-height:1.6;}
+    .note a{color:var(--main);}
+    @media (max-width:560px){ .tabs{grid-template-columns:repeat(3,minmax(0,1fr));} .tabs button{font-size:12px;} ol.cap{font-size:14px;padding-left:28px;}
+        /* 폰: 그림이 작아지니 그림 속 글자를 키움 (긴 줄도 600 폭 안에 들어가는 크기까지만) */
+        svg text{font-size:22px;} svg text.s{font-size:17px;} .stage{padding:3px;} }
+</style>
+</head>
+<body>
+<div class="box" id="box">
+    <div class="tabs" id="tabs" role="group" aria-label="그림 고르기"></div>
+    <p class="src" id="src"></p>
+    <div class="stage">
+
+<!-- 1주차 교수님께 영어로 연락하기 -->
+<svg data-fig="en1mail" viewBox="0 0 600 356" role="img" aria-label="교수님께 보내는 영어 메시지에 들어갈 다섯 가지를 표시한 그림" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">교수님께 메시지 — 영어로, 빠뜨리면 안 되는 5가지</text>
+  <rect x="12" y="40" width="356" height="300" rx="8" style="fill:var(--ink2);fill-opacity:0.06;stroke:var(--ink2);stroke-width:1.6"/>
+  <text x="26" y="64" text-anchor="start" class="b" style="font-size:14px">e-Class 쪽지 · 이메일</text>
+  <g data-s="1">
+    <rect x="22" y="75" width="336" height="25" rx="4" style="fill:var(--te);fill-opacity:0.14;stroke:var(--te);stroke-width:0"/>
+    <text x="32" y="92" text-anchor="start" class="s" style="font-size:14px">Hello, Professor.</text>
+    <rect x="430" y="72" width="158" height="31" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="509.0" y="92.36" text-anchor="middle" class="s b" style="font-size:13.5px">① 영어로 쓰기</text>
+    <path d="M426.0 87.0L381.0 87.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="372.0,87.0 381.0,82.0 381.0,92.0" style="fill:var(--te)"/>
+  </g>
+  <g data-s="2">
+    <rect x="22" y="113" width="336" height="25" rx="4" style="fill:var(--inh);fill-opacity:0.14;stroke:var(--inh);stroke-width:0"/>
+    <text x="32" y="130" text-anchor="start" class="s" style="font-size:14px">My name is Gildong Hong.</text>
+    <rect x="430" y="110" width="158" height="31" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="509.0" y="130.36" text-anchor="middle" class="s b" style="font-size:13.5px">② 이름 (name)</text>
+    <path d="M426.0 125.0L381.0 125.0" style="fill:none;stroke:var(--inh);stroke-width:1.8"/><polygon points="372.0,125.0 381.0,120.0 381.0,130.0" style="fill:var(--inh)"/>
+    <rect x="22" y="149" width="336" height="25" rx="4" style="fill:var(--inh);fill-opacity:0.14;stroke:var(--inh);stroke-width:0"/>
+    <text x="32" y="166" text-anchor="start" class="s" style="font-size:14px">My student number is 20XXXXXX.</text>
+    <rect x="430" y="146" width="158" height="31" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="509.0" y="166.36" text-anchor="middle" class="s b" style="font-size:13.5px">③ 학번</text>
+    <path d="M426.0 161.0L381.0 161.0" style="fill:none;stroke:var(--inh);stroke-width:1.8"/><polygon points="372.0,161.0 381.0,156.0 381.0,166.0" style="fill:var(--inh)"/>
+    <rect x="22" y="185" width="336" height="25" rx="4" style="fill:var(--inh);fill-opacity:0.14;stroke:var(--inh);stroke-width:0"/>
+    <text x="32" y="202" text-anchor="start" class="s" style="font-size:14px">I am in class 00.</text>
+    <rect x="430" y="182" width="158" height="31" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="509.0" y="202.36" text-anchor="middle" class="s b" style="font-size:13.5px">④ 분반 번호</text>
+    <path d="M426.0 197.0L381.0 197.0" style="fill:none;stroke:var(--inh);stroke-width:1.8"/><polygon points="372.0,197.0 381.0,192.0 381.0,202.0" style="fill:var(--inh)"/>
+  </g>
+  <g data-s="3">
+    <rect x="22" y="225" width="336" height="25" rx="4" style="fill:var(--oc);fill-opacity:0.14;stroke:var(--oc);stroke-width:0"/>
+    <text x="32" y="242" text-anchor="start" class="s" style="font-size:14px">I was sick last Wednesday.</text>
+    <rect x="22" y="255" width="336" height="25" rx="4" style="fill:var(--oc);fill-opacity:0.14;stroke:var(--oc);stroke-width:0"/>
+    <text x="32" y="272" text-anchor="start" class="s" style="font-size:14px">Can I get the handout?</text>
+    <rect x="430" y="237" width="158" height="31" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="509.0" y="257.36" text-anchor="middle" class="s b" style="font-size:13.5px">⑤ 무엇이 문제?</text>
+    <path d="M426.0 252.0L381.0 252.0" style="fill:none;stroke:var(--oc);stroke-width:1.8"/><polygon points="372.0,252.0 381.0,247.0 381.0,257.0" style="fill:var(--oc)"/>
+    <text x="32" y="314" text-anchor="start" class="s" style="font-size:14px">Thank you.</text>
+  </g>
+</svg>
+
+<!-- 2주차 의문사 · 짧은 대답 · a an -->
+<svg data-fig="en2wh" viewBox="0 0 600 576" role="img" aria-label="의문사 일곱 개와 짧은 대답, a와 an을 고르는 방법을 정리한 그림" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">Unit 1 — 묻고, 짧게 답하고, a / an 붙이기</text>
+  <g data-s="1">
+    <text x="12" y="56" text-anchor="start" class="b" style="font-size:15px">① 의문사 7개 — 답에 무엇이 나와야 하나</text>
+    <rect x="12" y="68" width="138" height="86" rx="7" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="81" y="95" text-anchor="middle" class="b" style="font-size:17px;fill:var(--oc)">what</text>
+    <text x="81" y="118" text-anchor="middle" class="s b" style="font-size:13.5px">사물 · 일</text>
+    <text x="81" y="140" text-anchor="middle" class="s" style="font-size:13px">a book</text>
+    <rect x="158" y="68" width="138" height="86" rx="7" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="227" y="95" text-anchor="middle" class="b" style="font-size:17px;fill:var(--oc)">who</text>
+    <text x="227" y="118" text-anchor="middle" class="s b" style="font-size:13.5px">사람</text>
+    <text x="227" y="140" text-anchor="middle" class="s" style="font-size:13px">my friend</text>
+    <rect x="304" y="68" width="138" height="86" rx="7" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="373" y="95" text-anchor="middle" class="b" style="font-size:17px;fill:var(--te)">where</text>
+    <text x="373" y="118" text-anchor="middle" class="s b" style="font-size:13.5px">장소</text>
+    <text x="373" y="140" text-anchor="middle" class="s" style="font-size:13px">from Korea</text>
+    <rect x="450" y="68" width="138" height="86" rx="7" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="519" y="95" text-anchor="middle" class="b" style="font-size:17px;fill:var(--te)">when</text>
+    <text x="519" y="118" text-anchor="middle" class="s b" style="font-size:13.5px">시간</text>
+    <text x="519" y="140" text-anchor="middle" class="s" style="font-size:13px">at 7 AM</text>
+    <rect x="12" y="162" width="138" height="86" rx="7" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="81" y="189" text-anchor="middle" class="b" style="font-size:17px;fill:var(--pa)">why</text>
+    <text x="81" y="212" text-anchor="middle" class="s b" style="font-size:13.5px">이유</text>
+    <text x="81" y="234" text-anchor="middle" class="s" style="font-size:13px">because …</text>
+    <rect x="158" y="162" width="138" height="86" rx="7" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="227" y="189" text-anchor="middle" class="b" style="font-size:17px;fill:var(--inh)">which</text>
+    <text x="227" y="212" text-anchor="middle" class="s b" style="font-size:13.5px">선택</text>
+    <text x="227" y="234" text-anchor="middle" class="s" style="font-size:13px">A or B</text>
+    <rect x="304" y="162" width="138" height="86" rx="7" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="373" y="189" text-anchor="middle" class="b" style="font-size:17px;fill:var(--inh)">how</text>
+    <text x="373" y="212" text-anchor="middle" class="s b" style="font-size:13.5px">방법</text>
+    <text x="373" y="234" text-anchor="middle" class="s" style="font-size:13px">by bus</text>
+    <rect x="450" y="162" width="138" height="86" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="519.0" y="190.68" text-anchor="middle" class="s b" style="font-size:13px">순서</text>
+    <text x="519.0" y="209.68" text-anchor="middle" class="s b" style="font-size:13px">의문사 + be / do</text>
+    <text x="519.0" y="228.68" text-anchor="middle" class="s b" style="font-size:13px">+ 주어 … ?</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="280" text-anchor="start" class="b" style="font-size:15px">② 짧은 대답 — 질문의 첫 단어를 그대로 돌려주기</text>
+    <rect x="12" y="292" width="138" height="32" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="81.0" y="312.86" text-anchor="middle" class="s b" style="font-size:13.5px">Are you …?</text>
+    <path d="M81.0 326.0L81.0 333.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="81.0,342.0 76.0,333.0 86.0,333.0" style="fill:var(--ink2)"/>
+    <rect x="12" y="346" width="138" height="30" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="81.0" y="365.86" text-anchor="middle" class="s b" style="font-size:13.5px">Yes, I am.</text>
+    <rect x="12" y="382" width="138" height="30" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="81.0" y="401.86" text-anchor="middle" class="s b" style="font-size:13.5px">No, I'm not.</text>
+    <rect x="158" y="292" width="138" height="32" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="227.0" y="312.86" text-anchor="middle" class="s b" style="font-size:13.5px">Can you …?</text>
+    <path d="M227.0 326.0L227.0 333.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="227.0,342.0 222.0,333.0 232.0,333.0" style="fill:var(--ink2)"/>
+    <rect x="158" y="346" width="138" height="30" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="227.0" y="365.86" text-anchor="middle" class="s b" style="font-size:13.5px">Yes, I can.</text>
+    <rect x="158" y="382" width="138" height="30" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="227.0" y="401.86" text-anchor="middle" class="s b" style="font-size:13.5px">No, I can't.</text>
+    <rect x="304" y="292" width="138" height="32" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="373.0" y="312.86" text-anchor="middle" class="s b" style="font-size:13.5px">Do you …?</text>
+    <path d="M373.0 326.0L373.0 333.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="373.0,342.0 368.0,333.0 378.0,333.0" style="fill:var(--ink2)"/>
+    <rect x="304" y="346" width="138" height="30" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="373.0" y="365.86" text-anchor="middle" class="s b" style="font-size:13.5px">Yes, I do.</text>
+    <rect x="304" y="382" width="138" height="30" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="373.0" y="401.86" text-anchor="middle" class="s b" style="font-size:13.5px">No, I don't.</text>
+    <rect x="450" y="292" width="138" height="32" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="519.0" y="312.86" text-anchor="middle" class="s b" style="font-size:13.5px">Is it …?</text>
+    <path d="M519.0 326.0L519.0 333.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="519.0,342.0 514.0,333.0 524.0,333.0" style="fill:var(--ink2)"/>
+    <rect x="450" y="346" width="138" height="30" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="519.0" y="365.86" text-anchor="middle" class="s b" style="font-size:13.5px">Yes, it is.</text>
+    <rect x="450" y="382" width="138" height="30" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="519.0" y="401.86" text-anchor="middle" class="s b" style="font-size:13.5px">No, it isn't.</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="446" text-anchor="start" class="b" style="font-size:15px">③ a / an — 바로 다음 단어의 첫 글자를 보기</text>
+    <rect x="12" y="458" width="322" height="104" rx="6" style="fill:var(--ink2);fill-opacity:0.06;stroke:var(--ink2);stroke-width:1.4"/>
+    <text x="24" y="481.68" text-anchor="start" class="m" style="font-size:13px">if word[0] in "aeiou":</text>
+    <rect x="16" y="488" width="314" height="22" rx="3" style="fill:var(--te);fill-opacity:0.22;stroke:var(--te);stroke-width:1.2"/>
+    <text x="24" y="503.68" text-anchor="start" class="m" style="font-size:13px">    "an"   # an easy job</text>
+    <text x="24" y="525.68" text-anchor="start" class="m" style="font-size:13px">else:</text>
+    <rect x="16" y="532" width="314" height="22" rx="3" style="fill:var(--oc);fill-opacity:0.22;stroke:var(--oc);stroke-width:1.2"/>
+    <text x="24" y="547.68" text-anchor="start" class="m" style="font-size:13px">    "a"    # a cute puppy</text>
+    <text x="384" y="481" text-anchor="end" class="b" style="font-size:16px;fill:var(--te)">an</text>
+    <rect x="396" y="460" width="26" height="30" rx="6" style="fill:var(--te);fill-opacity:0.16;stroke:var(--te);stroke-width:2"/><text x="409.0" y="480.5" text-anchor="middle" class="m" style="font-size:14px">e</text>
+    <rect x="425" y="460" width="26" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="438.0" y="480.5" text-anchor="middle" class="m" style="font-size:14px">a</text>
+    <rect x="454" y="460" width="26" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="467.0" y="480.5" text-anchor="middle" class="m" style="font-size:14px">s</text>
+    <rect x="483" y="460" width="26" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="496.0" y="480.5" text-anchor="middle" class="m" style="font-size:14px">y</text>
+    <text x="520" y="481" text-anchor="start" class="s" style="font-size:14px">job</text>
+    <text x="384" y="521" text-anchor="end" class="b" style="font-size:16px;fill:var(--oc)">a</text>
+    <rect x="396" y="500" width="26" height="30" rx="6" style="fill:var(--oc);fill-opacity:0.16;stroke:var(--oc);stroke-width:2"/><text x="409.0" y="520.5" text-anchor="middle" class="m" style="font-size:14px">c</text>
+    <rect x="425" y="500" width="26" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="438.0" y="520.5" text-anchor="middle" class="m" style="font-size:14px">u</text>
+    <rect x="454" y="500" width="26" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="467.0" y="520.5" text-anchor="middle" class="m" style="font-size:14px">t</text>
+    <rect x="483" y="500" width="26" height="30" rx="6" style="fill:none;stroke:var(--ink2);stroke-width:1.4"/><text x="496.0" y="520.5" text-anchor="middle" class="m" style="font-size:14px">e</text>
+    <text x="520" y="521" text-anchor="start" class="s" style="font-size:14px">puppy</text>
+    <text x="350" y="558" text-anchor="start" class="s" style="font-size:12.5px">⚠️ 사실은 소리 — an hour · a university</text>
+  </g>
+</svg>
+
+<!-- 3주차 현재진행과 미래 3가지 -->
+<svg data-fig="en3time" viewBox="0 0 600 556" role="img" aria-label="be 동사 짝, 현재진행과 세 가지 미래 표현, 헷갈리는 말을 정리한 그림" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">Unit 2 — 지금 하는 일과 앞으로 할 일</text>
+  <g data-s="1">
+    <text x="12" y="56" text-anchor="start" class="b" style="font-size:15px">① be동사 짝 — 모든 문장의 출발</text>
+    <rect x="12" y="68" width="184" height="58" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="104.0" y="92.11" text-anchor="middle" class="s b" style="font-size:13.5px">I → am</text>
+    <text x="104.0" y="111.61" text-anchor="middle" class="s b" style="font-size:13.5px">I'm</text>
+    <rect x="208" y="68" width="184" height="58" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="300.0" y="92.11" text-anchor="middle" class="s b" style="font-size:13.5px">he · she · it → is</text>
+    <text x="300.0" y="111.61" text-anchor="middle" class="s b" style="font-size:13.5px">He's · She's · It's</text>
+    <rect x="404" y="68" width="184" height="58" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="496.0" y="92.11" text-anchor="middle" class="s b" style="font-size:13.5px">you · we · they → are</text>
+    <text x="496.0" y="111.61" text-anchor="middle" class="s b" style="font-size:13.5px">You're · We're · They're</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="160" text-anchor="start" class="b" style="font-size:15px">② 지금 = be + -ing (now)</text>
+    <path d="M20.0 200.0L571.0 200.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="580.0,200.0 571.0,205.0 571.0,195.0" style="fill:var(--ink2)"/>
+    <circle cx="110" cy="200" r="8" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="110" y="186" text-anchor="middle" class="s b" style="font-size:13px;fill:var(--te)">지금 now</text>
+    <rect x="12" y="226" width="200" height="34" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="112.0" y="248.04" text-anchor="middle" class="s b" style="font-size:14px">be + -ing</text>
+    <rect x="218" y="226" width="370" height="34" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="403.0" y="248.04" text-anchor="middle" class="s" style="font-size:14px">I am working now.</text>
+  </g>
+  <g data-s="3">
+    <circle cx="400" cy="200" r="8" style="fill:var(--oc);stroke:var(--oc);stroke-width:1.8"/>
+    <text x="400" y="186" text-anchor="middle" class="s b" style="font-size:13px;fill:var(--oc)">나중 after class · tomorrow</text>
+    <text x="12" y="292" text-anchor="start" class="b" style="font-size:15px">③ 미래 = 3가지 (뜻은 거의 같음)</text>
+    <rect x="12" y="304" width="200" height="34" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="112.0" y="326.04" text-anchor="middle" class="s b" style="font-size:14px">be going to + 동사</text>
+    <rect x="218" y="304" width="370" height="34" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="403.0" y="326.04" text-anchor="middle" class="s" style="font-size:14px">I am going to meet friends after class.</text>
+    <rect x="12" y="344" width="200" height="34" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="112.0" y="366.04" text-anchor="middle" class="s b" style="font-size:14px">will + 동사</text>
+    <rect x="218" y="344" width="370" height="34" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="403.0" y="366.04" text-anchor="middle" class="s" style="font-size:14px">I will meet friends after class.</text>
+    <rect x="12" y="384" width="200" height="34" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="112.0" y="406.04" text-anchor="middle" class="s b" style="font-size:14px">be + -ing + 미래 때</text>
+    <rect x="218" y="384" width="370" height="34" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="403.0" y="406.04" text-anchor="middle" class="s" style="font-size:14px">I am meeting friends after class.</text>
+    <text x="12" y="440" text-anchor="start" class="s" style="font-size:13px">세 번째는 뒤에 after class · tomorrow 같은 때가 있어야 미래가 됨 (없으면 “지금”)</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="474" text-anchor="start" class="b" style="font-size:15px">④ 소리가 비슷한 말 — 쓰기에서 자주 틀림</text>
+    <rect x="12" y="486" width="92" height="54" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="58.0" y="508.11" text-anchor="middle" class="s b" style="font-size:13.5px">He's</text>
+    <text x="58.0" y="527.61" text-anchor="middle" class="s b" style="font-size:13.5px">그는 ~이다</text>
+    <rect x="128" y="486" width="92" height="54" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="174.0" y="508.11" text-anchor="middle" class="s b" style="font-size:13.5px">His</text>
+    <text x="174.0" y="527.61" text-anchor="middle" class="s b" style="font-size:13.5px">그의</text>
+    <rect x="256" y="486" width="92" height="54" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="302.0" y="508.11" text-anchor="middle" class="s b" style="font-size:13.5px">They're</text>
+    <text x="302.0" y="527.61" text-anchor="middle" class="s b" style="font-size:13.5px">그들은 ~이다</text>
+    <rect x="376" y="486" width="92" height="54" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="422.0" y="508.11" text-anchor="middle" class="s b" style="font-size:13.5px">Their</text>
+    <text x="422.0" y="527.61" text-anchor="middle" class="s b" style="font-size:13.5px">그들의</text>
+    <rect x="496" y="486" width="92" height="54" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="542.0" y="508.11" text-anchor="middle" class="s b" style="font-size:13.5px">There</text>
+    <text x="542.0" y="527.61" text-anchor="middle" class="s b" style="font-size:13.5px">거기에</text>
+    <path d="M106.0 513.0L117.0 513.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="126.0,513.0 117.0,518.0 117.0,508.0" style="fill:var(--ink2)"/>
+    <path d="M126.0 513.0L115.0 513.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="106.0,513.0 115.0,508.0 115.0,518.0" style="fill:var(--ink2)"/>
+    <path d="M350.0 513.0L365.0 513.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="374.0,513.0 365.0,518.0 365.0,508.0" style="fill:var(--ink2)"/>
+    <path d="M374.0 513.0L359.0 513.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="350.0,513.0 359.0,508.0 359.0,518.0" style="fill:var(--ink2)"/>
+    <path d="M470.0 513.0L485.0 513.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="494.0,513.0 485.0,518.0 485.0,508.0" style="fill:var(--ink2)"/>
+    <path d="M494.0 513.0L479.0 513.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="470.0,513.0 479.0,508.0 479.0,518.0" style="fill:var(--ink2)"/>
+  </g>
+</svg>
+
+<!-- 4주차 위치 전치사 · 거리 -->
+<svg data-fig="en4loc" viewBox="0 0 600 762" role="img" aria-label="위치 전치사 여덟 가지와 방 안, 거리에서 위치를 말하는 방법을 그린 그림" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">Unit 3 — 어디에 있어? (방 안 · 거리)</text>
+  <g data-s="1">
+    <text x="12" y="56" text-anchor="start" class="b" style="font-size:15px">① 상자(책상)와 공으로 보는 8가지</text>
+    <rect x="12" y="68" width="138" height="110" rx="7" style="fill:var(--te);fill-opacity:0.04;stroke:var(--te);stroke-width:1.2"/>
+    <rect x="57" y="86" width="48" height="40" rx="3" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <circle cx="81" cy="108" r="8" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="81" y="151" text-anchor="middle" class="s b" style="font-size:12.5px">in · inside</text>
+    <text x="81" y="169" text-anchor="middle" class="s" style="font-size:12.5px">안에</text>
+    <rect x="158" y="68" width="138" height="110" rx="7" style="fill:var(--te);fill-opacity:0.04;stroke:var(--te);stroke-width:1.2"/>
+    <path d="M197 106L257 106" style="fill:none;stroke:var(--ink2);stroke-width:3"/>
+    <path d="M203 106L203 128" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/>
+    <path d="M251 106L251 128" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/>
+    <circle cx="227" cy="96" r="8" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="227" y="151" text-anchor="middle" class="s b" style="font-size:12.5px">on · on top of</text>
+    <text x="227" y="169" text-anchor="middle" class="s" style="font-size:12.5px">위에 (붙어서)</text>
+    <rect x="304" y="68" width="138" height="110" rx="7" style="fill:var(--te);fill-opacity:0.04;stroke:var(--te);stroke-width:1.2"/>
+    <path d="M343 110L403 110" style="fill:none;stroke:var(--ink2);stroke-width:3"/>
+    <path d="M349 110L349 128" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/>
+    <path d="M397 110L397 128" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/>
+    <circle cx="373" cy="86" r="8" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="373" y="151" text-anchor="middle" class="s b" style="font-size:12.5px">over · above</text>
+    <text x="373" y="169" text-anchor="middle" class="s" style="font-size:12.5px">위쪽에 (떨어져)</text>
+    <rect x="450" y="68" width="138" height="110" rx="7" style="fill:var(--te);fill-opacity:0.04;stroke:var(--te);stroke-width:1.2"/>
+    <path d="M489 90L549 90" style="fill:none;stroke:var(--ink2);stroke-width:3"/>
+    <path d="M495 90L495 128" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/>
+    <path d="M543 90L543 128" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/>
+    <circle cx="519" cy="118" r="8" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="519" y="151" text-anchor="middle" class="s b" style="font-size:12.5px">under · below</text>
+    <text x="519" y="169" text-anchor="middle" class="s" style="font-size:12.5px">아래에</text>
+    <rect x="12" y="186" width="138" height="110" rx="7" style="fill:var(--te);fill-opacity:0.04;stroke:var(--te);stroke-width:1.2"/>
+    <rect x="45" y="206" width="38" height="38" rx="3" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <circle cx="94" cy="235" r="8" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="81" y="269" text-anchor="middle" class="s b" style="font-size:12.5px">next to · by · beside</text>
+    <text x="81" y="287" text-anchor="middle" class="s" style="font-size:12.5px">바로 옆에</text>
+    <rect x="158" y="186" width="138" height="110" rx="7" style="fill:var(--te);fill-opacity:0.04;stroke:var(--te);stroke-width:1.2"/>
+    <rect x="175" y="210" width="34" height="34" rx="3" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <rect x="245" y="210" width="34" height="34" rx="3" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <circle cx="227" cy="235" r="8" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="227" y="269" text-anchor="middle" class="s b" style="font-size:12.5px">between</text>
+    <text x="227" y="287" text-anchor="middle" class="s" style="font-size:12.5px">둘 사이에</text>
+    <rect x="304" y="186" width="138" height="110" rx="7" style="fill:var(--te);fill-opacity:0.04;stroke:var(--te);stroke-width:1.2"/>
+    <rect x="349" y="198" width="48" height="36" rx="3" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <circle cx="373" cy="238" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="373" y="269" text-anchor="middle" class="s b" style="font-size:12.5px">in front of</text>
+    <text x="373" y="287" text-anchor="middle" class="s" style="font-size:12.5px">앞에</text>
+    <rect x="450" y="186" width="138" height="110" rx="7" style="fill:var(--te);fill-opacity:0.04;stroke:var(--te);stroke-width:1.2"/>
+    <path d="M509 214a10 10 0 0 1 20 0" style="fill:none;stroke:var(--te);stroke-width:2.4"/>
+    <rect x="495" y="214" width="48" height="32" rx="3" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="519" y="269" text-anchor="middle" class="s b" style="font-size:12.5px">behind · in back of</text>
+    <text x="519" y="287" text-anchor="middle" class="s" style="font-size:12.5px">뒤에</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="332" text-anchor="start" class="b" style="font-size:15px">② 방 안 — 벽 · 바닥 · 천장은 on, 구석 · 가운데는 in</text>
+    <rect x="12" y="344" width="390" height="140" rx="3" style="fill:var(--ink2);fill-opacity:0.05;stroke:var(--ink2);stroke-width:1.6"/>
+    <rect x="418" y="344" width="170" height="140" rx="3" style="fill:var(--ink2);fill-opacity:0.05;stroke:var(--ink2);stroke-width:1.6"/>
+    <rect x="40" y="345" width="60" height="8" rx="2" style="fill:var(--oc);fill-opacity:0.5;stroke:var(--oc);stroke-width:1.2"/>
+    <text x="70" y="371" text-anchor="middle" class="s" style="font-size:13px">on the ceiling</text>
+    <path d="M200 345L200 368" style="fill:none;stroke:var(--oc);stroke-width:1.8"/>
+    <circle cx="200" cy="375" r="7" style="fill:var(--oc);stroke:var(--oc);stroke-width:1.8"/>
+    <text x="214" y="380" text-anchor="start" class="s" style="font-size:13px">hanging from the ceiling</text>
+    <rect x="34" y="396" width="48" height="32" rx="2" style="fill:var(--te);fill-opacity:0.3;stroke:var(--te);stroke-width:1.4"/>
+    <text x="92" y="417" text-anchor="start" class="s" style="font-size:13px">on the wall</text>
+    <rect x="230" y="474" width="110" height="8" rx="2" style="fill:var(--inh);fill-opacity:0.5;stroke:var(--inh);stroke-width:1.2"/>
+    <text x="285" y="464" text-anchor="middle" class="s" style="font-size:13px">on the floor</text>
+    <circle cx="503" cy="408" r="7" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="503" y="434" text-anchor="middle" class="s" style="font-size:13px">in the middle (center)</text>
+    <circle cx="576" cy="356" r="7" style="fill:var(--pa);stroke:var(--pa);stroke-width:1.8"/>
+    <text x="562" y="361" text-anchor="end" class="s" style="font-size:13px">in the corner</text>
+    <text x="503" y="474" text-anchor="middle" class="s" style="font-size:12px">위에서 본 방</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="520" text-anchor="start" class="b" style="font-size:15px">③ 거리 — 길 이름은 on, 번지 주소는 at</text>
+    <rect x="12" y="612" width="576" height="34" rx="2" style="fill:var(--ink2);fill-opacity:0.14;stroke:var(--ink2);stroke-width:0"/>
+    <rect x="404" y="532" width="34" height="218" rx="2" style="fill:var(--ink2);fill-opacity:0.14;stroke:var(--ink2);stroke-width:0"/>
+    <text x="24" y="634" text-anchor="start" class="s b" style="font-size:13px">Main St.</text>
+    <text x="446" y="744" text-anchor="start" class="s b" style="font-size:13px">1st Ave.</text>
+    <rect x="66" y="556" width="92" height="50" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="112.0" y="576.18" text-anchor="middle" class="s b" style="font-size:13px">store</text>
+    <text x="112.0" y="595.18" text-anchor="middle" class="s b" style="font-size:13px">120</text>
+    <rect x="174" y="556" width="92" height="50" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="220.0" y="586.04" text-anchor="middle" class="s b" style="font-size:14px">café</text>
+    <rect x="282" y="556" width="116" height="50" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="340.0" y="586.04" text-anchor="middle" class="s b" style="font-size:14px">bank</text>
+    <rect x="282" y="652" width="116" height="46" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="340.0" y="680.04" text-anchor="middle" class="s b" style="font-size:14px">library</text>
+    <rect x="446" y="536" width="110" height="46" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="501.0" y="564.04" text-anchor="middle" class="s b" style="font-size:14px">gym</text>
+    <path d="M220 629H421V562" style="fill:none;stroke:var(--pa);stroke-width:1.8;stroke-dasharray:5 4"/>
+    <path d="M421.0 566.0L421.0 567.0" style="fill:none;stroke:var(--pa);stroke-width:1.8"/><polygon points="421.0,558.0 426.0,567.0 416.0,567.0" style="fill:var(--pa)"/>
+    <path d="M421.0 559.0L434.0 559.0" style="fill:none;stroke:var(--pa);stroke-width:1.8"/><polygon points="443.0,559.0 434.0,564.0 434.0,554.0" style="fill:var(--pa)"/>
+    <text x="16" y="670" text-anchor="start" class="s b" style="font-size:13px;fill:var(--oc)">bank — on the corner</text>
+    <text x="16" y="689" text-anchor="start" class="s b" style="font-size:13px;fill:var(--te)">café — between the store and the bank</text>
+    <text x="16" y="708" text-anchor="start" class="s b" style="font-size:13px;fill:var(--inh)">library — across from the bank</text>
+    <text x="16" y="727" text-anchor="start" class="s b" style="font-size:13px;fill:var(--pa)">gym — around the corner from the café</text>
+    <text x="16" y="746" text-anchor="start" class="s b" style="font-size:13px">store — at 120 Main St.</text>
+  </g>
+</svg>
+
+<!-- 5주차 시계 · 하루 · 빈도 -->
+<svg data-fig="en5freq" viewBox="0 0 600 744" role="img" aria-label="시계 읽기의 past 와 to, 하루 구분, 빈도 부사의 크기와 자리를 그린 그림" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">Unit 4 — 몇 시? 얼마나 자주?</text>
+  <g data-s="1">
+    <text x="12" y="56" text-anchor="start" class="b" style="font-size:15px">① 시계 — 오른쪽 반은 past, 왼쪽 반은 to</text>
+    <circle cx="184" cy="190" r="74" style="fill:var(--ink2);fill-opacity:.05;stroke:var(--ink2);stroke-width:1.6"/>
+    <path d="M184 108a82 82 0 0 1 0 164" style="fill:none;stroke:var(--te);stroke-width:6"/>
+    <path d="M184 108a82 82 0 0 0 0 164" style="fill:none;stroke:var(--oc);stroke-width:6"/>
+    <text x="184.0" y="94.0" text-anchor="middle" class="s" style="font-size:12.5px">o'clock</text>
+    <text x="184.0" y="135.0" text-anchor="middle" class="s b" style="font-size:13px">12</text>
+    <text x="232.0" y="111.86156123669389" text-anchor="start" class="s" style="font-size:12.5px;fill:var(--te)">five past</text>
+    <text x="214.0" y="143.03847577293368" text-anchor="middle" class="s b" style="font-size:13px">1</text>
+    <text x="267.1384387633061" y="147.0" text-anchor="start" class="s" style="font-size:12.5px;fill:var(--te)">ten past</text>
+    <text x="235.96152422706632" y="165.0" text-anchor="middle" class="s b" style="font-size:13px">2</text>
+    <text x="280.0" y="195.0" text-anchor="start" class="s" style="font-size:12.5px;fill:var(--te)">quarter past</text>
+    <text x="244.0" y="195.0" text-anchor="middle" class="s b" style="font-size:13px">3</text>
+    <text x="267.1384387633061" y="243.0" text-anchor="start" class="s" style="font-size:12.5px;fill:var(--te)">twenty past</text>
+    <text x="235.96152422706632" y="225.0" text-anchor="middle" class="s b" style="font-size:13px">4</text>
+    <text x="232.0" y="278.1384387633061" text-anchor="start" class="s" style="font-size:12.5px;fill:var(--te)">twenty-five past</text>
+    <text x="214.0" y="246.96152422706632" text-anchor="middle" class="s b" style="font-size:13px">5</text>
+    <text x="184.0" y="300.0" text-anchor="middle" class="s" style="font-size:12.5px">half past</text>
+    <text x="184.0" y="255.0" text-anchor="middle" class="s b" style="font-size:13px">6</text>
+    <text x="136.0" y="278.1384387633061" text-anchor="end" class="s" style="font-size:12.5px;fill:var(--oc)">twenty-five to</text>
+    <text x="154.0" y="246.96152422706632" text-anchor="middle" class="s b" style="font-size:13px">7</text>
+    <text x="100.86156123669392" y="243.00000000000006" text-anchor="end" class="s" style="font-size:12.5px;fill:var(--oc)">twenty to</text>
+    <text x="132.03847577293368" y="225.00000000000003" text-anchor="middle" class="s b" style="font-size:13px">8</text>
+    <text x="88.0" y="195.00000000000003" text-anchor="end" class="s" style="font-size:12.5px;fill:var(--oc)">quarter to</text>
+    <text x="124.0" y="195.0" text-anchor="middle" class="s b" style="font-size:13px">9</text>
+    <text x="100.86156123669389" y="147.0" text-anchor="end" class="s" style="font-size:12.5px;fill:var(--oc)">ten to</text>
+    <text x="132.03847577293368" y="165.0" text-anchor="middle" class="s b" style="font-size:13px">10</text>
+    <text x="135.99999999999994" y="111.86156123669392" text-anchor="end" class="s" style="font-size:12.5px;fill:var(--oc)">five to</text>
+    <text x="153.99999999999997" y="143.03847577293368" text-anchor="middle" class="s b" style="font-size:13px">11</text>
+    <rect x="374" y="82" width="214" height="28" rx="3" style="fill:var(--oc);fill-opacity:0.18;stroke:var(--oc);stroke-width:1.2"/>
+    <text x="403.0" y="100.68" text-anchor="middle" class="s b" style="font-size:13px">시각</text>
+    <text x="510.0" y="100.68" text-anchor="middle" class="s b" style="font-size:13px">읽기</text>
+    <text x="403.0" y="128.68" text-anchor="middle" class="s" style="font-size:13px">3:00</text>
+    <text x="510.0" y="128.68" text-anchor="middle" class="s" style="font-size:13px">three o'clock</text>
+    <path d="M374 110L588 110" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="403.0" y="156.68" text-anchor="middle" class="s" style="font-size:13px">3:05</text>
+    <rect x="434" y="140" width="152" height="24" rx="3" style="fill:var(--te);fill-opacity:0.18;stroke:var(--te);stroke-width:1"/>
+    <text x="510.0" y="156.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--te)">five past three</text>
+    <path d="M374 138L588 138" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="403.0" y="184.68" text-anchor="middle" class="s" style="font-size:13px">3:15</text>
+    <rect x="434" y="168" width="152" height="24" rx="3" style="fill:var(--te);fill-opacity:0.18;stroke:var(--te);stroke-width:1"/>
+    <text x="510.0" y="184.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--te)">quarter past three</text>
+    <path d="M374 166L588 166" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="403.0" y="212.68" text-anchor="middle" class="s" style="font-size:13px">3:30</text>
+    <rect x="434" y="196" width="152" height="24" rx="3" style="fill:var(--te);fill-opacity:0.18;stroke:var(--te);stroke-width:1"/>
+    <text x="510.0" y="212.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--te)">half past three</text>
+    <path d="M374 194L588 194" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="403.0" y="240.68" text-anchor="middle" class="s" style="font-size:13px">3:45</text>
+    <rect x="434" y="224" width="152" height="24" rx="3" style="fill:var(--oc);fill-opacity:0.18;stroke:var(--oc);stroke-width:1"/>
+    <text x="510.0" y="240.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--oc)">quarter to four</text>
+    <path d="M374 222L588 222" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="403.0" y="268.68" text-anchor="middle" class="s" style="font-size:13px">3:55</text>
+    <rect x="434" y="252" width="152" height="24" rx="3" style="fill:var(--oc);fill-opacity:0.18;stroke:var(--oc);stroke-width:1"/>
+    <text x="510.0" y="268.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--oc)">five to four</text>
+    <path d="M374 250L588 250" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="481" y="298" text-anchor="middle" class="s b" style="font-size:13px;fill:var(--oc)">to = 다음 시까지 몇 분 남음</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="340" text-anchor="start" class="b" style="font-size:15px">② 하루 나누기 (수업 기준)</text>
+    <rect x="12" y="352" width="288" height="38" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="156.0" y="375.86" text-anchor="middle" class="s b" style="font-size:13.5px">in the morning</text>
+    <rect x="300" y="352" width="144" height="38" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="372.0" y="375.86" text-anchor="middle" class="s b" style="font-size:13.5px">in the afternoon</text>
+    <rect x="444" y="352" width="144" height="38" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="516.0" y="375.86" text-anchor="middle" class="s b" style="font-size:13.5px">in the evening</text>
+    <text x="12" y="408" text-anchor="start" class="s" style="font-size:12.5px">midnight = 12 AM</text>
+    <text x="300" y="408" text-anchor="middle" class="s" style="font-size:12.5px">noon = 12 PM</text>
+    <text x="444" y="408" text-anchor="middle" class="s" style="font-size:12.5px">6 PM</text>
+    <text x="588" y="408" text-anchor="end" class="s" style="font-size:12.5px">11:59 PM</text>
+    <text x="588" y="428" text-anchor="end" class="s b" style="font-size:13px">어두울 때는 at night</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="462" text-anchor="start" class="b" style="font-size:15px">③ 빈도 1형 — 주어 바로 뒤</text>
+    <rect x="26" y="492" width="50" height="78" rx="2" style="fill:var(--te);fill-opacity:0.35;stroke:var(--te);stroke-width:1.4"/>
+    <text x="51" y="588" text-anchor="middle" class="s b" style="font-size:13px;fill:var(--te)">always</text>
+    <rect x="109" y="507" width="50" height="63" rx="2" style="fill:var(--te);fill-opacity:0.35;stroke:var(--te);stroke-width:1.4"/>
+    <text x="134" y="588" text-anchor="middle" class="s b" style="font-size:13px;fill:var(--te)">usually</text>
+    <rect x="192" y="522" width="50" height="48" rx="2" style="fill:var(--te);fill-opacity:0.35;stroke:var(--te);stroke-width:1.4"/>
+    <text x="217" y="588" text-anchor="middle" class="s b" style="font-size:13px;fill:var(--te)">often</text>
+    <rect x="275" y="536" width="50" height="34" rx="2" style="fill:var(--te);fill-opacity:0.35;stroke:var(--te);stroke-width:1.4"/>
+    <text x="300" y="588" text-anchor="middle" class="s b" style="font-size:13px;fill:var(--te)">sometimes</text>
+    <rect x="358" y="552" width="50" height="18" rx="2" style="fill:var(--ap);fill-opacity:0.35;stroke:var(--ap);stroke-width:1.4"/>
+    <text x="383" y="588" text-anchor="middle" class="s b" style="font-size:13px;fill:var(--ap)">rarely</text>
+    <rect x="441" y="561" width="50" height="9" rx="2" style="fill:var(--ap);fill-opacity:0.35;stroke:var(--ap);stroke-width:1.4"/>
+    <text x="466" y="588" text-anchor="middle" class="s b" style="font-size:13px;fill:var(--ap)">hardly ever</text>
+    <rect x="524" y="568" width="50" height="2" rx="2" style="fill:var(--ap);fill-opacity:0.35;stroke:var(--ap);stroke-width:1.4"/>
+    <text x="549" y="588" text-anchor="middle" class="s b" style="font-size:13px;fill:var(--ap)">never</text>
+    <text x="51" y="484" text-anchor="middle" class="s" style="font-size:12.5px">100%</text>
+    <text x="549" y="560" text-anchor="middle" class="s" style="font-size:12.5px">0%</text>
+    <text x="175" y="608" text-anchor="middle" class="s" style="font-size:13px;fill:var(--te)">긍정 쪽</text>
+    <text x="466" y="608" text-anchor="middle" class="s" style="font-size:13px;fill:var(--ap)">부정 쪽 (not 을 또 쓰지 않음)</text>
+    <rect x="12" y="620" width="44" height="32" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="34.0" y="641.04" text-anchor="middle" class="s b" style="font-size:14px">I</text>
+    <rect x="60" y="620" width="120" height="32" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="120.0" y="641.04" text-anchor="middle" class="s b" style="font-size:14px">sometimes</text>
+    <rect x="184" y="620" width="120" height="32" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="244.0" y="641.04" text-anchor="middle" class="s b" style="font-size:14px">watch TV.</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="686" text-anchor="start" class="b" style="font-size:15px">④ 빈도 2형 (횟수) — 문장 맨 끝</text>
+    <rect x="12" y="698" width="44" height="32" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="34.0" y="719.04" text-anchor="middle" class="s b" style="font-size:14px">I</text>
+    <rect x="60" y="698" width="120" height="32" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="120.0" y="719.04" text-anchor="middle" class="s b" style="font-size:14px">eat pizza</text>
+    <rect x="184" y="698" width="120" height="32" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="244.0" y="719.04" text-anchor="middle" class="s b" style="font-size:14px">once a week.</text>
+    <text x="322" y="711" text-anchor="start" class="s" style="font-size:13px">once · twice · three times a week</text>
+    <text x="322" y="730" text-anchor="start" class="s" style="font-size:13px">every day · once in a while</text>
+  </g>
+</svg>
+
+<!-- 6주차 가족 · 3인칭 -s · 직장 -->
+<svg data-fig="en6job" viewBox="0 0 600 650" role="img" aria-label="가족 관계 나무, 삼인칭 단수 동사 변화, 직장을 말하는 전치사를 정리한 그림" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">Unit 5 — 우리 가족과 하는 일</text>
+  <g data-s="1">
+    <text x="12" y="56" text-anchor="start" class="b" style="font-size:15px">① 가족 나무 — me 를 기준으로</text>
+    <rect x="120" y="68" width="220" height="32" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="230.0" y="88.86" text-anchor="middle" class="s b" style="font-size:13.5px">grandfather · grandmother</text>
+    <rect x="12" y="122" width="138" height="32" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="81.0" y="142.86" text-anchor="middle" class="s b" style="font-size:13.5px">uncle · aunt</text>
+    <rect x="222" y="122" width="170" height="32" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="307.0" y="142.86" text-anchor="middle" class="s b" style="font-size:13.5px">father · mother</text>
+    <rect x="420" y="110" width="168" height="46" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="504.0" y="128.11" text-anchor="middle" class="s b" style="font-size:13.5px">father-in-law</text>
+    <text x="504.0" y="147.61" text-anchor="middle" class="s b" style="font-size:13.5px">mother-in-law</text>
+    <rect x="12" y="186" width="138" height="32" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="81.0" y="206.86" text-anchor="middle" class="s b" style="font-size:13.5px">cousin</text>
+    <rect x="168" y="186" width="132" height="32" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="234.0" y="206.86" text-anchor="middle" class="s b" style="font-size:13.5px">brother · sister</text>
+    <rect x="318" y="186" width="74" height="32" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="355.0" y="207.04" text-anchor="middle" class="s b" style="font-size:14px">me</text>
+    <rect x="420" y="186" width="168" height="32" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="504.0" y="206.86" text-anchor="middle" class="s b" style="font-size:13.5px">wife · husband</text>
+    <rect x="168" y="246" width="132" height="32" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="234.0" y="266.86" text-anchor="middle" class="s b" style="font-size:13.5px">nephew · niece</text>
+    <path d="M230 100V111M81 122V111H307V122" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/>
+    <path d="M81 154L81 186" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/>
+    <path d="M307 154V170M234 186V170H355V186" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/>
+    <path d="M234 218L234 246" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/>
+    <path d="M504 156L504 186" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/>
+    <path d="M392 202L420 202" style="fill:none;stroke:var(--pa);stroke-width:1.8"/>
+    <text x="310" y="267" text-anchor="start" class="s" style="font-size:13px">조카 — 아들 nephew · 딸 niece</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="314" text-anchor="start" class="b" style="font-size:15px">② he · she · it 이면 동사 끝에 -s</text>
+    <rect x="12" y="326" width="138" height="94" rx="7" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="81.0" y="348" text-anchor="middle" class="b" style="font-size:14px;fill:var(--te)">+ s</text>
+    <text x="81.0" y="368" text-anchor="middle" class="s" style="font-size:12px">play → plays</text>
+    <text x="81.0" y="386" text-anchor="middle" class="s" style="font-size:12px">eat → eats</text>
+    <text x="81.0" y="404" text-anchor="middle" class="s" style="font-size:12px">work → works</text>
+    <rect x="158" y="326" width="138" height="94" rx="7" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="227.0" y="348" text-anchor="middle" class="b" style="font-size:14px;fill:var(--oc)">+ es</text>
+    <text x="227.0" y="368" text-anchor="middle" class="s" style="font-size:12px">go → goes</text>
+    <text x="227.0" y="386" text-anchor="middle" class="s" style="font-size:12px">do → does</text>
+    <text x="227.0" y="404" text-anchor="middle" class="s" style="font-size:12px">watch → watches</text>
+    <rect x="304" y="326" width="138" height="94" rx="7" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="373.0" y="348" text-anchor="middle" class="b" style="font-size:14px;fill:var(--inh)">y → ies</text>
+    <text x="373.0" y="368" text-anchor="middle" class="s" style="font-size:12px">study → studies</text>
+    <text x="373.0" y="386" text-anchor="middle" class="s" style="font-size:12px">try → tries</text>
+    <text x="373.0" y="404" text-anchor="middle" class="s" style="font-size:12px">carry → carries</text>
+    <rect x="450" y="326" width="138" height="94" rx="7" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="519.0" y="348" text-anchor="middle" class="b" style="font-size:14px;fill:var(--ap)">혼자 다름</text>
+    <text x="519.0" y="368" text-anchor="middle" class="s" style="font-size:12px">have → has</text>
+    <text x="12" y="442" text-anchor="start" class="s" style="font-size:13px">모음 + y 는 그냥 s (play → plays) · 자음 + y 만 ies (study → studies)</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="478" text-anchor="start" class="b" style="font-size:15px">③ 어디서 일해? — at / in / for</text>
+    <rect x="12" y="490" width="172" height="31" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="98.0" y="510.36" text-anchor="middle" class="s b" style="font-size:13.5px">일터 (공장 · 식당)</text>
+    <rect x="190" y="490" width="96" height="31" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="238.0" y="510.54" text-anchor="middle" class="s b" style="font-size:14px">at · in</text>
+    <rect x="292" y="490" width="296" height="31" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="440.0" y="510.36" text-anchor="middle" class="s" style="font-size:13.5px">I work in a factory.</text>
+    <rect x="12" y="527" width="172" height="31" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="98.0" y="547.36" text-anchor="middle" class="s b" style="font-size:13.5px">지역</text>
+    <rect x="190" y="527" width="96" height="31" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="238.0" y="547.54" text-anchor="middle" class="s b" style="font-size:14px">in</text>
+    <rect x="292" y="527" width="296" height="31" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="440.0" y="547.36" text-anchor="middle" class="s" style="font-size:13.5px">I work in Seoul.</text>
+    <rect x="12" y="564" width="172" height="31" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="98.0" y="584.36" text-anchor="middle" class="s b" style="font-size:13.5px">회사 이름</text>
+    <rect x="190" y="564" width="96" height="31" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="238.0" y="584.54" text-anchor="middle" class="s b" style="font-size:14px">for</text>
+    <rect x="292" y="564" width="296" height="31" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="440.0" y="584.36" text-anchor="middle" class="s" style="font-size:13.5px">I work for Samsung.</text>
+    <rect x="12" y="601" width="172" height="31" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="98.0" y="621.36" text-anchor="middle" class="s b" style="font-size:13.5px">company 라는 말</text>
+    <rect x="190" y="601" width="96" height="31" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="238.0" y="621.54" text-anchor="middle" class="s b" style="font-size:14px">for · at</text>
+    <rect x="292" y="601" width="296" height="31" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="440.0" y="621.36" text-anchor="middle" class="s" style="font-size:13.5px">She works for a bus company.</text>
+  </g>
+</svg>
+
+<!-- 7주차 can · good at -->
+<svg data-fig="en7can" viewBox="0 0 600 560" role="img" aria-label="can 문장의 순서, 새 정보를 붙인 대답, good at 뒤의 형태를 정리한 그림" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">Unit 6 — 할 수 있어? (can / can't · good at)</text>
+  <g data-s="1">
+    <text x="12" y="56" text-anchor="start" class="b" style="font-size:15px">① 순서 — can 뒤는 언제나 동사 원래 모양</text>
+    <rect x="12" y="68" width="112" height="54" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="68.0" y="90.11" text-anchor="middle" class="s b" style="font-size:13.5px">Jason</text>
+    <text x="68.0" y="109.61" text-anchor="middle" class="s b" style="font-size:13.5px">주어</text>
+    <rect x="134" y="68" width="132" height="54" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="200.0" y="90.11" text-anchor="middle" class="s b" style="font-size:13.5px">can / can't</text>
+    <text x="200.0" y="109.61" text-anchor="middle" class="s b" style="font-size:13.5px">할 수 있다 / 없다</text>
+    <rect x="276" y="68" width="132" height="54" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="342.0" y="90.11" text-anchor="middle" class="s b" style="font-size:13.5px">speak</text>
+    <text x="342.0" y="109.61" text-anchor="middle" class="s b" style="font-size:13.5px">동사 원래 모양</text>
+    <rect x="418" y="68" width="170" height="54" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="503.0" y="90.11" text-anchor="middle" class="s b" style="font-size:13.5px">German.</text>
+    <text x="503.0" y="109.61" text-anchor="middle" class="s b" style="font-size:13.5px">목적어 (없어도 됨)</text>
+    <text x="12" y="146" text-anchor="start" class="s b" style="font-size:13.5px;fill:var(--ap)">× He can speaks German.</text>
+    <text x="230" y="146" text-anchor="start" class="s b" style="font-size:13.5px;fill:var(--te)">○ He can speak German. — can 뒤에는 -s 를 안 붙임</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="182" text-anchor="start" class="b" style="font-size:15px">② 대답 = 짧은 대답 + 새 정보 (new information)</text>
+    <rect x="12" y="220" width="130" height="42" rx="6" style="fill:var(--ink2);fill-opacity:0.1;stroke:var(--ink2);stroke-width:1.6"/>
+    <text x="77.0" y="245.86" text-anchor="middle" class="s b" style="font-size:13.5px">Can you swim?</text>
+    <path d="M144.0 234.0L164.7 219.2" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="172.0,214.0 167.6,223.3 161.8,215.2" style="fill:var(--te)"/>
+    <path d="M144.0 248.0L164.7 262.8" style="fill:none;stroke:var(--pa);stroke-width:1.8"/><polygon points="172.0,268.0 161.8,266.8 167.6,258.7" style="fill:var(--pa)"/>
+    <rect x="176" y="194" width="110" height="38" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="231.0" y="217.86" text-anchor="middle" class="s b" style="font-size:13.5px">Yes, I can.</text>
+    <path d="M288.0 213.0L303.0 213.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="312.0,213.0 303.0,218.0 303.0,208.0" style="fill:var(--te)"/>
+    <rect x="316" y="194" width="272" height="38" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="452.0" y="217.86" text-anchor="middle" class="s b" style="font-size:13.5px">I go swimming once a week.</text>
+    <rect x="176" y="250" width="110" height="38" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="231.0" y="273.86" text-anchor="middle" class="s b" style="font-size:13.5px">No, I can't.</text>
+    <path d="M288.0 269.0L303.0 269.0" style="fill:none;stroke:var(--pa);stroke-width:1.8"/><polygon points="312.0,269.0 303.0,274.0 303.0,264.0" style="fill:var(--pa)"/>
+    <rect x="316" y="250" width="272" height="38" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="452.0" y="273.86" text-anchor="middle" class="s b" style="font-size:13.5px">But I would like to learn.</text>
+    <rect x="12" y="302" width="576" height="34" rx="6" style="fill:var(--ap);fill-opacity:0.08;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="26" y="324" text-anchor="start" class="s b" style="font-size:13.5px;fill:var(--ap)">× Yes, I can. I can swim. — 같은 말 되풀이라 나쁜 대답 (BAD ANSWER)</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="370" text-anchor="start" class="b" style="font-size:15px">③ good at · bad at · terrific at 뒤에는?</text>
+    <rect x="12" y="382" width="282" height="82" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="153.0" y="408.36" text-anchor="middle" class="s b" style="font-size:13.5px">동사면 → -ing</text>
+    <text x="153.0" y="427.86" text-anchor="middle" class="s b" style="font-size:13.5px">I am good at playing the piano.</text>
+    <text x="153.0" y="447.36" text-anchor="middle" class="s b" style="font-size:13.5px">I am bad at skiing.</text>
+    <rect x="306" y="382" width="282" height="82" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="447.0" y="408.36" text-anchor="middle" class="s b" style="font-size:13.5px">명사면 → 그대로</text>
+    <text x="447.0" y="427.86" text-anchor="middle" class="s b" style="font-size:13.5px">I am good at sports.</text>
+    <text x="447.0" y="447.36" text-anchor="middle" class="s b" style="font-size:13.5px">I am bad at math.</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="498" text-anchor="start" class="b" style="font-size:15px">④ 외국어 — 얼마나 할 줄 아나</text>
+    <rect x="12" y="510" width="184" height="36" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="104.0" y="532.86" text-anchor="middle" class="s b" style="font-size:13.5px">speak Korean well</text>
+    <rect x="208" y="510" width="184" height="36" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="300.0" y="532.86" text-anchor="middle" class="s b" style="font-size:13.5px">speak English a little</text>
+    <rect x="404" y="510" width="184" height="36" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="496.0" y="532.86" text-anchor="middle" class="s b" style="font-size:13.5px">can't speak Chinese</text>
+  </g>
+</svg>
+
+    </div>
+    <div class="ctl">
+        <button type="button" id="redraw" class="main" title="처음부터 다시 그리기">✏️ 다시 그리기</button>
+        <button type="button" id="prev" title="이전 단계">◀ 이전</button>
+        <button type="button" id="next" title="다음 단계">다음 ▶</button>
+        <button type="button" id="all" title="모두 보기">전체</button>
+        <span class="pos" id="pos"></span>
+    </div>
+    <ol class="cap" id="cap"></ol>
+    <p class="note" id="note"></p>
+</div>
+<script>
+(function () {
+    "use strict";
+    // 그림마다: 탭 이름 · 강의자료 출처 · 단계 설명 (단계 번호 = SVG 의 data-s) · 아래 메모
+    var FIGS = [
+        { id: "en1mail", week: 1, tab: "메시지 5가지", src: "1주차 칠판 사진 · 예문은 🤖 새로 씀",
+          steps: [
+            "한국어 말고 <b>영어</b>로",
+            "이름 · 학번 · 분반 = <b>누구인지</b>",
+            "무슨 일인지 + 바라는 것을 <b>한 문장씩</b>" ],
+          note: "" },
+        { id: "en2wh", week: 2, tab: "의문사 · a an", src: "Unit 1 수업 PPT 사진 + 펜 필기(파이썬 if)",
+          steps: [
+            "의문사 질문엔 <b>Yes / No 로 답하지 않음</b>",
+            "Are → am · Can → can · Do → do · Is → is",
+            "형용사가 끼면 <b>형용사</b>의 첫 글자" ],
+          note: "" },
+        { id: "en3time", week: 3, tab: "지금 · 미래", src: "Unit 2 수업 PPT 사진",
+          steps: [
+            "주어를 보고 <b>am · is · are</b> 고르기",
+            "<b>be 를 빼먹지 않기</b> — I working (×)",
+            "<b>be going to · will · be -ing + 때</b>",
+            "아포스트로피(') = 줄인 말 = 동사가 들어 있음" ],
+          note: "" },
+        { id: "en4loc", week: 4, tab: "위치 전치사", src: "Unit 3 수업 PPT · 교재 사진 (지도는 🤖 새로 그림)",
+          steps: [
+            "<b>on = 붙어서 위</b> · over / above = 떨어져서 위",
+            "<b>on</b> the wall / floor / ceiling · <b>in</b> the corner / middle",
+            "<b>on the corner of A and B</b> · across from = opposite" ],
+          note: "" },
+        { id: "en5freq", week: 5, tab: "시간 · 빈도", src: "Unit 4 수업 PPT · 칠판 사진 + 중간고사 폴더의 시각 필기",
+          steps: [
+            "30분까지 <b>past</b> · 넘으면 <b>to + 다음 시</b>",
+            "morning · afternoon · evening 앞은 <b>in the</b> · night 는 <b>at</b>",
+            "<b>always … never</b> 는 동사 앞",
+            "<b>once a week</b> 는 뒤 — never 는 뒤로 못 감" ],
+          note: "" },
+        { id: "en6job", week: 6, tab: "가족 · -s", src: "Unit 5 수업 PPT 사진",
+          steps: [
+            "in-law = <b>결혼으로 생긴 가족</b>",
+            "내 가족 소개는 거의 <b>he / she</b> → -s 를 꼭",
+            "회사 이름 앞은 <b>for</b>" ],
+          note: "" },
+        { id: "en7can", week: 7, tab: "can / can't", src: "Unit 6 수업 PPT 사진",
+          steps: [
+            "can 은 <b>주어가 누구든 모양이 같음</b>",
+            "좋은 대답 = 짧은 대답 + <b>한 문장 더</b>",
+            "동사면 <b>-ing</b> · 명사면 그대로",
+            "well &gt; a little &gt; can’t" ],
+          note: "" },
+    ];
+
+    var tabsBox = document.getElementById("tabs"), cap = document.getElementById("cap"), src = document.getElementById("src"),
+        note = document.getElementById("note"), pos = document.getElementById("pos"), box = document.getElementById("box");
+    var S = { fig: 0, step: 0, timers: [] };   // step 0 = 전체
+
+    function svgOf(i) { return document.querySelector('svg[data-fig="' + FIGS[i].id + '"]'); }
+    function parts(svgEl) { return Array.prototype.slice.call(svgEl.querySelectorAll("[data-s]")); }
+    function clearTimers() { S.timers.forEach(clearTimeout); S.timers = []; }
+
+    function drawIn(root) {                       // 선이 그려지듯이 (stroke-dashoffset)
+        var list = root.matches && root.matches(".d") ? [root] : [];
+        list = list.concat(Array.prototype.slice.call(root.querySelectorAll(".d")));
+        list.forEach(function (p) {
+            if (!p.getTotalLength) return;
+            var L; try { L = p.getTotalLength(); } catch (e) { return; }
+            if (!L) return;
+            p.style.transition = "none"; p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+            p.getBoundingClientRect();
+            p.style.transition = "stroke-dashoffset 0.9s ease"; p.style.strokeDashoffset = 0;
+            setTimeout(function () { p.style.strokeDasharray = ""; }, 1000);
+        });
+    }
+
+    function renderCap() {
+        var f = FIGS[S.fig];
+        cap.innerHTML = "";
+        f.steps.forEach(function (t, i) {
+            var li = document.createElement("li"); li.innerHTML = t;
+            if (S.step && i + 1 === S.step) li.className = "cur";
+            else if (S.step && i + 1 > S.step) li.className = "later";
+            li.addEventListener("click", function () { go(i + 1); });
+            cap.appendChild(li);
+        });
+        pos.textContent = S.step ? S.step + " / " + f.steps.length + " 단계" : "전체 " + f.steps.length + " 단계";
+    }
+
+    function apply(animateNew) {                  // 지금 단계에 맞게 보이기 · 숨기기
+        var svgEl = svgOf(S.fig);
+        parts(svgEl).forEach(function (g) {
+            var k = +g.getAttribute("data-s");
+            var wasOff = g.classList.contains("off");
+            var show = !S.step || k <= S.step;
+            g.classList.toggle("off", !show);
+            g.classList.toggle("hl", !!S.step && k === S.step);
+            if (show && wasOff && animateNew) drawIn(g);
+        });
+        renderCap();
+    }
+
+    function drawAll() {                          // 전체를 단계 순서대로 그리면서 보여 주기
+        clearTimers();
+        var svgEl = svgOf(S.fig), n = FIGS[S.fig].steps.length;
+        S.step = 0;
+        parts(svgEl).forEach(function (g) { g.classList.add("off"); g.classList.remove("hl"); });
+        drawIn(svgEl);
+        renderCap();
+        for (var k = 1; k <= n; k++) (function (k) {
+            S.timers.push(setTimeout(function () {
+                parts(svgEl).forEach(function (g) { if (+g.getAttribute("data-s") === k) { g.classList.remove("off"); drawIn(g); } });
+            }, 350 + (k - 1) * 650));
+        })(k);
+    }
+
+    function go(step) {
+        clearTimers();
+        var n = FIGS[S.fig].steps.length;
+        S.step = Math.max(1, Math.min(n, step));
+        apply(true);
+    }
+
+    function show(i, draw) {
+        clearTimers();
+        S.fig = i; S.step = 0;
+        Array.prototype.forEach.call(document.querySelectorAll("svg[data-fig]"), function (s) {   // SVG 는 .hidden 속성이 없어서 attribute 로
+            if (s.getAttribute("data-fig") === FIGS[i].id) s.removeAttribute("hidden"); else s.setAttribute("hidden", "");
+        });
+        Array.prototype.forEach.call(tabsBox.children, function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+        src.innerHTML = "📄 " + FIGS[i].src;
+        note.innerHTML = FIGS[i].note || "";
+        if (draw) drawAll(); else { parts(svgOf(i)).forEach(function (g) { g.classList.remove("off", "hl"); }); renderCap(); }
+        tell();
+    }
+
+    // 주차로 골라 보기 — ?week=5 = 그 주차 그림만 · ?weeks=1-7 = 그 범위 (주차 페이지 · 중간고사 · 기말고사 · 완전정리가 같은 그림 파일을 나눠 씀 · README 🎨)
+    (function () {
+        var q = location.search, m1 = /[?&]week=(\d+)/.exec(q), m2 = /[?&]weeks=(\d+)-(\d+)/.exec(q);
+        if (!m1 && !m2) return;
+        var lo = m1 ? +m1[1] : +m2[1], hi = m1 ? +m1[1] : +m2[2];
+        var keep = FIGS.filter(function (f) { return [].concat(f.week).some(function (w) { return w >= lo && w <= hi; }); });
+        if (keep.length) FIGS = keep;
+    })();
+
+    // 그림 검사 — 콘솔에서 figCheck() → 글자끼리 겹침 · 600 폭 밖으로 넘침 목록 (없으면 [] · 폰 폭에서도 한 번 더)
+    window.figCheck = function () {
+        var out = [];
+        Array.prototype.forEach.call(document.querySelectorAll("svg[data-fig]"), function (sv) {
+            var wasHidden = sv.hasAttribute("hidden"); sv.removeAttribute("hidden");
+            var vb = sv.viewBox.baseVal, ts = Array.prototype.map.call(sv.querySelectorAll("text"), function (t) { return { t: t, b: t.getBBox() }; });
+            ts.forEach(function (o) { if (o.b.x < -1 || o.b.x + o.b.width > vb.width + 1) out.push(sv.getAttribute("data-fig") + " 넘침: " + o.t.textContent.slice(0, 24)); });
+            for (var i = 0; i < ts.length; i++) for (var j = i + 1; j < ts.length; j++) {
+                var a = ts[i].b, c = ts[j].b, ox = Math.min(a.x + a.width, c.x + c.width) - Math.max(a.x, c.x), oy = Math.min(a.y + a.height, c.y + c.height) - Math.max(a.y, c.y);
+                if (ox > 2 && oy > 3) out.push(sv.getAttribute("data-fig") + " 겹침: " + ts[i].t.textContent.slice(0, 16) + " × " + ts[j].t.textContent.slice(0, 16));
+            }
+            if (wasHidden) sv.setAttribute("hidden", "");
+        });
+        return out;
+    };
+
+    FIGS.forEach(function (f, i) {
+        var b = document.createElement("button"); b.type = "button"; b.textContent = f.tab;
+        b.addEventListener("click", function () { show(i, true); try { history.replaceState(null, "", "#" + f.id); } catch (e) {} });
+        tabsBox.appendChild(b);
+    });
+    document.getElementById("redraw").addEventListener("click", function () { drawAll(); });
+    document.getElementById("all").addEventListener("click", function () { clearTimers(); S.step = 0; apply(false); });
+    document.getElementById("prev").addEventListener("click", function () { go(S.step ? S.step - 1 : 1); });
+    document.getElementById("next").addEventListener("click", function () { go(S.step ? S.step + 1 : 1); });
+    document.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") go(S.step + 1); else if (e.key === "ArrowLeft") go(S.step ? S.step - 1 : 1); });
+
+    // 주차 페이지 iframe 높이 맞추기 (build_weeks.py 의 🎬 와 같은 약속)
+    function tell() { try { if (parent !== window) parent.postMessage({ wkAnimH: Math.ceil(box.getBoundingClientRect().height) + 4 }, "*"); } catch (e) {} }
+    if (window.ResizeObserver) new ResizeObserver(tell).observe(box);
+    window.addEventListener("load", tell);
+
+    var start = 0, h = (location.hash || "").slice(1);
+    FIGS.forEach(function (f, i) { if (f.id === h) start = i; });
+    show(start, false);
+    // 처음 화면에 보일 때 한 번 그리면서 보여 주기
+    if (window.IntersectionObserver) {
+        var done = false;
+        new IntersectionObserver(function (es) { if (!done && es[0].isIntersecting) { done = true; drawAll(); } }, { threshold: 0.3 }).observe(document.querySelector(".stage"));
+    }
+})();
+</script>
+<script src="../../../figink.js?v=202612220318"></script>
+</body>
+</html>
