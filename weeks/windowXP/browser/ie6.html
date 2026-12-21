@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Microsoft Internet Explorer</title>
+    <link rel="stylesheet" href="ie6_style.css">
+</head>
+<body>
+    <div class="browser-header">
+        <div class="menu-bar">
+            <div class="menu-item">파일(<u>F</u>)</div>
+            <div class="menu-item">편집(<u>E</u>)</div>
+            <div class="menu-item">보기(<u>V</u>)</div>
+            <div class="menu-item">즐겨찾기(<u>A</u>)</div>
+            <div class="menu-item">도구(<u>T</u>)</div>
+            <div class="menu-item">도움말(<u>H</u>)</div>
+        </div>
+
+        <div class="toolbar">
+            <button class="tool-btn disabled" id="btn-back">
+                <div class="tool-icon-box">
+                    <img src="icons/arrowleft_green_32_d.png" alt="뒤로">
+                </div>
+                <span class="btn-text">뒤로</span>
+            </button>
+            <button class="arrow-btn disabled">
+                <span class="triangle">▼</span>
+            </button>
+
+            <button class="tool-btn disabled" id="btn-forward">
+                <div class="tool-icon-box">
+                    <img src="icons/arrowright_green_32_d.png" alt="앞으로">
+                </div>
+            </button>
+            <button class="arrow-btn disabled">
+                <span class="triangle">▼</span>
+            </button>
+
+            <button class="tool-btn" id="btn-stop">
+                <div class="tool-icon-box">
+                    <img src="icons/stop_doc_32.png" alt="X">
+                </div>
+            </button>
+            <button class="tool-btn" id="btn-refresh">
+                <div class="tool-icon-box">
+                    <img src="icons/refresh_doc_32.png" alt="↻">
+                </div>
+            </button>
+            <button class="tool-btn" id="btn-home">
+                <div class="tool-icon-box">
+                    <img src="icons/home_yellow_32.png" alt="⌂">
+                </div>
+            </button>
+
+            <div class="separator"></div>
+            
+            <button class="tool-btn" id="btn-search">
+                <div class="tool-icon-box">
+                    <img src="icons/search_32.png" alt="🔍">
+                </div>
+                <span class="btn-text">검색</span>
+            </button>
+            <button class="tool-btn" id="btn-favorites">
+                <div class="tool-icon-box">
+                    <img src="icons/323.ico" alt="★">
+                </div>
+                <span class="btn-text">즐겨찾기</span>
+            </button>
+            <button class="tool-btn" id="btn-history">
+                <div class="tool-icon-box">
+                    <img src="icons/history_32.png" alt="⏳">
+                </div>
+            </button>
+
+            <div class="separator"></div>
+
+            <button class="tool-btn" id="btn-mail">
+                <div class="tool-icon-box">
+                    <img src="icons/mail-32.webp" alt="✉">
+                </div>
+            </button>
+            <button class="arrow-btn">
+                <span class="triangle">▼</span>
+            </button>
+
+            <button class="tool-btn" id="btn-print">
+                <div class="tool-icon-box">
+                    <img src="icons/print_32.png" alt="🖨">
+                </div>
+            </button>
+        </div>
+
+        <div class="address-bar">
+            <span class="address-label">주소(<u>D</u>)</span>
+            <div class="address-input-wrapper">
+                <div class="address-icon-box">
+                    <img src="icons/test.png" alt="🌐">
+                </div>
+                <input type="text" class="address-field" id="address-input" value="http://kr.yahoo.com/">
+            </div>
+            <button class="go-btn" id="btn-go">
+                <div class="address-icon-box">
+                    <img src="icons/shell32_290.ico" alt="→">
+                </div>
+                <span class="btn-text">이동</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="browser-body">
+        <iframe class="browser-iframe" id="inner-web-content" src="yahoo.html"></iframe>
+    </div>
+    
+    <div class="status-bar">
+        <div class="status-left">
+            <div class="status-inset">
+                <span class="status-icon"><img src="icons/test.png" alt="🌐"></span>
+                <span id="status-message">완료</span>
+            </div>
+        </div>
+        
+        <div class="status-right">
+            <div class="status-zone">
+                <div class="status-inset">
+                    <span class="status-icon"><img src="icons/explorer_253.ico" alt="🌍"></span>
+                    <span>인터넷</span>
+                </div>
+            </div>
+            <div class="status-zone" style="width: 60px;">
+                <div class="status-inset"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- [강의 외] 주소창에 입력한 주소를 '새 탭'으로 연다 (window.open)
+         · naver 같은 실제 사이트는 보안(X-Frame-Options)상 iframe 안에는 못 뜨므로,
+           진짜 브라우저 새 탭으로 띄워야 정상적으로 열린다.
+         · 화면 안 iframe 은 시작페이지(야후)를 계속 보여준다. -->
+    <script>
+      var addr = document.getElementById('address-input');   // 주소 입력칸
+      // 이동(GO) 버튼 클릭 또는 Enter 키 → 입력한 주소를 새 탭에서 연다
+      document.getElementById('btn-go').addEventListener('click', function () { window.open(addr.value); });
+      addr.addEventListener('keydown', function (e) { if (e.key === 'Enter') { window.open(addr.value); } });  // [강의 외] Enter 키 감지(e.key)
+    </script>
+</body>
+</html>
+
+
+
+

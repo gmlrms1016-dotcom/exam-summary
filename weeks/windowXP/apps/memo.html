@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!-- Windows XP 스타일 메모장 앱 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>제목 없음 - 메모장</title>
+
+<style>
+/* 모든 요소의 기본 여백 제거 및 테두리 포함 크기 계산 방식 적용 */
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+/* 전체 페이지: 세로 방향 flex으로 타이틀바·메뉴바·편집창·상태바 수직 배치 */
+body{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    font-family:"굴림", sans-serif;
+    background:#ece9d8;
+}
+/* 타이틀바*/
+.title-bar{
+    background:#2b55c7;
+    color:white;
+    padding:4px 8px;
+    font-weight:bold;
+    font-size:12px;
+}
+
+/* 메뉴바 */
+.menu-bar{
+    display:flex;
+    gap:15px;
+    padding:4px 8px;
+    border-bottom:1px solid #979488;
+    background:#dbdbd4;
+    font-size:12px;
+}
+
+/* 메모영역: flex:1로 남은 공간을 모두 차지, 테두리·리사이즈 핸들 제거 */
+.editor{
+    flex:1;
+    border:none;
+    outline:none;
+    resize:none;
+    padding:6px;
+    font-size:12px;
+    font-family:"굴림체", monospace;
+    background:white;
+}
+
+/* 상태바 */
+.status-bar{
+    height:22px;
+    border-top:1px solid #aca899;
+    background:#ece9d8;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 6px;
+    font-size:11px;
+}
+
+/* 메뉴 항목에 마우스를 올리면 XP 파란색 강조 표시 */
+.menu-bar span:hover{
+    background:#316ac5;
+    color:white;
+}
+
+.menu-bar span{
+    cursor: default;
+
+}
+.status-bar{
+    background:#f0f8ff;
+}
+
+</style>
+</head>
+
+<body>
+<!-- XP 파란 타이틀바 -->
+<div class="title-bar">
+    제목 없음 - 메모장
+</div>
+
+<!-- 메뉴바: 파일·편집·서식·보기·도움말 -->
+<div class="menu-bar">
+    <span>파일(F)</span>
+    <span>편집(E)</span>
+    <span>서식(O)</span>
+    <span>보기(V)</span>
+    <span>도움말(H)</span>
+</div>
+
+<!-- 글을 입력하는 텍스트 영역: 글자를 입력할 때마다 updateCount 호출 -->
+<!-- [강의 외] oninput: 텍스트를 입력할 때마다 즉시 이벤트가 발생하는 속성. 배운 onclick/onload와 달리 키 입력 중 실시간 반응이 필요해 사용 -->
+<textarea
+id="memo"
+class="editor"
+oninput="updateCount()"></textarea>
+
+<!-- 하단 상태바: 왼쪽에 글자 수, 오른쪽에 앱 이름 표시 -->
+<div class="status-bar">
+    <span id="count">0자</span>
+    <span>Windows 메모장</span>
+</div>
+
+<script>
+// 텍스트 영역에 글자를 입력할 때마다 글자 수를 세어 상태바에 표시하는 함수
+function updateCount(){
+    // textarea의 현재 내용을 가져옴
+    let text =
+    document.getElementById("memo").value;
+
+    // text.length: 문자열의 총 글자 수 (한글 포함 각 글자를 1로 계산)
+    document.getElementById("count")
+    .innerText =
+    "" + text.length + "자";
+}
+
+</script>
+
+</body>
+</html>
+
+

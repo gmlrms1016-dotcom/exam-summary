@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<!-- Windows XP 스타일 사진 갤러리 앱 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>내 사진</title>
+
+<style>
+/* 모든 요소의 기본 여백 제거 및 테두리 포함 크기 계산 방식 적용 */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* 전체 페이지: 세로 방향 flex 레이아웃으로 타이틀바·헤더·본문·상태바를 수직 배치 */
+body{
+    font-family:"굴림",sans-serif;
+    font-size:12px;
+    background:white;
+    display:flex;
+    flex-direction:column;
+    height:100vh;
+}
+
+.title-bar{
+    background:#2b55c7;
+    color:white;
+    padding:4px 8px;
+    font-weight:bold;
+    font-size:12px;
+}
+
+/* 상단 */
+header{
+    background:#ece9d8;
+    border-bottom:1px solid #999;
+    padding:6px 10px;
+}
+
+.menu{
+    display:flex;
+    gap:20px;
+}
+
+/* 본문 */
+main{
+    display:flex;
+    flex:1;
+}
+
+/* 왼쪽 XP 작업창: 파란 계열 배경의 패널 영역 */
+aside{
+    width:180px;
+    background:#d6e4f8;
+    border-right:1px solid #999;
+    padding:10px;
+}
+
+/* 작업창 내 개별 박스 (테두리로 묶음) */
+.box{
+    margin-bottom:15px;
+    border:1px solid #7a9cd6;
+}
+
+/* 박스 제목 행: XP 파란 배경 + 흰 글자 */
+.box-title{
+    background:#316ac5;
+    color:white;
+    padding:5px;
+    font-weight:bold;
+}
+
+/* 박스 내용 영역: 연한 파란 배경 */
+.box-content{
+    background:#eef3ff;
+    padding:8px;
+}
+
+/* 박스 내 각 항목 텍스트 간격 */
+.box-content p{
+    margin-bottom:6px;
+    cursor:default;
+}
+
+/* 오른쪽 사진 영역: flex wrap으로 사진 아이콘을 왼쪽 상단부터 순서대로 배치 */
+section{
+    flex:1;
+    padding:15px;
+    display:flex;
+    flex-wrap:wrap;
+    align-content:flex-start;
+    gap:25px;
+}
+
+/* 개별 사진 아이콘 컨테이너 */
+figure{
+    width:100px;
+    text-align:center;
+    cursor:pointer;
+}
+
+/* 선택된 사진: XP 파란 배경으로 강조 */
+figure.selected{
+    background:#316ac5;
+    color:white;
+}
+
+/* 사진 이미지: 정방형 96×96, 흰 배경의 얇은 테두리 */
+figure img{
+    width:96px;
+    height:96px;
+    border:1px solid #c0c0c0;
+    padding:2px;
+    background:white;
+}
+
+/* 사진 파일명 캡션: 긴 이름은 자동 줄바꿈 */
+figcaption{
+    margin-top:5px;
+    word-break:break-word;
+}
+
+/* 상태바 */
+footer{
+    height:28px;
+    border-top:1px solid #999;
+    background:#ece9d8;
+    display:flex;
+    align-items:center;
+    padding-left:10px;
+}
+
+.menu span:hover{
+    background:#316ac5;
+    color:white;
+}
+
+.menu span{
+    cursor: default;
+}
+
+</style>
+
+</head>
+<body>
+<!-- XP 파란 타이틀바 -->
+<div class="title-bar">
+    내 사진
+</div>
+
+<!-- 메뉴바: 파일·편집·보기 등 6개 메뉴 -->
+<header>
+    <div class="menu">
+        <span>파일(F)</span>
+        <span>편집(E)</span>
+        <span>보기(V)</span>
+        <span>즐겨찾기(A)</span>
+        <span>도구(T)</span>
+        <span>도움말(H)</span>
+    </div>
+</header>
+
+<main>
+
+    <!-- 왼쪽 작업 패널: 사진 작업·기타 위치 박스 -->
+    <aside>
+
+        <div class="box">
+            <div class="box-title">사진 작업</div>
+
+            <div class="box-content">
+                <p>사진 보기</p>
+                <p>슬라이드 쇼</p>
+                <p>사진 인쇄</p>
+                <p>사진 공유</p>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="box-title">기타 위치</div>
+
+            <div class="box-content">
+                <p>내 문서</p>
+                <p>바탕 화면</p>
+                <p>내 컴퓨터</p>
+                <p>네트워크 환경</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- 사진 목록 영역: 빈 곳 클릭 시 선택 해제 -->
+    <!-- event.stopPropagation(): 사진 클릭 이벤트가 section으로 전파되지 않도록 막음 -->
+    <section  onclick="clearSelection()">
+
+        <!-- 각 figure는 사진 한 장을 나타내는 아이콘 -->
+        <figure
+         onclick="event.stopPropagation(); selectPhoto(this)">
+            <img src="photo1.jpg" alt="사진1">
+            <figcaption>바다.jpg</figcaption>
+        </figure>
+
+        <figure 
+        onclick="event.stopPropagation(); selectPhoto(this)">
+            <img src="photo2.jpg" alt="사진2">
+            <figcaption>하늘.jpg</figcaption>
+        </figure>
+
+        <figure 
+        onclick="event.stopPropagation(); selectPhoto(this)">
+            <img src="photo3.jpg" alt="사진3">
+            <figcaption>노을.jpg</figcaption>
+        </figure>
+
+        <figure 
+        onclick="event.stopPropagation(); selectPhoto(this)">
+            <img src="photo4.jpg" alt="사진4">
+            <figcaption>고양이.jpg</figcaption>
+        </figure>
+
+        <figure 
+        onclick="event.stopPropagation(); selectPhoto(this)">
+            <img src="photo5.jpg" alt="사진5">
+            <figcaption>벚꽃.jpg</figcaption>
+        </figure>
+
+        <figure 
+        onclick="event.stopPropagation(); selectPhoto(this)">
+            <img src="photo6.jpg" alt="사진6">
+            <figcaption>강아지.jpg</figcaption>
+        </figure>
+
+    </section>
+
+</main>
+
+<!-- 하단 상태바: 선택 상태나 항목 수를 표시 -->
+<footer id="status">
+    6개 항목
+</footer>
+
+<script>
+
+// 사진 아이콘을 클릭했을 때 해당 사진을 선택 상태로 만드는 함수
+function selectPhoto(photo){
+
+    // querySelectorAll: 페이지의 모든 figure 요소를 NodeList로 가져옴
+    let photos =
+    document.querySelectorAll("figure");
+
+    // 먼저 모든 사진의 "selected" 클래스를 제거 (이전 선택 해제)
+    photos.forEach(function(item){
+        item.classList.remove("selected");
+    });
+
+    // 클릭한 사진에만 "selected" 클래스 추가 → CSS에서 파란 배경 적용
+    photo.classList.add("selected");
+
+    // 하단 상태바에 선택된 사진 이름 표시
+    document.getElementById("status")
+    .innerText =
+    photo.innerText + " 선택됨";
+}
+
+// 사진 영역의 빈 곳을 클릭했을 때 모든 선택을 해제하는 함수
+function clearSelection(){
+
+    let photos =
+    document.querySelectorAll("figure");
+
+    // 모든 사진의 "selected" 클래스 제거
+    photos.forEach(function(item){
+        item.classList.remove("selected");
+    });
+
+    // 상태바를 기본 텍스트로 복원
+    document.getElementById("status")
+    .innerText = "6개 항목";
+}
+
+</script>
+
+</body>
+</html>

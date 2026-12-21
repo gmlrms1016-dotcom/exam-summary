@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 부팅 화면을 8초간 보여준 뒤 로그인 화면으로 자동 이동 -->
+<!-- 수업에서 배운 meta http-equiv 새로고침 기능 사용 (JS 페이지 이동 불필요) -->
+<meta http-equiv="refresh" content="8; url=login.html">
+<title>Windows XP</title>
+<!-- 공통 스타일(폰트 스택·색상 변수 등)을 불러와 login.html과 함께 사용 -->
+<link rel="stylesheet" href="common.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#000;overflow:hidden}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #boot{position:relative;width:1280px;height:960px;background:#000;transform-origin:center center;
+         image-rendering:pixelated}
+  #boot img{position:absolute;image-rendering:pixelated;-webkit-user-drag:none}
+
+  /* 깃발: 천이 바람에 흔들리는 미세한 펄럭임 */
+  .flag{transform-origin:50% 60%;animation:wave 2.6s ease-in-out infinite}
+  @keyframes wave{
+    0%,100%{transform:scaleX(1)    skewX(0deg)   rotate(0deg)}
+    25%    {transform:scaleX(.985) skewX(-1.1deg) rotate(-.4deg)}
+    50%    {transform:scaleX(1.01) skewX(.3deg)  rotate(.25deg)}
+    75%    {transform:scaleX(.99)  skewX(.9deg)  rotate(.3deg)}
+  }
+
+  /* 로딩바: 트랙 안에서 파란 블록이 좌→우로 무한 흐름 */
+  .loadbar{position:absolute;left:505px;top:697px;
+           width:261px;height:39px;
+           border:3px solid #939393;   /* 실제 track 테두리(은색) */
+           border-radius:20px;         /* 양끝을 둥글게 = 알약 모양 */
+           overflow:hidden}            /* 블록이 틀 밖으로 나가면 잘라냄 */
+  /* 움직이는 파란 블록 묶음 (가로 한 줄, flex로 간격 지정) */
+  .blocks{position:absolute;top:7px;left:0;
+          display:flex;gap:5px;
+          animation:slide 2.4s linear infinite}
+  /* 파란 광택 블록 1개 (blocks.png를 CSS 그라데이션으로 대체) */
+  .block{width:12px;height:19px;border-radius:2px;
+         background:linear-gradient(180deg,
+           #5b73e6 0%, #88a8ea 30%, #4a63d8 58%, #233bb7 100%)}
+  @keyframes slide{
+    from{transform:translateX(-50px)}
+    to  {transform:translateX(261px)}
+  }
+
+  /* ===== 이미지였던 글자들을 실제 텍스트로 표현 (text/copyright/microsoft.png 대체) ===== */
+  /* XP 로고 글꼴: common.css 에 정의한 공통 변수 사용 */
+  .wordmark,.copyright,.ms-mark{
+    font-family:var(--xp-font-logo)}
+
+  /* 중앙 워드마크 "Microsoft Windows xp" */
+  .wordmark{position:absolute;left:418px;top:424px;width:540px}
+  .wm-ms{font-size:23px;color:#a0a0a0;letter-spacing:0.5px;margin-left:6px}
+  .wm-row{line-height:0.9}
+  .wm-win{font-size:92px;font-weight:800;color:#d5d5d5;letter-spacing:-3px;
+          text-shadow:0 2px 4px rgba(0,0,0,0.55)}
+  .wm-xp{position:relative;top:-30px;   /* Windows 기준으로 위로 올림 */
+         font-size:46px;font-weight:bold;font-style:italic;
+         color:#e06e1e;letter-spacing:-1px;margin-left:3px}
+  .wm-reg{font-size:11px}                       /* Microsoft 옆 등록상표 */
+  .wm-reg2{font-size:18px;font-weight:normal}   /* Windows 옆 등록상표 */
+
+  /* 좌측 하단 저작권 문구 */
+  .copyright{position:absolute;left:43px;top:899px;
+             font-size:17px;color:#a5a5a5;letter-spacing:0.3px}
+
+  /* 우측 하단 Microsoft 표기 (이탤릭) */
+  .ms-mark{position:absolute;left:1091px;top:894px;
+           font-size:22px;font-weight:bold;font-style:italic;color:#c0c0c0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="boot">
+    <!-- 윈도우 깃발 로고 (그림이라 이미지로 유지) -->
+    <img class="flag" src="assets/boot/flag.png" style="left:608px;top:242px;width:239px;height:213px">
+
+    <!-- 중앙 워드마크: 이미지 대신 실제 글자로 -->
+    <div class="wordmark">
+      <div class="wm-ms">Microsoft<sup class="wm-reg">®</sup></div>
+      <div class="wm-row"><span class="wm-win">Windows<sup class="wm-reg2">®</sup></span><span class="wm-xp">xp</span></div>
+    </div>
+
+    <!-- 좌측 하단 저작권 (실제 글자) -->
+    <p class="copyright">Copyright © Microsoft Corporation</p>
+
+    <!-- 우측 하단 Microsoft 표기 (실제 글자) -->
+    <p class="ms-mark">Microsoft</p>
+
+    <!-- 로딩바: 틀은 CSS 테두리, 블록은 CSS 그라데이션 -->
+    <div class="loadbar">
+      <div class="blocks">
+        <div class="block"></div>
+        <div class="block"></div>
+        <div class="block"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  var boot=document.getElementById('boot');
+  function fit(){
+    var s=Math.min(window.innerWidth/1280, window.innerHeight/960);
+    boot.style.transform='scale('+s+')';
+  }
+  window.addEventListener('resize',fit); fit();
+</script>
+</body>
+</html>

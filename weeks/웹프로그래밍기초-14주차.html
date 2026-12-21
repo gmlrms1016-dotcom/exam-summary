@@ -126,6 +126,12 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 <script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
 </section>
 <section class="card" id="s2">
+<h2>🖥️ Windows XP — 우리 조가 만든 웹사이트</h2>
+<div class="wk-site" style="margin:12px 0 4px;"><div class="wk-site-box" style="position:relative;overflow:hidden;aspect-ratio:1280/960;border:1px solid var(--line);border-radius:14px;background:#000;"><iframe src="windowXP/boot.html" title="Windows XP 웹 데스크톱" loading="lazy" allow="autoplay" allowfullscreen style="position:absolute;left:0;top:0;width:1280px;height:960px;max-width:none;border:0;transform-origin:0 0;"></iframe></div><p class="wk-lockbtn"><a href="windowXP/boot.html" target="_blank" rel="noopener">🖥️ 전체화면으로 보기</a></p></div>
+<script data-wk-site-fit>(function(){function fit(){document.querySelectorAll(".wk-site-box").forEach(function(b){var f=b.querySelector("iframe");if(f&&b.clientWidth)f.style.transform="scale("+b.clientWidth/f.offsetWidth+")";});}fit();window.addEventListener("load",fit);window.addEventListener("resize",fit);if(window.ResizeObserver){var o=new ResizeObserver(fit);document.querySelectorAll(".wk-site-box").forEach(function(b){o.observe(b);});}})();</script>
+<ul><li>켜지는 데 8초 → 사용자를 누르고 암호는 <b>빈칸 그대로</b> 화살표 → 바탕화면 (아이콘은 한 번만 클릭)</li></ul>
+</section>
+<section class="card" id="s3">
 <h2>1. 화면 흐름 — 켜기 → 쓰기 → 끄기 → 다시 켜기</h2>
 <table class="ref">
 <tbody>
@@ -138,7 +144,7 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 </tbody></table>
 <ul><li><code>content="8; url=login.html"</code> = <b>8초 뒤</b> login.html 로 이동 — JS 없이 자동 이동</li><li>창 = <code>target</code> 이름과 <code>iframe</code> 의 <code>name</code> 이 같으면 그 <b>iframe 안에</b> 열림 → 바탕화면은 그대로 (3주차 iframe 과 같은 방식 · 확인)</li><li>로그인 — 비밀번호 칸에 <code>name</code> 이 없고 맞는지 검사하는 코드도 없음 → 아무거나 넣어도 main.html 로 감<ul><li><code>name</code> 이 없으면 값이 안 넘어감 → 주소 끝이 <code>main.html?</code> · <code>name="pw"</code> 를 붙이고 <code>get</code> 이면 주소에 <code>?pw=넣은값</code> 이 그대로 보임 (둘 다 확인) → 진짜 비밀번호 칸이면 <code>post</code></li></ul></li></ul>
 </section>
-<section class="card" id="s3">
+<section class="card" id="s4">
 <h2>2. 곰플레이어 — 재생 · 시간 글자 · 이전 / 다음 (video.html)</h2>
 <pre><code class="language-js">function playPause() {                                 // ▶ 버튼 하나로 재생 ↔ 멈춤
     if (video.paused || video.ended) { playVideo(); }  // 멈춰 있거나 끝까지 봤으면 → 재생
@@ -201,7 +207,7 @@ show();                                               // 열자마자 한 번 �
 </tbody></table>
 <ul><li>이전 버튼에 <code>+ videos.length</code> 가 있는 이유 — 없으면 <code>(0 - 1) % 2 = -1</code> → <code>videos[-1]</code> = undefined → <code>.src</code> 에서 오류 (JS 의 <code>%</code> 는 음수면 음수가 나옴 · 확인)</li></ul>
 </section>
-<section class="card" id="s4">
+<section class="card" id="s5">
 <h2>3. 곰오디오 — 배열로 목록 만들기 (music.html)</h2>
 <pre><code class="language-html">&lt;!doctype html&gt;
 &lt;meta charset="utf-8"&gt;                                 &lt;!-- 한글 안 깨지게 --&gt;
@@ -235,7 +241,7 @@ buildList();                                           // 화면에 목록 그�
 <tr><td><code>for (let i = 0; …)</code> 로 바꾸고 그대로</td><td>0 · 1 · 2 (let 은 반복마다 새 i)</td></tr>
 </tbody></table>
 </section>
-<section class="card" id="s5">
+<section class="card" id="s6">
 <h2>4. 그림판 — div 격자 + 채우기 (paint.html)</h2>
 <ul><li><code>&lt;canvas&gt;</code> 태그 없이 — 가로 40 × 세로 26 = <b>1040칸의 div</b> · 칸 색은 배열 <code>colorModel[줄][칸]</code> 에도 기억 (<code>id="canvas"</code> 는 칸을 담는 div 이름)</li></ul>
 <pre><code class="language-html">&lt;!doctype html&gt;
@@ -298,7 +304,7 @@ buildCanvas();                                                  // 시작 = 흰 
 &lt;/script&gt;</code></pre>
 <ul><li>채우기 순서 = 가까운 칸부터 (줄 뒤에 넣고 앞에서 꺼냄 = 큐 · 너비 우선 탐색) — 5 × 5 가운데에서 시작하면 가운데 → 아래 → 위 → 오른쪽 → 왼쪽 → … (확인)</li><li>상 · 하 · 좌 · 우만 봄 → 벽이 대각선으로만 이어져 있어도 안 샘 (마름모 벽 안쪽 5칸만 칠해짐 · 확인)</li><li>원래 크기 빈 화면을 한 번에 채우면 1040칸 칠함 · while 은 4161번 (= 1040칸 × 4방향 + 시작 1 · 확인)</li></ul>
 </section>
-<section class="card" id="s6">
+<section class="card" id="s7">
 <h2>5. 사용자 계정 — flex + grid 로 배치 (team.html · JS 없음)</h2>
 <pre><code class="language-html">&lt;!doctype html&gt;
 &lt;meta charset="utf-8"&gt;                                          &lt;!-- 한글 안 깨지게 --&gt;
@@ -328,7 +334,7 @@ buildCanvas();                                                  // 시작 = 흰 
 &lt;/div&gt;</code></pre>
 <ul><li>크롬 확인 — 사이드바 실제 폭 245px (<code>width: 215px</code> + 좌우 <code>padding</code> 15 + 15 · <code>box-sizing</code> 을 안 썼으니까) · 본문 535px = 780 - 245 · 팀원 칸은 250px 씩 2열</li><li><code>iframe</code> 안 링크에는 <code>target="_top"</code> — 안 쓰면 창(iframe) 안에서만 바뀜 (내 정리 문서 규칙 4-5)</li></ul>
 </section>
-<section class="card" id="s7">
+<section class="card" id="s8">
 <h2>6. 내 문서의 “강의 외” 다시 확인</h2>
 <div class="tip">핵심코드정리 표에 <b>강의 외</b>로 적은 것 중 이 학기 파일에 이미 나온 게 있어서 고쳐 둠</div>
 <table class="ref">
@@ -342,7 +348,7 @@ buildCanvas();                                                  // 시작 = 흰 
 </tbody></table>
 <ul><li>⚠️ 코드 주석 “document.write 는 처음 한 번만 출력 가능” → 정확히는 페이지를 <b>읽는 동안은 여러 번</b> 되고, <b>다 읽은 뒤</b> 부르면 화면이 지워지고 새 글만 남음 (확인) → 그래서 나중에 목록을 만들 땐 <code>createElement</code> + <code>appendChild</code></li></ul>
 </section>
-<section class="card" id="s8">
+<section class="card" id="s9">
 <h2>7. do-while — 먼저 한 번 하고 조건 보기 (PPT 56쪽 · 예제 6-19)</h2>
 <pre><code class="language-html">&lt;!doctype html&gt;
 &lt;meta charset="utf-8"&gt;                                       &lt;!-- 한글 안 깨지게 --&gt;
@@ -368,7 +374,7 @@ document.write("0에서 " + n + "까지 합은 " + sum);             // 0에서 
 </tbody></table>
 <ul><li><code>while</code> = 조건 먼저 → 0번일 수도 · <code>do-while</code> = 실행 먼저 → <b>적어도 1번</b></li></ul>
 </section>
-<section class="card" id="s9">
+<section class="card" id="s10">
 <h2>8. break · continue (PPT 57 ~ 59쪽 · 예제 6-20 · 6-21)</h2>
 <pre><code class="language-html">&lt;!doctype html&gt;
 &lt;meta charset="utf-8"&gt;                                       &lt;!-- 한글 안 깨지게 --&gt;
@@ -391,7 +397,7 @@ document.write("합은 " + total);                              // 1 4 7 10 합�
 &lt;/script&gt;</code></pre>
 <ul><li><code>break</code> = <b>가장 안쪽</b> 반복문 하나만 빠져나감 · 바깥 for 는 계속 돎</li><li><code>continue</code> = 이번 바퀴의 남은 줄만 건너뜀 → for 는 <code>i++</code> 로, while · do-while 은 조건식으로 감</li><li>⚠️ while 에서 <code>i++</code> 보다 위에 continue 를 쓰면 i 가 안 바뀌어 무한 반복이 될 수 있음 (확인)</li></ul>
 </section>
-<section class="card" id="s10">
+<section class="card" id="s11">
 <h2>9. 함수 · eval · parseInt · isNaN (PPT 60 ~ 65쪽 · 예제 6-22 ~ 6-24)</h2>
 <pre><code class="language-html">&lt;!doctype html&gt;
 &lt;meta charset="utf-8"&gt;                                       &lt;!-- 한글 안 깨지게 --&gt;
@@ -439,7 +445,7 @@ gugudan(prompt("구구단 몇 단을 원하세요", ""));                // 입�
 <tr><td><code>do-while</code> · <code>break</code> · <code>switch</code> · <code>parseInt</code></td><td>없음</td></tr>
 </tbody></table>
 </section>
-<section class="card" id="s11">
+<section class="card" id="s12">
 <h2>10. 작업 간 어려움 → 해결 (내가 쓴 것)</h2>
 <table class="ref">
 <tbody>
@@ -448,7 +454,7 @@ gugudan(prompt("구구단 몇 단을 원하세요", ""));                // 입�
 <tr><td>배운 것만으로 안 되는 화면 (영상 · 가로세로 가운데 · 곡 목록)</td><td>① 배운 걸로 되는 건 바꿈 (<code>::before</code> 아이콘 → <code>&lt;img&gt;</code>) ② 안 되는 건 그대로 쓰고 줄마다 <code>[강의 외]</code> 주석</td></tr>
 </tbody></table>
 </section>
-<section class="card" id="s12">
+<section class="card" id="s13">
 <h2>11. 핵심 요약</h2>
 <ul><li>화면 이동 — <code>meta refresh</code>(시간 뒤) · <code>form action</code>(제출) · <code>a target</code> = <code>iframe name</code>(창 안에)</li><li>순환 번호 — 다음 <code>(i + 1) % n</code> · 이전 <code>(i - 1 + n) % n</code> · JS 의 <code>%</code> 는 음수면 음수</li><li>시간 글자 — <code>Math.floor</code> + 나머지 <code>%</code> + 두 자리 맞추기 · 길이를 모르면 <code>isNaN</code> 으로 막기</li><li>반복문 안 클릭 함수 — <code>var</code> 는 마지막 값만 → <code>(function (n) { … })(i)</code> 또는 <code>let</code></li><li>채우기 — 큐에서 꺼내 칠하고 상하좌우 넣기 · 같은 색이면 처음에 return</li><li><code>do-while</code> = 적어도 1번 · <code>break</code> = 안쪽 반복 하나 탈출 · <code>continue</code> = 이번 바퀴만 건너뜀</li><li><code>isNaN("32")</code> false · <code>isNaN("hello")</code> true · <code>parseInt("0x32")</code> 50 · <code>return</code> 없으면 undefined</li></ul>
 </section>

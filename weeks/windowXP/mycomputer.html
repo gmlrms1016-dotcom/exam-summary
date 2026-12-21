@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>내 컴퓨터</title>
+<!-- 앱 공통 기본 틀 사용 (헤더: 메뉴/툴바/주소줄, 본문: 작업패널/내용, 푸터: 상태표시줄) -->
+<link rel="stylesheet" href="app.css">
+<style>
+  /* 시스템 정보 표 (수업에서 배운 table 태그 활용) */
+  .sysinfo { border-collapse: collapse; margin-top: 4px; font-size: 12px; max-width: 480px; }
+  .sysinfo caption { text-align: left; font-weight: bold; color: #0c327d; padding: 3px 0; }
+  .sysinfo th, .sysinfo td { border: 1px solid #c8d6ef; padding: 4px 9px; text-align: left; }
+  .sysinfo th { background-color: #eef3fb; color: #1a3e8c; width: 130px; white-space: nowrap; }
+</style>
+</head>
+
+<body>
+
+  <!-- ===== 헤더 ===== -->
+  <header class="app-head">
+
+    <!-- 메뉴바 -->
+    <div class="menubar">
+      <span>파일(F)</span><span>편집(E)</span><span>보기(V)</span>
+      <span>즐겨찾기(A)</span><span>도구(T)</span><span>도움말(H)</span>
+    </div>
+
+    <!-- 툴바 -->
+    <div class="toolbar">
+      <!-- 버튼 아이콘은 실제 XP 탐색기(pcshrWXP_001.PNG)에서 잘라낸 이미지 -->
+      <a class="tb-btn"><img class="tb-img" src="assets/toolbar/tb_back.png" alt="뒤로"></a>
+      <a class="tb-btn"><img class="tb-img" src="assets/toolbar/tb_forward.png" alt="앞으로"></a>
+      <a class="tb-btn"><img class="tb-img" src="assets/toolbar/tb_up.png" alt="위로"></a>
+      <span class="tool-sep"></span>
+      <a class="tb-btn"><img class="tb-img" src="assets/toolbar/tb_search.png" alt="검색"></a>
+      <a class="tb-btn"><img class="tb-img" src="assets/toolbar/tb_folder.png" alt="폴더"></a>
+      <span class="tool-sep"></span>
+      <a class="tb-btn"><img class="tb-img" src="assets/toolbar/tb_views.png" alt="보기"></a>
+    </div>
+
+    <!-- 주소줄 -->
+    <div class="addrbar">
+      <span class="lbl">주소(D)</span>
+      <span class="addr-box">
+        <img src="assets/icons/startmenu/mycomputer.png" alt="">내 컴퓨터
+      </span>
+      <a class="go-btn"><img class="tb-img" src="assets/toolbar/tb_go.png" alt="이동"></a>
+    </div>
+
+  </header>
+
+
+  <!-- ===== 본문: 작업 패널 + 내용 ===== -->
+  <main class="app-body">
+
+    <!-- 좌측 작업 패널 -->
+    <aside class="taskpane">
+      <!-- 작업 패널 첫 번째 그룹: 현재 폴더에서 할 수 있는 시스템 관련 동작 모음 -->
+      <div class="tp-group">
+        <div class="tp-head"><span>시스템 작업</span><span class="chev">▲</span></div>
+        <div class="tp-body">
+          <a href="#"><img src="assets/icons/startmenu/help.png" alt="">시스템 정보 표시</a>
+          <a href="#"><img src="assets/icons/startmenu/controlpanel.png" alt="">프로그램 추가/제거</a>
+          <a href="#"><img src="assets/icons/startmenu/controlpanel.png" alt="">설정 변경</a>
+        </div>
+      </div>
+
+      <!-- 작업 패널 두 번째 그룹: 자주 가는 다른 폴더로의 바로가기 링크 모음 -->
+      <div class="tp-group">
+        <div class="tp-head"><span>기타 위치</span><span class="chev">▲</span></div>
+        <div class="tp-body">
+          <a href="#"><img src="assets/icons/startmenu/connectto.png" alt="">내 네트워크 환경</a>
+          <a href="#"><img src="assets/icons/startmenu/mydocuments.png" alt="">내 문서</a>
+          <a href="#"><img src="assets/icons/drives/folder.png" alt="">공유 문서</a>
+          <a href="#"><img src="assets/icons/startmenu/controlpanel.png" alt="">제어판</a>
+        </div>
+      </div>
+
+      <!-- 작업 패널 세 번째 그룹: 현재 선택된 폴더의 간단한 설명 표시 -->
+      <div class="tp-group">
+        <div class="tp-head"><span>자세히</span><span class="chev">▲</span></div>
+        <div class="tp-body">
+          <div class="tp-info"><b>내 컴퓨터</b><br>시스템 폴더</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 내용: 드라이브/폴더 섹션 -->
+    <section class="content">
+
+      <!-- 내 문서 폴더 섹션: 사용자 개인 문서와 공유 문서 폴더 아이콘 -->
+      <div class="sec-head">이 컴퓨터에 저장된 파일</div>
+      <div class="sec-items">
+        <a class="item" href="#"><img src="assets/icons/drives/folder.png" alt=""><span>공유 문서</span></a>
+        <a class="item" href="#"><img src="assets/icons/drives/folder.png" alt=""><span>정**의 문서</span></a>
+      </div>
+
+      <!-- 하드 디스크 섹션: 로컬 C 드라이브 아이콘 -->
+      <div class="sec-head">하드 디스크 드라이브</div>
+      <div class="sec-items">
+        <a class="item" href="#"><img src="assets/icons/drives/harddisk.png" alt=""><span>로컬 디스크 (C:)</span></a>
+      </div>
+
+      <!-- 이동식 저장소 섹션: 플로피 디스크와 DVD 드라이브 아이콘 -->
+      <div class="sec-head">이동식 저장소가 있는 장치</div>
+      <div class="sec-items">
+        <a class="item" href="#"><img src="assets/icons/drives/floppy.png" alt=""><span>3.5 플로피 (A:)</span></a>
+        <a class="item" href="#"><img src="assets/icons/drives/cddvd.png" alt=""><span>DVD 드라이브 (D:)</span></a>
+      </div>
+
+      <!-- 기타 섹션: 제어판 바로가기 아이콘 -->
+      <div class="sec-head">기타</div>
+      <div class="sec-items">
+        <a class="item" href="#"><img src="assets/icons/startmenu/controlpanel.png" alt=""><span>제어판</span></a>
+      </div>
+
+      <!-- 시스템 정보 표 (table / caption / tr / th / td + border-collapse) -->
+      <div class="sec-head">시스템 정보</div>
+      <table class="sysinfo">
+        <caption>이 컴퓨터 정보</caption>
+        <tbody>
+          <tr><th>운영 체제</th><td>Microsoft Windows XP Professional</td></tr>
+          <tr><th>버전</th><td>2002, Service Pack 3</td></tr>
+          <tr><th>등록 사용자</th><td>1조 (정** · 백** · 이** · 윤** · 가**)</td></tr>
+          <tr><th>프로세서</th><td>Intel Pentium 4 2.40 GHz</td></tr>
+          <tr><th>메모리(RAM)</th><td>512 MB</td></tr>
+        </tbody>
+      </table>
+
+    </section>
+
+  </main>
+
+
+  <!-- ===== 푸터: 상태표시줄 ===== -->
+  <footer class="app-foot">
+    <span class="cell">6개 개체</span>
+    <span>내 컴퓨터</span>
+  </footer>
+
+</body>
+</html>

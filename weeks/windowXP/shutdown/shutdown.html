@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Windows XP</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  /* 전원이 꺼진 검은 화면 위에 컴퓨터 본체만 */
+  body {
+    background: radial-gradient(circle at 50% 45%, #1a1a1a 0%, #000000 75%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Tahoma, "맑은 고딕", sans-serif;
+  }
+  /* 본체 이미지 (누끼) + 전원 버튼 영역을 겹치기 위한 기준 */
+  .pc-wrap {
+    position: relative;
+    height: 88vh;
+  }
+  .pc-wrap img {
+    height: 100%;
+    width: auto;
+    display: block;
+    /* 꺼진 느낌으로 살짝 어둡게 */
+    filter: brightness(0.92);
+  }
+  /* 본체 중앙 동그라미(전원) 클릭 영역 — 누르면 다시 부팅(루프) */
+  .power-btn {
+    position: absolute;
+    left: 61%;
+    top: 54%;
+    width: 22%;
+    height: 15%;
+    border-radius: 50%;
+    cursor: pointer;
+    display: block;
+  }
+  /* 마우스를 올리면 전원 버튼에 은은한 빛 (켜질 것 같은 느낌) */
+  .power-btn:hover {
+    background: radial-gradient(circle, rgba(120,255,140,0.35) 0%, rgba(120,255,140,0) 70%);
+    box-shadow: 0 0 25px rgba(120, 255, 140, 0.45);
+  }
+  /* 하단 안내 (조용히) */
+  .hint {
+    margin-top: 22px;
+    color: #6a6a6a;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  .hint b { color: #9ad6a0; font-weight: normal; }
+</style>
+</head>
+<body>
+  <div class="pc-wrap">
+    <img src="../assets/oldpc.png" alt="컴퓨터 본체">
+    <!-- 전원 동그라미 클릭 → 다시 부팅 (수미상관 루프). 배운 a 태그 사용 -->
+    <a class="power-btn" href="../boot.html" title="전원 켜기"></a>
+  </div>
+  <p class="hint">컴퓨터가 종료되었습니다 — 가운데 <b>전원 버튼</b>을 누르면 다시 켜집니다</p>
+</body>
+</html>

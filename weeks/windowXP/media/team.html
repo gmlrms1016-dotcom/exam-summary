@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<!-- ↑ 이 문서가 HTML5 임을 알려주는 선언 (1장) -->
+<html lang="ko">
+<!-- ↑ 문서 시작. lang="ko" 로 한국어 페이지임을 표시 -->
+<head>
+<meta charset="UTF-8">
+<!-- ↑ 글자 인코딩 UTF-8 (한글 깨짐 방지) -->
+<title>사용자 계정</title>
+<!-- ↑ 브라우저 탭 제목 -->
+<style>
+  /* ===== 기본 초기화 및 배경 ===== */
+  body {
+    background-color: #e0e0e0;          /* 페이지 바깥 회색 배경 */
+    display: flex;                    /* [강의 외] flexbox 정렬. 배운 display는 block/inline/inline-block/none 뿐이고, float로는 세로 가운데정렬을 똑같이 못 만들어 사용 */
+    justify-content: center;          /* [강의 외] flex 가로 정렬(가운데·양끝 등) */
+    align-items: center;              /* [강의 외] flex 세로 정렬. 배운 방식으론 세로 가운데를 똑같이 맞추기 어려움 */
+    height: 100vh;                    /* [강의 외] 화면 높이 단위(vh). 화면 전체 높이를 기준으로 함 */
+    margin: 0;                           /* 브라우저 기본 여백 제거 */
+    /* XP 기본 글꼴(굴림) 순서대로 시도 - 컨벤션 폰트 약속 */
+    font-family: 'Tahoma', 'Gulim', '굴림', 'Malgun Gothic', '맑은 고딕', sans-serif;
+    user-select: none;                   /* 글자 드래그 선택 막기 */
+  }
+
+  /* ===== 창 전체 프레임 =====
+     [4번 적용] 맨 바깥 검은색 테두리(border:5px solid black) 제거함 */
+  .account-window {
+    width: 780px;                        /* 창 너비 */
+    height: 560px;                       /* 창 높이 */
+    background-color: #6989e2;           /* 창 본체 파란색 */
+    display: flex;                    /* [강의 외] flex 정렬 */
+    flex-direction: column;           /* [강의 외] flex 진행방향 지정(가로↔세로). 배운 display엔 flex 값이 없음 */
+    box-shadow: 3px 3px 15px rgba(0,0,0,0.5); /* [강의 외] 그림자. 배운 범위에 그림자 속성이 없어 입체감 위해 사용 */
+    overflow: hidden;                    /* 둥근 밖으로 내용 안 삐져나오게 (5장 overflow) */
+  }
+
+  /* [4번 적용] 타이틀 바(사용자 계정 글자 / 최소화·최대화·닫기 버튼) 전체 삭제함 */
+
+  /* ===== 2. 툴바 (뒤로, 앞으로, 홈) ===== */
+  .toolbar {
+    height: 42px;                        /* 툴바 높이 */
+                                      /* [강의 외] 그라데이션 배경. 배운 background-color는 단색뿐이라 같은 색감을 못 내서 사용 */
+    background: linear-gradient(to bottom, #fdfdfc 0%, #eceadb 50%, #d4d0c8 100%); /* [강의 외] 그라데이션 */
+    border-bottom: 1px solid #999;       /* 아래쪽 경계선 */
+    display: flex;                    /* [강의 외] flex 정렬 */
+    align-items: center;              /* [강의 외] flex 세로정렬 */
+    padding: 0 10px;                     /* 좌우 안쪽 여백 */
+    gap: 15px;                        /* [강의 외] flex 자식 사이 간격(margin으로 비슷하나 flex와 함께 써서 gap 사용) */
+  }
+  .toolbar-btn {
+    display: flex;                    /* [강의 외] flex 정렬 */
+    align-items: center;              /* [강의 외] flex 세로정렬 */
+    gap: 5px;                         /* [강의 외] flex 간격 */
+    font-size: 12px;                     /* 글자 크기 */
+    color: #444;                         /* 글자색 진회색 */
+  }
+  .toolbar-btn.disabled { color: #aaa; } /* 비활성(앞으로) 버튼은 흐린 회색 */
+  .icon-circle {
+    width: 24px; height: 24px;           /* 동그란 버튼 크기 */
+    border-radius: 50%;                  /* 완전한 원 (5장 border-radius) */
+    display: flex;                    /* [강의 외] flex 정렬 */
+    justify-content: center;          /* [강의 외] flex 가로정렬 */
+    align-items: center;              /* [강의 외] flex 세로정렬 */
+  }
+  .icon-circle img {
+    width: 100%; height: 100%;           /* 이미지가 동그란 칸 꽉 채우기 */
+    object-fit: cover;                /* [강의 외] 이미지를 칸에 비율 맞춰 채움. width/height만으론 비율이 찌그러질 수 있어 사용 */
+    border-radius: 50%;                  /* 이미지도 원형으로 클립 */
+  }
+  .icon-home img {
+    width: 24px; height: 24px;           /* 홈 아이콘 크기 */
+  }
+
+  /* ===== 3. 메인 레이아웃 (좌측 사이드바 + 우측 콘텐츠) ===== */
+  .content-area {
+    display: flex;                    /* [강의 외] flex 정렬 */
+    flex: 1;                          /* [강의 외] flex 공간 분배(남는 자리 채우기) */
+  }
+
+  /* ----- 좌측 사이드바 ----- */
+  .sidebar {
+    width: 215px;                        /* 사이드바 너비 */
+    background: linear-gradient(to bottom, #82a3e9, #6788df); /* [강의 외] 그라데이션 */
+    padding: 15px;                       /* 안쪽 여백 */
+  }
+  .info-box {
+    background: white;                   /* 흰 박스 */
+    border: 1px solid #7a9be3;           /* 연파랑 테두리 */
+    border-radius: 3px;                  /* 모서리 둥글게 */
+    overflow: hidden;                    /* 둥근 밖 내용 자르기 */
+  }
+  .info-header {
+    /* [추가] 사진처럼 '회색빛 하늘색' 세로 그라데이션 — 위 흰색 → 아래 연회청
+       (업로드한 그라데이션_흰색_하늘색 이미지의 색을 뽑아 CSS로 재현) */
+    background: linear-gradient(to right, #ffffff 0%, #c4ddf0 100%); /* [강의 외] 그라데이션 (참고 부분, 왼쪽 화이트→오른쪽 파스텔 스카이블루 가로방향) */
+    padding: 6px 10px;                   /* 안쪽 여백 */
+    font-weight: bold;                   /* 굵게 */
+    color: #1a3c7c;                      /* 진한 파랑 글자 */
+    font-size: 12px;                     /* 글자 크기 */
+  }
+  .info-list {
+    padding: 10px;                       /* 안쪽 여백 */
+    list-style: none;                    /* 목록 점 제거 (5장 list-style) */
+    margin: 0;                           /* 기본 여백 제거 */
+    display: flex;                    /* [강의 외] flex 정렬 */
+    flex-direction: column;           /* [강의 외] flex 방향 */
+    gap: 10px;                        /* [강의 외] flex 간격 */
+  }
+  .info-list a {
+    display: flex;                    /* [강의 외] flex 정렬 */
+    align-items: center;              /* [강의 외] flex 세로정렬 */
+    gap: 6px;                         /* [강의 외] flex 간격 */
+    color: #1a3c7c;                      /* 파란 글자 */
+    font-size: 12px;
+    text-decoration: none;
+  }
+  /* 참고 항목 앞 ? 아이콘
+     [배운 코드로 변경] 예전엔 ::before(강의 외 가상요소)로 그렸지만,
+     배운 <img> 태그를 직접 넣는 방식으로 바꿈 → 결과(아이콘 모양·위치)는 똑같음 */
+  .info-list li img {
+    width: 16px;                         /* 아이콘 너비 */
+    height: 16px;                        /* 아이콘 높이 (1장에서 배운 img 크기 지정) */
+  }
+
+  /* ----- 우측 메인 콘텐츠 ----- */
+  .main-content {
+    flex: 1;                          /* [강의 외] flex 분배 */
+    background: #6a88e2;                 /* 파란 배경 */
+    color: white;                        /* 흰 글자 */
+    display: flex;                    /* [강의 외] flex 정렬 */
+    flex-direction: column;           /* [강의 외] flex 방향 */
+  }
+  .main-header {
+    /* [추가] 사진처럼 '남색 → 밝은 파랑' 가로 그라데이션 (왼쪽이 진함)
+       (업로드한 그라데이션_남색_하늘색 이미지의 색을 뽑아 CSS로 재현) */
+    background: linear-gradient(to right, #4068c0 0%, #5571cd 55%, #6576d2 100%); /* [강의 외] 그라데이션 */
+    display: flex;                    /* [강의 외] flex 정렬 */
+    align-items: center;              /* [강의 외] flex 세로정렬 */
+    gap: 10px;                        /* [강의 외] flex 간격 */
+    padding: 10px 20px;                  /* 안쪽 여백 */
+    border-bottom: 1px solid rgba(255,255,255,0.2); /* [강의 외] 반투명 색(rgba). 배운 색은 불투명뿐이라 반투명 표현 위해 사용 */
+    font-size: 15px;                     /* 글자 크기 */
+    font-weight: bold;                   /* 굵게 */
+  }
+  .header-icon {
+    width: 32px; height: 32px;           /* 머리말 아이콘 크기 */
+  }
+  .header-icon img {
+    width: 100%; height: 100%;           /* 이미지가 칸 꽉 채우기 */
+    object-fit: cover;                /* [강의 외] 이미지 비율맞춤 */
+  }
+  .main-body {
+    padding: 25px 35px;                  /* 본문 안쪽 여백 */
+  }
+  .section-title {
+    font-size: 16px;                     /* 소제목 크기 */
+    font-weight: bold;                   /* 굵게 */
+    margin-bottom: 15px;                 /* 아래 여백 */
+  }
+
+  /* ----- 작업 선택 리스트 ----- */
+  .task-list {
+    list-style: none;                    /* 목록 점 제거 */
+    padding: 0;                          /* 여백 제거 */
+    margin: 0 0 30px 15px;               /* 아래30 왼쪽15 여백 */
+  }
+  .task-list li {
+    display: flex;                    /* [강의 외] flex 정렬 */
+    align-items: center;              /* [강의 외] flex 세로정렬 */
+    gap: 8px;                         /* [강의 외] flex 간격 */
+    margin-bottom: 12px;                 /* 줄 간격 */
+    font-size: 13px;                     /* 글자 크기 */
+  }
+  .task-list li:hover { text-decoration: underline; cursor: pointer; } /* 올리면 밑줄 (5장 :hover) */
+  .arrow-box {
+    width: 16px; height: 16px;           /* 화살표 칸 크기 */
+    flex-shrink: 0;                   /* [강의 외] flex 항목이 줄어들지 않게 함 */
+  }
+  .arrow-box img {
+    width: 100%; height: 100%;           /* 이미지가 칸 꽉 채우기 */
+    object-fit: contain;              /* [강의 외] 이미지 비율맞춤 */
+  }
+
+  /* ===== [1번] 팀원 목록 그리드 ===== */
+  /* [2번] 클래스명을 'account(계정)' → 'member(팀원)' 으로 규칙에 맞게 바꿈 */
+  .member-grid {
+    display: grid;                    /* [강의 외] grid 표 배치. float로 2열은 되지만 칸 정렬이 흐트러져 grid 사용 */
+    grid-template-columns: 1fr 1fr;   /* [강의 외] grid 칸 개수/크기 지정 */
+    gap: 20px;                        /* [강의 외] flex 간격 */
+    margin-left: 15px;                   /* 왼쪽 여백 */
+  }
+  .member-item {
+    display: flex;                    /* [강의 외] flex 정렬 */
+    align-items: center;              /* [강의 외] flex 세로정렬 */
+    gap: 15px;                        /* [강의 외] flex 간격 */
+    cursor: pointer;                     /* 손가락 커서 */
+  }
+  .member-item:hover {
+    background-color: #4f7ddc;
+  }
+  .member-img {
+    width: 48px; height: 48px;           /* 계정 그림 크기 (컨벤션 4-6 아이콘 48px) */
+    border: 2px solid white;             /* 흰 테두리 */
+    border-radius: 3px;                  /* 모서리 둥글게 */
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.4); /* [강의 외] 그림자 */
+    flex-shrink: 0;                   /* [강의 외] flex 옵션 */
+  }
+  .member-img img {
+    width: 100%; height: 100%;           /* 이미지가 전체 칸 차지 */
+    object-fit: cover;                /* [강의 외] 이미지 비율맞춤 */
+    border-radius: 3px;                  /* 모서리 둥글게 */
+  }
+
+  .member-info {
+    display: flex;                    /* [강의 외] flex 정렬 */
+    flex-direction: column;           /* [강의 외] flex 방향 */
+    gap: 2px;                         /* [강의 외] flex 간격 */
+  }
+  .member-name {
+    font-size: 14px;                     /* 이름 크기 */
+    font-weight: bold;                   /* 굵게 */
+  }
+  .member-desc {
+    font-size: 12px;                     /* 설명 크기 */
+    color: #c9d8fa;                      /* 연한 파랑 글자 */
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 창 전체 (검은 테두리 없음, 타이틀바 없음) ===== -->
+<div class="account-window">
+
+  <!-- 2. 툴바: 뒤로 / 앞으로 / 홈 -->
+  <div class="toolbar">
+    <!-- 뒤로 (왼쪽화살표 초록 1068) -->
+    <div class="toolbar-btn">
+      <div class="icon-circle">
+        <a href="#"><img src="media/아이콘/webp_확정자ver/prev.webp" alt="뒤로"></a>
+      </div>
+      뒤로
+    </div>
+    <!-- 앞으로 (오른쪽화살표 초록 1067, 비활성 상태) -->
+    <div class="toolbar-btn disabled">
+      <div class="icon-circle">
+        <a href="#"><img src="media/아이콘/webp_확정자ver/next.webp" alt="앞으로"></a>
+      </div>
+    </div>
+    <!-- 홈 (두 사람 1108) -->
+    <div class="toolbar-btn">
+      <div class="icon-home">
+        <a href="#"><img src="media/아이콘/webp_확정자ver/2p.webp" alt="홈"></a>
+      </div>
+      홈
+    </div>
+  </div>
+
+  <!-- 3. 본문: 좌측 사이드바 + 우측 내용 -->
+  <div class="content-area">
+
+    <!-- 좌측 사이드바 (참고) -->
+    <div class="sidebar">
+      <div class="info-box">
+        <div class="info-header">참고</div>
+        <ul class="info-list">
+          <li><a href="#"><img src="media/아이콘/webp_확정자ver/물음표.webp" alt="?">사용자 계정</a></li>
+          <li><a href="#"><img src="media/아이콘/webp_확정자ver/물음표.webp" alt="?">사용자 계정 유형</a></li>
+          <li><a href="#"><img src="media/아이콘/webp_확정자ver/물음표.webp" alt="?">사용자 전환</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 우측 메인 콘텐츠 -->
+    <div class="main-content">
+      <div class="main-header">
+        <div class="header-icon">
+          <img src="media/아이콘/webp_확정자ver/2p.webp" alt="사용자 계정">
+        </div>
+        사용자 계정
+      </div>
+
+      <div class="main-body">
+        <div class="section-title">작업 선택...</div>
+        <ul class="task-list">
+          <li>
+            <div class="arrow-box"><img src="media/아이콘/webp_확정자ver/fwd.webp" alt=""></div>
+            계정 변경
+          </li>
+          <li>
+            <div class="arrow-box"><img src="media/아이콘/webp_확정자ver/fwd.webp" alt=""></div>
+            새 계정 만들기
+          </li>
+          <li>
+            <div class="arrow-box"><img src="media/아이콘/webp_확정자ver/fwd.webp" alt=""></div>
+            사용자 로그온 또는 로그오프 방법 변경
+          </li>
+        </ul>
+
+        <div class="section-title" style="margin-top: 40px;">또는 변경할 계정 선택</div>
+
+        <!-- [1번] 기존 team.html 정보(팀장·팀원 이름/역할/학번)를 계정 자리에 넣음 -->
+        <div class="member-grid">
+
+          <!-- 발표자: 정** -->
+          <div class="member-item">
+            <div class="member-img">
+              <img src="media/프사/webp_확정자ver/조원1.webp" alt="정**">
+            </div>
+            <div class="member-info">
+              <span class="member-name">정**</span>
+              <span class="member-desc">발표 · 시스템/프레임<br>학번 2025****</span>
+            </div>
+          </div>
+
+          <!-- 팀장: 윤** -->
+          <div class="member-item">
+            <div class="member-img">
+              <img src="media/프사/webp_확정자ver/조원5.webp" alt="윤**">
+            </div>
+            <div class="member-info">
+              <span class="member-name">윤**</span>
+              <span class="member-desc">팀장 · 미디어 / 팀<br>학번 2023****</span>
+            </div>
+          </div>
+
+          <!-- 팀원: 이** -->
+          <div class="member-item">
+            <div class="member-img">
+              <img src="media/프사/webp_확정자ver/조원3.webp" alt="이**">
+            </div>
+            <div class="member-info">
+              <span class="member-name">이**</span>
+              <span class="member-desc">생산성 / 오락<br>학번 2026****</span>
+            </div>
+          </div>
+
+          <!-- 팀원: 백** -->
+          <div class="member-item">
+            <div class="member-img">
+              <img src="media/프사/webp_확정자ver/조원2.webp" alt="백**">
+            </div>
+            <div class="member-info">
+              <span class="member-name">백**</span>
+              <span class="member-desc">브라우저 (옛 야후)<br>학번 2026****</span>
+            </div>
+          </div>
+
+          <!-- 팀원: 가** -->
+          <div class="member-item">
+            <div class="member-img">
+              <img src="media/프사/webp_확정자ver/조원4.webp" alt="가**">
+            </div>
+            <div class="member-info">
+              <span class="member-name">가**</span>
+              <span class="member-desc">PPTX 제작 / 종료화면<br>학번 2026****</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

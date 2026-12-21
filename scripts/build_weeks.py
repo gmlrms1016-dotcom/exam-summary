@@ -14,6 +14,7 @@
 - 표 칸에 `{빈칸}` = 손으로 써 보는 빈 칸 (높이 넉넉 · 줄 2개)
 - `:::toc` 한 줄 = 그 자리에 ‘바로 가기’ 칩 (이 원고의 `## ` 절 목록 · 누르면 그 카드로 이동 · 긴 중간고사 정리용)
 - `🎬 [이름](주소)` 한 줄 = 그 자리에 애니메이션 · 데모 페이지를 끼워 넣음(iframe · 주소는 주차 페이지 기준) + 아래에 '새 창으로 크게 보기' 버튼
+- `🖥️ [이름](주소 1280x960)` 한 줄 = 웹사이트를 그 크기로 그린 뒤 통째로 줄여서 끼움 + 아래에 '전체화면으로 보기' 버튼 (새 창 · 예: `windowXP/boot.html`)
 - ```sheet 제목 = 📗 엑셀 모양 표 (교수님 엑셀 설명처럼 · 2026-11-24 사용자: “엑셀로 설명이 있으면 좋겠어”) — 한 줄 = 한 행 · `|` 로 칸 나눔(칸 안의 | 는 \\|) · `--- 탭 이름` 줄 = 아래 시트 탭을 하나 더(누르면 바뀜) · 칸을 누르면 위 수식 줄에 그 칸 내용
   칸 앞 표시(여러 개 가능): `{y}` 노란 칸(이번에 바뀐 값) · `{b}` 테두리 상자(배열 칸) · `{h}` 회색 머리글 · `{k}` 주황 머리글(조인 열쇠 열) · `{c}` 파란 머리글 · `{r}` 빨간 글씨 · `{n}` 굵게 · `{g}` 회색 글씨(힌트 · SQL) · `{m}` 코드 글꼴(줄 앞 들여쓰기는 NBSP) · `{o}` 긴 글을 엑셀처럼 오른쪽 빈 칸으로 넘쳐 보이게(열 폭은 그대로 · 모자라면 빈 열을 더 둠) · `{2}`~`{99}` 칸 합치기(오른쪽으로 N칸) · 칸 끝 `{=4*6}` = 엑셀 수식(칸에는 값 · 누르면 수식 줄에 =4*6)
   ✏️ 입력 칸 (2026-11-25 사용자: “문제를 만들고 푸는 방식이 입력이 되고 채점이 되었으면”): `{?24}` = 답을 쓰는 칸(그 자리 그대로 채점 · `/` 로 여러 정답) · `{?~김광식}` = 행 순서와 상관없이 채점하는 결과 표 칸(같은 표 안에서 ~ 칸이 있는 행끼리 한 행씩 비교 · 빈 행은 `{?~}`) → 입력 칸이 있으면 엑셀 리본(붙여넣기 · 행 삭제 · ✔ 채점 · 👁 정답 보기 · ↺ 다시 풀기)
@@ -440,7 +441,7 @@ def sql_repeat_tables(md):
             j, y = i + 1, y + 50
         elif ln.startswith("#### "):
             j, y = i + 1, y + 48
-        elif ln.strip().startswith("🎬 ["):
+        elif ln.strip().startswith(("🎬 [", "🖥️ [")):
             j, y = i + 1, y + 710
         elif ln.strip().startswith("!["):
             j, y = i + 1, y + 320
@@ -1248,6 +1249,17 @@ def render_md(md):
             if not any('data-wk-anim-size' in x for x in parts):   # 끼운 페이지가 알려 주는 높이로 창 크기 맞춤 (한 번만)
                 parts.append('<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;'
                              'document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>')
+        elif re.match(r"^🖥️ \[[^\]]+\]\([^)\s]+ \d+x\d+\)$", line.strip()):   # 🖥️ [이름](주소 가로x세로) → 웹사이트를 그 크기 그대로 그린 뒤 통째로 줄여 끼움 (예: 웹프로그래밍기초 14주차 windowXP)
+            flush()
+            m_st = re.match(r"^🖥️ \[([^\]]+)\]\(([^)\s]+) (\d+)x(\d+)\)$", line.strip())
+            src, name, sw, sh = html.escape(m_st.group(2), quote=True), html.escape(m_st.group(1), quote=False), m_st.group(3), m_st.group(4)
+            parts.append('<div class="wk-site" style="margin:12px 0 4px;"><div class="wk-site-box" style="position:relative;overflow:hidden;aspect-ratio:%s/%s;border:1px solid var(--line);border-radius:14px;background:#000;">'
+                         '<iframe src="%s" title="%s" loading="lazy" allow="autoplay" allowfullscreen style="position:absolute;left:0;top:0;width:%spx;height:%spx;max-width:none;border:0;transform-origin:0 0;"></iframe></div>'
+                         '<p class="wk-lockbtn"><a href="%s" target="_blank" rel="noopener">🖥️ 전체화면으로 보기</a></p></div>' % (sw, sh, src, name, sw, sh, src))
+            if not any('data-wk-site-fit' in x for x in parts):   # 상자 폭에 맞춰 통째로 줄이기 (사이트 안에서는 늘 가로x세로 그대로인 화면으로 보임 · 한 번만)
+                parts.append('<script data-wk-site-fit>(function(){function fit(){document.querySelectorAll(".wk-site-box").forEach(function(b){var f=b.querySelector("iframe");'
+                             'if(f&&b.clientWidth)f.style.transform="scale("+b.clientWidth/f.offsetWidth+")";});}fit();window.addEventListener("load",fit);window.addEventListener("resize",fit);'
+                             'if(window.ResizeObserver){var o=new ResizeObserver(fit);document.querySelectorAll(".wk-site-box").forEach(function(b){o.observe(b);});}})();</script>')
         elif line.strip() == "<details>":
             flush()
             parts.append('<details class="wk-details">')

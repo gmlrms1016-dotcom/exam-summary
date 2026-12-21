@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<!-- Windows XP 스타일 계산기 앱 -->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>계산기</title>
+
+<style>
+
+/* 모든 요소의 기본 여백 제거 및 테두리 포함 크기 계산 방식 적용 */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* 전체 페이지: XP 특유의 베이지 배경색, 굴림 폰트 */
+body{
+    font-family:"굴림",sans-serif;
+    font-size:12px;
+    background:#ece9d8;
+}
+
+/* 메뉴바 */
+
+header{
+    padding:4px 8px;
+    border-bottom:1px solid #999;
+    background:#ece9d8;
+}
+
+.menu{
+    display:flex;
+    gap:15px;
+}
+
+.menu span{
+    padding:2px 4px;
+    cursor:default;
+}
+
+/* 메뉴 항목에 마우스를 올리면 XP 파란색 강조 표시 */
+.menu span:hover{
+    background:#316ac5;
+    color:white;
+}
+
+/* 타이틀바*/
+.title-bar{
+    background:#2b55c7;
+    color:white;
+    padding:4px 8px;
+    font-weight:bold;
+    font-size:12px;
+}
+
+/* 계산기 */
+
+/* 계산기 전체를 감싸는 영역 */
+main{
+    padding:4px;
+}
+
+/* 계산기 전체 너비 고정 */
+.calculator{
+    width:220px;
+}
+
+/* 화면 */
+
+.display{
+    width:96%;
+    height:28px;
+
+    border:1px solid #808080;
+
+    background:white;
+
+    text-align:right;
+
+    padding-right:6px;
+
+    margin-bottom:4px;
+
+    font-size:16px;
+}
+
+/* 버튼 영역 */
+
+/* 버튼 그리드: 5열(메모리 열 35px + 숫자·연산자 열 42px×4) */
+article{
+    display:grid;
+
+    grid-template-columns:
+    35px
+    42px
+    42px
+    42px
+    42px;
+
+    gap:2px;
+}
+
+/* 버튼 */
+
+button{
+    height:24px;
+
+    font-size:12px;
+
+    background:#ece9d8;
+
+    border-top:1px solid white;
+    border-left:1px solid white;
+    border-right:1px solid #808080;
+    border-bottom:1px solid #808080;
+
+    cursor:pointer;
+}
+
+/* Backspace 버튼은 2칸 너비로 표시 */
+.backspace{
+    grid-column: span 2;
+}
+
+button:hover{
+    background:#f5f5f5;
+}
+
+/* 버튼을 클릭하는 순간 테두리 방향을 반전시켜 눌린 효과 연출 */
+button:active{
+    border-top:1px solid #808080;
+    border-left:1px solid #808080;
+    border-right:1px solid white;
+    border-bottom:1px solid white;
+}
+
+.memory{
+    height:24px;
+
+    border:1px solid #999;
+
+    background:white;
+}
+
+/* 기능 버튼(지우기·메모리 등) 빨간 글자 */
+.red{
+    color:red;
+}
+
+/* 숫자·연산자 버튼 파란 글자 */
+.blue{
+    color:blue;
+}
+
+</style>
+</head>
+
+<body>
+<!-- XP 파란 타이틀바: 앱 이름 표시 -->
+<div class="title-bar">
+    계산기
+</div>
+
+<!-- 메뉴바: 편집·보기·도움말 메뉴 -->
+<header>
+
+    <div class="menu">
+        <span>편집(E)</span>
+        <span>보기(V)</span>
+        <span>도움말(H)</span>
+    </div>
+
+</header>
+
+<main>
+
+<!-- 계산기 전체 영역 -->
+<section class="calculator">
+
+<!-- 숫자·수식을 표시하는 읽기 전용 입력창 -->
+<input
+type="text"
+id="display"
+class="display"
+value="0"
+readonly>
+
+<!-- 버튼 그리드 영역 시작 -->
+<article>
+
+    <!-- 메모리 상태 표시 칸 (현재 비어 있음) -->
+    <div class="memory"></div>
+
+    <!-- Backspace: 마지막 입력 한 글자 삭제 -->
+    <button
+    class="red backspace"
+    onclick="backspace()">
+    Backspace
+    </button>
+
+    <!-- CE: 마지막으로 입력한 숫자만 지우기 -->
+    <button
+    class="red"
+    onclick="clearEntry()">
+    CE
+    </button>
+
+    <!-- C: 전체 수식 초기화 -->
+    <button
+    class="red"
+    onclick="clearDisplay()">
+    C
+    </button>
+
+    <!-- MC: 메모리 지우기 (현재 기능 미구현) -->
+    <button class="red">MC</button>
+
+    <button
+    class="blue"
+    onclick="addNumber('7')">
+    7
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('8')">
+    8
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('9')">
+    9
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('/')">
+    /
+    </button>
+
+    <!-- MR: 메모리 불러오기 (현재 기능 미구현) -->
+    <button class="red">MR</button>
+
+    <button
+    class="blue"
+    onclick="addNumber('4')">
+    4
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('5')">
+    5
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('6')">
+    6
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('*')">
+    *
+    </button>
+
+    <!-- MS: 메모리 저장 (현재 기능 미구현) -->
+    <button class="red">MS</button>
+
+    <button
+    class="blue"
+    onclick="addNumber('1')">
+    1
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('2')">
+    2
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('3')">
+    3
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('-')">
+    -
+    </button>
+
+    <!-- M+: 메모리에 더하기 (현재 기능 미구현) -->
+    <button class="red">M+</button>
+
+    <button
+    class="blue"
+    onclick="addNumber('0')">
+    0
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('.')">
+    .
+    </button>
+
+    <!-- =: 수식 계산 실행 -->
+    <button
+    class="red"
+    onclick="calculate()">
+    =
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('+')">
+    +
+    </button>
+
+</article>
+
+</section>
+
+</main>
+
+<script>
+
+// 현재까지 입력된 수식 문자열을 저장하는 변수
+let expression = "";
+
+// 숫자나 연산자 버튼을 눌렀을 때 수식에 추가하는 함수
+function addNumber(value){
+
+    // 수식이 비어 있는 상태에서 소수점을 누르면 "0."으로 시작
+    if(expression === "" && value === "."){
+        expression = "0.";
+    }
+    else{
+        // 그 외에는 누른 값을 수식 문자열 뒤에 이어 붙임
+        expression += value;
+    }
+
+    // 화면(display)에 현재 수식 표시
+    document.getElementById("display").value =
+    expression;
+}
+
+// = 버튼을 눌렀을 때 수식을 계산하는 함수
+function calculate(){
+
+    // [참고] 수업 범위 밖 — try/catch: 오류가 생겨도 프로그램이 멈추지 않도록 감싸는 구문. 잘못된 수식 입력에 대비해 사용
+    try{
+
+        // [참고] 수업 범위 밖 — eval()은 문자열을 JS 코드로 실행하는 내장 함수.
+        // "3+4*2" 같은 수식 문자열을 넘기면 계산 결과를 숫자로 반환한다.
+        // 보안상 외부 입력에 사용하면 위험하지만, 이 계산기처럼 내부 전용으로는 편리하게 쓸 수 있다.
+        expression =
+        eval(expression).toString();
+
+        document.getElementById("display").value =
+        expression;
+
+    }
+
+    // 수식이 잘못된 경우(예: "3+" 상태에서 =) 오류 처리
+    catch(error){
+
+        document.getElementById("display").value =
+        "오류";
+
+        // 오류 후 수식 초기화
+        expression = "";
+    }
+}
+
+// C 버튼: 수식 전체를 지우고 화면에 0 표시
+function clearDisplay(){
+
+    expression = "";
+
+    document.getElementById("display").value =
+    "0";
+}
+
+// Backspace 버튼: 수식의 마지막 글자 한 자 삭제
+function backspace(){
+
+    if(expression.length > 0){
+
+        // slice(0, -1): 문자열의 마지막 한 글자를 제거한 새 문자열 반환
+        expression =
+        expression.slice(0,-1);
+
+        // 수식이 완전히 비었으면 0 표시, 아니면 남은 수식 표시
+        if(expression === ""){
+            document.getElementById("display").value = "0";
+        }
+        else{
+            document.getElementById("display").value =
+            expression;
+        }
+    }
+}
+
+// CE 버튼: 마지막 연산자 뒤에 입력한 숫자만 지우는 함수
+function clearEntry(){
+
+    // 수식에서 가장 마지막에 등장한 연산자의 위치를 찾음
+    // lastIndexOf: 문자열에서 특정 문자가 마지막으로 나타나는 인덱스를 반환 (없으면 -1)
+    // [참고] 수업 범위 밖 — Math.max: 여러 값 중 가장 큰 값을 반환. 네 연산자 중 가장 오른쪽(마지막) 위치를 찾기 위해 사용
+    // Math.max로 네 연산자 중 가장 오른쪽 위치를 선택
+    let lastOperator = Math.max(
+        expression.lastIndexOf("+"),
+        expression.lastIndexOf("-"),
+        expression.lastIndexOf("*"),
+        expression.lastIndexOf("/")
+    );
+
+    // 연산자가 없으면 수식 전체 삭제
+    if(lastOperator === -1){
+        expression = "";
+    }
+    else{
+        // 연산자 바로 뒤부터 끝까지 잘라내어 마지막 숫자만 제거
+        expression =
+        expression.substring(0, lastOperator + 1);
+    }
+
+    if(expression === ""){
+        document.getElementById("display").value = "0";
+    }
+    else{
+        document.getElementById("display").value =
+        expression;
+    }
+}
+
+</script>
+
+</body>
+</html>

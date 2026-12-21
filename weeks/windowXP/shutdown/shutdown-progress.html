@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows를 종료하는 중...</title>
+<!-- 4초간 종료 중 화면을 보여준 뒤 최종 종료 화면으로 (배운 meta refresh) -->
+<meta http-equiv="refresh" content="4; url=shutdown.html">
+<!-- 공통 스타일(리셋·색상 변수·스테이지 스케일링) — login.html 과 동일 -->
+<link rel="stylesheet" href="../common.css">
+<style>
+  /* ============================================================
+     종료 중 화면 — 사용자 선택(login.html)의 배경/선/로고를 그대로 따옴
+     가운데 내용만 'Windows를 종료하는 중...' 로 교체
+     ============================================================ */
+
+  /* 1) 배경: login 과 동일한 3-stop 세로 그라데이션 */
+  #shutdown {
+    background: linear-gradient(180deg,
+      var(--xp-bg-top) 0,
+      var(--xp-bg-top) 10.6%,
+      var(--xp-bg-mid) 10.6%,
+      var(--xp-bg-mid) 82.4%,
+      var(--xp-bg-bot) 82.4%,
+      var(--xp-bg-bot) 100%);
+  }
+
+  /* 2) 상단 흰색 가로선 */
+  .top-line {
+    position: absolute; top: 102px; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent 0, var(--xp-top-line) 35%, var(--xp-top-line2) 65%, transparent 100%);
+    opacity: 0.85;
+  }
+  /* 3) 하단 주황 가로선 */
+  .bottom-line {
+    position: absolute; top: 791px; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent 0, var(--xp-bot-line) 22%, var(--xp-bot-line2) 52%, transparent 100%);
+    opacity: 0.95;
+  }
+
+  /* 4) 가운데 로고 + 종료 문구 (login 좌측 로고를 화면 정중앙으로) */
+  .center {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  /* 로고 — login.html 의 .logo 스타일 그대로 */
+  .logo { position: relative; width: 250px; height: 135px; margin: 0 auto; }
+  .logo-flag { position: absolute; top: 13px; left: 101px; width: 84px; height: auto; display: block; z-index: 3; }
+  .logo-ms { position: absolute; top: 80px; left: 30px; font-family: var(--xp-font-logo); font-size: 14px; color: var(--xp-text-dim); letter-spacing: 0.3px; }
+  .logo-row { position: absolute; top: 90px; left: 28px; font-family: var(--xp-font-logo); line-height: 0.9; color: var(--xp-text); }
+  .logo-win { font-size: 40px; font-weight: 800; letter-spacing: -2px; text-shadow: 1px 1px 2px var(--xp-text-sh1); }
+  .logo-xp { position: relative; top: -12px; font-size: 22px; font-weight: bold; font-style: italic; color: #e8701c; margin-left: 2px; }
+  .logo-reg  { font-size: 7px; }
+  .logo-reg2 { font-size: 10px; font-weight: normal; }
+  /* 종료 문구 (로고 아래, XP처럼 작게 조용히) */
+  .msg { margin-top: 16px; font-size: 16px; color: var(--xp-text-dim); text-shadow: 1px 1px 1px var(--xp-text-sh1); }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div id="shutdown" class="canvas">
+      <div class="top-line"></div>
+      <div class="bottom-line"></div>
+
+      <!-- 가운데: Windows XP 로고 + 종료 문구 -->
+      <div class="center">
+        <div class="logo">
+          <img class="logo-flag" src="../assets/cropped/flag_login.png" alt="Windows 로고">
+          <div class="logo-ms">Microsoft<sup class="logo-reg">&reg;</sup></div>
+          <div class="logo-row"><span class="logo-win">Windows<sup class="logo-reg2">&reg;</sup></span><span class="logo-xp">xp</span></div>
+        </div>
+        <p class="msg">Windows를 종료하는 중...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 캔버스를 화면 크기에 맞춰 비율 유지 축소 (login/boot 과 동일한 한 함수)
+    var sd = document.getElementById('shutdown');
+    function fit(){ var s = Math.min(window.innerWidth / 1280, window.innerHeight / 960); sd.style.transform = 'scale(' + s + ')'; } // [강의 외] Math.min: 두 값 중 작은 값을 반환. 가로·세로 비율 중 더 작은 쪽에 맞춰 창이 잘리지 않도록 축소
+    window.addEventListener('resize', fit); fit();
+  </script>
+</body>
+</html>

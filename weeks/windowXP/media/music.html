@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<!-- ↑ HTML5 문서 선언 -->
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <!-- ↑ 한글 깨짐 방지 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>곰오디오</title>
+
+    <style>
+        * { box-sizing: border-box; }    /* 크기 계산 통일 */
+
+        /* ===== 페이지 전체 (다크 테마, 곰플레이어와 동일 톤) ===== */
+        html, body {
+            height: 100%;                 /* iframe 높이 가득 */
+            margin: 0;                    /* 여백 제거 */
+            font-family: "Tahoma", "Gulim", "굴림", "Malgun Gothic", sans-serif; /* 글꼴 */
+            color: #d8d8d8;               /* 밝은 회색 글자 */
+            user-select: none;            /* 글자 선택 방지 */
+            -webkit-user-select: none;
+            background: #161616;          /* 검정 배경 */
+            overflow: hidden;             /* 넘침 숨김 */
+        }
+        .gom {
+            height: 100%;                 /* 부모 가득 */
+            display: flex;            /* [강의 외] flexbox 정렬. 배운 display는 block/inline/inline-block/none 뿐이고, float로는 세로 가운데정렬을 똑같이 못 만들어 사용 */
+            flex-direction: column;   /* [강의 외] flex 진행방향 지정(가로↔세로). 배운 display엔 flex 값이 없음 */
+            background: #161616;          /* 검정 */
+        }
+
+        /* ===== 상단 타이틀바 (곰플레이어와 동일) ===== */
+        .titlebar {
+            display: flex; align-items: center; /* [강의 외] flex 정렬 */
+            height: 30px; padding: 0 8px; /* 높이/여백 */
+            background: #1b1b1b;          /* 진한 검정 */
+            border-bottom: 1px solid #000;/* 아래 선 */
+        }
+        .brand { display: flex; align-items: center; gap: 7px; } /* [강의 외] flex 정렬 */
+        .brand .logo { font-size: 14px; letter-spacing: .3px; } /* 로고 글자 */
+        .brand .logo b { color: #f2f2f2; font-weight: 800; }    /* 'GOM' 굵은 흰색 */
+        .brand .logo span { color: #9a9a9a; font-weight: 400; margin-left: 3px; } /* 'Audio' 회색 */
+        .brand .gear { font-size: 13px; color: #8a8a8a; cursor: pointer; } /* 톱니 */
+        .sys { margin-left: auto; display: flex; align-items: center; gap: 10px; } /* [강의 외] flex 정렬 */
+        .sys .icon { color: #b8b8b8; font-size: 13px; cursor: pointer; line-height: 1; } /* 아이콘 */
+        .sys .icon:hover { color: #fff; }  /* 올리면 흰색 */
+        .divider { width: 1px; height: 14px; border-left: 1px dotted #555; } /* 점선 구분 */
+        .sys .winbtn { font-size: 14px; color: #c4c4c4; } /* 시스템 버튼 */
+
+        /* ===== 곡 정보 영역 (앨범아트 + 제목 + 스펙트럼) ===== */
+        .now {
+            display: flex;            /* [강의 외] flex 정렬 */
+            gap: 12px;                /* [강의 외] flex 자식 사이 간격(margin으로 비슷하나 flex와 함께 써서 gap 사용) */
+            padding: 14px;                /* 안쪽 여백 */
+            align-items: center;      /* [강의 외] flex 세로 정렬. 배운 방식으론 세로 가운데를 똑같이 맞추기 어려움 */
+        }
+        /* 앨범아트 (정사각 placeholder, 나중에 이미지 교체 가능) */
+        .cover {
+            width: 84px; height: 84px;    /* 정사각 크기 */
+            flex-shrink: 0;           /* [강의 외] flex 항목이 줄어들지 않게 함 */
+            border-radius: 4px;           /* 둥근 모서리 */
+            /* 이미지 없을 때 보이는 주황빛 그라데이션 (자리 표시) */
+            background: linear-gradient(135deg, #3a2a14 0%, #e8a33d 130%); /* [강의 외] 그라데이션 배경. 배운 background-color는 단색뿐이라 같은 색감을 못 내서 사용 */
+            border: 1px solid #4a4a4a;    /* 회색 테두리 */
+            position: relative;           /* 음표 아이콘 가운데용 */
+            overflow: hidden;             /* 넘침 숨김 */
+        }
+        /* 앨범아트 이미지 (교체용) */
+        .cover img { width: 100%; height: 100%; object-fit: cover; display: block; } /* [강의 외] 이미지를 칸에 비율 맞춰 채움. width/height만으론 비율이 찌그러질 수 있어 사용 */
+        /* 이미지 없을 때 가운데 음표 */
+        .cover .note {
+            position: absolute; top: 50%; left: 50%; /* 가운데 */
+            transform: translate(-50%, -50%);        /* 정확히 중앙 (5장 transform) */
+            font-size: 30px; color: rgba(255,255,255,.85); /* [강의 외] 반투명 색(rgba). 배운 색은 불투명뿐이라 반투명 표현 위해 사용 */
+        }
+        /* 우측 곡 정보 */
+        .info { flex: 1; min-width: 0; } /* [강의 외] flex 공간 분배(남는 자리 채우기) */
+        .info .title {
+            font-size: 15px; font-weight: bold; color: #f0f0f0; /* 곡 제목 */
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; /* 넘치면 ... */
+        }
+        .info .artist { font-size: 12px; color: #999; margin-top: 3px; } /* 아티스트(회색) */
+
+        /* 스펙트럼 막대 (재생 중 움직임) */
+        .viz {
+            display: flex; align-items: flex-end; gap: 2px; /* [강의 외] flex 정렬 */
+            height: 24px; margin-top: 8px; /* 높이/위 여백 */
+        }
+        .viz span {
+            flex: 1;                  /* [강의 외] flex 분배 */
+            height: 25%;                   /* 기본 높이 */
+            background: linear-gradient(to top, #b9741d, #e8a33d); /* [강의 외] 그라데이션 */
+            border-radius: 1px;            /* 살짝 둥글게 */
+        }
+        /* 재생 중일 때만 들썩이는 애니메이션 (5장 @keyframes) */
+        @keyframes bounce {
+            0%   { height: 18%; }
+            50%  { height: 100%; }
+            100% { height: 32%; }
+        }
+        .viz.playing span { animation: bounce .9s ease-in-out infinite; }
+        /* nth-child로 막대마다 박자 다르게 (5장 응용) */
+        .viz.playing span:nth-child(1) { animation-delay: 0s; }
+        .viz.playing span:nth-child(2) { animation-delay: .12s; }
+        .viz.playing span:nth-child(3) { animation-delay: .24s; }
+        .viz.playing span:nth-child(4) { animation-delay: .36s; }
+        .viz.playing span:nth-child(5) { animation-delay: .48s; }
+        .viz.playing span:nth-child(6) { animation-delay: .10s; }
+        .viz.playing span:nth-child(7) { animation-delay: .22s; }
+        .viz.playing span:nth-child(8) { animation-delay: .34s; }
+        .viz.playing span:nth-child(9) { animation-delay: .46s; }
+        .viz.playing span:nth-child(10){ animation-delay: .16s; }
+        .viz.playing span:nth-child(11){ animation-delay: .28s; }
+        .viz.playing span:nth-child(12){ animation-delay: .40s; }
+        .viz.playing span:nth-child(13){ animation-delay: .08s; }
+        .viz.playing span:nth-child(14){ animation-delay: .30s; }
+
+        /* ===== 컨트롤바 (곰플레이어와 동일 스타일) ===== */
+        .controls {
+            flex-shrink: 0;           /* [강의 외] flex 옵션 */
+            background: #1b1b1b;          /* 진한 검정 */
+            border-top: 1px solid #000;   /* 위 선 */
+            padding: 6px 12px 8px;        /* 안쪽 여백 */
+        }
+        /* 첫째 줄: 시간 + 진행바 + 시간 */
+        .seek-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; } /* [강의 외] flex 정렬 */
+        .time {
+            font-size: 12px; color: #e8a33d; /* ★ 주황 시간 */
+            font-variant-numeric: tabular-nums; letter-spacing: .5px;
+        }
+        input[type="range"].seek {
+            flex: 1; -webkit-appearance: none; appearance: none; /* [강의 외] flex 분배 */
+            height: 4px; background: #4a4a4a; border-radius: 2px; cursor: pointer; /* 회색 트랙 */
+        }
+        input[type="range"].seek::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 11px; height: 11px; border-radius: 50%; /* 동그란 손잡이 */
+            background: #e8a33d; border: 1px solid #2a1c08; /* 주황 */
+        }
+
+        /* 둘째 줄: 버튼들 + 볼륨 */
+        .btn-row { display: flex; align-items: center; gap: 6px; } /* [강의 외] flex 정렬 */
+
+        /* 재생/정지/이전/다음 = 투명 흰색 아이콘 버튼 (곰플레이어와 동일) */
+        .pbtn {
+            position: relative; width: 32px; height: 30px; /* 크기 */
+            background: transparent; border: none; cursor: pointer; /* 투명 */
+        }
+        .pbtn:hover { background: #2a2a2a; border-radius: 3px; } /* 올리면 밝게 */
+        .pbtn.play { width: 38px; height: 32px; } /* 재생 버튼 강조 */
+        .ico { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); } /* 가운데 */
+
+        /* ▶ 재생 삼각형 (곰플레이어와 동일 각도) */
+        .tri { width:0; height:0; border-top:8px solid transparent; border-bottom:8px solid transparent; border-left:13px solid #e8e8e8; margin-left:2px; }
+        /* ⏸ 일시정지 막대 2개 */
+        .pause-ico { display: flex; gap: 3px; } /* [강의 외] flex 정렬 */
+        .pause-ico span { width: 4px; height: 15px; background: #e8e8e8; border-radius: 1px; }
+        /* ■ 정지 사각형 */
+        .stop-ico { width: 13px; height: 13px; background: #e8e8e8; }
+        /* |◀ ▶| 이전/다음 */
+        .skip { display: flex; align-items: center; gap: 1px; } /* [강의 외] flex 정렬 */
+        .skip .bar { width: 3px; height: 14px; background: #e8e8e8; }
+        .skip .tleft  { width:0; height:0; border-top:7px solid transparent; border-bottom:7px solid transparent; border-right:10px solid #e8e8e8; }
+        .skip .tright { width:0; height:0; border-top:7px solid transparent; border-bottom:7px solid transparent; border-left:10px solid #e8e8e8; }
+
+        .spacer { flex: 1; }          /* [강의 외] flex 분배 */
+
+        /* 볼륨 (곰플레이어와 동일, 주황 채움) */
+        .vol-wrap { display: flex; align-items: center; gap: 5px; } /* [강의 외] flex 정렬 */
+        .vol-ico { font-size: 13px; color: #c4c4c4; cursor: pointer; width: 18px; text-align: center; }
+        input[type="range"].vol {
+            -webkit-appearance: none; appearance: none;
+            width: 84px; height: 4px; border-radius: 2px; cursor: pointer;
+            background: linear-gradient(to right, #e8a33d 0%, #e8a33d 60%, #4a4a4a 60%, #4a4a4a 100%); /* [강의 외] 그라데이션 */
+        }
+        input[type="range"].vol::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 10px; height: 10px; border-radius: 50%;
+            background: #e8c08f; border: 1px solid #2a1c08; /* 밝은 주황 손잡이 */
+        }
+
+        /* ===== 재생목록 ===== */
+        .playlist-head {
+            padding: 5px 12px; font-size: 11px; color: #9a9a9a; /* 회색 제목 */
+            background: #141414;          /* 진한 바탕 */
+            border-top: 1px solid #000; border-bottom: 1px solid #000; /* 위아래 선 */
+        }
+        /* 약속에 따라 <ol> 사용 */
+        ol.playlist {
+            list-style: none; margin: 0; padding: 0; /* 여백 제거 */
+            overflow-y: auto;             /* 길면 스크롤 (5장 overflow) */
+            flex: 1;                  /* [강의 외] flex 분배 */
+            background: #121212;          /* 어두운 바탕 */
+            counter-reset: s;         /* [강의 외] CSS 자동 번호매기기(counter). 목록 번호를 자동 생성 */
+        }
+        ol.playlist li {
+            counter-increment: s;     /* [강의 외] 자동번호 */
+            display: flex; justify-content: space-between; /* [강의 외] flex 정렬 */
+            padding: 8px 12px; font-size: 12px; color: #c0c0c0; /* 글자 */
+            border-bottom: 1px solid #1e1e1e; cursor: pointer;
+            transition: background .15s;  /* 5장 transition */
+        }
+        ol.playlist li .tt::before { content: counter(s) ". "; color: #777; } /* [강의 외] 자동번호 */
+        ol.playlist li:hover { background: #1e1e1e; } /* 올리면 밝게 */
+        ol.playlist li.active { background: #3a2a14; color: #f0b860; } /* 재생 중 주황 강조 */
+        ol.playlist li.active .tt::before { color: #e8a33d; } /* 번호도 주황 */
+    </style>
+</head>
+<body>
+    <!-- 곰오디오 본체 -->
+    <div class="gom">
+
+        <!-- ===== 상단 타이틀바 ===== -->
+        <div class="titlebar">
+            <div class="brand">
+                <span class="logo"><b>GOM</b><span>Audio</span></span>
+                <span class="gear" title="환경설정">⚙</span>
+            </div>
+            <div class="sys">
+                <span class="icon" title="음향효과">◉</span>     <!-- 음향 효과 -->
+                <span class="icon" title="항상 위에">⚑</span>     <!-- 핀 -->
+                <span class="divider"></span>                    <!-- 점선 구분 -->
+                <!-- [강의 외] parent.postMessage: iframe 안에서 부모 창에 메시지를 보내는 함수. iframe 밖의 창 제어(최소화·닫기)가 필요해 사용 -->
+                <span class="icon winbtn" title="최소화" onclick="parent.postMessage({action:'min',id:'win-music'},'*')">─</span> <!-- 최소화 -->
+                <span class="icon winbtn" title="닫기" onclick="parent.postMessage({action:'close',id:'win-music'},'*')">✕</span>   <!-- 닫기 -->
+            </div>
+        </div>
+
+        <!-- ===== 곡 정보 영역 ===== -->
+        <div class="now">
+            <!-- 앨범아트 (이미지 교체 가능. 없으면 음표 표시) -->
+            <div class="cover">
+                <!-- ★ 앨범 사진: 이 src만 바꾸면 교체됨 -->
+                <img id="coverImg" src="assets/images/album-sample.jpg" alt="앨범">
+                <span class="note" id="coverNote">♪</span>
+            </div>
+            <!-- 곡 제목 + 아티스트 + 스펙트럼 -->
+            <div class="info">
+                <div class="title" id="title">곡을 선택하세요</div>
+                <div class="artist" id="artist">GOM Audio</div>
+                <!-- 스펙트럼 막대 14개 -->
+                <div class="viz" id="viz">
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 컨트롤바 ===== -->
+        <div class="controls">
+            <!-- 첫째 줄: 시간 + 진행바 + 시간 -->
+            <div class="seek-row">
+                <span class="time" id="cur">00:00</span>
+                <input type="range" class="seek" id="seek" min="0" max="100" value="0"
+                       oninput="onSeek(this.value)">
+                <span class="time" id="dur">00:00</span>
+            </div>
+            <!-- 둘째 줄: 버튼 + 볼륨 -->
+            <div class="btn-row">
+                <!-- |◀ 이전 -->
+                <button class="pbtn" title="이전" onclick="prevTrack()">
+                    <span class="ico skip"><span class="bar"></span><span class="tleft"></span></span>
+                </button>
+                <!-- ▶ 재생/일시정지 -->
+                <button class="pbtn play" id="playBtn" title="재생" onclick="playPause()">
+                    <span class="ico" id="playIco"><span class="tri"></span></span>
+                </button>
+                <!-- ■ 정지 -->
+                <button class="pbtn" title="정지" onclick="stopTrack()">
+                    <span class="ico stop-ico"></span>
+                </button>
+                <!-- ▶| 다음 -->
+                <button class="pbtn" title="다음" onclick="nextTrack()">
+                    <span class="ico skip"><span class="tright"></span><span class="bar"></span></span>
+                </button>
+
+                <span class="spacer"></span>
+
+                <!-- 볼륨 -->
+                <div class="vol-wrap">
+                    <span class="vol-ico" id="volIco" title="음소거" onclick="toggleMute()">🔊</span>
+                    <input type="range" class="vol" id="vol" min="0" max="100" value="60"
+                           oninput="onVolume(this.value)">
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 재생목록 ===== -->
+        <div class="playlist-head">재생목록</div>
+        <!-- 약속에 따라 <ol> 사용. 내용은 JS로 채움 -->
+        <ol class="playlist" id="plist"></ol>
+
+        <!-- 숨겨진 오디오 태그 -->
+        <audio id="audio"></audio>
+    </div>
+
+    <script>
+        /* ===== 곡 목록 (제목 + 아티스트 + 경로) ===== */
+        var tracks = [                /* [강의 외] 배열. 6장엔 배열이 없지만 여러 데이터(색 목록·곡 목록 등)를 한 변수에 담으려 사용 */
+            { title: "Old Pop", artist: "샘플 음원", src: "assets/audio/old_pop.mp3" }
+        ];
+
+        var current = 0;        /* 현재 곡 번호 */
+
+                                      /* [강의 외] id로 요소 찾기. 6장은 document.write로 출력만 배웠는데, 만든 화면을 이후에 제어하려면 이 방식이 필요해 사용 */
+        var audio   = document.getElementById("audio"); /* [강의 외] 요소 찾기 */
+        var listEl  = document.getElementById("plist"); /* [강의 외] 요소 찾기 */
+        var seekBar = document.getElementById("seek"); /* [강의 외] 요소 찾기 */
+        var curEl   = document.getElementById("cur"); /* [강의 외] 요소 찾기 */
+        var durEl   = document.getElementById("dur"); /* [강의 외] 요소 찾기 */
+        var titleEl = document.getElementById("title"); /* [강의 외] 요소 찾기 */
+        var artistEl= document.getElementById("artist"); /* [강의 외] 요소 찾기 */
+        var viz     = document.getElementById("viz"); /* [강의 외] 요소 찾기 */
+        var playIco = document.getElementById("playIco"); /* [강의 외] 요소 찾기 */
+        var playBtn = document.getElementById("playBtn"); /* [강의 외] 요소 찾기 */
+        var volIco  = document.getElementById("volIco"); /* [강의 외] 요소 찾기 */
+        var coverImg= document.getElementById("coverImg"); /* [강의 외] 요소 찾기 */
+
+        /* 재생/일시정지 아이콘 조각 */
+        var TRI = '<span class="tri"></span>';
+        var PAUSE = '<span class="pause-ico"><span></span><span></span></span>';
+
+        /* 앨범 이미지 없으면(로드 실패) 숨기고 음표만 보이게 */
+        coverImg.onerror = function () { coverImg.style.display = "none"; }; /* [강의 외] 요소 스타일을 코드로 변경. 클릭 등에 반응해 색/크기를 바꾸려 사용 */
+
+        /* ===== 재생목록 그리기 ===== */
+        function buildList() {
+            listEl.innerHTML = "";    /* [강의 외] 요소 안 글자를 코드로 바꿈 */
+            for (var i = 0; i < tracks.length; i++) { /* [강의 외] 배열 다루기(추가·꺼냄·개수) */
+                var li = document.createElement("li"); /* [강의 외] 코드로 새 요소 생성. document.write는 처음 한 번만 출력 가능해서, 반복 생성 위해 사용 */
+                                      /* [강의 외] 요소 생성 */
+                var tt = document.createElement("span"); /* [강의 외] 요소 생성 */
+                tt.className = "tt";
+                tt.textContent = tracks[i].title; /* [강의 외] 글자 변경 */
+                var tm = document.createElement("span"); /* [강의 외] 요소 생성 */
+                tm.textContent = "--:--"; /* [강의 외] 글자 변경 */
+                li.appendChild(tt);   /* [강의 외] 만든 요소를 화면에 붙임 */
+                li.appendChild(tm);   /* [강의 외] 요소 추가 */
+                li.onclick = (function (n) {  /* 클릭 시 그 곡 재생 */
+                    return function () { selectTrack(n); };
+                })(i);
+                listEl.appendChild(li); /* [강의 외] 요소 추가 */
+            }
+            highlight();                  /* 현재 곡 강조 */
+        }
+        /* 현재 곡만 강조 */
+        function highlight() {
+            var items = listEl.children;
+            for (var i = 0; i < items.length; i++) { /* [강의 외] 배열 사용 */
+                items[i].className = (i === current) ? "active" : "";
+            }
+        }
+        /* 특정 번호 곡 불러오기 */
+        function selectTrack(n) {
+            current = n;                  /* 번호 갱신 */
+            audio.src = tracks[n].src;    /* 경로 바꾸기 */
+            audio.load();                 /* 새로 불러오기 */
+            titleEl.textContent = tracks[n].title; /* [강의 외] 글자 변경 */
+            artistEl.textContent = tracks[n].artist; /* [강의 외] 글자 변경 */
+            highlight();                  /* 강조 갱신 */
+            playAudio();                  /* 바로 재생 */
+        }
+        /* 재생 */
+        function playAudio() {
+            var p = audio.play();         /* 재생 시도 */
+            if (p !== undefined) { p.catch(function () {}); } /* 파일 없으면 에러 무시 */
+            playIco.innerHTML = PAUSE; /* [강의 외] 글자 변경 */
+            playBtn.title = "일시정지";
+            viz.className = "viz playing"; /* 스펙트럼 켜기 */
+        }
+        /* 일시정지 */
+        function pauseAudio() {
+            audio.pause();                /* 멈춤 */
+            playIco.innerHTML = TRI;  /* [강의 외] 글자 변경 */
+            playBtn.title = "재생";
+            viz.className = "viz";        /* 스펙트럼 멈춤 */
+        }
+        /* 재생/일시정지 토글 */
+        function playPause() {
+            if (audio.paused || audio.ended) { playAudio(); } /* 6장 if문 */
+            else { pauseAudio(); }
+        }
+        /* 정지 */
+        function stopTrack() {
+            audio.pause();                /* 멈춤 */
+            audio.currentTime = 0;        /* 0초로 */
+            playIco.innerHTML = TRI;  /* [강의 외] 글자 변경 */
+            playBtn.title = "재생";
+            viz.className = "viz";        /* 스펙트럼 멈춤 */
+            seekBar.value = 0;            /* 진행바 0 */
+            curEl.textContent = "00:00"; /* [강의 외] 글자 변경 */
+        }
+        /* 이전 (순환) */
+        function prevTrack() {
+            current = (current - 1 + tracks.length) % tracks.length; /* [강의 외] 배열 사용 */
+            selectTrack(current);
+        }
+        /* 다음 (순환) */
+        function nextTrack() {
+            current = (current + 1) % tracks.length; /* [강의 외] 배열 사용 */
+            selectTrack(current);
+        }
+
+        /* 시크바 이동 */
+        function onSeek(val) {
+            if (audio.duration) { audio.currentTime = (val / 100) * audio.duration; }
+        }
+        /* 볼륨 + 막대 주황 채움 */
+        function onVolume(val) {
+            audio.volume = val / 100;     /* 0~1 */
+            audio.muted = (val == 0);     /* 0이면 음소거 */
+            paintVol(val);                /* 채움 색 갱신 */
+            updateVolIcon();
+        }
+        function paintVol(val) {
+            var v = document.getElementById("vol"); /* [강의 외] 요소 찾기 */
+            v.style.background = "linear-gradient(to right, #e8a33d 0%, #e8a33d " + val + "%, #4a4a4a " + val + "%, #4a4a4a 100%)"; /* [강의 외] 그라데이션 */
+        }
+        function toggleMute() {
+            audio.muted = !audio.muted;   /* 참↔거짓 */
+            updateVolIcon();
+        }
+        function updateVolIcon() {
+            if (audio.muted || audio.volume === 0) { volIco.textContent = "🔇"; } /* [강의 외] 글자 변경 */
+            else { volIco.textContent = "🔊"; } /* [강의 외] 글자 변경 */
+        }
+
+        /* mm:ss 변환 */
+        function fmt(sec) {
+            if (isNaN(sec)) { return "00:00"; }  /* 6장 isNaN */
+            var m = Math.floor(sec / 60);        /* 분 */
+            var s = Math.floor(sec % 60);        /* 초 */
+            if (m < 10) { m = "0" + m; }
+            if (s < 10) { s = "0" + s; }
+            return m + ":" + s;
+        }
+
+        /* 길이 알게 되면 전체시간 표시 */
+        audio.onloadedmetadata = function () { durEl.textContent = fmt(audio.duration); }; /* [강의 외] 글자 변경 */
+        /* 재생 중 진행바/시간 갱신 */
+        audio.ontimeupdate = function () {
+            if (audio.duration) { seekBar.value = (audio.currentTime / audio.duration) * 100; }
+            curEl.textContent = fmt(audio.currentTime); /* [강의 외] 글자 변경 */
+        };
+        /* 끝나면 다음 곡 */
+        audio.onended = function () { nextTrack(); };
+
+        /* ===== 시작 설정 ===== */
+        buildList();                       /* 재생목록 그리기 */
+        audio.volume = 0.6;                /* 시작 볼륨 60% */
+        paintVol(60);                      /* 볼륨 막대 주황 채움 */
+        audio.src = tracks[0].src;         /* 첫 곡 경로 */
+        titleEl.textContent = tracks[0].title; /* [강의 외] 글자 변경 */
+        artistEl.textContent = tracks[0].artist; /* [강의 외] 글자 변경 */
+        updateVolIcon();                   /* 스피커 아이콘 초기화 */
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

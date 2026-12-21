@@ -1,0 +1,161 @@
+/* ============================================================
+   Windows XP 웹 구현 - 공통 스타일시트
+   - boot.html / login.html / main.html 에서 모두 사용
+   - 모든 화면은 1280x960 고정 캔버스를 사용하고
+     스테이지(#stage)에서 화면 크기에 맞춰 비율 유지로 확대/축소
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1) 기본 리셋
+   - 모든 요소의 기본 여백 제거
+   - 박스 크기 계산 방식을 padding/border 포함으로 통일
+   ------------------------------------------------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* ------------------------------------------------------------
+   2) html / body 기본 설정
+   - 전체 화면을 사용
+   - 화면을 벗어나는 내용은 가리고 검정 배경으로 채움
+   ------------------------------------------------------------ */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  overflow: hidden;
+  /* XP 실제 글꼴(Trebuchet MS) 우선, 한글은 맑은 고딕 계열 */
+  font-family: "Trebuchet MS", Tahoma, "Malgun Gothic", "맑은 고딕", sans-serif;
+  color: #ffffff;
+}
+
+
+/* ------------------------------------------------------------
+   3) XP 색상 변수 (정확한 톤)
+   - body 에 정의하면 모든 자식 요소에서 var(--이름) 으로 사용 가능
+   - 색상 한 곳에서 관리하면 톤 조정이 쉬움
+   ------------------------------------------------------------ */
+body {
+  /* 폰트 스택 (용도별로 한 곳에서 관리, 각 화면에서 var() 로 사용) */
+  --xp-font-logo:  "Franklin Gothic Medium", Arial, sans-serif; /* 로고·워드마크 (윈도우 기본 Franklin Gothic) */
+  --xp-font-title: "Trebuchet MS", "Libre Franklin", Arial, sans-serif;                    /* 창 제목 표시줄 */
+  --xp-font-ui:    Tahoma, Verdana, "맑은 고딕", sans-serif;                                /* 일반 UI·아이콘 라벨 */
+
+  --xp-bg-top:    #0c3fa4;   /* 상단 진한 파랑 띠 */
+  --xp-bg-mid:    #5d83dc;   /* 메인 파랑 (가운데 본문) */
+  --xp-bg-bot:    #2b2f9a;   /* 하단 진한 파랑 띠 */
+  --xp-top-line:  #c8d7ff;   /* 상단 흰색 가로선 */
+  --xp-top-line2: #b0c1f2;
+  --xp-bot-line:  #ee9c37;   /* 하단 주황 가로선 */
+  --xp-bot-line2: #d27318;
+  --xp-divider:   #bed2ff;   /* 중앙 세로 구분선 */
+  --xp-text:      #ffffff;
+  --xp-text-dim:  #eef4ff;
+  --xp-sel-start: rgba(14, 69, 159, 0.85); /* 선택 타일 배경 시작 */
+  --xp-sel-end:   rgba(13, 70, 166, 0.15); /* 선택 타일 배경 끝   */
+  --xp-sel-bdr:   rgba(180, 210, 255, 0.55); /* 선택 타일 테두리 */
+  --xp-tile-hov:  rgba(20, 74, 160, 0.45);   /* 마우스 오버 배경 */
+  --xp-icon-bg:   #f8fbff;   /* 사용자 아이콘 카드 배경 */
+  --xp-icon-bdr:  #d8ecff;   /* 사용자 아이콘 카드 테두리 */
+  --xp-input-bdr: #7e9bc5;   /* 비밀번호 입력창 테두리 */
+  --xp-text-sh1:  #0b2c76;   /* 텍스트 그림자 톤 1 */
+  --xp-text-sh2:  #284b9f;   /* 텍스트 그림자 톤 2 */
+  --xp-text-sh3:  #24478c;   /* 텍스트 그림자 톤 3 */
+}
+
+
+/* ------------------------------------------------------------
+   4) 화면 스케일링 컨테이너
+   - 뷰포트 전체를 차지하고 캔버스를 가운데 정렬
+   - 안의 1280x960 캔버스를 화면 크기에 맞춰 자동 확대/축소
+   ------------------------------------------------------------ */
+#stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ------------------------------------------------------------
+   5) 1280x960 고정 캔버스 공통 규격
+   - boot.html 의 #boot 와 같은 크기여서 화면 전환 시 흔들림 없음
+   - position: relative 로 자식 요소가 absolute 로 배치되도록 기준점 제공
+   ------------------------------------------------------------ */
+.canvas {
+  position: relative;
+  width: 1280px;
+  height: 960px;
+  overflow: hidden;
+}
+
+
+/* ------------------------------------------------------------
+   6) 모바일/좁은 화면 안내 (반응형 처리)
+   - XP는 데스크톱 OS라 1280x960 캔버스를 좁은 화면에 그대로 띄우면
+     글자가 너무 작아져 읽을 수 없다.
+   - 수업에서 배운 @media 미디어쿼리로 좁은 화면일 때만
+     안내 오버레이를 자동으로 보여준다. (PC/태블릿 가로에선 숨김)
+   ------------------------------------------------------------ */
+.mobile-notice {
+  display: none;                           /* 기본은 숨김 (PC 화면) */
+}
+
+@media (max-width: 800px) {                /* 화면 폭이 800px 이하일 때만 */
+  .mobile-notice {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 9999;                         /* 캔버스 위로 덮기 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 28px 22px;
+    background: linear-gradient(180deg,
+      var(--xp-bg-top)  0%,
+      var(--xp-bg-mid) 50%,
+      var(--xp-bg-bot) 100%);
+    color: var(--xp-text);
+    text-align: center;
+  }
+  .mobile-notice img {
+    width: 104px;
+    height: auto;
+  }
+  .mobile-notice h2 {
+    font-family: var(--xp-font-logo);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+  .mobile-notice h2 .accent {              /* "xp" 부분만 주황 이탤릭 */
+    color: #ff7a1a;
+    font-style: italic;
+    margin-left: 4px;
+  }
+  .mobile-notice p {
+    max-width: 320px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--xp-text-dim);
+  }
+  .mobile-notice .hint {
+    margin-top: 6px;
+    padding: 9px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 4px;
+    font-size: 13px;
+    color: #d6e3ff;
+  }
+}

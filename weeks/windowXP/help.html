@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>도움말 및 지원 센터 — 1조</title>
+<!-- 발표용 구현 설명 페이지: 수업에서 배운(화이트리스트) 태그를 XP 도움말 화면 안에 자연스럽게 모음 -->
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; }
+  body { font-family:Tahoma,"맑은 고딕",sans-serif; font-size:13px; color:#000; background:#fff; }
+
+  /* 상단 파란 헤더 (XP 도움말 및 지원 센터) */
+  .hsc-head {
+    background:linear-gradient(180deg,#3a7bea 0%,#2b5fd0 100%);
+    color:#fff; padding:12px 18px; display:flex; align-items:center; gap:10px;
+    border-bottom:2px solid #1a3e8c;
+  }
+  .hsc-head img { width:28px; height:28px; }
+  .hsc-head h1 { font-size:18px; text-shadow:1px 1px 2px rgba(0,0,0,.35); }
+
+  /* 도움말 본문 영역: 최대 너비와 여백을 지정해 읽기 편한 레이아웃 */
+  .hsc-body { padding:16px 22px 30px; max-width:780px; }
+
+  /* 목차 내비게이션: 각 섹션으로 이동하는 링크를 가로로 나열 */
+  nav { background:#eef3fb; border:1px solid #c8d6ef; border-radius:4px; padding:8px 12px; margin-bottom:14px; }
+  nav a { color:#15489c; margin-right:16px; text-decoration:none; font-size:12px; }
+  nav a:hover { text-decoration:underline; color:#2f6bd0; }
+
+  /* 섹션 제목(h2): 아래에 구분선을 그어 섹션 경계를 시각적으로 표시 */
+  h2 { color:#0c327d; font-size:15px; margin:18px 0 6px; border-bottom:1px solid #c8d6ef; padding-bottom:3px; }
+
+  /* 팀원 목록(dl/dt/dd): CSS grid로 이름·역할을 두 열로 정렬 */
+  dl { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; margin:6px 0; }
+  dt { font-weight:bold; color:#1a3e8c; white-space:nowrap; }
+  dd { margin:0; }
+
+  /* 파트 구성 표(table): 셀 경계를 합쳐 XP 스타일 테이블로 표현 */
+  table { border-collapse:collapse; margin:8px 0; font-size:12px; width:100%; }
+  caption { text-align:left; font-weight:bold; color:#0c327d; padding:3px 0; }
+  th,td { border:1px solid #c8d6ef; padding:4px 9px; text-align:left; }
+  th { background:#eef3fb; color:#1a3e8c; }
+
+  /* 접기/펼치기 블록(details/summary): JS 없이 HTML 기본 기능만으로 구현 */
+  details { background:#f7faff; border:1px solid #c8d6ef; border-radius:4px; padding:7px 11px; margin:7px 0; }
+  summary { cursor:pointer; color:#15489c; font-weight:bold; }
+  details p { margin:6px 0 0; color:#333; }
+
+  /* 코드 예시 블록(pre/code): 어두운 배경으로 소스코드를 강조 표시 */
+  pre { background:#1e1e28; color:#eaeaea; padding:10px 12px; border-radius:4px; overflow:auto; margin-top:6px; }
+  code { font-family:Consolas,"D2Coding",monospace; font-size:12px; }
+
+  /* 설정 예시 영역(fieldset/legend): 라디오 버튼 그룹을 테두리 박스로 묶음 */
+  fieldset { border:1px solid #c8d6ef; border-radius:4px; padding:8px 14px; margin:10px 0; }
+  legend { color:#1a3e8c; font-weight:bold; padding:0 6px; }
+  fieldset label { margin-right:16px; cursor:pointer; }
+
+  /* 구분선(hr)과 페이지 하단 저작권 표시 영역 */
+  hr { border:none; border-top:1px solid #c8d6ef; margin:16px 0; }
+  footer { color:#777; font-size:11px; margin-top:14px; }
+</style>
+</head>
+
+<body>
+  <!-- 헤더 -->
+  <header class="hsc-head">
+    <img src="assets/icons/startmenu/help.png" alt="도움말">
+    <h1>도움말 및 지원 센터 — 1조 프로젝트</h1>
+  </header>
+
+  <main class="hsc-body">
+    <!-- 목차 -->
+    <nav>
+      <a href="#team">팀 소개</a>
+      <a href="#parts">파트 구성</a>
+      <a href="#impl">구현 설명</a>
+      <a href="#code">사용한 코드</a>
+    </nav>
+
+    <!-- 1. 팀 소개 : dl/dt/dd -->
+    <h2 id="team">1. 팀 소개</h2>
+    <dl>
+      <dt>정**</dt><dd>시스템 · 프레임 (부팅 · 로그인 · 메인 · 내 컴퓨터 · 휴지통)</dd>
+      <dt>백**</dt><dd>브라우저 (옛 IE6 · 야후)</dd>
+      <dt>가**</dt><dd>시스템 종료</dd>
+      <dt>이**</dt><dd>생산성 · 오락 (계산기 · 사진첩 · 게임 · 메모장)</dd>
+      <dt>윤**</dt><dd>미디어 · 팀 (곰플레이어 · 곰오디오 · 팀 소개 · 그림판)</dd>
+    </dl>
+
+    <!-- 2. 파트 구성 : table/thead/tbody/caption -->
+    <h2 id="parts">2. 파트 구성</h2>
+    <table>
+      <caption>화면별 담당과 핵심 기술</caption>
+      <thead>
+        <tr><th>화면</th><th>담당</th><th>핵심 기술</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>부팅</td><td>정**</td><td>@keyframes 애니메이션, meta refresh</td></tr>
+        <tr><td>로그인</td><td>정**</td><td>form, input password, 3단 그라데이션</td></tr>
+        <tr><td>메인 데스크톱</td><td>정**</td><td>iframe 창, 시작 메뉴, footer 작업표시줄</td></tr>
+        <tr><td>브라우저</td><td>백**</td><td>iframe 중첩, 검색 form</td></tr>
+        <tr><td>미디어</td><td>윤**</td><td>video / audio, ol 재생목록</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 3. 구현 설명 : details/summary + pre/code (JS 없이 접기/펼치기) -->
+    <h2 id="impl">3. 구현 설명 (펼쳐 보기)</h2>
+    <details open>
+      <summary>부팅 화면 — JavaScript 없이 자동 전환</summary>
+      <p>수업에서 배운 meta 태그만으로 8초 뒤 로그인 화면으로 넘어갑니다.</p>
+      <pre><code>&lt;meta http-equiv="refresh"
+      content="8; url=login.html"&gt;</code></pre>
+    </details>
+    <details>
+      <summary>로그인 — 사용자를 폼으로 감싸 제출</summary>
+      <p>타일을 클릭하면 그 사용자만 선택(active)되고, 폼을 제출하면 메인으로 이동합니다.</p>
+      <pre><code>&lt;form action="main.html" method="get"&gt;
+  &lt;input type="password"&gt;
+&lt;/form&gt;</code></pre>
+    </details>
+    <details>
+      <summary>메인 — 아이콘 클릭으로 창 열기</summary>
+      <p>아이콘 클릭 시 classList로 창을 보이게 합니다 (배운 범위).</p>
+      <pre><code>icon.addEventListener("click", function () {
+  w.classList.add("open");
+});</code></pre>
+    </details>
+
+    <!-- 4. 사용한 코드 : table -->
+    <h2 id="code">4. 사용한 코드 (배운 범위)</h2>
+    <table>
+      <caption>수업에서 배운 태그 · 속성 활용</caption>
+      <tbody>
+        <tr><th>HTML</th><td>header · nav · footer · section · article · form · iframe · table · dl · details · audio · video · time</td></tr>
+        <tr><th>CSS</th><td>@keyframes · flex · grid · position · 그라데이션 · :hover · transition · border-collapse</td></tr>
+        <tr><th>JavaScript</th><td>getElementById · classList · style · addEventListener · querySelectorAll</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 설정 예시 : fieldset/legend/label + radio -->
+    <!-- fieldset으로 관련 입력 요소를 하나의 테두리 박스 안에 묶고, legend로 그룹 이름을 표시 -->
+    <fieldset>
+      <legend>글자 크기 (예시)</legend>
+      <label><input type="radio" name="fontsize" checked> 보통</label>
+      <label><input type="radio" name="fontsize"> 크게</label>
+      <label><input type="radio" name="fontsize"> 아주 크게</label>
+    </fieldset>
+
+    <!-- 섹션 구분선: 설정 예시와 페이지 하단 정보 사이를 시각적으로 분리 -->
+    <hr>
+    <!-- 페이지 하단: 업데이트 날짜를 time 태그로 시맨틱하게 표시 -->
+    <footer>마지막 업데이트: <time datetime="2026-06-05">2026년 6월 5일</time> · 웹프로그래밍기초 1조</footer>
+  </main>
+</body>
+</html>

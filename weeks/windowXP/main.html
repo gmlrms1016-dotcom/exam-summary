@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windows XP - 바탕화면</title>
+
+<!-- 공통 스타일(리셋·색상/폰트 변수·#stage 스케일링) -->
+<link rel="stylesheet" href="common.css">
+
+<style>
+  /* ============================================================
+     바탕화면(로그인 이후) 화면 전용 스타일
+     - 1280x960 고정 캔버스, 아래 작업표시줄 30px
+     - 바탕화면 아이콘 11개(내 컴퓨터·휴지통 + 조원 앱 9개)를
+       a href + target 으로 각 창의 iframe 에 열어 띄운다
+     ============================================================ */
+
+
+  /* --------------------------------------------------------
+     1) 바탕화면: Bliss 배경 이미지를 꽉 채움(cover)
+     -------------------------------------------------------- */
+  #desktop {
+    background-color: #235acb;                 /* 이미지 로드 전 대체 색 */
+    background-image: url('assets/bliss.jpg');
+    background-position: center center;
+    background-size: cover;                    /* 캔버스를 가득 채우게 */
+    background-repeat: no-repeat;
+  }
+
+
+  /* --------------------------------------------------------
+     2) 바탕화면 아이콘 (11개: 내 컴퓨터·휴지통·익스플로러·메모장·
+        사진첩·게임·계산기·곰플레이어·곰오디오·팀 소개·그림판)
+     - <a> 자체가 클릭 영역. 클릭하면 href 가 각 창의 iframe 에
+       해당 페이지를 싣고, setupWindow() 가 창을 보이게 함
+     -------------------------------------------------------- */
+  .desktop-icon {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    width: 80px;
+    padding: 4px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--xp-text);
+    font-family: var(--xp-font-ui);
+    font-size: 12px;
+    border: 1px solid transparent;            /* 선택 시 점선 자리 확보 */
+    border-radius: 2px;
+  }
+  .desktop-icon img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 3px;
+  }
+  .desktop-icon span {
+    /* 글자가 배경 위에서도 잘 보이도록 그림자 */
+    text-shadow: 1px 1px 2px #00204e;
+    line-height: 1.2;
+  }
+  /* 마우스 올리면 옅은 파란 강조 */
+  .desktop-icon:hover {
+    background-color: rgba(60, 120, 220, 0.35);
+    border-color: rgba(180, 210, 255, 0.5);
+  }
+
+
+  /* --------------------------------------------------------
+     3) 창(window) - 기본은 숨김, 아이콘 클릭 시 .open 으로 표시
+     - 제목줄 + 본문(iframe) 세로 배치
+     -------------------------------------------------------- */
+  .window {
+    position: absolute;
+    top: 96px;
+    left: 160px;
+    width: 520px;
+    height: 400px;
+    display: none;                 /* 기본 숨김 */
+    flex-direction: column;
+    background-color: #ece9d8;     /* XP 창 본체 베이지 */
+    border: 3px solid #0831d9;     /* XP 파란 테두리 */
+    border-top: none;              /* 위는 제목줄이 대신함 */
+    border-radius: 8px 8px 0 0;
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.45);
+    z-index: 100;
+  }
+  .window.open {
+    display: flex;                 /* 열린 상태 */
+  }
+  /* 최대화: 캔버스(1280x960)에서 작업표시줄(30) 제외한 영역 */
+  .window.maximized {
+    top: 0;
+    left: 0;
+    width: 1280px;
+    height: 930px;
+    border-radius: 0;
+  }
+
+
+  /* 제목줄 - XP Luna 파란 그라데이션 */
+  .title-bar {
+    height: 28px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding-left: 5px;
+    padding-right: 3px;
+    background: linear-gradient(180deg,
+      #0058ee 0%,
+      #3593ff 9%,
+      #2b8bff 40%,
+      #1278ef 88%,
+      #0654d6 100%);
+    border-radius: 6px 6px 0 0;
+    color: var(--xp-text);
+  }
+  .window.maximized .title-bar {
+    border-radius: 0;
+  }
+  .title-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+    flex-shrink: 0;
+  }
+  .title-text {
+    flex-grow: 1;                  /* 가운데 공간을 모두 차지 → 버튼은 오른쪽 */
+    font-family: var(--xp-font-title);
+    font-weight: bold;
+    font-size: 13px;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+
+  /* 제목줄 버튼 _ ㅁ X (이미지 사용) */
+  .win-buttons {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .win-btn {
+    display: block;
+    cursor: pointer;
+  }
+  .win-btn img {
+    width: 21px;
+    height: 21px;
+    display: block;
+  }
+  .win-btn:hover img {
+    /* 살짝 밝게 보이도록 옅은 흰 테두리 느낌 */
+    opacity: 0.88;
+  }
+
+  /* 창 본문 - iframe 이 들어가는 흰 영역 */
+  .window-body {
+    flex-grow: 1;
+    min-height: 0;                 /* flex 안에서 iframe 이 줄어들 수 있게 */
+    background-color: #ffffff;
+    border-top: 1px solid #0831d9;
+  }
+  .window-body iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    background-color: #ffffff;
+  }
+
+
+  /* --------------------------------------------------------
+     4) 작업표시줄 (하단 30px)
+     -------------------------------------------------------- */
+  .taskbar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 1280px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    background-image: url('assets/win/taskbar_tile.png');  /* 실제 XP 작업표시줄 비트맵(가로 반복) */
+    background-repeat: repeat-x;
+    background-color: #1f54c8;                              /* 이미지 로드 전 대체색 */
+    z-index: 200;
+  }
+
+  /* 시작 버튼 = 실제 XP 비트맵 이미지 (초록 오브+깃발+"시작" 포함) */
+  .start-btn {
+    display: block;
+    height: 30px;
+    cursor: pointer;
+  }
+  .start-btn img {
+    height: 30px;
+    display: block;
+  }
+
+  /* 열린 창의 작업표시줄 버튼 (창이 열렸을 때만 표시) */
+  .task-area {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-left: 8px;
+  }
+  .task-btn {
+    display: none;                 /* 창 열릴 때 .show 로 표시 */
+    align-items: center;
+    gap: 5px;
+    height: 22px;
+    padding-left: 8px;
+    padding-right: 12px;
+    background: linear-gradient(180deg, #3d95f5 0%, #1f66d6 52%, #174fbc 100%);
+    border: 1px solid #17459d;
+    border-radius: 3px;
+    color: var(--xp-text);
+    font-family: var(--xp-font-ui);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .task-btn.show {
+    display: flex;
+  }
+  .task-btn img {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* 오른쪽 시스템 트레이 */
+  .tray {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 10px;
+    padding-right: 12px;
+    background: linear-gradient(180deg, #18a9f5 0%, #0b7dda 52%, #0b63bd 100%);
+    border-left: 1px solid #0d4da5;
+    color: var(--xp-text);
+    font-family: var(--xp-font-ui);
+    font-size: 12px;
+  }
+  .tray .lang {
+    font-weight: bold;
+  }
+
+
+  /* ============================================================
+     5) 시작 메뉴 (시작 버튼 클릭 시 표시) — XP 2단 구성
+     ============================================================ */
+  .start-menu {
+    position: absolute;
+    left: 0;
+    bottom: 30px;                 /* 작업표시줄 바로 위 */
+    width: 386px;
+    display: none;                /* 기본 숨김, .open 으로 표시 */
+    flex-direction: column;
+    background-color: #ffffff;
+    border: 1px solid #0a246a;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 3px 0 12px rgba(0, 0, 0, 0.4);
+    font-family: var(--xp-font-ui);
+    z-index: 300;
+  }
+  .start-menu.open { display: flex; }
+
+  /* 헤더: 사용자 */
+  .sm-header {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-left: 8px;
+    background: linear-gradient(180deg,
+      #1c6fe6 0%, #2f86ef 8%, #2374e6 45%, #0f54bd 92%, #0a4aac 100%);
+    border-radius: 7px 7px 0 0;
+    border-bottom: 2px solid #df8d2e;   /* XP 시작메뉴 주황 구분선 */
+    color: #ffffff;
+  }
+  .sm-header img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border: 1px solid #ffffff;
+    border-radius: 3px;
+    background-color: #6f9be6;
+  }
+  .sm-header .uname {
+    font-size: 16px; font-weight: bold;
+    text-shadow: 1px 1px 1px #0a3a8a;
+  }
+
+  /* 본문 2단 */
+  .sm-body { display: flex; }
+  .sm-left {
+    width: 204px;
+    display: flex;
+    flex-direction: column;       /* '모든 프로그램'을 바닥에 붙이기 위해 */
+    padding-top: 5px;
+    padding-bottom: 4px;
+    background-color: #ffffff;
+  }
+  .sm-right {
+    width: 182px;
+    padding-top: 5px;
+    padding-bottom: 4px;
+    background: linear-gradient(180deg, #d6e6fb 0%, #cfe0f8 100%);
+    border-left: 1px solid #aebfda;
+  }
+
+  /* 메뉴 항목 */
+  .sm-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 8px;
+    text-decoration: none;
+    color: #002a8c;
+    cursor: pointer;
+  }
+  .sm-item:hover { background-color: #2f71d5; color: #ffffff; }
+  .sm-item img { width: 30px; height: 30px; flex-shrink: 0; }
+  .sm-item .txt { display: flex; flex-direction: column; line-height: 1.15; }
+  .sm-item .t1 { font-size: 12px; font-weight: bold; }
+  .sm-item .t2 { font-size: 11px; color: #6a6a6a; }
+  .sm-item:hover .t2 { color: #dbe6f8; }
+  .sm-item .arrow { margin-left: auto; font-size: 11px; color: #5a5a5a; }
+  .sm-item:hover .arrow { color: #ffffff; }
+
+  /* 오른쪽 열: 아이콘·여백 약간 작게 */
+  .sm-right .sm-item { padding-top: 3px; padding-bottom: 3px; }
+  .sm-right .sm-item img { width: 24px; height: 24px; }
+
+  /* 구분선 */
+  .sm-sep {
+    height: 1px;
+    background-color: #c6d6ef;
+    margin: 4px 12px;
+  }
+  .sm-right .sm-sep { background-color: #aebfda; }
+
+  /* 모든 프로그램 (왼쪽 열 바닥) */
+  .sm-all {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;             /* 왼쪽 열 바닥으로 */
+    padding: 6px 8px;
+    border-top: 1px solid #c6d6ef;
+    font-size: 12px; font-weight: bold;
+    color: #002a8c;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .sm-all:hover { background-color: #2f71d5; color: #ffffff; }
+  .sm-all .all-arrow {
+    width: 23px;
+    height: 24px;
+    margin-left: auto;
+  }
+
+  /* 푸터: 로그오프 / 컴퓨터 끄기 */
+  .sm-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    padding: 6px 14px;
+    background: linear-gradient(180deg, #2f86ef 0%, #1660d8 50%, #0d4eb0 100%);
+    border-top: 1px solid #5b8fe0;
+  }
+  .sm-footer a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+  }
+  .sm-footer img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+  .sm-footer a:hover { text-decoration: underline; }
+
+
+  /* ============================================================
+     6) 바탕화면 아이콘 2번째 위치 / 내 컴퓨터 창 크기·위치
+     ============================================================ */
+  #icon-recycle { top: 112px; }     /* 내 컴퓨터 아이콘(top:18) 아래에 */
+  #win-mycomputer {
+    top: 64px;
+    left: 210px;
+    width: 640px;
+    height: 480px;                  /* 내 컴퓨터 창은 조금 크게 */
+  }
+  #win-calc {
+    width: 320px;                   /* 계산기 내용에 맞춰 작게 (빈 공간 제거) */
+    height: 250px;
+  }
+
+
+  /* ============================================================
+     7) 모든 프로그램 펼침(다단계 서브메뉴) — 마우스 올리면 옆에 펼쳐짐
+        (추가 JS 없이 :hover 만으로 동작)
+     ============================================================ */
+  .has-sub { position: relative; }            /* 하위 메뉴의 위치 기준점 */
+  .submenu {
+    display: none;                            /* 평소엔 숨김 */
+    position: absolute;
+    min-width: 190px;
+    padding: 3px;
+    background-color: #ffffff;
+    border: 1px solid #0a246a;
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.35);
+    z-index: 400;
+  }
+  .has-sub:hover > .submenu { display: block; }   /* 마우스 올리면 그 하위메뉴 펼침 */
+
+  /* 모든 프로그램의 1단계 메뉴: 시작메뉴 전체 오른쪽(왼쪽열이 아니라), 바닥 기준 위로 */
+  .sm-all > .submenu { left: 384px; bottom: -1px; }
+  /* 그 안의 중첩 메뉴(보조프로그램·시스템 도구 등): 부모 오른쪽으로 */
+  .submenu .has-sub > .submenu { left: 100%; top: -4px; }
+
+  /* 펼침 메뉴 한 줄 (링크 a, 하위 가진 div 모두) */
+  .submenu .mi {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 9px 4px 6px;
+    color: #000000;
+    text-decoration: none;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .submenu .mi:hover { background-color: #2f71d5; color: #ffffff; }
+  .submenu .mi img { width: 24px; height: 24px; flex-shrink: 0; }
+  .submenu .mi .arrow { margin-left: auto; font-size: 11px; }
+  .submenu .sub-sep { height: 1px; background-color: #d4d0c0; margin: 3px 8px; }
+
+
+  /* ============================================================
+     8) 컴퓨터 끄기 대화상자 (시작메뉴 '컴퓨터 끄기' 클릭 시)
+        - 바탕화면을 어둡게 덮고, 가운데 파란 패널
+     ============================================================ */
+  .shutdown-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 1280px; height: 960px;
+    background-color: rgba(0, 0, 0, 0.5);   /* 바탕화면 어둡게 */
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 500;                           /* 맨 위 */
+  }
+  .shutdown-overlay.open { display: flex; }
+
+  .sd-panel {
+    width: 405px;
+    height: 204px;
+    background-color: #5c8ee4;
+    border: 1px solid #14307a;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+  }
+  .sd-title {
+    height: 43px;
+    background: linear-gradient(to bottom, #0f49c8 0%, #0836ad 70%, #04268a 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px 0 17px;
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+  .sd-title img {
+    width: 32px;
+    height: 24px;
+  }
+  .sd-body {
+    height: 111px;
+    background: linear-gradient(to right, #688fdf 0%, #5a87df 48%, #5c8be2 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    border-bottom: 1px solid rgba(0, 28, 110, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+  .sd-action {
+    width: 88px;
+    height: 78px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 1;
+    text-align: center;
+    text-shadow: 1px 1px 0 rgba(0, 0, 80, 0.55);
+  }
+  .sd-action:hover { background-color: rgba(255, 255, 255, 0.16); }
+  .sd-action img {
+    display: block;
+    width: auto;
+    height: 28px;
+  }
+  .sd-footer {
+    height: 50px;
+    background: linear-gradient(to bottom, #0642bf 0%, #0038a0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 32px;
+  }
+  .sd-cancel {
+    min-width: 72px;
+    height: 24px;
+    background-color: #ece9d8;
+    border: 1px solid #003c74;
+    border-radius: 2px;
+    color: #000000;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #aca899;
+  }
+  .sd-cancel:hover {
+    background-color: #f7f5eb;
+  }
+</style>
+</head>
+
+
+<body>
+
+  <!-- ============================================================
+       모바일/좁은 화면 안내 (common.css 의 @media 가 보이고 숨김 처리)
+       - 화면 폭이 800px 이하일 때만 자동으로 나타난다 (PC 에선 숨김)
+       ============================================================ -->
+  <div class="mobile-notice">
+    <img src="assets/boot/flag.png" alt="Windows XP">
+    <h2>Windows<span class="accent">xp</span></h2>
+    <p>이 페이지는 Windows XP 데스크톱을 재현했습니다.<br>
+       PC 또는 가로 모드의 큰 화면에서 봐주세요.</p>
+    <div class="hint">📱 → 🖥  최소 800px 이상 권장</div>
+  </div>
+
+  <!-- ============================================================
+       스테이지: 화면 크기에 맞춰 캔버스를 비율 유지로 확대/축소
+       ============================================================ -->
+  <div id="stage">
+
+    <!-- 1280x960 고정 캔버스 -->
+    <div id="desktop" class="canvas">
+
+      <!-- ====================================================
+           바탕화면 아이콘 (각 아이콘 = a href + target 으로 iframe 창 열기)
+           ==================================================== -->
+      <!-- 1열 (정** 기본 + 조원 앱) -->
+      <a class="desktop-icon" id="icon-mycomputer" style="left:18px;top:18px" href="mycomputer.html" target="mcframe">
+        <img src="assets/icons/startmenu/mycomputer.png" alt="내 컴퓨터 아이콘"><span>내 컴퓨터</span>
+      </a>
+      <a class="desktop-icon" id="icon-recycle" style="left:18px;top:106px" href="recyclebin.html" target="rbframe">
+        <img src="assets/icons/recycle.png" alt="휴지통 아이콘"><span>휴지통</span>
+      </a>
+      <!-- 백**: 브라우저 -->
+      <a class="desktop-icon" id="icon-ie" style="left:18px;top:194px" href="browser/ie6.html" target="ieframe">
+        <img src="assets/icons/startmenu/ie.png" alt="익스플로러 아이콘"><span>익스플로러</span>
+      </a>
+      <!-- 이**: 생산성·오락 -->
+      <a class="desktop-icon" id="icon-memo" style="left:18px;top:282px" href="apps/memo.html" target="memoframe">
+        <img src="assets/icons/startmenu/memo.png" alt="메모장 아이콘"><span>메모장</span>
+      </a>
+      <a class="desktop-icon" id="icon-gallery" style="left:18px;top:370px" href="apps/gallery.html" target="galframe">
+        <img src="assets/icons/startmenu/mypictures.png" alt="사진첩 아이콘"><span>사진첩</span>
+      </a>
+      <a class="desktop-icon" id="icon-game" style="left:18px;top:458px" href="apps/game.html" target="gameframe">
+        <img src="assets/icons/startmenu/game.png" alt="게임 아이콘"><span>게임</span>
+      </a>
+      <!-- 2열 -->
+      <a class="desktop-icon" id="icon-calc" style="left:118px;top:18px" href="apps/calc.html" target="calcframe">
+        <img src="assets/icons/startmenu/calc.png" alt="계산기 아이콘"><span>계산기</span>
+      </a>
+      <!-- 윤**: 미디어·팀 -->
+      <a class="desktop-icon" id="icon-video" style="left:118px;top:106px" href="media/video.html" target="vidframe">
+        <img src="assets/icons/startmenu/video.png" alt="곰플레이어 아이콘"><span>곰플레이어</span>
+      </a>
+      <a class="desktop-icon" id="icon-music" style="left:118px;top:194px" href="media/music.html" target="musframe">
+        <img src="assets/icons/startmenu/mymusic.png" alt="곰오디오 아이콘"><span>곰오디오</span>
+      </a>
+      <a class="desktop-icon" id="icon-team" style="left:118px;top:282px" href="media/team.html" target="teamframe">
+        <img src="assets/icons/startmenu/messenger.png" alt="팀 소개 아이콘"><span>팀 소개</span>
+      </a>
+      <a class="desktop-icon" id="icon-paint" style="left:118px;top:370px" href="media/paint.html" target="paintframe">
+        <img src="assets/icons/startmenu/paint.png" alt="그림판 아이콘"><span>그림판</span>
+      </a>
+
+
+      <!-- ====================================================
+           창들: 제목줄(아이콘+제목+_ㅁX 이미지 버튼) + 본문(iframe)
+           - 앱마다 창 하나. 기본 숨김, 아이콘 클릭 시 .open
+           ==================================================== -->
+
+      <!-- 내 컴퓨터 창 -->
+      <div class="window" id="win-mycomputer">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/mycomputer.png" alt="">
+          <span class="title-text">내 컴퓨터</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body">
+          <iframe name="mcframe" frameborder="0" title="내 컴퓨터"></iframe>
+        </div>
+      </div>
+
+      <!-- 휴지통 창 -->
+      <div class="window" id="win-recycle">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/recycle.png" alt="">
+          <span class="title-text">휴지통</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body">
+          <iframe name="rbframe" frameborder="0" title="휴지통"></iframe>
+        </div>
+      </div>
+
+      <!-- 익스플로러 창 (백**) -->
+      <div class="window" id="win-ie">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/ie.png" alt="">
+          <span class="title-text">Internet Explorer</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="ieframe" frameborder="0" title="Internet Explorer"></iframe></div>
+      </div>
+
+      <!-- 메모장 창 (이**) -->
+      <div class="window" id="win-memo">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/memo.png" alt="">
+          <span class="title-text">메모장</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="memoframe" frameborder="0" title="메모장"></iframe></div>
+      </div>
+
+      <!-- 사진첩 창 (이**) -->
+      <div class="window" id="win-gallery">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/mypictures.png" alt="">
+          <span class="title-text">사진첩</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="galframe" frameborder="0" title="사진첩"></iframe></div>
+      </div>
+
+      <!-- 게임 창 (이**) -->
+      <div class="window" id="win-game">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/game.png" alt="">
+          <span class="title-text">게임</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="gameframe" frameborder="0" title="게임"></iframe></div>
+      </div>
+
+      <!-- 계산기 창 (이**) -->
+      <div class="window" id="win-calc">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/calc.png" alt="">
+          <span class="title-text">계산기</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="calcframe" frameborder="0" title="계산기"></iframe></div>
+      </div>
+
+      <!-- 곰플레이어 창 (윤**) -->
+      <!-- 곰플레이어: video.html 자체 GOM 타이틀바를 쓰므로 공통 타이틀바 없음 -->
+      <div class="window no-chrome" id="win-video">
+        <div class="window-body"><iframe name="vidframe" frameborder="0" title="곰플레이어"></iframe></div>
+      </div>
+
+      <!-- 곰오디오 창 (윤**) -->
+      <!-- 곰오디오: music.html 자체 GOM 타이틀바를 쓰므로 공통 타이틀바 없음 -->
+      <div class="window no-chrome" id="win-music">
+        <div class="window-body"><iframe name="musframe" frameborder="0" title="곰오디오"></iframe></div>
+      </div>
+
+      <!-- 팀 소개 창 (윤**) -->
+      <div class="window" id="win-team">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/messenger.png" alt="">
+          <span class="title-text">팀 소개</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="teamframe" frameborder="0" title="팀 소개"></iframe></div>
+      </div>
+
+      <!-- 그림판 창 (윤**) -->
+      <div class="window" id="win-paint">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/paint.png" alt="">
+          <span class="title-text">그림판</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="paintframe" frameborder="0" title="그림판"></iframe></div>
+      </div>
+
+      <!-- 도움말 및 지원 창 (시작메뉴 '도움말 및 지원'에서 열림, 발표용) -->
+      <div class="window" id="win-help" style="width:780px; height:580px; left:120px; top:50px">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/help.png" alt="">
+          <span class="title-text">도움말 및 지원 센터</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="helpframe" frameborder="0" title="도움말 및 지원"></iframe></div>
+      </div>
+
+
+      <!-- ====================================================
+           시작 메뉴 (시작 버튼 클릭 시 표시)
+           ==================================================== -->
+      <div class="start-menu" id="start-menu">
+
+        <!-- 헤더: 사용자 (로그인 화면의 Administrator 타일 재사용) -->
+        <div class="sm-header">
+          <img src="assets/cropped/snowflake.png" alt="">
+          <span class="uname">Administrator</span>
+        </div>
+
+        <!-- 본문 2단 -->
+        <div class="sm-body">
+
+          <!-- 왼쪽: 고정 프로그램 + 자주 쓰는 프로그램 -->
+          <div class="sm-left">
+            <a class="sm-item"><img src="assets/icons/startmenu/ie.png" alt=""><span class="txt"><span class="t1">인터넷</span><span class="t2">Internet Explorer</span></span></a>
+            <a class="sm-item"><img src="assets/icons/startmenu/mail.png" alt=""><span class="txt"><span class="t1">전자 메일</span><span class="t2">Outlook Express</span></span></a>
+            <div class="sm-sep"></div>
+            <a class="sm-item"><img src="assets/icons/startmenu/tour.png" alt=""><span class="t1">Windows XP 둘러보기</span></a>
+            <a class="sm-item"><img src="assets/icons/startmenu/media.png" alt=""><span class="t1">Windows Media Player</span></a>
+            <a class="sm-item"><img src="assets/icons/startmenu/messenger.png" alt=""><span class="t1">Windows Messenger</span></a>
+            <a class="sm-item"><img src="assets/icons/startmenu/transfer.png" alt=""><span class="t1">파일 및 설정 전송 마법사</span></a>
+            <a class="sm-item"><img src="assets/icons/startmenu/paint.png" alt=""><span class="t1">그림판</span></a>
+            <!-- 모든 프로그램: 하위메뉴를 가지므로 a 가 아닌 div (a 안에 a 못 넣음) -->
+            <div class="sm-all has-sub"><span>모든 프로그램(P)</span><img class="all-arrow" src="assets/cropped/arrow_T.png" alt="">
+              <div class="submenu">
+                <a class="mi"><img src="assets/icons/startmenu/setprograms.png" alt="">기본 프로그램 설정</a>
+                <a class="mi"><img src="assets/icons/startmenu/connectto.png" alt="">Windows Update</a>
+                <div class="sub-sep"></div>
+
+                <!-- 게임 (하위메뉴) -->
+                <div class="mi has-sub"><img src="assets/icons/startmenu/game.png" alt="">게임<span class="arrow">▶</span>
+                  <div class="submenu">
+                    <a class="mi"><img src="assets/icons/startmenu/game.png" alt="">지뢰 찾기</a>
+                    <a class="mi"><img src="assets/icons/startmenu/game.png" alt="">카드놀이</a>
+                  </div>
+                </div>
+
+                <!-- 보조프로그램 (하위메뉴) -->
+                <div class="mi has-sub"><img src="assets/icons/drives/folder.png" alt="">보조프로그램<span class="arrow">▶</span>
+                  <div class="submenu">
+                    <a class="mi"><img src="assets/icons/startmenu/calc.png" alt="">계산기</a>
+                    <a class="mi"><img src="assets/icons/startmenu/paint.png" alt="">그림판</a>
+                    <a class="mi"><img src="assets/icons/startmenu/memo.png" alt="">메모장</a>
+                    <div class="sub-sep"></div>
+
+                    <!-- 시스템 도구 (3단계 하위메뉴) -->
+                    <div class="mi has-sub"><img src="assets/icons/drives/folder.png" alt="">시스템 도구<span class="arrow">▶</span>
+                      <div class="submenu">
+                        <a class="mi"><img src="assets/icons/drives/harddisk.png" alt="">디스크 정리</a>
+                        <a class="mi"><img src="assets/icons/drives/harddisk.png" alt="">디스크 조각 모음</a>
+                        <a class="mi"><img src="assets/icons/startmenu/help.png" alt="">시스템 복원</a>
+                        <a class="mi"><img src="assets/icons/startmenu/controlpanel.png" alt="">시스템 정보</a>
+                      </div>
+                    </div>
+
+                    <a class="mi"><img src="assets/icons/startmenu/mycomputer.png" alt="">Windows 탐색기</a>
+                  </div>
+                </div>
+
+                <div class="sub-sep"></div>
+                <a class="mi"><img src="assets/icons/startmenu/ie.png" alt="">Internet Explorer</a>
+                <a class="mi"><img src="assets/icons/startmenu/mail.png" alt="">Outlook Express</a>
+                <a class="mi"><img src="assets/icons/startmenu/media.png" alt="">Windows Media Player</a>
+                <a class="mi"><img src="assets/icons/startmenu/messenger.png" alt="">Windows Messenger</a>
+                <a class="mi"><img src="assets/icons/startmenu/video.png" alt="">Windows Movie Maker</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 오른쪽: 문서 / 시스템 -->
+          <div class="sm-right">
+            <a class="sm-item"><img src="assets/icons/startmenu/mydocuments.png" alt=""><span class="t1">내 문서</span></a>
+            <a class="sm-item"><img src="assets/icons/startmenu/recentdocs.png" alt=""><span class="t1">내 최근 문서</span><span class="arrow">▶</span></a>
+            <a class="sm-item"><img src="assets/icons/startmenu/mypictures.png" alt=""><span class="t1">내 그림</span></a>
+            <a class="sm-item"><img src="assets/icons/startmenu/mymusic.png" alt=""><span class="t1">내 음악</span></a>
+            <a class="sm-item"><img src="assets/icons/startmenu/mycomputer.png" alt=""><span class="t1">내 컴퓨터</span></a>
+            <div class="sm-sep"></div>
+            <a class="sm-item"><img src="assets/icons/startmenu/controlpanel.png" alt=""><span class="t1">제어판</span></a>
+            <a class="sm-item"><img src="assets/icons/startmenu/setprograms.png" alt=""><span class="t1">기본 프로그램 설정</span></a>
+            <a class="sm-item"><img src="assets/icons/startmenu/connectto.png" alt=""><span class="t1">연결 대상</span><span class="arrow">▶</span></a>
+            <a class="sm-item"><img src="assets/icons/startmenu/printers.png" alt=""><span class="t1">프린터 및 팩스</span></a>
+            <div class="sm-sep"></div>
+            <a class="sm-item" id="menu-help" href="help.html" target="helpframe"><img src="assets/icons/startmenu/help.png" alt=""><span class="t1">도움말 및 지원</span></a>
+            <a class="sm-item"><img src="assets/icons/startmenu/search.png" alt=""><span class="t1">검색</span></a>
+            <a class="sm-item"><img src="assets/icons/startmenu/run.png" alt=""><span class="t1">실행...</span></a>
+          </div>
+
+        </div>
+
+        <!-- 푸터: 로그오프(→로그인 화면) / 컴퓨터 끄기 -->
+        <div class="sm-footer">
+          <a href="login.html"><img src="assets/cropped/logoff_btn_24.png" alt="">로그오프(L)</a>
+          <a id="menu-shutdown"><img src="assets/cropped/power_btn_24.png" alt="">컴퓨터 끄기(U)</a>
+        </div>
+
+      </div>
+
+
+      <!-- ====================================================
+           컴퓨터 끄기 대화상자 (기본 숨김)
+           ==================================================== -->
+      <div class="shutdown-overlay" id="shutdown-overlay">
+        <div class="sd-panel">
+          <div class="sd-title">
+            <span>시스템 종료</span>
+            <img src="assets/win/sd_flag.png" alt="">
+          </div>
+          <div class="sd-body">
+            <!-- 배경은 CSS, 실제 캡처에서 잘라낸 핵심 버튼만 이미지로 사용 -->
+            <a class="sd-action" id="sd-standby">
+              <img src="assets/win/sd_btn_standby.png" alt="대기 모드">
+              <span>대기 모드(S)</span>
+            </a>
+            <a class="sd-action" href="shutdown/shutdown-progress.html">
+              <img src="assets/win/sd_btn_turnoff.png" alt="끄기">
+              <span>끄기(U)</span>
+            </a>
+            <a class="sd-action" href="boot.html">
+              <img src="assets/win/sd_btn_restart.png" alt="다시 시작">
+              <span>다시 시작(R)</span>
+            </a>
+          </div>
+          <div class="sd-footer">
+            <button class="sd-cancel" id="sd-cancel" type="button">취소</button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ====================================================
+           작업표시줄
+           ==================================================== -->
+      <footer class="taskbar">
+
+        <!-- 시작 버튼 (시작 메뉴는 다음 단계) -->
+        <a class="start-btn" id="start-btn"><img src="assets/win/startbtn.png" alt="시작"></a>
+
+        <!-- 가운데: 열린 창 버튼 영역 -->
+        <div class="task-area">
+          <div class="task-btn" id="task-mycomputer">
+            <img src="assets/icons/startmenu/mycomputer.png" alt="">
+            <span>내 컴퓨터</span>
+          </div>
+          <div class="task-btn" id="task-recycle">
+            <img src="assets/icons/recycle.png" alt="">
+            <span>휴지통</span>
+          </div>
+          <div class="task-btn" id="task-ie"><img src="assets/icons/startmenu/ie.png" alt=""><span>익스플로러</span></div>
+          <div class="task-btn" id="task-memo"><img src="assets/icons/startmenu/memo.png" alt=""><span>메모장</span></div>
+          <div class="task-btn" id="task-gallery"><img src="assets/icons/startmenu/mypictures.png" alt=""><span>사진첩</span></div>
+          <div class="task-btn" id="task-game"><img src="assets/icons/startmenu/game.png" alt=""><span>게임</span></div>
+          <div class="task-btn" id="task-calc"><img src="assets/icons/startmenu/calc.png" alt=""><span>계산기</span></div>
+          <div class="task-btn" id="task-video"><img src="assets/icons/startmenu/video.png" alt=""><span>곰플레이어</span></div>
+          <div class="task-btn" id="task-music"><img src="assets/icons/startmenu/mymusic.png" alt=""><span>곰오디오</span></div>
+          <div class="task-btn" id="task-team"><img src="assets/icons/startmenu/messenger.png" alt=""><span>팀 소개</span></div>
+          <div class="task-btn" id="task-paint"><img src="assets/icons/startmenu/paint.png" alt=""><span>그림판</span></div>
+          <div class="task-btn" id="task-help"><img src="assets/icons/startmenu/help.png" alt=""><span>도움말</span></div>
+        </div>
+
+        <!-- 오른쪽: 시스템 트레이 (시계는 아래 스크립트가 1초마다 갱신) -->
+        <div class="tray">
+          <span class="lang">한</span>
+<time id="clock">오후 2:07</time>
+        </div>
+
+      </footer>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       스크립트
+       - 아이콘 클릭 → 창 표시 + 작업표시줄 버튼 표시
+       - 제목줄 버튼: 최소화/최대화/닫기
+       - 작업표시줄 버튼 클릭 → 창 다시 표시
+       - 캔버스 스케일링 (boot/login 과 동일 패턴)
+       ============================================================ -->
+  <script>
+    // 창 하나를 동작시키는 공통 함수 (앱마다 호출)
+    //  winId: 창 div / iconId: 바탕화면 아이콘 / taskId: 작업표시줄 버튼
+    function setupWindow(winId, iconId, taskId) {
+      var w    = document.getElementById(winId);
+      var icon = document.getElementById(iconId);
+      var task = document.getElementById(taskId);
+      var btns = w.querySelectorAll('.win-btn');   // [0]최소화 [1]최대화 [2]닫기
+
+      // 아이콘 클릭 → 창 열기 (a href 가 iframe 에 내용 로드)
+      icon.addEventListener('click', function() {
+        w.classList.add('open');
+        w.classList.remove('maximized');
+        task.classList.add('show');
+      });
+      // 작업표시줄 버튼 클릭 → 열림/최소화 토글 (제목줄 없는 곰플레이어는 이걸로 여닫음)
+      task.addEventListener('click', function() {
+        w.classList.toggle('open');
+      });
+      // 제목줄 버튼이 있는 창만 연결 (곰플레이어는 제목줄이 없어 건너뜀)
+      if (btns[0]) {
+        // 최소화: 창만 숨김(작업표시줄 버튼 유지)
+        btns[0].addEventListener('click', function() {
+          w.classList.remove('open');
+        });
+      }
+      if (btns[1]) {
+        // 최대화 / 복원
+        btns[1].addEventListener('click', function() {
+          w.classList.toggle('maximized');
+        });
+      }
+      if (btns[2]) {
+        // 닫기: 창 + 작업표시줄 버튼 모두 숨김
+        btns[2].addEventListener('click', function() {
+          w.classList.remove('open');
+          w.classList.remove('maximized');
+          task.classList.remove('show');
+        });
+      }
+    }
+
+    // iframe 안(곰플레이어·곰오디오)의 자체 GOM 타이틀바 버튼이 부모 창을 제어하도록 노출
+    // [강의 외] window.parent 로 부모 페이지의 함수를 호출하는 방식
+    window.appWinClose = function(winId) {
+      var w = document.getElementById(winId);
+      if (!w) return;
+      w.classList.remove('open');
+      w.classList.remove('maximized');
+      var task = document.getElementById('task-' + winId.replace('win-', ''));
+      if (task) task.classList.remove('show');
+    };
+    window.appWinMin = function(winId) {
+      var w = document.getElementById(winId);
+      if (w) w.classList.remove('open');   // 창만 숨김(작업표시줄 버튼은 유지)
+    };
+    window.appWinMax = function(winId) {
+      var w = document.getElementById(winId);
+      if (w) w.classList.toggle('maximized');
+    };
+    // [강의 외] file:// 환경에선 iframe→parent 직접 호출이 차단(origin null)되므로 postMessage 로 받음
+    window.addEventListener('message', function(e) {
+      var d = e.data || {};
+      if (d.action === 'close') appWinClose(d.id);
+      else if (d.action === 'min') appWinMin(d.id);
+      else if (d.action === 'max') appWinMax(d.id);
+    });
+
+    // 앱마다 창 연결
+    setupWindow('win-mycomputer', 'icon-mycomputer', 'task-mycomputer');
+    setupWindow('win-recycle',    'icon-recycle',    'task-recycle');
+    // 조원 앱 창 연결 (백**·이**·윤**)
+    setupWindow('win-ie',      'icon-ie',      'task-ie');
+    setupWindow('win-memo',    'icon-memo',    'task-memo');
+    setupWindow('win-gallery', 'icon-gallery', 'task-gallery');
+    setupWindow('win-game',    'icon-game',    'task-game');
+    setupWindow('win-calc',    'icon-calc',    'task-calc');
+    setupWindow('win-video',   'icon-video',   'task-video');
+    setupWindow('win-music',   'icon-music',   'task-music');
+    setupWindow('win-team',    'icon-team',    'task-team');
+    setupWindow('win-paint',   'icon-paint',   'task-paint');
+    // 도움말: 시작메뉴 '도움말 및 지원' 항목으로 창 열기
+    setupWindow('win-help',    'menu-help',    'task-help');
+
+
+    // ----------- 시작 메뉴 열고 닫기 -----------
+    var startBtn  = document.getElementById('start-btn');
+    var startMenu = document.getElementById('start-menu');
+    startBtn.addEventListener('click', function() {
+      startMenu.classList.toggle('open');     // 시작 버튼 누를 때마다 열고/닫기
+    });
+    // 메뉴 항목(잎)을 클릭하면 메뉴를 닫고 해당 창을 연다 (모든 프로그램 부모 div 는 제외)
+    // 정**: 시작 메뉴 항목도 바탕화면 아이콘처럼 동작 — '인터넷'→익스플로러(야후),
+    //       '그림판'→그림판, 그 외엔 마땅히 연결할 앱이 없어 모두 '내 컴퓨터' 를 연다.
+    //       (해당 바탕화면 아이콘을 대신 클릭해 기존 창 열기 동작을 그대로 재사용)
+    function openFromMenu(item) {
+      if (item.id === 'menu-help') { return; }   // 도움말 및 지원은 자체 동작이 있어 제외
+      var label = item.textContent;             // [강의 외] 항목의 글자를 읽어 무엇을 열지 판단
+      if (label.indexOf('인터넷') > -1 || label.indexOf('Internet Explorer') > -1) {
+        document.getElementById('icon-ie').click();
+      } else if (label.indexOf('그림판') > -1) {
+        document.getElementById('icon-paint').click();
+      } else {
+        document.getElementById('icon-mycomputer').click();
+      }
+    }
+    // 왼쪽·오른쪽 열의 잎 항목(.sm-item) + 모든 프로그램의 잎 항목(a.mi)
+    var menuLeaves = document.querySelectorAll('.sm-item, a.mi');
+    for (var k = 0; k < menuLeaves.length; k++) {
+      menuLeaves[k].addEventListener('click', function() {
+        openFromMenu(this);
+        startMenu.classList.remove('open');      // 클릭하면 시작 메뉴 닫기
+      });
+    }
+
+
+    // ----------- 컴퓨터 끄기 대화상자 -----------
+    var sdOverlay = document.getElementById('shutdown-overlay');
+    // 시작메뉴 '컴퓨터 끄기' → 대화상자 열기 (시작메뉴는 닫음)
+    document.getElementById('menu-shutdown').addEventListener('click', function() {
+      startMenu.classList.remove('open');
+      sdOverlay.classList.add('open');
+    });
+    // 취소 / 대기 모드 → 대화상자 닫기
+    // (시스템 종료 → shutdown.html, 다시 시작 → boot.html 은 a href 로 이동)
+    document.getElementById('sd-cancel').addEventListener('click', function() {
+      sdOverlay.classList.remove('open');
+    });
+    document.getElementById('sd-standby').addEventListener('click', function() {
+      sdOverlay.classList.remove('open');
+    });
+
+
+    // ----------- 캔버스 스케일링 (boot.html / login.html 과 동일) -----------
+    var desktop = document.getElementById('desktop');
+    function fit() {
+      var sw = window.innerWidth / 1280;
+      var sh = window.innerHeight / 960;
+      var s = sw;
+      if (sh < sw) {
+        s = sh;
+      }
+      desktop.style.transform = 'scale(' + s + ')';
+      desktop.style.transformOrigin = 'center center';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+
+
+    // ----------- 작업표시줄 시계 (1초마다 현재 시각 표시) -----------
+    // ※ new Date()(현재 시각)와 setInterval(반복 실행)은 수업에서 배운 범위 밖이라
+    //    시계 표시용으로만 간단히 사용했습니다. (고정 텍스트 대신 실제 시간 표시)
+    function showClock() {
+      var d = new Date();
+      var h = d.getHours();          // 0~23 시
+      var m = d.getMinutes();        // 0~59 분
+      var ap = (h < 12) ? '오전' : '오후';
+      h = h % 12;                    // 12시간제로 변환
+      if (h === 0) { h = 12; }
+      if (m < 10) { m = '0' + m; }   // 한 자리 분 앞에 0
+      document.getElementById('clock').textContent = ap + ' ' + h + ':' + m;
+    }
+    showClock();                     // 처음 한 번 즉시 표시
+    setInterval(showClock, 1000);    // 1초마다 다시 표시
+  </script>
+
+</body>
+</html>

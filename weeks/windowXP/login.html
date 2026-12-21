@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Windows XP - 사용자 선택</title>
+
+  <!-- 공통 스타일(리셋·색상 변수·스테이지 스케일링) -->
+  <link rel="stylesheet" href="common.css">
+
+  <style>
+    /* ============================================================
+       사용자 선택 화면 전용 스타일
+       - 시각 구현만 (실제 로그인 동작은 다음 단계)
+       - 1280x960 캔버스 안에 absolute 좌표 기반 배치
+       ============================================================ */
+
+
+    /* --------------------------------------------------------
+       1) 로그인 캔버스 배경
+       - 3-stop 세로 그라데이션 (위 진한 / 가운데 메인 / 아래 진한)
+       - 비율 10.6% / 71.8% / 17.6% 로 실제 XP와 동일
+       -------------------------------------------------------- */
+    #login {
+      background: linear-gradient(180deg,
+        var(--xp-bg-top) 0,
+        var(--xp-bg-top) 10.6%,
+        var(--xp-bg-mid) 10.6%,
+        var(--xp-bg-mid) 82.4%,
+        var(--xp-bg-bot) 82.4%,
+        var(--xp-bg-bot) 100%);
+    }
+
+
+    /* --------------------------------------------------------
+       2) 상단 흰색 가로선 (y = 10.6% ≈ 102px)
+       - 좌우 끝은 투명, 가운데는 옅은 흰색
+       -------------------------------------------------------- */
+    .top-line {
+      position: absolute;
+      top: 102px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg,
+        transparent 0,
+        var(--xp-top-line) 35%,
+        var(--xp-top-line2) 65%,
+        transparent 100%);
+      opacity: 0.85;
+    }
+
+
+    /* --------------------------------------------------------
+       3) 하단 주황 가로선 (y = 82.4% ≈ 791px)
+       -------------------------------------------------------- */
+    .bottom-line {
+      position: absolute;
+      top: 791px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg,
+        transparent 0,
+        var(--xp-bot-line) 22%,
+        var(--xp-bot-line2) 52%,
+        transparent 100%);
+      opacity: 0.95;
+    }
+
+
+    /* --------------------------------------------------------
+       4) 중앙 세로 구분선
+       -------------------------------------------------------- */
+    .divider {
+      position: absolute;
+      top: 175px;
+      left: 640px;
+      width: 1px;
+      height: 545px;
+      background-color: var(--xp-divider);
+      opacity: 0.32;
+    }
+
+
+    /* --------------------------------------------------------
+       5) 좌측 영역: Microsoft Windows XP 로고 + 안내문
+       -------------------------------------------------------- */
+    .left {
+      position: absolute;
+      top: 355px;
+      left: 245px;
+      width: 360px;
+    }
+    /* 로고 영역: 깃발(이미지) + 글자(실제 텍스트)를 겹쳐 배치 */
+    .logo {
+      position: relative;
+      width: 250px;
+      height: 135px;
+    }
+    /* 우상단 깃발 — z-index를 높여 글자보다 앞(맨 위)에 표시 */
+    .logo-flag {
+      position: absolute;
+      top: 13px;
+      left: 101px;
+      width: 84px;
+      height: auto;
+      display: block;
+      z-index: 3;                /* 글자보다 앞으로 */
+    }
+    /* "Microsoft" 작은 글자 (Windows와 왼쪽 맞춤) */
+    .logo-ms {
+      position: absolute;
+      top: 80px;
+      left: 30px;
+      font-family: var(--xp-font-logo);
+      font-size: 14px;
+      color: var(--xp-text-dim);
+      letter-spacing: 0.3px;
+    }
+    /* "Windows xp" 큰 글자 줄 (Microsoft와 왼쪽 맞춤) */
+    .logo-row {
+      position: absolute;
+      top: 90px;
+      left: 28px;
+      font-family: var(--xp-font-logo);
+      line-height: 0.9;
+      color: var(--xp-text);
+    }
+    .logo-win {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      text-shadow: 1px 1px 2px var(--xp-text-sh1);
+    }
+    .logo-xp {
+      position: relative;
+      top: -12px;                /* Windows 기준으로 위로 올림 */
+      font-size: 22px;
+      font-weight: bold;
+      font-style: italic;
+      color: #e8701c;
+      margin-left: 2px;
+    }
+    .logo-reg  { font-size: 7px; }                     /* Microsoft 옆 등록상표 */
+    .logo-reg2 { font-size: 10px; font-weight: normal; } /* Windows 옆 등록상표 */
+    .instruction {
+      margin-top: 80px;
+      margin-left: 8px;
+      font-size: 17px;
+      color: var(--xp-text);
+      text-shadow: 1px 1px 1px var(--xp-text-sh1);
+    }
+
+
+    /* --------------------------------------------------------
+       6) 우측 영역: 사용자 4명 타일 목록
+       -------------------------------------------------------- */
+    .right {
+      position: absolute;
+      top: 220px;
+      left: 700px;
+      width: 330px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+
+    /* --------------------------------------------------------
+       7) 사용자 타일 한 개
+       -------------------------------------------------------- */
+    .user-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    .user-tile:hover {
+      background-color: var(--xp-tile-hov);
+    }
+
+    /* 선택된 타일 */
+    .user-tile.active {
+      background: linear-gradient(90deg,
+        var(--xp-sel-start) 0,
+        var(--xp-sel-end) 100%);
+      border-color: var(--xp-sel-bdr);
+    }
+
+
+    /* --------------------------------------------------------
+       8) 아이콘 카드 + 사용자 아이콘
+       - 흰색 배경 + 옅은 테두리 + 그림자
+       -------------------------------------------------------- */
+    .icon-frame {
+      width: 56px;
+      height: 56px;
+      background-color: var(--xp-icon-bg);
+      border: 1px solid var(--xp-icon-bdr);
+      box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.38);
+      flex-shrink: 0;
+    }
+    .user-icon {
+      width: 52px;
+      height: 52px;
+      margin: 2px;
+      display: block;
+    }
+
+
+    /* --------------------------------------------------------
+       9) 사용자 이름·힌트·비밀번호 영역
+       -------------------------------------------------------- */
+    .user-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .user-name {
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--xp-text);
+      text-shadow: 1px 1px 1px var(--xp-text-sh3);
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .user-hint {
+      font-size: 13px;
+      color: var(--xp-text);
+      margin-top: 6px;
+    }
+
+    /* 비밀번호 영역: 기본 숨김, 선택 상태에서만 표시 */
+    .password-area {
+      display: none;
+      margin-top: 6px;
+      align-items: center;
+      gap: 6px;
+    }
+    .user-tile.active .password-area {
+      display: flex;
+    }
+
+    .password-area input {
+      width: 170px;
+      height: 28px;
+      padding-left: 6px;
+      padding-right: 6px;
+      border: 1px solid var(--xp-input-bdr);
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: #000000;
+      font-size: 14px;
+    }
+    .password-area input:focus {
+      outline: 1px solid #4a8ad8;
+    }
+    .password-area button {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+    .password-area .globe {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+    .password-area .arrow {
+      width: 24px;
+      height: 24px;
+      display: block;
+      cursor: pointer;
+    }
+
+
+    /* --------------------------------------------------------
+       10) 하단 좌측: 컴퓨터 끄기 버튼
+       -------------------------------------------------------- */
+    .power {
+      position: absolute;
+      bottom: 24px;
+      left: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .power img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+    }
+    .power span {
+      font-size: 13px;
+      color: var(--xp-text);
+    }
+
+
+    /* --------------------------------------------------------
+       11) 하단 우측: 안내 문구
+       -------------------------------------------------------- */
+    .footer-hint {
+      position: absolute;
+      bottom: 24px;
+      right: 27px;
+      width: 540px;
+      font-size: 13px;
+      color: var(--xp-text-dim);
+      text-align: right;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- ============================================================
+       모바일/좁은 화면 안내 (common.css 의 @media 가 보이고 숨김 처리)
+       - 화면 폭이 800px 이하일 때만 자동으로 나타난다 (PC 에선 숨김)
+       ============================================================ -->
+  <div class="mobile-notice">
+    <img src="assets/boot/flag.png" alt="Windows XP">
+    <h2>Windows<span class="accent">xp</span></h2>
+    <p>이 페이지는 Windows XP 데스크톱을 재현했습니다.<br>
+       PC 또는 가로 모드의 큰 화면에서 봐주세요.</p>
+    <div class="hint">📱 → 🖥  최소 800px 이상 권장</div>
+  </div>
+
+  <!-- ============================================================
+       스테이지: 화면 크기에 맞춰 캔버스를 비율 유지로 확대/축소
+       ============================================================ -->
+  <div id="stage">
+
+    <!-- 1280x960 고정 캔버스 -->
+    <div id="login" class="canvas">
+
+      <!-- 상단 흰 가로선 / 하단 주황 가로선 / 중앙 세로 구분선 -->
+      <div class="top-line"></div>
+      <div class="bottom-line"></div>
+      <div class="divider"></div>
+
+
+      <!-- ========================================================
+           좌측: Microsoft Windows XP 로고 + 안내문
+           ======================================================== -->
+      <section class="left">
+        <!-- 로고: 깃발은 이미지로, 글자는 실제 텍스트로 (boot 워드마크와 동일 구성) -->
+        <div class="logo">
+          <img class="logo-flag" src="assets/cropped/flag_login.png" alt="Windows 깃발">
+          <div class="logo-ms">Microsoft<sup class="logo-reg">®</sup></div>
+          <div class="logo-row"><span class="logo-win">Windows<sup class="logo-reg2">®</sup></span><span class="logo-xp">xp</span></div>
+        </div>
+        <p class="instruction">시작하려면 사용자 이름을 클릭하십시오.</p>
+      </section>
+
+
+      <!-- ========================================================
+           우측: 사용자 4명 타일
+           - 첫 번째(Administrator)에 active 가 기본으로 들어가
+             선택 상태 + 비밀번호 입력창이 보이도록 함
+           - JS 에서 클릭 시 active 가 다른 타일로 이동
+           ======================================================== -->
+      <section class="right">
+
+        <!-- 사용자 1: Administrator -->
+        <div class="user-tile active" id="user-admin">
+          <div class="icon-frame">
+            <img class="user-icon"
+                 src="assets/cropped/snowflake.png"
+                 alt="Administrator 아이콘">
+          </div>
+          <div class="user-content">
+            <div class="user-name">Administrator</div>
+            <div class="user-hint">암호 입력</div>
+            <form class="password-area" action="main.html" method="get">
+              <input type="password" maxlength="20">
+              <img class="globe"
+                   src="assets/cropped/globe_T.png"
+                   alt="네트워크">
+              <button type="submit" title="로그인">
+                <img class="arrow"
+                     src="assets/cropped/arrow_T.png"
+                     alt="로그인">
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 사용자 2: User -->
+        <div class="user-tile" id="user-user">
+          <div class="icon-frame">
+            <img class="user-icon"
+                 src="assets/icons/tile_guitar.png"
+                 alt="User 아이콘">
+          </div>
+          <div class="user-content">
+            <div class="user-name">User</div>
+            <div class="user-hint">암호 입력</div>
+            <form class="password-area" action="main.html" method="get">
+              <input type="password" maxlength="20">
+              <img class="globe"
+                   src="assets/cropped/globe_T.png"
+                   alt="네트워크">
+              <button type="submit" title="로그인">
+                <img class="arrow"
+                     src="assets/cropped/arrow_T.png"
+                     alt="로그인">
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 사용자 3: Family -->
+        <div class="user-tile" id="user-family">
+          <div class="icon-frame">
+            <img class="user-icon"
+                 src="assets/icons/tile_butterfly.png"
+                 alt="Family 아이콘">
+          </div>
+          <div class="user-content">
+            <div class="user-name">Family</div>
+            <div class="user-hint">암호 입력</div>
+            <form class="password-area" action="main.html" method="get">
+              <input type="password" maxlength="20">
+              <img class="globe"
+                   src="assets/cropped/globe_T.png"
+                   alt="네트워크">
+              <button type="submit" title="로그인">
+                <img class="arrow"
+                     src="assets/cropped/arrow_T.png"
+                     alt="로그인">
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 사용자 4: Guest (암호 없음 안내) -->
+        <div class="user-tile" id="user-guest">
+          <div class="icon-frame">
+            <img class="user-icon"
+                 src="assets/icons/tile_ball.png"
+                 alt="Guest 아이콘">
+          </div>
+          <div class="user-content">
+            <div class="user-name">Guest</div>
+            <div class="user-hint">암호 없음</div>
+            <form class="password-area" action="main.html" method="get">
+              <input type="password" maxlength="20" placeholder="(암호 없음)">
+              <img class="globe"
+                   src="assets/cropped/globe_T.png"
+                   alt="네트워크">
+              <button type="submit" title="로그인">
+                <img class="arrow"
+                     src="assets/cropped/arrow_T.png"
+                     alt="로그인">
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ========================================================
+           하단 좌측: 컴퓨터 끄기 버튼
+           ======================================================== -->
+      <div class="power" id="power-btn">
+        <img src="assets/cropped/power_btn_24.png" alt="컴퓨터 끄기">
+        <span>컴퓨터 끄기</span>
+      </div>
+
+
+      <!-- ========================================================
+           하단 우측: 안내 문구
+           ======================================================== -->
+      <p class="footer-hint">
+        로그온한 후, 계정을 추가하거나 변경할 수 있습니다.<br>
+        [제어판]으로 가서 [사용자 계정]을 클릭하십시오.
+      </p>
+
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       스크립트
+       - 사용자 타일 클릭 시 선택 상태 전환 (active 클래스 이동)
+       - 캔버스 스케일링 (boot.html 과 동일한 방식)
+       - 실제 로그인 동작(이동, 검증 등)은 다음 단계
+       ============================================================ -->
+  <script>
+    // ----------- 사용자 타일 클릭 처리 -----------
+    // 모든 사용자 타일을 수집
+    var tiles = document.querySelectorAll('.user-tile');
+
+    // 각 타일에 클릭 이벤트 부착
+    for (var i = 0; i < tiles.length; i++) {
+      tiles[i].addEventListener('click', function() {
+        // 1) 모든 타일에서 active 클래스 제거
+        for (var j = 0; j < tiles.length; j++) {
+          tiles[j].classList.remove('active');
+        }
+        // 2) 클릭된 타일에만 active 클래스 추가
+        this.classList.add('active');
+      });
+    }
+
+
+    // ----------- 캔버스 스케일링 (boot.html 과 동일) -----------
+    var login = document.getElementById('login');
+
+    function fit() {
+      // 가로/세로 비율 중 더 작은 값을 사용해 비율 유지
+      var sw = window.innerWidth / 1280;
+      var sh = window.innerHeight / 960;
+      var s = sw;
+      if (sh < sw) {
+        s = sh;
+      }
+      login.style.transform = 'scale(' + s + ')';
+      login.style.transformOrigin = 'center center';
+    }
+
+    // 창 크기가 바뀔 때마다 재계산
+    window.addEventListener('resize', fit);
+
+    // 페이지 처음 열릴 때 한 번 실행
+    fit();
+  </script>
+
+</body>
+</html>

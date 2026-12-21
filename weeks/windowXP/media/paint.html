@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<!-- ↑ HTML5 문서 선언 -->
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <!-- ↑ 한글 깨짐 방지 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>그림판</title>
+    <!-- ↑ 탭 제목 -->
+
+    <!-- 정**이 만든 공통 앱 틀 사용 (team.html 과 동일하게 app.css 기반)
+         → 메뉴바·상태표시줄·폰트·색을 다른 앱과 통일 -->
+    <link rel="stylesheet" href="app.css">
+
+    <style>
+        /* ============================================================
+           그림판 전용 스타일 (app.css 공통 틀 위에 얹는 부분)
+           - 캔버스는 <canvas> 대신 div 격자로 구현 (컨벤션 약속)
+           - 좌측 도구상자 + 우측 캔버스 + 하단 색 팔레트 (XP 그림판 구조)
+           ============================================================ */
+
+        /* 본문(app-body)을 가로로: 좌측 도구상자 + 우측 캔버스 */
+                                      /* [강의 외] flexbox 정렬. 배운 display는 block/inline/inline-block/none 뿐이고, float로는 세로 가운데정렬을 똑같이 못 만들어 사용 */
+
+        /* ===== 좌측 도구상자 (XP 그림판 회색 베벨 패널) ===== */
+        .tools {
+            width: 58px;                  /* 도구상자 너비 */
+            flex-shrink: 0;           /* [강의 외] flex 항목이 줄어들지 않게 함 */
+            padding: 5px;                 /* 안쪽 여백 */
+            background: #ece9d8;          /* XP 베이지 회색 */
+            border-right: 1px solid #aca899; /* 오른쪽 경계선 */
+        }
+        /* 도구 버튼들을 2칸씩 묶는 격자 */
+        .tool-grid {
+            display: grid;            /* [강의 외] grid 표 배치. float로 2열은 되지만 칸 정렬이 흐트러져 grid 사용 */
+            grid-template-columns: 1fr 1fr; /* [강의 외] grid 칸 개수/크기 지정 */
+            gap: 3px;                 /* [강의 외] flex 자식 사이 간격(margin으로 비슷하나 flex와 함께 써서 gap 사용) */
+            margin-bottom: 8px;           /* 아래 여백 */
+        }
+        /* 도구 버튼 한 개 (베벨 입체) */
+        .tbtn {
+            height: 24px;                 /* 버튼 높이 */
+            display: flex; align-items: center; justify-content: center; /* [강의 외] flex 정렬 */
+            font-size: 14px;              /* 아이콘 크기 */
+            cursor: pointer;              /* 손가락 커서 */
+            background: #f5f4ef;          /* 밝은 버튼 바탕 */
+            /* 위/왼쪽 밝고 아래/오른쪽 어두운 베벨 (XP 버튼 입체) */
+            border-top: 1px solid #ffffff;
+            border-left: 1px solid #ffffff;
+            border-right: 1px solid #888379;
+            border-bottom: 1px solid #888379;
+        }
+        .tbtn:hover { background: #fdfdfb; } /* 올리면 살짝 밝게 */
+        /* 현재 선택된 도구 (눌린 상태로 표시) */
+        .tbtn.sel {
+            background: #dcd8c8;          /* 눌린 회색 */
+            /* 베벨 반전 (안으로 들어간 느낌) */
+            border-top: 1px solid #888379;
+            border-left: 1px solid #888379;
+            border-right: 1px solid #ffffff;
+            border-bottom: 1px solid #ffffff;
+        }
+
+        /* 도구상자 안 작은 제목 (붓 굵기 등) */
+        .tools .label { font-size: 10px; color: #555; text-align: center; margin: 4px 0 3px; }
+
+        /* 붓 굵기 버튼 3개 (세로) */
+        .size-list { display: flex; flex-direction: column; gap: 3px; } /* [강의 외] flex 진행방향 지정(가로↔세로). 배운 display엔 flex 값이 없음 */
+        .sbtn {
+            height: 20px;                 /* 높이 */
+            display: flex; align-items: center; justify-content: center; /* [강의 외] flex 정렬 */
+            cursor: pointer;              /* 손가락 커서 */
+            background: #f5f4ef;          /* 밝은 바탕 */
+            border-top: 1px solid #ffffff; border-left: 1px solid #ffffff;
+            border-right: 1px solid #888379; border-bottom: 1px solid #888379;
+        }
+        .sbtn.sel { background: #dcd8c8; border-top:1px solid #888379; border-left:1px solid #888379; border-right:1px solid #fff; border-bottom:1px solid #fff; }
+        /* 굵기를 점 크기로 표현 */
+        .sbtn .dot { background: #000; border-radius: 50%; }
+        .sbtn .d1 { width: 3px; height: 3px; }   /* 가는 점 */
+        .sbtn .d2 { width: 6px; height: 6px; }   /* 중간 점 */
+        .sbtn .d3 { width: 9px; height: 9px; }   /* 굵은 점 */
+
+        /* ===== 우측 캔버스 영역 (흰 배경) ===== */
+        .paint-main {
+            flex-grow: 1;             /* [강의 외] flex 남는 공간 차지 */
+            min-width: 0;                 /* flex 넘침 대비 */
+            padding: 10px;                /* 안쪽 여백 */
+            background: #808080;          /* 캔버스 밖 회색 작업 영역 (XP 그림판) */
+            overflow: auto;               /* 캔버스가 크면 스크롤 (5장 overflow) */
+        }
+        /* 캔버스(격자)를 감싸는 흰 도화지 + 그림자 */
+        .canvas-wrap {
+            display: inline-block;        /* 내용 크기만큼 */
+            background: #ffffff;          /* 흰 도화지 */
+            padding: 0;                   /* 여백 없음 */
+            border: 1px solid #000000;    /* 검은 테두리 */
+            box-shadow: 2px 2px 5px rgba(0,0,0,.4); /* [강의 외] 그림자. 배운 범위에 그림자 속성이 없어 입체감 위해 사용 */
+        }
+        /* div 격자 캔버스 (한 줄 = flex row) */
+        .grid-row { display: flex; }  /* [강의 외] flex 정렬 */
+        /* 격자 한 칸 (픽셀) */
+        .cell {
+            width: 10px; height: 10px;    /* 한 칸 크기 (PX) */
+            background: #ffffff;          /* 기본 흰색 */
+        }
+
+        /* ===== 하단 색 팔레트 ===== */
+        .palette {
+            flex-shrink: 0;           /* [강의 외] flex 옵션 */
+            display: flex;            /* [강의 외] flex 정렬 */
+            align-items: center;      /* [강의 외] flex 세로 정렬. 배운 방식으론 세로 가운데를 똑같이 맞추기 어려움 */
+            gap: 8px;                 /* [강의 외] flex 간격 */
+            padding: 5px 8px;             /* 안쪽 여백 */
+            background: #ece9d8;          /* XP 베이지 */
+            border-top: 1px solid #ffffff;/* 위 밝은 선 */
+        }
+        /* 현재 색 표시 (큰 네모) */
+        .cur-color {
+            width: 28px; height: 28px;    /* 크기 */
+            flex-shrink: 0;           /* [강의 외] flex 옵션 */
+            background: #000000;          /* 현재 색 (JS가 바꿈) */
+            /* 안으로 들어간 베벨 */
+            border-top: 1px solid #888379; border-left: 1px solid #888379;
+            border-right: 1px solid #ffffff; border-bottom: 1px solid #ffffff;
+        }
+        /* 색 칩들을 2줄로 */
+        .swatches {
+            display: grid;            /* [강의 외] grid */
+            grid-template-columns: repeat(14, 16px); /* [강의 외] grid */
+            grid-auto-rows: 16px;     /* [강의 외] grid 자동 칸 크기 */
+            gap: 2px;                 /* [강의 외] flex 간격 */
+        }
+        /* 색 칩 한 개 */
+        .swatch {
+            width: 16px; height: 16px;    /* 칩 크기 */
+            cursor: pointer;              /* 손가락 커서 */
+            border: 1px solid #808080;    /* 회색 테두리 */
+        }
+        .swatch:hover { border-color: #000; } /* 올리면 검은 테두리 */
+
+        /* 전체 지우기 버튼 */
+        .clear-btn {
+            margin-left: auto;            /* 오른쪽 끝으로 */
+            padding: 4px 10px;            /* 안쪽 여백 */
+            font-size: 11px;              /* 글자 크기 */
+            cursor: pointer;              /* 손가락 커서 */
+            background: #f5f4ef;          /* 밝은 바탕 */
+            border-top: 1px solid #ffffff; border-left: 1px solid #ffffff;
+            border-right: 1px solid #888379; border-bottom: 1px solid #888379;
+        }
+        .clear-btn:active { border-top:1px solid #888379; border-left:1px solid #888379; border-right:1px solid #fff; border-bottom:1px solid #fff; }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== 헤더: 메뉴바 (app.css 의 .menubar 스타일, 그림판 메뉴) ===== -->
+    <header class="app-head">
+        <div class="menubar">
+            <span>파일(F)</span><span>편집(E)</span><span>보기(V)</span>
+            <span>그림(I)</span><span>색(C)</span><span>도움말(H)</span>
+        </div>
+    </header>
+
+
+    <!-- ===== 본문: 좌측 도구상자 + 우측 캔버스 ===== -->
+    <main class="app-body">
+
+        <!-- 좌측 도구상자 -->
+        <aside class="tools">
+            <!-- 도구 4개 (2×2) -->
+            <div class="tool-grid">
+                <!-- 연필 (기본 선택) -->
+                <div class="tbtn sel" id="tool-pen" title="연필" onclick="setTool('pen')">✏️</div>
+                <!-- 지우개 -->
+                <div class="tbtn" id="tool-eraser" title="지우개" onclick="setTool('eraser')">🧽</div>
+                <!-- 채우기 -->
+                <div class="tbtn" id="tool-fill" title="채우기" onclick="setTool('fill')">🪣</div>
+                <!-- 스포이드 -->
+                <div class="tbtn" id="tool-pick" title="스포이드" onclick="setTool('pick')">💧</div>
+            </div>
+
+            <!-- 붓 굵기 -->
+            <div class="label">굵기</div>
+            <div class="size-list">
+                <div class="sbtn sel" id="size-1" onclick="setSize(1)"><span class="dot d1"></span></div>
+                <div class="sbtn" id="size-2" onclick="setSize(2)"><span class="dot d2"></span></div>
+                <div class="sbtn" id="size-3" onclick="setSize(3)"><span class="dot d3"></span></div>
+            </div>
+        </aside>
+
+        <!-- 우측 캔버스 영역 -->
+        <section class="paint-main">
+            <!-- 흰 도화지 -->
+            <div class="canvas-wrap">
+                <!-- div 격자 캔버스 (JS가 칸을 채워 넣음) -->
+                <div id="canvas"></div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ===== 색 팔레트 (본문과 상태표시줄 사이) ===== -->
+    <div class="palette">
+        <!-- 현재 색 -->
+        <div class="cur-color" id="curColor"></div>
+        <!-- 색 칩들 (JS가 채움) -->
+        <div class="swatches" id="swatches"></div>
+        <!-- 전체 지우기 -->
+        <button class="clear-btn" onclick="clearAll()">전체 지우기</button>
+    </div>
+
+
+    <!-- ===== 푸터: 상태표시줄 (app.css 의 .app-foot) ===== -->
+    <footer class="app-foot">
+        <span class="cell" id="statusPos">위치: -</span>
+        <span class="cell" id="statusSize">크기: -</span>
+        <span id="statusTool">도구: 연필</span>
+    </footer>
+
+
+    <script>
+        /* ===== 캔버스(격자) 설정 ===== */
+        var COLS = 40;          /* 가로 칸 수 */
+        var ROWS = 26;          /* 세로 칸 수 */
+
+        /* 현재 도구/색/굵기 상태 */
+        var tool = "pen";       /* 현재 도구 (pen/eraser/fill/pick) */
+        var color = "#000000";  /* 현재 색 (기본 검정) */
+        var size = 1;           /* 붓 굵기 (1~3) */
+        var isDown = false;     /* 마우스를 누르고 있는지 (드래그 그리기용) */
+
+        /* 색 데이터(모델)와 화면 칸(ref)을 따로 보관 */
+        var colorModel = [];          /* [강의 외] 배열. 6장엔 배열이 없지만 여러 데이터(색 목록·곡 목록 등)를 한 변수에 담으려 사용 */
+        var cellRefs = [];            /* [강의 외] 배열 */
+
+                                      /* [강의 외] id로 요소 찾기. 6장은 document.write로 출력만 배웠는데, 만든 화면을 이후에 제어하려면 이 방식이 필요해 사용 */
+        var canvas = document.getElementById("canvas"); /* [강의 외] 요소 찾기 */
+        var curColorEl = document.getElementById("curColor"); /* [강의 외] 요소 찾기 */
+        var swatchesEl = document.getElementById("swatches"); /* [강의 외] 요소 찾기 */
+        var statusPos = document.getElementById("statusPos"); /* [강의 외] 요소 찾기 */
+        var statusSize = document.getElementById("statusSize"); /* [강의 외] 요소 찾기 */
+        var statusTool = document.getElementById("statusTool"); /* [강의 외] 요소 찾기 */
+
+        /* XP 그림판 기본 28색 팔레트 (2줄 × 14칸) */
+        var palette = [               /* [강의 외] 배열 */
+            "#000000","#808080","#800000","#808000","#008000","#008080","#000080","#800080","#808040","#004040","#0080ff","#004080","#8000ff","#804000",
+            "#ffffff","#c0c0c0","#ff0000","#ffff00","#00ff00","#00ffff","#0000ff","#ff00ff","#ffff80","#00ff80","#80ffff","#8080ff","#ff0080","#ff8040"
+        ];
+
+        /* ===== 팔레트(색 칩) 그리기 ===== */
+        function buildPalette() {
+            for (var i = 0; i < palette.length; i++) { /* [강의 외] 배열 다루기(추가·꺼냄·개수) */
+                var sw = document.createElement("div"); /* [강의 외] 코드로 새 요소 생성. document.write는 처음 한 번만 출력 가능해서, 반복 생성 위해 사용 */
+                                      /* [강의 외] 요소 생성 */
+                sw.className = "swatch";
+                sw.style.background = palette[i]; /* [강의 외] 요소 스타일을 코드로 변경. 클릭 등에 반응해 색/크기를 바꾸려 사용 */
+                sw.title = palette[i];                   /* 색코드 툴팁 */
+                sw.onclick = (function (c) {             /* 클릭 시 그 색 선택 */
+                    return function () { setColor(c); };
+                })(palette[i]);
+                swatchesEl.appendChild(sw); /* [강의 외] 만든 요소를 화면에 붙임 */
+            }
+        }
+
+        /* ===== 캔버스(격자) 그리기 ===== */
+        function buildCanvas() {
+            for (var r = 0; r < ROWS; r++) {     /* 줄(행)마다 (6장 for 중첩) */
+                colorModel[r] = [];   /* [강의 외] 배열 */
+                cellRefs[r] = [];     /* [강의 외] 배열 */
+                var row = document.createElement("div"); /* [강의 외] 요소 생성 */
+                row.className = "grid-row";
+                for (var c = 0; c < COLS; c++) {  /* 칸(열)마다 */
+                    var cell = document.createElement("div"); /* [강의 외] 요소 생성 */
+                    cell.className = "cell";
+                    colorModel[r][c] = "#ffffff"; /* 처음엔 흰색 */
+                    cellRefs[r][c] = cell;        /* 칸 요소 저장 */
+                    /* 마우스 동작 연결 (좌표 r,c 를 고정해서 넘김) */
+                    (function (rr, cc) {
+                        /* 누르는 순간: 그리기 시작 */
+                        cell.onmousedown = function () { isDown = true; applyTool(rr, cc); }; /* [강의 외] 마우스 누름 이벤트. 배운 건 onmouseover/onmouseout이고 누름/뗌은 강의 밖 */
+                        /* 누른 채 지나가면: 계속 그리기 (드래그) */
+                        cell.onmouseover = function () {
+                            statusPos.textContent = "위치: " + (cc + 1) + ", " + (rr + 1); /* [강의 외] 요소 안 글자를 코드로 바꿈 */
+                            if (isDown) { applyToolDrag(rr, cc); }
+                        };
+                    })(r, c);
+                    row.appendChild(cell); /* [강의 외] 요소 추가 */
+                }
+                canvas.appendChild(row); /* [강의 외] 요소 추가 */
+            }
+            /* 화면 어디서 마우스를 떼도 그리기 끝 */
+            document.onmouseup = function () { isDown = false; }; /* [강의 외] 마우스 뗌 이벤트 */
+            statusSize.textContent = "크기: " + COLS + " x " + ROWS; /* [강의 외] 글자 변경 */
+        }
+
+        /* 한 칸 칠하기 (모델 + 화면 둘 다 갱신) */
+        function paintCell(r, c, col) {
+            if (r < 0 || r >= ROWS || c < 0 || c >= COLS) { return; } /* 칸 밖이면 무시 */
+            colorModel[r][c] = col;          /* 색 데이터 갱신 */
+            cellRefs[r][c].style.background = col; /* [강의 외] 스타일 변경 */
+        }
+
+        /* 붓 굵기만큼 주변 칸도 칠하기 */
+        function brush(r, c, col) {
+            if (size === 1) { paintCell(r, c, col); return; } /* 굵기1: 한 칸 */
+            /* 굵기 2,3: 주변 칸까지 (정사각 범위) */
+            var rad = size - 1;              /* 반경 */
+            for (var dr = -rad; dr <= rad; dr++) {
+                for (var dc = -rad; dc <= rad; dc++) {
+                    paintCell(r + dr, c + dc, col);
+                }
+            }
+        }
+
+        /* 도구를 '클릭'했을 때 동작 */
+        function applyTool(r, c) {
+            if (tool === "pen") { brush(r, c, color); }          /* 연필: 현재 색 */
+            else if (tool === "eraser") { brush(r, c, "#ffffff"); } /* 지우개: 흰색 */
+            else if (tool === "fill") { floodFill(r, c, colorModel[r][c], color); } /* 채우기 */
+            else if (tool === "pick") { pickColor(r, c); }       /* 스포이드 */
+        }
+        /* 도구를 '드래그'할 때 동작 (연필/지우개만 드래그 의미 있음) */
+        function applyToolDrag(r, c) {
+            if (tool === "pen") { brush(r, c, color); }
+            else if (tool === "eraser") { brush(r, c, "#ffffff"); }
+        }
+
+        /* 채우기 (flood fill) - 같은 색으로 이어진 영역을 새 색으로
+           ※ 큐(배열)를 이용한 너비 우선 탐색. 배열은 강의 밖이지만
+              '연결된 칸 칠하기'에 꼭 필요해 사용 (주석으로 설명) */
+        function floodFill(sr, sc, fromCol, toCol) {
+            if (fromCol === toCol) { return; }   /* 같은 색이면 할 필요 없음 */
+            var queue = [[sr, sc]];   /* [강의 외] 배열 */
+            while (queue.length > 0) { /* [강의 외] 배열 사용 */
+                var cell = queue.shift(); /* [강의 외] 배열 사용 */
+                var r = cell[0], c = cell[1];
+                if (r < 0 || r >= ROWS || c < 0 || c >= COLS) { continue; } /* 밖이면 건너뜀 */
+                if (colorModel[r][c] !== fromCol) { continue; } /* 다른 색이면 건너뜀 */
+                paintCell(r, c, toCol);          /* 이 칸 칠하기 */
+                /* 상하좌우 칸을 큐에 추가 */
+                queue.push([r + 1, c]); queue.push([r - 1, c]); /* [강의 외] 배열 사용 */
+                queue.push([r, c + 1]); queue.push([r, c - 1]); /* [강의 외] 배열 사용 */
+            }
+        }
+
+        /* 스포이드: 그 칸의 색을 현재 색으로 가져오기 */
+        function pickColor(r, c) {
+            setColor(colorModel[r][c]);          /* 그 칸 색을 현재 색으로 */
+        }
+
+        /* ===== 도구/색/굵기 바꾸기 ===== */
+        function setTool(t) {
+            tool = t;                            /* 현재 도구 변경 */
+            /* 모든 도구 버튼에서 sel 떼고, 고른 것만 sel */
+            var ids = ["pen","eraser","fill","pick"]; /* [강의 외] 배열 */
+            for (var i = 0; i < ids.length; i++) { /* [강의 외] 배열 사용 */
+                document.getElementById("tool-" + ids[i]).className = "tbtn"; /* [강의 외] 요소 찾기 */
+            }
+            document.getElementById("tool-" + t).className = "tbtn sel"; /* [강의 외] 요소 찾기 */
+            /* 상태표시줄 도구 이름 */
+            var names = { pen:"연필", eraser:"지우개", fill:"채우기", pick:"스포이드" };
+            statusTool.textContent = "도구: " + names[t]; /* [강의 외] 글자 변경 */
+        }
+        function setColor(c) {
+            color = c;                           /* 현재 색 변경 */
+            curColorEl.style.background = c; /* [강의 외] 스타일 변경 */
+        }
+        function setSize(s) {
+            size = s;                            /* 굵기 변경 */
+            for (var i = 1; i <= 3; i++) {       /* 굵기 버튼 sel 갱신 */
+                document.getElementById("size-" + i).className = "sbtn"; /* [강의 외] 요소 찾기 */
+            }
+            document.getElementById("size-" + s).className = "sbtn sel"; /* [강의 외] 요소 찾기 */
+        }
+        /* 전체 지우기 (모두 흰색으로) */
+        function clearAll() {
+            for (var r = 0; r < ROWS; r++) {
+                for (var c = 0; c < COLS; c++) { paintCell(r, c, "#ffffff"); }
+            }
+        }
+
+        /* ===== 시작 설정 ===== */
+        buildPalette();   /* 팔레트 그리기 */
+        buildCanvas();    /* 캔버스 격자 그리기 */
+        setColor("#000000"); /* 시작 색 검정 */
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
