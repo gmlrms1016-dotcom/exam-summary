@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612211204"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SW개발도구활용 12주차 · 충돌 해결과 깔끔한 이력 — conflict · rebase · squash + Pull Request 로 협업하기</title>
+    <meta name="description" content="SW개발도구활용 12주차 정리 — 충돌 해결과 깔끔한 이력 — conflict · rebase · squash + Pull Request 로 협업하기">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="SW개발도구활용 12주차 · 충돌 해결과 깔끔한 이력 — conflict · rebase · squash + Pull Request 로 협업하기">
+    <meta property="og:description" content="SW개발도구활용 12주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612211204">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../SW개발도구활용.html">← SW개발도구활용 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🔧 SW개발도구활용 · 12주차</h1>
+        <p>충돌 해결과 깔끔한 이력 — conflict · rebase · squash + Pull Request 로 협업하기</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-11주차.html">‹ 이전 · <b>11주차</b><br><small>브랜치와 통합 — branch · switch · HEAD → merge (Fast-forward · Three-way) + 원격 브랜치 올리고 지우기</small></a><span></span></nav>
+
+<div class="tip">자료: 12주차 폴더 <code>lecture12.pdf</code>(56쪽 · 펜 필기 없음 · 표지 글자는 Lecture 10) · 제출한 실습 워드(실습 1 ~ 6 화면) · 명령 결과는 Git 2.54 로 직접 돌려 봄 (커밋 번호는 컴퓨터마다 다름)</div>
+<section class="card" id="s1">
+<h2>🎨 12주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/SW개발도구활용-그림정리.html?week=12" title="12주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/SW개발도구활용-그림정리.html?week=12" target="_blank" rel="noopener">🎬 12주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. 충돌(conflict)은 언제 생기나 (8 ~ 12 · 14쪽)</h2>
+<ul><li>두 브랜치가 <b>같은 파일의 같은 부분을 서로 다르게</b> 고쳤을 때 → Git 이 누구 것이 맞는지 몰라서 사람에게 맡김</li><li><b>Fast-forward</b> 는 안 갈라졌으니 충돌이 생길 수 없음 (10쪽) · <b>Three-way</b> 에서만 생길 수 있음 (11쪽)</li><li>Git 은 <b>줄(line) 단위로 비교</b> → 고친 줄끼리 <b>한 줄 이상 떨어져야</b> 알아서 합쳐짐 (12 · 14쪽)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>두 사람이 고친 곳</th><th>결과 (직접 확인)</th></tr>
+<tr><td>서로 다른 파일</td><td>알아서 합쳐짐</td></tr>
+<tr><td>같은 파일 · 사이에 안 고친 줄이 <b>한 줄이라도</b> 있음 (12쪽)</td><td>알아서 합쳐짐</td></tr>
+<tr><td>같은 파일 · <b>바로 붙은 두 줄</b> (14쪽)</td><td><b>CONFLICT</b></td></tr>
+<tr><td>같은 줄을 다르게</td><td><b>CONFLICT</b></td></tr>
+<tr><td>같은 줄을 <b>똑같이</b></td><td>충돌 없음</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s3">
+<h2>2. 충돌 표시 읽기 + 실습 1 (9 · 13 · 15쪽)</h2>
+<pre><code class="language-bash">git branch test                              # main 의 지금 커밋에서 test 만들기
+# main 에서 code1.txt 둘째 줄을 고치고 저장
+git commit -am "update code1 by main"        # -a = 고친 파일 add 까지 한 번에 (새 파일은 안 됨)
+git switch test                              # test 로 이동
+# test 에서 code1.txt 의 같은 줄을 다르게 고치고 저장
+git commit -am "update code1 by test"        # 같은 줄이 서로 다름
+git switch main                              # 받을 쪽으로 이동
+git merge test                               # CONFLICT (content): Merge conflict in code1.txt</code></pre>
+<pre><code class="language-text">첫 줄
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+main 이 고침
+=======
+test 가 고침
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; test</code></pre>
+<table class="ref">
+<tbody>
+<tr><th>표시</th><th>뜻</th></tr>
+<tr><td><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code></td><td>여기부터 <b>지금 브랜치</b>(main) 내용</td></tr>
+<tr><td><code>=======</code></td><td>두 내용을 가르는 줄</td></tr>
+<tr><td><code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; test</code></td><td>여기까지 <b>가져오는 브랜치</b>(test) 내용</td></tr>
+</tbody></table>
+<ul><li>명령 줄이 <code>(main)</code> → <b><code>(main|MERGING)</code></b> 으로 바뀜 = 합치는 중이라 아직 안 끝남</li><li><code>git status</code> 에는 <code>both modified: code1.txt</code> (<code>-s</code> 로 보면 <code>UU</code>)</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 충돌 해결 순서 + 실습 2 · 3 (13 · 16 · 17쪽)</h2>
+<ul><li>① 충돌 난 파일을 편집기로 열기 → ② <b>남길 내용만 두고 표시 세 줄을 지우기</b> (한쪽만 · 둘 다 · 새로 써도 됨) → 저장</li><li>③ <code>git add 파일</code> → ④ <code>git commit -m "메시지"</code> → ⑤ <code>(main|MERGING)</code> 이 <code>(main)</code> 으로 돌아왔는지 확인</li></ul>
+<pre><code class="language-bash">git add code1.txt                            # “이 파일은 해결했음” 표시
+git commit -m "merge"                        # 통합 커밋 → (main|MERGING) 이 (main) 으로
+git log --oneline --all --graph -n 4         # 갈라졌다 다시 모인 모양 확인
+git push origin main                         # 원격에 올리기 → origin/main 이 맨 위로
+git branch -d test                           # 합쳤으므로 -d 로 지워짐</code></pre>
+<pre><code class="language-text">*   d1e212a (HEAD -&gt; main) merge
+|\
+| * 552a1b0 (test) update code1 by test
+* | ffea0a6 update code1 by main
+|/
+* 1ff0ee1 (origin/main) 시작지점</code></pre>
+<ul><li>그만두고 싶으면 <code>git merge --abort</code> → 합치기 전으로 (직접 확인)</li><li>⚠️ 표시를 <b>안 지우고</b> add · commit 해도 오류가 안 남 → <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> 가 그대로 커밋됨 (직접 확인) → 저장하기 전에 꼭 눈으로 보기</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. Rebase — 시작점을 옮기기 (18 ~ 23쪽)</h2>
+<ul><li><b>상황</b>: featureA 를 만드는 중인데 <code>main</code> 에 <b>중요한 버그 수정</b>이 들어감 → 그 수정을 내 브랜치에도 먼저 받고 싶음</li><li><b>rebase</b> = 내 브랜치의 <b>갈라진 곳(base)을 main 의 맨 앞으로</b> 옮기기 → 내 커밋들을 그 뒤에 <b>다시 붙임</b></li></ul>
+<pre><code class="language-bash">git switch featureA           # 옮길 브랜치(개발 브랜치)로 이동 — merge 와 반대
+git rebase main               # 내 커밋을 main 맨 뒤로 옮겨 붙이기
+git switch main               # 다시 main 으로
+git merge featureA            # 이제 안 갈라졌으니 Fast-forward</code></pre>
+<ul><li>좋은 점 (20쪽): 이력이 한 줄로 <b>깔끔</b> · 흐름을 보기 쉬움 · 쓸데없는 통합 커밋이 안 생김</li><li>옮긴 커밋은 <b>번호가 바뀜</b> (<code>7e245f7</code> → <code>732e8f5</code> · 직접 확인) = 내용은 같지만 새로 만든 커밋</li><li>⚠️ <b>주의할 점</b> (20쪽)<ul><li><b>함께 쓰는 브랜치</b>(main · develop)는 rebase 하지 않기 → 남의 이력과 어긋남 · 내 개인 브랜치에서만</li><li>이미 push 한 브랜치를 rebase 하면 push 가 <code>rejected (non-fast-forward)</code> → <code>git push --force-with-lease origin 브랜치</code> (직접 확인)</li><li>커밋을 하나씩 다시 붙이므로 충돌을 <b>여러 번</b> 풀어야 할 수도 있음</li></ul></li><li>rebase 하다 충돌이 나면 → 파일 고치기 → <code>git add 파일</code> → <b><code>git rebase --continue</code></b> (commit 이 아님) · 그만두기 = <code>git rebase --abort</code></li></ul>
+</section>
+<section class="card" id="s6">
+<h2>5. 실습 4 — rebase 한 뒤 merge (30 ~ 33쪽)</h2>
+<pre><code class="language-bash">git branch test                              # 시작지점에서 test 만들기
+git switch test                              # test 로 이동
+git add code2.txt                            # code2.txt 를 고친 뒤 넣기
+git commit -m "testing"                      # test 첫 커밋
+git add code2.txt                            # 한 번 더 고친 뒤 넣기
+git commit -m "testing again"                # test 두 번째 커밋
+git switch main                              # main 으로 이동
+git add code1.txt                            # code1.txt 를 고친 뒤 넣기
+git commit -m "bug fixed"                    # main 에 버그 수정 → 갈라짐
+git switch test                              # 옮길 브랜치로 이동
+git rebase main                              # Successfully rebased and updated refs/heads/test.
+git log --oneline --all --graph -n 4         # 한 줄이 된 것 확인
+git switch main                              # 받을 쪽으로
+git merge test                               # Fast-forward
+git branch -d test                           # 다 쓴 브랜치 지우기</code></pre>
+<pre><code class="language-text">(rebase 전)
+* 9640966 (main) bug fixed
+| * ce3b8c1 (HEAD -&gt; test) testing again
+| * 7e245f7 testing
+|/
+
+(rebase 뒤 — main 에 이어서 test 가 붙음)
+* 0065ef0 (HEAD -&gt; test) testing again
+* 732e8f5 testing
+* 9640966 (main) bug fixed</code></pre>
+</section>
+<section class="card" id="s7">
+<h2>6. Squash — 커밋 여러 개를 하나로 (24 ~ 28쪽)</h2>
+<ul><li><b>상황</b>: 개발하면서 “중간 저장” 커밋을 여러 개 만듦 → main 에는 <b>의미 있는 커밋 하나</b>로 남기고 싶음</li><li>방법: <b>main 으로 이동</b> → <code>git merge --squash 브랜치</code> → <b><code>git commit -m "메시지"</code> 를 따로</b></li></ul>
+<pre><code class="language-bash">git switch main                              # 받을 쪽으로 이동
+git merge --squash featureA                  # 바뀐 내용을 하나로 모아 스테이징까지만 → 아직 커밋 아님
+git commit -m "로그인 기능 완성"               # 내가 커밋해야 main 에 하나로 남음</code></pre>
+<ul><li>Three-way 와 다른 점 (28쪽): 두 갈래를 <b>잇는 커밋이 아니라 완전히 따로 만든 커밋</b> → main 로그에는 중간 커밋이 안 보임</li><li>화면에 <code>Squash commit -- not updating HEAD</code> 가 뜸 = “아직 커밋 안 했음” (직접 확인)</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>7. 실습 5 — squash 로 이력 간소화 (34 · 35쪽)</h2>
+<pre><code class="language-bash">git add .                                    # newfile.txt 를 만든 뒤 넣기
+git commit -m "add new file"                 # main 의 시작 커밋
+git branch test                              # test 만들기
+git switch test                              # test 로 이동
+git add newfile.txt                          # 1번째 줄 추가 뒤 넣기
+git commit -m "add 1st line"                 # 이어서 2nd · 3rd line 도 같은 방법으로 두 번 더
+git log --oneline --graph --all -n 4         # 전 화면
+git switch main                              # 받을 쪽으로
+git merge --squash test                      # 세 커밋의 내용을 하나로 모으기
+git commit -m "newfile 완성"                  # main 에 커밋 하나
+git log --oneline --graph --all -n 5         # 후 화면
+git branch -D test                           # 강제로 지우기</code></pre>
+<pre><code class="language-text">(전)
+* aca3fdb (HEAD -&gt; test) add 3rd line
+* 666c4e6 add 2nd line
+* b97dfb8 add 1st line
+* 33c4d40 (main) add new file
+
+(후 — main 에는 커밋 하나만 더 생김)
+* f7bb2cf (HEAD -&gt; main) newfile 완성
+| * aca3fdb (test) add 3rd line
+| * 666c4e6 add 2nd line
+| * b97dfb8 add 1st line
+|/
+* 33c4d40 add new file</code></pre>
+<ul><li>⚠️ 35쪽은 <code>git branch -d test</code> 라고 적혀 있지만 돌려 보면 <b><code>not fully merged</code> 로 막힘</b> (직접 확인) → squash 는 test 의 커밋을 이어 붙인 게 아니라서 Git 은 “안 합친 브랜치” 로 봄 → 내용이 들어온 걸 확인하고 <b><code>-D</code></b></li></ul>
+</section>
+<section class="card" id="s9">
+<h2>8. 합치는 방법 세 가지 비교 (8 · 18 ~ 28쪽)</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th></th><th><b>merge</b> (Three-way)</th><th><b>rebase</b> 뒤 merge</th><th><b>squash</b> merge</th></tr>
+<tr><td>하는 일</td><td>두 갈래를 잇는 커밋을 만듦</td><td>내 커밋을 main 뒤로 옮겨 붙임</td><td>여러 커밋을 하나로 묶음</td></tr>
+<tr><td>명령을 치는 곳</td><td><b>main</b> 에서</td><td>먼저 <b>개발 브랜치</b>에서</td><td><b>main</b> 에서</td></tr>
+<tr><td>main 의 로그</td><td>갈라졌다 모임 + <code>Merge branch</code></td><td>한 줄 · 커밋 모두 보임</td><td>한 줄 · <b>커밋 하나만</b></td></tr>
+<tr><td>커밋 번호</td><td>그대로</td><td>내 커밋 번호가 <b>바뀜</b></td><td>새 커밋 하나</td></tr>
+<tr><td>어울릴 때</td><td>갈라진 기록을 남기고 싶을 때</td><td>main 의 새 내용을 먼저 받고 깔끔하게</td><td>중간 저장 커밋이 많을 때</td></tr>
+<tr><td>끝난 뒤 지우기</td><td><code>-d</code></td><td><code>-d</code></td><td><b><code>-D</code></b></td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s10">
+<h2>9. Pull Request(PR)란 (36 ~ 40쪽)</h2>
+<ul><li><b>PR</b> = “내 브랜치에서 고친 것을 <code>main</code> 에 <b>합쳐 달라고 요청</b>하는 것” → 내 PC 에서 합치지 않고 <b>GitHub 에서 다 같이 코드를 본 뒤</b> 합침</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>왜 쓰나 (36쪽)</th><th></th></tr>
+<tr><td><b>버그 예방</b></td><td>여러 눈으로 확인</td></tr>
+<tr><td><b>지식 공유 · 성장</b></td><td>코드 리뷰로 서로 배움</td></tr>
+<tr><td><b>기록 · 추적</b></td><td>왜 바꿨는지 나중에 찾아볼 수 있음</td></tr>
+<tr><td><b>협업 효율</b></td><td>충돌을 줄이고 안정적으로 배포</td></tr>
+</tbody></table>
+<ul><li>PR 없이 바로 main 에 push 하면 (39쪽) → 버그가 main 에 남음 · 다른 팀원에게 영향 · 되돌리는 데 시간 · 바뀐 이력을 알기 어려움</li><li>순서 (37 · 40쪽): 브랜치 만들기 → 코드 + 커밋 → 브랜치 push → <b>PR 만들기</b> → 코드 리뷰 → 고쳐서 반영 → <b>병합(merge)</b></li></ul>
+</section>
+<section class="card" id="s11">
+<h2>10. PR 만들고 합치기 (41 ~ 49쪽)</h2>
+<pre><code class="language-bash">git clone 저장소주소              # 팀 저장소 받기 (이미 있으면 git pull)
+git branch tiger                 # 내 개발 브랜치 만들기
+git checkout tiger               # 그 브랜치로 이동 (git switch tiger 와 같음)
+git add .                        # tiger.py 를 만든 뒤 넣기
+git commit -m "tiger"            # 내 브랜치에 커밋
+git push origin tiger            # main 이 아니라 내 브랜치를 올리기</code></pre>
+<ul><li>이제 GitHub 저장소에서<ul><li>① 노란 줄 <b>Compare &amp; pull request</b> → ② 제목 · 설명 쓰기 (<code>tiger 개발을 완료하여 merge 를 요청합니다</code>) · <b>Reviewers</b> 에 볼 사람 → <b>Create pull request</b></li><li>③ 리뷰 · 댓글 (위 → 아래로 쌓임) → 고칠 게 있으면 같은 브랜치에 커밋 · push 하면 PR 에 이어서 붙음</li><li>④ <b>Merge pull request</b> (옆 ▾ = Squash and merge · Rebase and merge) → <b>Confirm merge</b> → ⑤ <b>Delete branch</b></li></ul></li><li>합치기는 <b>원격에서만</b> 됐으니 내 PC 도 맞추기 (49쪽)</li></ul>
+<pre><code class="language-bash">git checkout main                # main 으로 이동
+git pull origin main             # 원격에서 합쳐진 main 을 내 PC 로
+git branch -D tiger              # 다 쓴 내 브랜치 지우기</code></pre>
+<ul><li><code>Merge pull request</code> 로 합쳤으면 <code>-d</code> 로도 지워짐 · Squash 로 합쳤으면 <code>-d</code> 가 막혀서 <code>-D</code> (같은 상황을 만들어 직접 확인)</li><li>42쪽의 <code>git branch origin 개발브랜치명</code> 은 <b><code>git push origin 개발브랜치명</code></b> 을 잘못 쓴 것으로 보임 — 그대로 치면 <code>origin</code> 이라는 <b>브랜치가 생김</b> (직접 확인)</li></ul>
+</section>
+<section class="card" id="s12">
+<h2>11. PR 취소 · 다시 열기 · 버튼이 안 보일 때 (50 ~ 55쪽)</h2>
+<ul><li>합치지 않고 끝내기 = 댓글 쓰고 <b>Close with comment</b> → 빨간 아이콘으로 표시됨 · 나중에 <b>Reopen</b> 으로 다시 열 수 있음</li><li>지난 PR 보기 = 저장소의 <b>Pull requests</b> 메뉴 → Open / Closed</li><li>노란 줄이 안 보이면 = Pull requests → <b>New pull request</b> → <code>base: main</code> ← <code>compare: 내브랜치</code> 고르기<ul><li>브랜치 목록에는 <b>원격에 push 한 것만</b> 나옴 → 안 보이면 push 부터</li></ul></li></ul>
+</section>
+<section class="card" id="s13">
+<h2>12. 실습 6 — PRtest 저장소로 PR 해 보기 (56쪽)</h2>
+<ul><li>새 저장소 <code>PRtest</code> (Private · README 와 함께) → clone → <code>main</code> 에 <code>소스코드.txt</code> · <code>feat1</code> 에 <code>기능1.txt</code> · <code>feat2</code> 에 <code>기능2.txt</code> (한 줄씩)</li></ul>
+<pre><code class="language-bash">git add .                        # main 에서 소스코드.txt 를 만든 뒤 넣기
+git commit -m "소스코드 추가"      # main 커밋
+git push origin main             # main 올리기
+git switch -c feat1              # feat1 만들고 이동
+git add .                        # 기능1.txt 를 만든 뒤 넣기
+git commit -m "기능1"             # feat1 커밋
+git push origin feat1            # feat1 올리기 → GitHub 에 노란 줄
+git switch main                  # main 으로 돌아와서 (안 그러면 feat2 에 feat1 것이 섞임)
+git switch -c feat2              # feat2 만들고 이동
+git add .                        # 기능2.txt 를 만든 뒤 넣기
+git commit -m "기능2"             # feat2 커밋
+git push origin feat2            # feat2 올리기</code></pre>
+<ul><li>GitHub 에서 feat1 · feat2 를 <b>각각</b> PR → 합치기 → Pull requests 의 <b>Closed 에 두 개</b>가 보이면 끝</li></ul>
+</section>
+<section class="card" id="s14">
+<h2>13. 막히면 — 오류 글자로 찾기</h2>
+<table class="ref">
+<tbody>
+<tr><th>화면에 나온 글</th><th>왜</th><th>이렇게</th></tr>
+<tr><td><code>CONFLICT (content)</code></td><td>같은 부분을 다르게 고침</td><td>3번 순서대로</td></tr>
+<tr><td><code>Committing is not possible because you have unmerged files</code></td><td>고친 뒤 <code>git add</code> 를 안 함</td><td><code>git add 파일</code> → commit</td></tr>
+<tr><td><code>cannot switch branch while merging</code></td><td>합치는 중에 이동하려 함</td><td>해결하고 commit · 또는 <code>git merge --abort</code></td></tr>
+<tr><td>명령 줄이 <code>(main|MERGING)</code></td><td>아직 안 끝남</td><td>add → commit</td></tr>
+<tr><td><code>not fully merged</code> (squash 뒤)</td><td>커밋이 이어지지 않음</td><td>확인하고 <code>-D</code></td></tr>
+<tr><td><code>rejected … (non-fast-forward)</code></td><td>올린 브랜치를 rebase 함</td><td>내 브랜치면 <code>--force-with-lease</code></td></tr>
+<tr><td>Compare &amp; pull request 가 안 보임</td><td>브랜치를 push 안 함 · 시간이 지남</td><td>push → New pull request</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s15">
+<h2>14. 핵심 요약</h2>
+<ul><li>충돌 = <b>같은 부분을 다르게</b> 고침 · Three-way 에서만 · <b>붙은 줄도 충돌</b></li><li>해결 = 표시 세 줄 지우고 고치기 → <b>add → commit</b> → <code>(main)</code> 확인</li><li><b>rebase</b> = 개발 브랜치에서 <code>git rebase main</code> → base 를 main 맨 앞으로 · <b>함께 쓰는 브랜치에는 X</b></li><li><b>squash</b> = main 에서 <code>git merge --squash 브랜치</code> → <b>commit 을 따로</b> → 커밋 하나</li><li><b>PR</b> = 브랜치 push → Compare &amp; pull request → 리뷰 → Merge → Confirm → Delete branch → 내 PC 에서 <code>git pull origin main</code></li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-11주차.html">‹ 이전 · <b>11주차</b><br><small>브랜치와 통합 — branch · switch · HEAD → merge (Fast-forward · Three-way) + 원격 브랜치 올리고 지우기</small></a><span></span></nav>
+
+    <p class="wk-src">「SW개발도구활용 · 12주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612211204"></script>
+</body>
+</html>

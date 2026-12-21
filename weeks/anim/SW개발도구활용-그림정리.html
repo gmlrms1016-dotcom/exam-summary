@@ -2828,6 +2828,371 @@
   </g>
 </svg>
 
+<!-- 12주차 ① 충돌 읽고 풀기 -->
+<svg data-fig="sw12conf" viewBox="0 0 600 492" role="img" aria-label="main 과 test 가 같은 줄을 다르게 고쳐 충돌 표시가 생긴 파일과 해결하는 네 단계 그리고 충돌이 생기는 조건 표" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">충돌(conflict) — 같은 부분을 서로 다르게 고침</text>
+  <g data-s="1">
+    <text x="12" y="54" text-anchor="start" class="s b" style="font-size:13px;fill:var(--inh)">main 의 code1.txt</text>
+    <rect x="12" y="62" width="176" height="64" rx="6" style="fill:var(--ink2);fill-opacity:0.06;stroke:var(--ink2);stroke-width:1.4"/>
+    <text x="24" y="86.86" text-anchor="start" class="m" style="font-size:13.5px">첫 줄</text>
+    <rect x="16" y="94" width="168" height="24" rx="3" style="fill:var(--inh);fill-opacity:0.22;stroke:var(--inh);stroke-width:1.2"/>
+    <text x="24" y="110.86" text-anchor="start" class="m" style="font-size:13.5px">main 이 고침</text>
+    <text x="12" y="168" text-anchor="start" class="s b" style="font-size:13px;fill:var(--pa)">test 의 code1.txt</text>
+    <rect x="12" y="176" width="176" height="64" rx="6" style="fill:var(--ink2);fill-opacity:0.06;stroke:var(--ink2);stroke-width:1.4"/>
+    <text x="24" y="200.86" text-anchor="start" class="m" style="font-size:13.5px">첫 줄</text>
+    <rect x="16" y="208" width="168" height="24" rx="3" style="fill:var(--pa);fill-opacity:0.22;stroke:var(--pa);stroke-width:1.2"/>
+    <text x="24" y="224.86" text-anchor="start" class="m" style="font-size:13.5px">test 가 고침</text>
+  </g>
+  <g data-s="2">
+    <path d="M192.0 94.0L215.4 115.9" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="222.0,122.0 212.0,119.5 218.8,112.2" style="fill:var(--ink2)"/>
+    <path d="M192.0 208.0L215.4 186.1" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="222.0,180.0 218.8,189.8 212.0,182.5" style="fill:var(--ink2)"/>
+    <text x="226" y="54" text-anchor="start" class="m" style="font-size:13px;fill:var(--ap)">git merge test</text>
+    <text x="226" y="70" text-anchor="start" class="s b" style="font-size:12.5px;fill:var(--ap)">→ CONFLICT</text>
+    <rect x="226" y="76" width="176" height="160" rx="6" style="fill:var(--ink2);fill-opacity:0.06;stroke:var(--ink2);stroke-width:1.4"/>
+    <text x="238" y="100.86" text-anchor="start" class="m" style="font-size:13.5px">첫 줄</text>
+    <rect x="230" y="108" width="168" height="24" rx="3" style="fill:var(--ap);fill-opacity:0.22;stroke:var(--ap);stroke-width:1.2"/>
+    <text x="238" y="124.86" text-anchor="start" class="m" style="font-size:13.5px">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</text>
+    <rect x="230" y="132" width="168" height="24" rx="3" style="fill:var(--inh);fill-opacity:0.22;stroke:var(--inh);stroke-width:1.2"/>
+    <text x="238" y="148.86" text-anchor="start" class="m" style="font-size:13.5px">main 이 고침</text>
+    <rect x="230" y="156" width="168" height="24" rx="3" style="fill:var(--ap);fill-opacity:0.22;stroke:var(--ap);stroke-width:1.2"/>
+    <text x="238" y="172.86" text-anchor="start" class="m" style="font-size:13.5px">=======</text>
+    <rect x="230" y="180" width="168" height="24" rx="3" style="fill:var(--pa);fill-opacity:0.22;stroke:var(--pa);stroke-width:1.2"/>
+    <text x="238" y="196.86" text-anchor="start" class="m" style="font-size:13.5px">test 가 고침</text>
+    <rect x="230" y="204" width="168" height="24" rx="3" style="fill:var(--ap);fill-opacity:0.22;stroke:var(--ap);stroke-width:1.2"/>
+    <text x="238" y="220.86" text-anchor="start" class="m" style="font-size:13.5px">&gt;&gt;&gt;&gt;&gt;&gt;&gt; test</text>
+  </g>
+  <g data-s="3">
+    <text x="414" y="125" text-anchor="start" class="s b" style="font-size:13px;fill:var(--ap)">여기부터 지금 브랜치</text>
+    <text x="414" y="149" text-anchor="start" class="s b" style="font-size:13px;fill:var(--inh)">내(main) 내용</text>
+    <text x="414" y="173" text-anchor="start" class="s b" style="font-size:13px;fill:var(--ap)">둘을 가르는 줄</text>
+    <text x="414" y="197" text-anchor="start" class="s b" style="font-size:13px;fill:var(--pa)">가져온(test) 내용</text>
+    <text x="414" y="221" text-anchor="start" class="s b" style="font-size:13px;fill:var(--ap)">여기까지 가져온 것</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="266" text-anchor="start" class="b" style="font-size:14px">해결 순서</text>
+    <rect x="12" y="276" width="132" height="48" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="78.0" y="295.25" text-anchor="middle" class="s b" style="font-size:12.5px">표시 세 줄 지우고</text>
+    <text x="78.0" y="313.75" text-anchor="middle" class="s b" style="font-size:12.5px">남길 내용만 두기</text>
+    <path d="M145.0 300.0L150.0 300.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="159.0,300.0 150.0,305.0 150.0,295.0" style="fill:var(--ink2)"/>
+    <rect x="160" y="276" width="132" height="48" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="226.0" y="295.25" text-anchor="middle" class="s b" style="font-size:12.5px">git add 파일</text>
+    <text x="226.0" y="313.75" text-anchor="middle" class="s b" style="font-size:12.5px">해결했다는 표시</text>
+    <path d="M293.0 300.0L298.0 300.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="307.0,300.0 298.0,305.0 298.0,295.0" style="fill:var(--ink2)"/>
+    <rect x="308" y="276" width="132" height="48" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="374.0" y="295.25" text-anchor="middle" class="s b" style="font-size:12.5px">git commit -m</text>
+    <text x="374.0" y="313.75" text-anchor="middle" class="s b" style="font-size:12.5px">통합 커밋</text>
+    <path d="M441.0 300.0L446.0 300.0" style="fill:none;stroke:var(--ink2);stroke-width:1.8"/><polygon points="455.0,300.0 446.0,305.0 446.0,295.0" style="fill:var(--ink2)"/>
+    <rect x="456" y="276" width="132" height="48" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="522.0" y="295.25" text-anchor="middle" class="s b" style="font-size:12.5px">(main|MERGING)</text>
+    <text x="522.0" y="313.75" text-anchor="middle" class="s b" style="font-size:12.5px">→ (main) 확인</text>
+  </g>
+  <g data-s="5">
+    <rect x="12" y="340" width="576" height="28" rx="3" style="fill:var(--oc);fill-opacity:0.18;stroke:var(--oc);stroke-width:1.2"/>
+    <text x="212.0" y="358.68" text-anchor="middle" class="s b" style="font-size:13px">두 사람이 고친 곳</text>
+    <text x="500.0" y="358.68" text-anchor="middle" class="s b" style="font-size:13px">결과</text>
+    <text x="212.0" y="386.68" text-anchor="middle" class="s" style="font-size:13px">서로 다른 파일</text>
+    <rect x="414" y="370" width="172" height="24" rx="3" style="fill:var(--te);fill-opacity:0.18;stroke:var(--te);stroke-width:1"/>
+    <text x="500.0" y="386.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--te)">자동으로 합쳐짐</text>
+    <path d="M12 368L588 368" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="212.0" y="414.68" text-anchor="middle" class="s" style="font-size:13px">같은 파일 · 사이에 안 고친 줄이 한 줄 이상</text>
+    <rect x="414" y="398" width="172" height="24" rx="3" style="fill:var(--te);fill-opacity:0.18;stroke:var(--te);stroke-width:1"/>
+    <text x="500.0" y="414.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--te)">자동으로 합쳐짐</text>
+    <path d="M12 396L588 396" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="212.0" y="442.68" text-anchor="middle" class="s" style="font-size:13px">같은 파일 · 바로 붙은 두 줄</text>
+    <rect x="414" y="426" width="172" height="24" rx="3" style="fill:var(--ap);fill-opacity:0.18;stroke:var(--ap);stroke-width:1"/>
+    <text x="500.0" y="442.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--ap)">CONFLICT</text>
+    <path d="M12 424L588 424" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <text x="212.0" y="470.68" text-anchor="middle" class="s" style="font-size:13px">같은 줄을 다르게</text>
+    <rect x="414" y="454" width="172" height="24" rx="3" style="fill:var(--ap);fill-opacity:0.18;stroke:var(--ap);stroke-width:1"/>
+    <text x="500.0" y="470.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--ap)">CONFLICT</text>
+    <path d="M12 452L588 452" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+  </g>
+</svg>
+
+<!-- 12주차 ② rebase -->
+<svg data-fig="sw12rebase" viewBox="0 0 600 552" role="img" aria-label="featureA 의 커밋을 main 의 버그 수정 커밋 뒤로 옮겨 붙이는 rebase 전과 뒤 그래프와 조심할 점 세 가지" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">rebase — 갈라진 곳(base)을 main 맨 앞으로</text>
+  <g data-s="1">
+    <text x="12" y="52" text-anchor="start" class="s b" style="font-size:14px">전</text>
+    <path d="M60 104L300 104" style="fill:none;stroke:var(--ink2);stroke-width:1.6"/>
+    <path d="M180 104L300 164H420" style="fill:none;stroke:var(--ink2);stroke-width:1.6"/>
+    <circle cx="60" cy="104" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="60" y="129" text-anchor="middle" class="m" style="font-size:12px">C0</text>
+    <circle cx="180" cy="104" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="180" y="129" text-anchor="middle" class="m" style="font-size:12px">C1</text>
+    <circle cx="300" cy="104" r="9" style="fill:var(--inh);stroke:var(--inh);stroke-width:1.8"/>
+    <text x="300" y="129" text-anchor="middle" class="m" style="font-size:12px">C4 버그 수정</text>
+    <circle cx="300" cy="164" r="9" style="fill:var(--pa);stroke:var(--pa);stroke-width:1.8"/>
+    <text x="300" y="189" text-anchor="middle" class="m" style="font-size:12px">C2</text>
+    <circle cx="420" cy="164" r="9" style="fill:var(--pa);stroke:var(--pa);stroke-width:1.8"/>
+    <text x="420" y="189" text-anchor="middle" class="m" style="font-size:12px">C3</text>
+    <rect x="275.0" y="58" width="50" height="24" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="300.0" y="74.5" text-anchor="middle" class="m" style="font-size:12.5px">main</text>
+    <path d="M300.0 82.0L300.0 83.0" style="fill:none;stroke:var(--inh);stroke-width:1.8"/><polygon points="300.0,92.0 295.0,83.0 305.0,83.0" style="fill:var(--inh)"/>
+    <rect x="467.0" y="152" width="78" height="24" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="506.0" y="168.5" text-anchor="middle" class="m" style="font-size:12.5px">featureA</text>
+    <path d="M467.0 164.0L442.0 164.0" style="fill:none;stroke:var(--pa);stroke-width:1.8"/><polygon points="433.0,164.0 442.0,159.0 442.0,169.0" style="fill:var(--pa)"/>
+    <text x="180" y="150" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--oc)">원래 base</text>
+  </g>
+  <g data-s="2">
+    <text x="300" y="222" text-anchor="middle" class="m" style="font-size:13.5px;fill:var(--ap)">git switch featureA  →  git rebase main</text>
+    <path d="M300.0 230.0L300.0 239.0" style="fill:none;stroke:var(--ap);stroke-width:1.8"/><polygon points="300.0,248.0 295.0,239.0 305.0,239.0" style="fill:var(--ap)"/>
+  </g>
+  <g data-s="3">
+    <text x="12" y="262" text-anchor="start" class="s b" style="font-size:14px">뒤</text>
+    <path d="M60 312L540 312" style="fill:none;stroke:var(--ink2);stroke-width:1.6"/>
+    <circle cx="60" cy="312" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="60" y="337" text-anchor="middle" class="m" style="font-size:12px">C0</text>
+    <circle cx="180" cy="312" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="180" y="337" text-anchor="middle" class="m" style="font-size:12px">C1</text>
+    <circle cx="300" cy="312" r="9" style="fill:var(--inh);stroke:var(--inh);stroke-width:1.8"/>
+    <text x="300" y="337" text-anchor="middle" class="m" style="font-size:12px">C4</text>
+    <circle cx="420" cy="312" r="9" style="fill:var(--pa);stroke:var(--pa);stroke-width:1.8"/>
+    <text x="420" y="337" text-anchor="middle" class="m" style="font-size:12px">C2'</text>
+    <circle cx="540" cy="312" r="9" style="fill:var(--pa);stroke:var(--pa);stroke-width:1.8"/>
+    <text x="540" y="337" text-anchor="middle" class="m" style="font-size:12px">C3'</text>
+    <rect x="275.0" y="266" width="50" height="24" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="300.0" y="282.5" text-anchor="middle" class="m" style="font-size:12.5px">main</text>
+    <path d="M300.0 290.0L300.0 291.0" style="fill:none;stroke:var(--inh);stroke-width:1.8"/><polygon points="300.0,300.0 295.0,291.0 305.0,291.0" style="fill:var(--inh)"/>
+    <rect x="501.0" y="266" width="78" height="24" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="540.0" y="282.5" text-anchor="middle" class="m" style="font-size:12.5px">featureA</text>
+    <path d="M540.0 290.0L540.0 291.0" style="fill:none;stroke:var(--pa);stroke-width:1.8"/><polygon points="540.0,300.0 535.0,291.0 545.0,291.0" style="fill:var(--pa)"/>
+    <text x="300" y="354" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--oc)">바뀐 base</text>
+  </g>
+  <g data-s="4">
+    <text x="480" y="354" text-anchor="middle" class="s b" style="font-size:12px;fill:var(--pa)">번호가 바뀐 새 커밋</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="380" text-anchor="start" class="m" style="font-size:13px">그다음  git switch main → git merge featureA</text>
+    <text x="368" y="380" text-anchor="start" class="s b" style="font-size:13px;fill:var(--te)">= 안 갈라졌으니 Fast-forward</text>
+  </g>
+  <g data-s="6">
+    <rect x="12" y="394" width="576" height="146" rx="7" style="fill:var(--ap);fill-opacity:0.07;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="26" y="418" text-anchor="start" class="s b" style="font-size:13px;fill:var(--ap)">× main 처럼 함께 쓰는 브랜치를 rebase</text>
+    <text x="26" y="437" text-anchor="start" class="s b" style="font-size:13px;fill:var(--te)">○ 내 개인 브랜치에서만 (남의 이력과 어긋남)</text>
+    <text x="26" y="462" text-anchor="start" class="s b" style="font-size:13px;fill:var(--ap)">× push 한 브랜치를 rebase 하고 그냥 push</text>
+    <text x="26" y="481" text-anchor="start" class="s b" style="font-size:13px;fill:var(--te)">○ rejected → git push --force-with-lease origin 브랜치</text>
+    <text x="26" y="506" text-anchor="start" class="s b" style="font-size:13px;fill:var(--ap)">× rebase 중 충돌을 고치고 git commit</text>
+    <text x="26" y="525" text-anchor="start" class="s b" style="font-size:13px;fill:var(--te)">○ git add 파일 → git rebase --continue</text>
+  </g>
+</svg>
+
+<!-- 12주차 ③ squash -->
+<svg data-fig="sw12squash" viewBox="0 0 600 528" role="img" aria-label="test 브랜치의 커밋 세 개를 squash 로 묶어 main 에 커밋 하나로 남기는 전과 뒤 그래프와 명령 순서" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">squash — 중간 저장 커밋을 하나로 묶어 합치기</text>
+  <g data-s="1">
+    <text x="12" y="52" text-anchor="start" class="s b" style="font-size:14px">전</text>
+    <path d="M60 140L190 84H450" style="fill:none;stroke:var(--ink2);stroke-width:1.6"/>
+    <circle cx="60" cy="140" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="60" y="165" text-anchor="middle" class="m" style="font-size:12px">33c4d40</text>
+    <circle cx="190" cy="84" r="9" style="fill:var(--pa);stroke:var(--pa);stroke-width:1.8"/>
+    <text x="190" y="109" text-anchor="middle" class="m" style="font-size:12px">b97dfb8</text>
+    <circle cx="320" cy="84" r="9" style="fill:var(--pa);stroke:var(--pa);stroke-width:1.8"/>
+    <text x="320" y="109" text-anchor="middle" class="m" style="font-size:12px">666c4e6</text>
+    <circle cx="450" cy="84" r="9" style="fill:var(--pa);stroke:var(--pa);stroke-width:1.8"/>
+    <text x="450" y="109" text-anchor="middle" class="m" style="font-size:12px">aca3fdb</text>
+    <rect x="109.0" y="128" width="50" height="24" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="134.0" y="144.5" text-anchor="middle" class="m" style="font-size:12.5px">main</text>
+    <path d="M109.0 140.0L83.0 140.0" style="fill:none;stroke:var(--inh);stroke-width:1.8"/><polygon points="74.0,140.0 83.0,135.0 83.0,145.0" style="fill:var(--inh)"/>
+    <rect x="505.0" y="72" width="50" height="24" rx="6" style="fill:var(--pa);fill-opacity:0.1;stroke:var(--pa);stroke-width:1.6"/>
+    <text x="530.0" y="88.5" text-anchor="middle" class="m" style="font-size:12.5px">test</text>
+    <path d="M505.0 84.0L472.0 84.0" style="fill:none;stroke:var(--pa);stroke-width:1.8"/><polygon points="463.0,84.0 472.0,79.0 472.0,89.0" style="fill:var(--pa)"/>
+    <text x="190" y="126" text-anchor="middle" class="s" style="font-size:12.5px">1번째 줄</text>
+    <text x="320" y="126" text-anchor="middle" class="s" style="font-size:12.5px">2번째 줄</text>
+    <text x="450" y="126" text-anchor="middle" class="s" style="font-size:12.5px">3번째 줄</text>
+  </g>
+  <g data-s="2">
+    <rect x="12" y="186" width="300" height="88" rx="6" style="fill:var(--ink2);fill-opacity:0.06;stroke:var(--ink2);stroke-width:1.4"/>
+    <text x="24" y="210.68" text-anchor="start" class="m" style="font-size:13px">$ git switch main</text>
+    <rect x="16" y="218" width="292" height="24" rx="3" style="fill:var(--ap);fill-opacity:0.22;stroke:var(--ap);stroke-width:1.2"/>
+    <text x="24" y="234.68" text-anchor="start" class="m" style="font-size:13px">$ git merge --squash test</text>
+    <rect x="16" y="242" width="292" height="24" rx="3" style="fill:var(--te);fill-opacity:0.22;stroke:var(--te);stroke-width:1.2"/>
+    <text x="24" y="258.68" text-anchor="start" class="m" style="font-size:13px">$ git commit -m 'newfile 완성'</text>
+    <text x="326" y="211" text-anchor="start" class="s" style="font-size:13px">받을 쪽으로 이동</text>
+    <text x="326" y="235" text-anchor="start" class="s b" style="font-size:13px;fill:var(--ap)">내용만 모아서 스테이징까지</text>
+    <text x="326" y="259" text-anchor="start" class="s b" style="font-size:13px;fill:var(--te)">커밋은 내가 따로!</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="298" text-anchor="start" class="s b" style="font-size:14px">뒤</text>
+    <path d="M60 370L450 370" style="fill:none;stroke:var(--ink2);stroke-width:1.6"/>
+    <path d="M60 370L190 318H450" style="fill:none;stroke:var(--ink2);stroke-width:1.2;stroke-dasharray:5 4"/>
+    <circle cx="60" cy="370" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="60" y="395" text-anchor="middle" class="m" style="font-size:12px">33c4d40</text>
+    <circle cx="450" cy="370" r="11" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="450" y="395" text-anchor="middle" class="m" style="font-size:12px">f7bb2cf</text>
+    <circle cx="190" cy="318" r="8" style="fill:none;stroke:var(--pa);stroke-width:1.8"/>
+    <circle cx="320" cy="318" r="8" style="fill:none;stroke:var(--pa);stroke-width:1.8"/>
+    <circle cx="450" cy="318" r="8" style="fill:none;stroke:var(--pa);stroke-width:1.8"/>
+    <rect x="505.0" y="358" width="50" height="24" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="530.0" y="374.5" text-anchor="middle" class="m" style="font-size:12.5px">main</text>
+    <path d="M505.0 370.0L474.0 370.0" style="fill:none;stroke:var(--inh);stroke-width:1.8"/><polygon points="465.0,370.0 474.0,365.0 474.0,375.0" style="fill:var(--inh)"/>
+    <text x="255" y="395" text-anchor="middle" class="s b" style="font-size:12.5px;fill:var(--te)">세 커밋의 내용이 이 하나에 →</text>
+    <text x="466" y="323" text-anchor="start" class="s b" style="font-size:12px;fill:var(--pa)">→ main 로그에는 없음</text>
+  </g>
+  <g data-s="4">
+    <rect x="12" y="414" width="576" height="102" rx="7" style="fill:var(--ap);fill-opacity:0.07;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="26" y="438" text-anchor="start" class="s b" style="font-size:13px;fill:var(--ap)">× squash 하면 자동으로 커밋됨</text>
+    <text x="26" y="457" text-anchor="start" class="s b" style="font-size:13px;fill:var(--te)">○ Squash commit -- not updating HEAD → git commit 을 따로</text>
+    <text x="26" y="482" text-anchor="start" class="s b" style="font-size:13px;fill:var(--ap)">× git branch -d test (35쪽에 적힌 대로)</text>
+    <text x="26" y="501" text-anchor="start" class="s b" style="font-size:13px;fill:var(--te)">○ not fully merged 로 막힘 → 내용 확인하고 -D</text>
+  </g>
+</svg>
+
+<!-- 12주차 ④ 세 방법 비교 -->
+<svg data-fig="sw12three" viewBox="0 0 600 602" role="img" aria-label="같은 갈라진 상태에서 merge 와 rebase 와 squash 를 했을 때 main 에 남는 커밋 모양을 비교한 그림과 깃허브 합치기 버튼 세 가지" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">합치는 방법 세 가지 — 같은 시작 · 다른 결과</text>
+  <g data-s="1">
+    <text x="12" y="52" text-anchor="start" class="s b" style="font-size:14px;fill:var(--ink2)">시작 — 둘 다 새 커밋이 있음</text>
+    <path d="M40 86L180 86" style="fill:none;stroke:var(--ink2);stroke-width:1.5"/>
+    <path d="M110 86L180 122H250" style="fill:none;stroke:var(--ink2);stroke-width:1.5"/>
+    <circle cx="40" cy="86" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="40" y="111" text-anchor="middle" class="m" style="font-size:12px">C0</text>
+    <circle cx="110" cy="86" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="110" y="71" text-anchor="middle" class="m" style="font-size:12px">C1</text>
+    <circle cx="180" cy="86" r="9" style="fill:var(--inh);stroke:var(--inh);stroke-width:1.8"/>
+    <text x="180" y="71" text-anchor="middle" class="m" style="font-size:12px">C4</text>
+    <circle cx="180" cy="122" r="9" style="fill:var(--pa);stroke:var(--pa);stroke-width:1.8"/>
+    <text x="180" y="147" text-anchor="middle" class="m" style="font-size:12px">C2</text>
+    <circle cx="250" cy="122" r="9" style="fill:var(--pa);stroke:var(--pa);stroke-width:1.8"/>
+    <text x="250" y="147" text-anchor="middle" class="m" style="font-size:12px">C3</text>
+  </g>
+  <g data-s="2">
+    <text x="12" y="170" text-anchor="start" class="s b" style="font-size:14px;fill:var(--ap)">merge</text>
+    <path d="M40 204L320 204" style="fill:none;stroke:var(--ink2);stroke-width:1.5"/>
+    <path d="M110 204L180 240H250L320 204" style="fill:none;stroke:var(--ink2);stroke-width:1.5"/>
+    <circle cx="40" cy="204" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="40" y="229" text-anchor="middle" class="m" style="font-size:12px">C0</text>
+    <circle cx="110" cy="204" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="110" y="189" text-anchor="middle" class="m" style="font-size:12px">C1</text>
+    <circle cx="180" cy="204" r="9" style="fill:var(--inh);stroke:var(--inh);stroke-width:1.8"/>
+    <text x="180" y="189" text-anchor="middle" class="m" style="font-size:12px">C4</text>
+    <circle cx="180" cy="240" r="9" style="fill:var(--pa);stroke:var(--pa);stroke-width:1.8"/>
+    <text x="180" y="265" text-anchor="middle" class="m" style="font-size:12px">C2</text>
+    <circle cx="250" cy="240" r="9" style="fill:var(--pa);stroke:var(--pa);stroke-width:1.8"/>
+    <text x="250" y="265" text-anchor="middle" class="m" style="font-size:12px">C3</text>
+    <circle cx="320" cy="204" r="11" style="fill:var(--ap);stroke:var(--ap);stroke-width:1.8"/>
+    <text x="320" y="229" text-anchor="middle" class="m" style="font-size:12px">M</text>
+    <text x="360" y="188" text-anchor="start" class="m" style="font-size:12.5px;fill:var(--ap)">main 에서 git merge feature</text>
+    <text x="360" y="210" text-anchor="start" class="s b" style="font-size:13px">잇는 커밋 M 이 생김</text>
+    <text x="360" y="232" text-anchor="start" class="s" style="font-size:13px">갈라진 기록이 남음 · 지우기 -d</text>
+  </g>
+  <g data-s="3">
+    <text x="12" y="280" text-anchor="start" class="s b" style="font-size:14px;fill:var(--pa)">rebase 뒤 merge</text>
+    <path d="M40 314L320 314" style="fill:none;stroke:var(--ink2);stroke-width:1.5"/>
+    <circle cx="40" cy="314" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="40" y="339" text-anchor="middle" class="m" style="font-size:12px">C0</text>
+    <circle cx="110" cy="314" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="110" y="339" text-anchor="middle" class="m" style="font-size:12px">C1</text>
+    <circle cx="180" cy="314" r="9" style="fill:var(--inh);stroke:var(--inh);stroke-width:1.8"/>
+    <text x="180" y="339" text-anchor="middle" class="m" style="font-size:12px">C4</text>
+    <circle cx="250" cy="314" r="9" style="fill:var(--pa);stroke:var(--pa);stroke-width:1.8"/>
+    <text x="250" y="339" text-anchor="middle" class="m" style="font-size:12px">C2'</text>
+    <circle cx="320" cy="314" r="9" style="fill:var(--pa);stroke:var(--pa);stroke-width:1.8"/>
+    <text x="320" y="339" text-anchor="middle" class="m" style="font-size:12px">C3'</text>
+    <text x="360" y="298" text-anchor="start" class="m" style="font-size:12.5px;fill:var(--pa)">feature 에서 git rebase main</text>
+    <text x="360" y="320" text-anchor="start" class="s b" style="font-size:13px">한 줄 · 번호가 바뀜</text>
+    <text x="360" y="342" text-anchor="start" class="s" style="font-size:13px">커밋이 모두 보임 · 지우기 -d</text>
+  </g>
+  <g data-s="4">
+    <text x="12" y="370" text-anchor="start" class="s b" style="font-size:14px;fill:var(--te)">squash</text>
+    <path d="M40 404L250 404" style="fill:none;stroke:var(--ink2);stroke-width:1.5"/>
+    <circle cx="40" cy="404" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="40" y="429" text-anchor="middle" class="m" style="font-size:12px">C0</text>
+    <circle cx="110" cy="404" r="9" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="110" y="429" text-anchor="middle" class="m" style="font-size:12px">C1</text>
+    <circle cx="180" cy="404" r="9" style="fill:var(--inh);stroke:var(--inh);stroke-width:1.8"/>
+    <text x="180" y="429" text-anchor="middle" class="m" style="font-size:12px">C4</text>
+    <circle cx="250" cy="404" r="11" style="fill:var(--te);stroke:var(--te);stroke-width:1.8"/>
+    <text x="250" y="429" text-anchor="middle" class="m" style="font-size:12px">S</text>
+    <text x="360" y="388" text-anchor="start" class="m" style="font-size:11.5px;fill:var(--te)">main 에서 merge --squash feature</text>
+    <text x="360" y="410" text-anchor="start" class="s b" style="font-size:13px">한 줄 · 커밋 하나 S</text>
+    <text x="360" y="432" text-anchor="start" class="s" style="font-size:13px">중간 저장이 사라짐 · 지우기 -D</text>
+  </g>
+  <g data-s="5">
+    <text x="12" y="468" text-anchor="start" class="b" style="font-size:14px">GitHub 의 Merge 버튼도 이 세 가지</text>
+    <rect x="12" y="478" width="576" height="28" rx="3" style="fill:var(--oc);fill-opacity:0.18;stroke:var(--oc);stroke-width:1.2"/>
+    <text x="127.0" y="496.68" text-anchor="middle" class="s b" style="font-size:13px">버튼</text>
+    <text x="415.0" y="496.68" text-anchor="middle" class="s b" style="font-size:13px">main 에 남는 것</text>
+    <rect x="14" y="508" width="226" height="24" rx="3" style="fill:var(--ap);fill-opacity:0.18;stroke:var(--ap);stroke-width:1"/>
+    <text x="127.0" y="524.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--ap)">Create a merge commit</text>
+    <text x="415.0" y="524.68" text-anchor="middle" class="s" style="font-size:13px">커밋 모두 + 잇는 커밋</text>
+    <path d="M12 506L588 506" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <rect x="14" y="536" width="226" height="24" rx="3" style="fill:var(--te);fill-opacity:0.18;stroke:var(--te);stroke-width:1"/>
+    <text x="127.0" y="552.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--te)">Squash and merge</text>
+    <text x="415.0" y="552.68" text-anchor="middle" class="s" style="font-size:13px">하나로 묶은 커밋</text>
+    <path d="M12 534L588 534" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <rect x="14" y="564" width="226" height="24" rx="3" style="fill:var(--pa);fill-opacity:0.18;stroke:var(--pa);stroke-width:1"/>
+    <text x="127.0" y="580.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--pa)">Rebase and merge</text>
+    <text x="415.0" y="580.68" text-anchor="middle" class="s" style="font-size:13px">커밋 모두 · 잇는 커밋 없음</text>
+    <path d="M12 562L588 562" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+  </g>
+</svg>
+
+<!-- 12주차 ⑤ Pull Request -->
+<svg data-fig="sw12pr" viewBox="0 0 600 564" role="img" aria-label="내 컴퓨터에서 브랜치를 올리고 깃허브에서 리뷰와 병합을 거친 뒤 다시 내려받는 Pull Request 일곱 단계와 문제가 생겼을 때 할 일" hidden>
+  <text x="12" y="26" class="b" style="font-size:16px">Pull Request — GitHub 에서 다 같이 보고 합치기</text>
+  <rect x="12" y="42" width="214" height="346" rx="8" style="fill:var(--inh);fill-opacity:0.06;stroke:var(--inh);stroke-width:1.4"/>
+  <rect x="238" y="42" width="350" height="346" rx="8" style="fill:var(--te);fill-opacity:0.06;stroke:var(--te);stroke-width:1.4"/>
+  <text x="119" y="64" text-anchor="middle" class="b" style="font-size:14px;fill:var(--inh)">내 PC</text>
+  <text x="413" y="64" text-anchor="middle" class="b" style="font-size:14px;fill:var(--te)">GitHub</text>
+  <g data-s="1">
+    <rect x="26" y="78" width="186" height="62" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="119.0" y="104.18" text-anchor="middle" class="s b" style="font-size:13px">① 내 브랜치에서 개발</text>
+    <text x="119.0" y="123.18" text-anchor="middle" class="s b" style="font-size:13px">add → commit</text>
+  </g>
+  <g data-s="2">
+    <rect x="26" y="158" width="186" height="44" rx="6" style="fill:var(--ap);fill-opacity:0.1;stroke:var(--ap);stroke-width:1.6"/>
+    <text x="119.0" y="184.14" text-anchor="middle" class="m" style="font-size:11.5px">② git push origin tiger</text>
+    <path d="M119.0 142.0L119.0 147.0" style="fill:none;stroke:var(--inh);stroke-width:1.8"/><polygon points="119.0,156.0 114.0,147.0 124.0,147.0" style="fill:var(--inh)"/>
+  </g>
+  <g data-s="3">
+    <path d="M214.0 180.0L241.0 180.0" style="fill:none;stroke:var(--ap);stroke-width:1.8"/><polygon points="250.0,180.0 241.0,185.0 241.0,175.0" style="fill:var(--ap)"/>
+    <rect x="254" y="158" width="320" height="44" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="414.0" y="184.68" text-anchor="middle" class="s b" style="font-size:13px">③ Compare &amp; pull request → Create</text>
+  </g>
+  <g data-s="4">
+    <path d="M414.0 204.0L414.0 207.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="414.0,216.0 409.0,207.0 419.0,207.0" style="fill:var(--te)"/>
+    <rect x="254" y="218" width="320" height="44" rx="6" style="fill:var(--oc);fill-opacity:0.1;stroke:var(--oc);stroke-width:1.6"/>
+    <text x="414.0" y="235.25" text-anchor="middle" class="s b" style="font-size:12.5px">④ 코드 리뷰 · 댓글 (Reviewers)</text>
+    <text x="414.0" y="253.75" text-anchor="middle" class="s b" style="font-size:12.5px">고치면 같은 브랜치에 push → PR 에 붙음</text>
+  </g>
+  <g data-s="5">
+    <path d="M414.0 264.0L414.0 267.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="414.0,276.0 409.0,267.0 419.0,267.0" style="fill:var(--te)"/>
+    <rect x="254" y="278" width="320" height="38" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="414.0" y="301.68" text-anchor="middle" class="s b" style="font-size:13px">⑤ Merge pull request → Confirm merge</text>
+    <path d="M414.0 318.0L414.0 321.0" style="fill:none;stroke:var(--te);stroke-width:1.8"/><polygon points="414.0,330.0 409.0,321.0 419.0,321.0" style="fill:var(--te)"/>
+    <rect x="254" y="332" width="320" height="38" rx="6" style="fill:var(--te);fill-opacity:0.1;stroke:var(--te);stroke-width:1.6"/>
+    <text x="414.0" y="355.68" text-anchor="middle" class="s b" style="font-size:13px">⑥ Delete branch</text>
+  </g>
+  <g data-s="6">
+    <path d="M250.0 351.0L225.0 351.0" style="fill:none;stroke:var(--inh);stroke-width:1.8"/><polygon points="216.0,351.0 225.0,346.0 225.0,356.0" style="fill:var(--inh)"/>
+    <rect x="26" y="324" width="186" height="54" rx="6" style="fill:var(--inh);fill-opacity:0.1;stroke:var(--inh);stroke-width:1.6"/>
+    <text x="119.0" y="346.25" text-anchor="middle" class="m" style="font-size:12.5px">⑦ git pull origin main</text>
+    <text x="119.0" y="364.75" text-anchor="middle" class="m" style="font-size:12.5px">git branch -D tiger</text>
+  </g>
+  <g data-s="7">
+    <rect x="12" y="412" width="576" height="28" rx="3" style="fill:var(--oc);fill-opacity:0.18;stroke:var(--oc);stroke-width:1.2"/>
+    <text x="127.0" y="430.68" text-anchor="middle" class="s b" style="font-size:13px">이럴 때</text>
+    <text x="415.0" y="430.68" text-anchor="middle" class="s b" style="font-size:13px">이렇게</text>
+    <rect x="14" y="442" width="226" height="24" rx="3" style="fill:var(--ap);fill-opacity:0.18;stroke:var(--ap);stroke-width:1"/>
+    <text x="127.0" y="458.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--ap)">합치지 않고 끝내기</text>
+    <text x="415.0" y="458.68" text-anchor="middle" class="s" style="font-size:13px">Close with comment (Reopen 으로 다시 열기)</text>
+    <path d="M12 440L588 440" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <rect x="14" y="470" width="226" height="24" rx="3" style="fill:var(--oc);fill-opacity:0.18;stroke:var(--oc);stroke-width:1"/>
+    <text x="127.0" y="486.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--oc)">노란 줄이 안 보임</text>
+    <text x="415.0" y="486.68" text-anchor="middle" class="s" style="font-size:13px">Pull requests → New pull request</text>
+    <path d="M12 468L588 468" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <rect x="14" y="498" width="226" height="24" rx="3" style="fill:var(--pa);fill-opacity:0.18;stroke:var(--pa);stroke-width:1"/>
+    <text x="127.0" y="514.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--pa)">브랜치가 목록에 없음</text>
+    <text x="415.0" y="514.68" text-anchor="middle" class="s" style="font-size:13px">아직 push 안 한 것 → git push origin 브랜치</text>
+    <path d="M12 496L588 496" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+    <rect x="14" y="526" width="226" height="24" rx="3" style="fill:var(--inh);fill-opacity:0.18;stroke:var(--inh);stroke-width:1"/>
+    <text x="127.0" y="542.68" text-anchor="middle" class="s" style="font-size:13px;fill:var(--inh)">내 PC 의 main 이 옛것</text>
+    <text x="415.0" y="542.68" text-anchor="middle" class="s" style="font-size:13px">원격에서만 합쳐짐 → git pull origin main</text>
+    <path d="M12 524L588 524" style="fill:none;stroke:var(--ink2);stroke-width:0.7"/>
+  </g>
+</svg>
+
     </div>
     <div class="ctl">
         <button type="button" id="redraw" class="main" title="처음부터 다시 그리기">✏️ 다시 그리기</button>
@@ -3162,6 +3527,48 @@
             "안 합쳤으면 막힘 → 버릴 때만 <b>-D</b>",
             "원격 브랜치는 <b>따로</b> 지움",
             "자주 틀리는 것 <b>네 가지</b>" ],
+          note: "" },
+        { id: "sw12conf", week: 12, tab: "① 충돌", src: "12주차 강의자료(lecture12) 8 ~ 17쪽 · 실습 1 ~ 3 직접 실행",
+          steps: [
+            "같은 줄을 <b>서로 다르게</b> 고침",
+            "merge 하면 파일 안에 <b>표시 세 줄</b>이 생김",
+            "위쪽 = 지금 브랜치 · 아래쪽 = 가져온 브랜치",
+            "고치고 → <b>add → commit</b>",
+            "<b>바로 붙은 줄</b>도 충돌" ],
+          note: "" },
+        { id: "sw12rebase", week: 12, tab: "② rebase", src: "12주차 강의자료(lecture12) 18 ~ 23 · 30 ~ 33쪽 · 실습 4 직접 실행",
+          steps: [
+            "개발하는 사이 main 에 <b>버그 수정(C4)</b>",
+            "<b>개발 브랜치에서</b> git rebase main",
+            "C2 · C3 가 <b>C4 뒤에 다시 붙음</b>",
+            "내용은 같아도 <b>커밋 번호는 새것</b>",
+            "이제 merge 하면 <b>한 줄</b>",
+            "조심할 것 <b>세 가지</b>" ],
+          note: "" },
+        { id: "sw12squash", week: 12, tab: "③ squash", src: "12주차 강의자료(lecture12) 24 ~ 28 · 34 · 35쪽 · 실습 5 직접 실행",
+          steps: [
+            "test 에 <b>중간 저장</b> 커밋 세 개",
+            "<b>--squash</b> 는 내용만 모아 줌 → 커밋은 따로",
+            "main 에는 <b>커밋 하나</b>만",
+            "자주 틀리는 것 <b>두 가지</b>" ],
+          note: "" },
+        { id: "sw12three", week: 12, tab: "④ 세 방법 비교", src: "12주차 강의자료(lecture12) 8 · 18 ~ 28 · 46쪽 · 직접 실행",
+          steps: [
+            "main 에 C4 · feature 에 C2 · C3",
+            "<b>merge</b> = 잇는 커밋 하나 더",
+            "<b>rebase</b> = 뒤로 옮겨 붙여 한 줄",
+            "<b>squash</b> = 하나로 묶기",
+            "PR 에서 고르는 버튼도 <b>같은 셋</b>" ],
+          note: "" },
+        { id: "sw12pr", week: 12, tab: "⑤ PR 순서", src: "12주차 강의자료(lecture12) 36 ~ 55쪽",
+          steps: [
+            "main 이 아니라 <b>내 브랜치</b>에서 개발",
+            "<b>내 브랜치</b>를 push",
+            "노란 줄의 버튼으로 <b>PR 만들기</b>",
+            "팀원이 보고 <b>댓글</b> → 고쳐서 다시 push",
+            "<b>Merge → Confirm → Delete branch</b>",
+            "내 PC 는 <b>따로 pull</b>",
+            "막혔을 때 <b>네 가지</b>" ],
           note: "" },
     ];
 
