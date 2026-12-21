@@ -48,6 +48,7 @@ notion.blocks.children.append(                                    # 그 페이�
 ```
 
 - 실행하면 페이지에 `☐ 할 일 항목입니다.` 가 한 줄 생김
+- ⚠️ `auth` 칸에 “본인의 NOTION API 키” 같은 한글 안내 글을 그대로 두면 실행하자마자 `UnicodeEncodeError` (직접 확인) → 진짜 키로 바꾸고 실행
 - 노션에 접속하지 않고 라이브러리가 보내는 것만 가로채 보니 `PATCH /v1/blocks/<페이지ID>/children` 로 위 `children` 이 그대로 감 (직접 확인)
 
 ## 4. 실습 1 — 디스코드 `!write` 로 노션에 할 일 추가 (14쪽)

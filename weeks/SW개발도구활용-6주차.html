@@ -116,7 +116,7 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
         <p>Google Workspace + Notion API — !write 로 노션에 할 일 추가 · 드라이브 · 시트 · 설문 · Apps Script 메일 알림</p>
     </header>
 
-    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-5주차.html">‹ 이전 · <b>5주차</b><br><small>Notion — 페이지 · 데이터베이스 · 수식 · 팀스페이스 + Discord 봇 기능 추가 (!roll · !pick · !fighting)</small></a><span></span></nav>
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-5주차.html">‹ 이전 · <b>5주차</b><br><small>Notion — 페이지 · 데이터베이스 · 수식 · 팀스페이스 + Discord 봇 기능 추가 (!roll · !pick · !fighting)</small></a><a class="next" href="SW개발도구활용-7주차.html">다음 · <b>7주차</b> ›<br><small>버전 관리가 왜 필요할까 — 형상관리(SCM) 4활동 · 충돌 · Major.Minor.Patch · Git 저장소 · 태그 · 브랜치 + 봇 팀 실습</small></a></nav>
 
 <div class="tip">자료: 6주차 폴더 <code>lecture06.pdf</code>(35쪽 · 펜 필기 없음) · <code>notion.py</code> · <code>discord_bot.py</code> · <code>apps_script.txt</code> (키 · 페이지 ID 는 비밀이라 여기엔 안 옮김)</div>
 <section class="card" id="s1">
@@ -165,7 +165,7 @@ notion.blocks.children.append(                                    # 그 페이�
         }
     ]
 )</code></pre>
-<ul><li>실행하면 페이지에 <code>☐ 할 일 항목입니다.</code> 가 한 줄 생김</li><li>노션에 접속하지 않고 라이브러리가 보내는 것만 가로채 보니 <code>PATCH /v1/blocks/&lt;페이지ID&gt;/children</code> 로 위 <code>children</code> 이 그대로 감 (직접 확인)</li></ul>
+<ul><li>실행하면 페이지에 <code>☐ 할 일 항목입니다.</code> 가 한 줄 생김</li><li>⚠️ <code>auth</code> 칸에 “본인의 NOTION API 키” 같은 한글 안내 글을 그대로 두면 실행하자마자 <code>UnicodeEncodeError</code> (직접 확인) → 진짜 키로 바꾸고 실행</li><li>노션에 접속하지 않고 라이브러리가 보내는 것만 가로채 보니 <code>PATCH /v1/blocks/&lt;페이지ID&gt;/children</code> 로 위 <code>children</code> 이 그대로 감 (직접 확인)</li></ul>
 </section>
 <section class="card" id="s5">
 <h2>4. 실습 1 — 디스코드 <code>!write</code> 로 노션에 할 일 추가 (14쪽)</h2>
@@ -254,7 +254,7 @@ ${rowData.join(" | ")}
 <ul><li>Notion API = 통합 만들기 → <b>키</b> → <b>페이지 권한</b> → <b>Page ID</b> → <code>notion.blocks.children.append(…)</code></li><li><code>"type": "to_do"</code> = 체크박스 · <code>"checked": False</code> = 안 된 상태</li><li>드라이브 공유 = 제한됨 / 같은 도메인 / 링크가 있는 모든 사용자</li><li>Forms 응답 → Sheets 연결 · Apps Script = JavaScript 로 자동화</li><li><code>onEdit(e)</code>: <code>col !== 1</code> 이면 끝(A열만) → 그 줄을 <code>join(" | ")</code> → <code>GmailApp.sendEmail</code></li><li>메일은 권한이 필요 → <b>설치형 트리거</b>(트리거 메뉴에서 만들기)</li></ul>
 </section>
 
-    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-5주차.html">‹ 이전 · <b>5주차</b><br><small>Notion — 페이지 · 데이터베이스 · 수식 · 팀스페이스 + Discord 봇 기능 추가 (!roll · !pick · !fighting)</small></a><span></span></nav>
+    <nav class="wk-pager"><a class="prev" href="SW개발도구활용-5주차.html">‹ 이전 · <b>5주차</b><br><small>Notion — 페이지 · 데이터베이스 · 수식 · 팀스페이스 + Discord 봇 기능 추가 (!roll · !pick · !fighting)</small></a><a class="next" href="SW개발도구활용-7주차.html">다음 · <b>7주차</b> ›<br><small>버전 관리가 왜 필요할까 — 형상관리(SCM) 4활동 · 충돌 · Major.Minor.Patch · Git 저장소 · 태그 · 브랜치 + 봇 팀 실습</small></a></nav>
 
     <p class="wk-src">「SW개발도구활용 · 6주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
 
