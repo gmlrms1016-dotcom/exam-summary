@@ -7,6 +7,7 @@
    ===================================================================== */
 (function () {
     "use strict";
+    var WN = ((document.currentScript && document.currentScript.src) || "").replace(/[^\/]*$/, "") + "오답노트.html";   // 오답노트는 맨 위 폴더에만 있음 (교양 폴더에서도 열리게)
 
     // 빈칸채우기 채점(quiz.js)과 동일한 정규화(띄어쓰기·괄호·따옴표·대소문자 무시)
     function norm(s) { return (s || "").trim().toLowerCase().replace(/\s+/g, "").replace(/[()]/g, "").replace(/["'“”‘’]/g, ""); }
@@ -126,7 +127,7 @@
         + '<div id="rv-body"><div id="rv-empty" style="display:none;">아직 틀린 문제가 없어요! 문제를 풀어본 뒤 다시 눌러주세요. 🙂</div>'
         + '<textarea id="rv-text" readonly></textarea></div>'
         + '<div id="rv-foot"><button class="rv-btn copy" id="rv-copy" type="button">📋 클립보드에 복사</button>'
-        + '<a class="rv-btn close" href="오답노트.html" style="text-decoration:none;display:inline-block;">📕 오답노트 전체 (다른 과목 · 지난번 것까지)</a>'
+        + '<a class="rv-btn close" href="' + WN + '" style="text-decoration:none;display:inline-block;">📕 오답노트 전체 (다른 과목 · 지난번 것까지)</a>'
         + '<button class="rv-btn close" id="rv-close" type="button">닫기</button></div>'
         + '</div>';
     document.body.appendChild(overlay);
