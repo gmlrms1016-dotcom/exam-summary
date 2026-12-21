@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612211204"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹프로그래밍기초 11주차 · 5장 CSS3 고급 활용 (2) — 애니메이션 · 전환 · 변환 + 과제 4개 (display · fixed · 위치 그림자 · 움직이는 상자)</title>
+    <meta name="description" content="웹프로그래밍기초 11주차 정리 — 5장 CSS3 고급 활용 (2) — 애니메이션 · 전환 · 변환 + 과제 4개 (display · fixed · 위치 그림자 · 움직이는 상자)">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="웹프로그래밍기초 11주차 · 5장 CSS3 고급 활용 (2) — 애니메이션 · 전환 · 변환 + 과제 4개 (display · fixed · 위치 그림자 · 움직이는 상자)">
+    <meta property="og:description" content="웹프로그래밍기초 11주차 정리 — 필기 · 예제 · 그림">
+    <meta property="og:image" content="https://gmlrms1016-dotcom.github.io/exam-summary/icon-512.png">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612211204">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar">
+        <a href="../웹프로그래밍기초.html">← 웹프로그래밍기초 정리 페이지</a>
+        <span class="wk-hint">새 탭으로 열렸어요 · 다 봤으면 탭을 닫으면 됩니다</span>
+    </div>
+
+    <header class="page-head">
+        <h1>🌐 웹프로그래밍기초 · 11주차</h1>
+        <p>5장 CSS3 고급 활용 (2) — 애니메이션 · 전환 · 변환 + 과제 4개 (display · fixed · 위치 그림자 · 움직이는 상자)</p>
+    </header>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-10주차.html">‹ 이전 · <b>10주차</b><br><small>5장 CSS3 고급 활용 (1) — display · position · float · z-index · visibility · overflow · 리스트 · 표 · 폼 꾸미기 · 과제 3개</small></a><span></span></nav>
+
+<div class="tip">자료: 11주차 <code>실습/</code> = 수업 실습 2개 (5/14 14:27 <code>fig5-25</code> · 14:45 <code>꽝</code>) + <code>5장.CSS3고급활용.pptx</code> (45쪽 · 1 ~ 35쪽 글은 10주차 <code>_ST</code> 판과 같고 <b>36 ~ 45쪽 애니메이션 · 전환 · 변환</b>이 더 있음 · 펜 필기 없음) + <code>과제/</code> = html 4개 (15:25 ~ 15:52 · <code>ex01_0</code> · <code>ex02_0</code> · <code>ex03_0</code> · <code>ex08_0</code>) + 실행 화면 4장 + 제출용 hwpx (15:57 · 실행 화면 4장 + 코드 4개)<br>과제 문제 글(무엇을 만들라는지)은 폴더에 없음 → 풀이 html · 실행 화면만 보고 정리 · 브라우저로 실행해 본 건 (확인)</div>
+<div class="tip">📅 <b>시험</b> — 기말고사 <b>15주차 6/18(목) 14:00</b> (학사일정 기말 기간 6/16 ~ 6/22)</div>
+<section class="card" id="s1">
+<h2>🎨 11주차 그림으로 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/웹프로그래밍기초-그림정리.html?week=11" title="11주차 그림" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/웹프로그래밍기초-그림정리.html?week=11" target="_blank" rel="noopener">🎬 11주차 그림 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
+</section>
+<section class="card" id="s2">
+<h2>1. CSS3 로 움직이기 — 3가지 (PPT 36쪽)</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>기법</th><th>무엇</th><th>쓰는 것</th><th>이번 주 파일</th></tr>
+<tr><td>애니메이션 <code>animation</code></td><td>시간에 따라 모양을 바꿈 · 스스로 시작 · 반복 가능</td><td><code>@keyframes</code> + <code>animation-…</code></td><td>fig5-25 · 과제 ex08_0</td></tr>
+<tr><td>전환 <code>transition</code></td><td>값이 <b>바뀔 때</b> 서서히 바뀌게</td><td><code>transition: 속성 시간</code> + <code>:hover</code> 등</td><td>꽝 (h3)</td></tr>
+<tr><td>변환 <code>transform</code></td><td>회전 · 기울임 · 이동 · 확대 / 축소</td><td><code>transform: 함수()</code></td><td>꽝 (div 4개)</td></tr>
+</tbody></table>
+<ul><li>PPT — 자바스크립트로 하던 동적 변화를 CSS3 만으로 만들 수 있음</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>2. 애니메이션 — @keyframes (fig5-25.html · PPT 37 ~ 38쪽)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    * {
+        margin: 0px 0px 0px 0px;               /* 모든 요소 바깥 여백 0 */
+        padding: 0px 0px 0px 0px;              /* 모든 요소 안 여백 0 */
+    }
+    @keyframes textColorAnimation {            /* 시간별 모양 = 애니메이션 이름 textColorAnimation */
+        0% { color: blue; }                    /* 시작(0초) 파랑 · 0% 대신 from 도 됨 */
+        30% { color: green; }                  /* 30% 지점(5초 × 0.3 = 1.5초) 초록 */
+        100% { color: red; }                   /* 끝(5초) 빨강 · 100% 대신 to 도 됨 */
+    }
+    span {
+        font-family: "arial black";            /* 굵은 글꼴 */
+        animation-name: textColorAnimation;    /* 위 @keyframes 를 이 span 에 붙임 → 움직이기 시작 */
+        animation-duration: 5s;                /* 한 번 = 5초 */
+        animation-iteration-count: infinite;   /* 끝없이 반복 */
+    }
+&lt;/style&gt;
+&lt;p&gt;&lt;span&gt;span&lt;/span&gt; 텍스트를
+5초에 blue, green, red로
+무한 반복합니다.&lt;/p&gt;                           &lt;!-- 소스의 줄바꿈은 빈칸 하나 → 한 줄 문장 · span 글자만 색이 바뀜 --&gt;</code></pre>
+<ul><li>순서 (PPT 37쪽) — ① <code>@keyframes</code> 로 시간별 모양 만들기 → ② 요소에 <code>animation-name</code> · <code>animation-duration</code> · <code>animation-iteration-count</code> 쓰기</li><li>크롬 확인 — 0초 파랑 <code>rgb(0, 0, 255)</code> → 1.5초 초록 <code>rgb(0, 128, 0)</code> → 5초 직전 빨강 → 다시 파랑 · 사이 시간은 섞인 색</li><li>0.75초(0 ~ 1.5초의 한가운데) = <code>rgb(0, 103, 50)</code> → 반보다 초록 쪽 · 기본 속도 곡선 <code>ease</code> 가 구간마다 적용되기 때문 (확인 · PPT 엔 안 나옴)</li></ul>
+</section>
+<section class="card" id="s4">
+<h2>3. 예제 5-12 — 꽝! 줄어드는 글자 (PPT 39 ~ 40쪽 · 수업 파일 없음)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    @keyframes bomb {                          /* 애니메이션 이름 bomb */
+        from { font-size: 500%; }              /* 시작 = 부모(body) 글자 16px × 5 = 80px */
+        to { font-size: 100%; }                /* 끝 = 부모 글자 그대로 = 16px */
+    }
+    h3 {
+        animation-name: bomb;                  /* h3 에 bomb 붙임 */
+        animation-duration: 3s;                /* 3초 동안 */
+        animation-iteration-count: infinite;   /* 무한 반복 */
+    }
+&lt;/style&gt;
+&lt;h3&gt;꽝!&lt;/h3&gt;                                    &lt;!-- 80px 로 시작 → 3초 동안 16px 로 줄고 → 다시 80px --&gt;
+&lt;hr&gt;
+&lt;p&gt;꽝! 글자가 3초동안 500%에서 시작하여 100%로 바뀌는 애니메이션입니다. 무한 반복합니다.&lt;/p&gt;</code></pre>
+<ul><li>크롬 확인 — 0초 80px → 1.5초 28.6px → 3초 직전 16px → 3초에 다시 80px (반복)</li><li>⚠️ <code>%</code> 글자 크기 = <b>부모 글자 기준</b> → 끝 크기 16px 는 원래 h3(18.72px)보다 작음 (확인)</li><li>PPT — <code>from</code> 은 <code>0%</code> 로 · <code>to</code> 는 <code>100%</code> 로 바꿔 써도 됨</li></ul>
+</section>
+<section class="card" id="s5">
+<h2>4. 전환 — transition (꽝.html 위쪽 · PPT 41 ~ 42쪽)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    h3 {
+        transition: font-size 5s;      /* font-size 가 바뀌면 5초에 걸쳐 서서히 */
+    }
+    h3:hover {
+        font-size: 500%;               /* 마우스를 올리면 500% (부모 16px × 5 = 80px) 로 */
+    }
+&lt;/style&gt;
+&lt;h3&gt;다양한 Transform&lt;/h3&gt;               &lt;!-- 올리면 5초 동안 커짐 · 내리면 5초 동안 원래 크기로 --&gt;</code></pre>
+<ul><li>PPT 예제 5-13 은 같은 규칙을 <code>span</code> 에 — <code>&lt;p&gt;&lt;span&gt;꽝!&lt;/span&gt; 글자에 마우스를 올려보세요.&lt;/p&gt;</code> → 꽝! 만 커짐</li><li>크롬 확인 — 18.72px → 80px 를 5초에 걸쳐 · 마우스를 내려도 <code>h3</code> 규칙에 transition 이 있어서 5초 동안 되돌아감</li><li>수업 파일 위쪽의 <code>@keyframes textColorAnimation { from { font-size: 500%; } to { font-size: 100%; } }</code> 는 <code>animation-name</code> 으로 붙인 곳이 없어서 <b>아무 일도 안 함</b> (확인 — h3 animation-name = none)</li></ul>
+<table class="ref">
+<tbody>
+<tr><th></th><th>animation</th><th>transition</th></tr>
+<tr><td>언제 시작</td><td>페이지가 열리면 스스로</td><td>값이 바뀔 때 (<code>:hover</code> 등)</td></tr>
+<tr><td>중간 모양</td><td><code>@keyframes</code> 0% · 30% · 100% 여럿</td><td>처음 값 → 끝 값 둘</td></tr>
+<tr><td>반복</td><td><code>animation-iteration-count</code> (infinite)</td><td>바뀔 때마다 한 번</td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s6">
+<h2>5. 변환 — transform (꽝.html 아래쪽 · PPT 43 ~ 45쪽)</h2>
+<pre><code class="language-html">&lt;style&gt;
+    div {
+        display: inline-block;          /* 상자 4개를 한 줄에 */
+        padding: 5px;                   /* 글자 둘레 5 */
+        color: white;                   /* 흰 글자 */
+        background-color: olivedrab;    /* 올리브색 바탕 */
+    }
+    #rotate {
+        transform: rotate(20deg);       /* 시계 방향 20도 회전 */
+    }
+    #skew {
+        transform: skew(0,-20deg);      /* x 0도 · y −20도 기울임 */
+    }
+    #translate {
+        transform: translate(100px);    /* 오른쪽으로 100 (y 를 안 쓰면 0) */
+        margin-right: 400px;            /* 오른쪽 400 비움 → 뒤 상자와 떨어짐 */
+    }
+    #scale {
+        transform: scale(3,1);          /* 가로 3배 · 세로 1배 */
+    }
+&lt;/style&gt;
+&lt;h3&gt;다양한 Transform&lt;/h3&gt;
+아래는 회전(rotate),기울임(skew),이동(translate),확대/축소(scale)가 적용된 사례이다.
+또한 마우스를 올리면 추가적 변환이 일어난다.
+&lt;hr&gt;
+&lt;div id="rotate"&gt;rotate(20deg)&lt;/div&gt;
+&lt;div id="skew"&gt;skew(0,-20deg)&lt;/div&gt;
+&lt;div id="translate"&gt;translate(200px)&lt;/div&gt;     &lt;!-- 글자는 200 이지만 CSS 는 100 → 100 이동 --&gt;
+&lt;div id="scale"&gt;scale(3,1)&lt;/div&gt;</code></pre>
+<table class="ref">
+<tbody>
+<tr><th>종류</th><th>함수</th><th>뜻 (PPT 44쪽)</th></tr>
+<tr><td>위치 이동</td><td><code>translate(x,y)</code> · <code>translateX(n)</code> · <code>translateY(n)</code></td><td>X · Y 축으로 x, y 만큼 이동</td></tr>
+<tr><td>확대 / 축소</td><td><code>scale(w,h)</code> · <code>scaleX(n)</code> · <code>scaleY(n)</code></td><td>폭 · 높이를 w, h 배 · 0 이면 안 보임</td></tr>
+<tr><td>회전</td><td><code>rotate(angle)</code></td><td>angle 만큼 시계 방향 · 단위 <code>deg</code></td></tr>
+<tr><td>기울임</td><td><code>skew(x-angle, y-angle)</code> · <code>skewX(angle)</code> · <code>skewY(angle)</code></td><td>X · Y 축 기준으로 기울임</td></tr>
+</tbody></table>
+<ul><li>크롬 확인 (창 1000) — rotate = <code>matrix(0.94, 0.34, −0.34, 0.94, 0, 0)</code> · skew = <code>matrix(1, −0.36, 0, 1, 0, 0)</code> · translate = <code>matrix(1, 0, 0, 1, 100, 0)</code> · scale = <code>matrix(3, 0, 0, 1, 0, 0)</code></li><li><b>transform 은 보이는 모양만 바꿈 — 자리(레이아웃)는 그대로</b> (확인): translate 상자 자리 230 → 보이는 곳 330 · scale 상자 폭 70 → 보이는 폭 209 (가운데 기준으로 커져서 왼쪽 끝 754 → 684) · <code>scale(0,1)</code> 은 안 보이지만 자리 53 은 남음 · <code>translateY(100px)</code> 도 옆 상자 줄은 그대로</li><li>⚠️ 글자 “translate(200px)” ↔ CSS <code>translate(100px)</code> → 실제 100 · PPT 45쪽은 <code>translateY(100px)</code> = 아래로 100</li><li>⚠️ “마우스를 올리면 추가적 변환” = PPT 45쪽 예제 5-14 의 규칙 — 수업 파일엔 div <code>:hover</code> 규칙이 없어서 상자는 안 바뀜 (h3 만 커짐)</li><li>PPT 45쪽 추가 변환 — <code>div#rotate:hover { transform: rotate(80deg); }</code> · skew <code>:hover</code> → <code>skew(0deg, -60deg)</code> · translate <code>:hover</code> → <code>translate(50px, 100px)</code> · scale <code>:hover</code> → <code>scale(4,2)</code> · scale <code>:active</code>(누르는 동안) → <code>scale(1,5)</code></li></ul>
+</section>
+<section class="card" id="s7">
+<h2>6. 과제 4개 (과제/ · 5/14 15:25 ~ 15:52)</h2>
+<ul><li>과제 문제 글은 폴더에 없음 → 풀이 html 4개 + 실행 화면 4장으로 정리 · hwpx = 실행 화면 + 코드를 ex01 → ex02 → ex03 → ex08 순서로</li></ul>
+<h3>6-1. display 비교 (ex01_0.html · 실행 화면 1)</h3>
+<pre><code class="language-html">&lt;style&gt;
+    .box {
+        border: 3px solid #c2a385;      /* 갈색 3px 테두리 */
+        background-color: #eaddca;      /* 연한 베이지 바탕 */
+        padding: 10px;                  /* 안 여백 10 */
+        font-size: 20px;                /* 글자 20px */
+    }
+    .block1 {
+        display: block;                 /* 새 줄 · 줄을 차지 */
+        margin-bottom: 10px;            /* 아래 10 */
+        width: 70%;                     /* 부모 폭의 70% */
+    }
+    .block2 {
+        display: block;                 /* 새 줄 */
+        width: 50%;                     /* 부모 폭의 50% */
+        margin-bottom: 10px;            /* 아래 10 */
+        height: 100px;                  /* 높이 100 */
+    }
+    .inline {
+        display: inline;                /* 줄 안 · 글자만큼 */
+        margin-right: 5px;              /* 오른쪽 5 */
+    }
+    .inline-block1 {
+        display: inline-block;          /* 줄 안 + 크기 적용 */
+        width: 40%;                     /* 부모 폭의 40% */
+        height: 120px;                  /* 높이 120 */
+    }
+    .inline-block2 {
+        display: inline-block;          /* 줄 안 + 크기 적용 */
+        width: 30%;                     /* 부모 폭의 30% */
+        margin-top: 10px;               /* 위 10 */
+    }
+&lt;/style&gt;
+&lt;div class="box block1"&gt;block1&lt;/div&gt;
+&lt;div class="box block2"&gt;block2&lt;/div&gt;
+&lt;div&gt;                                                   &lt;!-- 묶음 div (블록) 안 = 한 줄 --&gt;
+    &lt;div class="box inline"&gt;This is a long inline1&lt;/div&gt;
+    &lt;div class="box inline"&gt;inline2&lt;/div&gt;
+    &lt;div class="box inline-block1"&gt;inline-block1&lt;/div&gt;  &lt;!-- inline 둘 옆 같은 줄 --&gt;
+&lt;/div&gt;
+&lt;div class="box inline-block2"&gt;inline-block2&lt;/div&gt;      &lt;!-- 묶음 div 밖 → 다음 줄 --&gt;</code></pre>
+<ul><li>실행 화면 1 (창 1919 · 몸 폭 1903) 에서 잰 폭 — block1 = 1903 × 70% = 1332 + 안 여백 20 + 테두리 6 = <b>1358</b> · block2 = 951.5 + 26 = 977 · inline-block1 = 761 + 26 = 787 · inline-block2 = 571 + 26 = 597 → <code>width %</code> 는 <b>안쪽 내용 폭</b>만 정함</li><li>inline1 · inline2 는 글자만큼 · inline-block1 은 그 옆 같은 줄 (높이 120) · inline-block2 는 다음 줄 + margin-top 10 적용</li></ul>
+<h3>6-2. 고정 상자 — fixed + z-index (ex02_0.html · 실행 화면 2)</h3>
+<pre><code class="language-html">&lt;style&gt;
+    * {
+        margin: 0;                       /* 모든 바깥 여백 0 */
+        padding: 0;                      /* 모든 안 여백 0 */
+        box-sizing: border-box;          /* 폭에 테두리 · 안 여백 포함 (5장 PPT 밖) */
+    }
+    body {
+        padding: 20px;                   /* 몸 안 여백 20 */
+        font-family: sans-serif;         /* 고딕 계열 */
+        border: 2px solid black;         /* 몸 테두리 2 */
+    }
+    .box {
+        width: 150px;                    /* 폭 150 */
+        height: 80px;                    /* 높이 80 */
+        display: flex;                   /* 안 글자 정렬용 (5장 PPT 밖) */
+        align-items: center;             /* 세로 가운데 */
+        justify-content: center;         /* 가로 가운데 */
+        font-weight: bold;               /* 굵게 */
+    }
+    .fixed-box {
+        background-color: #388E3C;       /* 초록 */
+        color: black;                    /* 검은 글자 */
+        position: fixed;                 /* 창 기준 고정 · 자리 안 차지 */
+        top: 20px;                       /* 창 위에서 20 */
+        left: 20px;                      /* 창 왼쪽에서 20 */
+        z-index: 10;                     /* 위에 그리기 */
+    }
+    .container {
+        display: flex;                   /* 상자 3개를 가로로 (5장 PPT 밖) */
+        gap: 40px;                       /* 상자 사이 40 */
+        margin-left: 70px;               /* 왼쪽 70 */
+        margin-top: 30px;                /* 위 30 */
+    }
+    .normal-box { background-color: #78909C; }    /* 회색 */
+    .second-box { background-color: #7E57C2; }    /* 보라 */
+    .third-box { background-color: #C0CA33; }     /* 연두 */
+&lt;/style&gt;
+&lt;div class="box fixed-box"&gt;Fixed Box&lt;/div&gt;
+&lt;div class="container"&gt;
+    &lt;div class="box normal-box"&gt;Box&lt;/div&gt;
+    &lt;div class="box second-box"&gt;Second Box&lt;/div&gt;
+    &lt;div class="box third-box"&gt;Third Box&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<ul><li>Box 자리 = 왼쪽 2(몸 테두리) + 20(몸 안 여백) + 70 = <b>92</b> · 위 2 + 20 + 30 = <b>52</b> → Fixed Box(20, 20 · 150 × 80)가 Box 왼쪽 위를 덮어 “Box” 글자가 거의 가려짐 (실행 화면 2 · 크롬 확인) · 다음 상자 = 92 + 150 + 40 = 282 · 472</li><li>z-index 10 을 빼도 Fixed Box 가 위 (이 과제에서 확인 — position 이 있는 상자가 보통 상자보다 나중에 그려짐)</li><li><code>flex</code> · <code>gap</code> · <code>align-items</code> · <code>justify-content</code> · <code>box-sizing</code> = 5장 PPT 에 없는 속성</li></ul>
+<h3>6-3. 위치로 만든 글자 그림자 (ex03_0.html · 실행 화면 3)</h3>
+<pre><code class="language-html">&lt;style&gt;
+    * {
+        font-size: 120%;                 /* 모든 요소 = 부모 글자의 1.2배 → 안으로 갈수록 또 커짐 */
+    }
+&lt;/style&gt;
+&lt;i&gt;                                                     &lt;!-- 기울인 글자 --&gt;
+    &lt;div style="position: relative;"&gt;                   &lt;!-- 안 absolute 의 기준 --&gt;
+        &lt;div style="position: absolute; left: 0; top: 0; color:purple;"&gt;
+            Shadow Using Positioning!                   &lt;!-- 보라 글 = 기준 왼쪽 위 --&gt;
+        &lt;/div&gt;
+        &lt;div style="z-index: -1; position: absolute; left: 4px; top: 2px; color: black"&gt;
+            Shadow Using Positioning!                   &lt;!-- 같은 글을 오른쪽 4 · 아래 2 + z-index −1 → 뒤 = 그림자 --&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/i&gt;</code></pre>
+<ul><li>크롬 확인 — 그림자 글이 보라 글보다 (4, 2) 어긋나고 뒤에 그려짐 (실행 화면 3)</li><li>글자 크기가 겹쳐 커짐 — html 19.2 → body 23.04 → i 27.65 → div 33.18 → 안 div <b>39.81px</b> (크롬 확인)</li><li><code>&lt;i&gt;</code> 안에 <code>&lt;div&gt;</code> = HTML 규칙(i 안엔 글자 수준 요소만)엔 안 맞지만 브라우저는 그대로 기울여 보여 줌 (확인)</li></ul>
+<h3>6-4. 네모를 도는 상자 (ex08_0.html · 실행 화면 4)</h3>
+<pre><code class="language-html">&lt;style&gt;
+    div {
+        width: 100px;                    /* 폭 100 */
+        height: 100px;                   /* 높이 100 */
+        background: red;                 /* 빨강 */
+        position: relative;              /* left · top 이 먹게 */
+        animation: myfirst 5s infinite;  /* 줄여 쓰기 = 이름 myfirst · 5초 · 무한 */
+    }
+    @keyframes myfirst {
+        0% { background: red; left: 0px; top: 0px; }          /* 0초 왼쪽 위 빨강 */
+        25% { background: orange; left: 200px; top: 0px; }    /* 1.25초 오른쪽 위 주황 */
+        50% { background: yellow; left: 200px; top: 200px; }  /* 2.5초 오른쪽 아래 노랑 */
+        75% { background: green; left: 0px; top: 200px; }     /* 3.75초 왼쪽 아래 초록 */
+        100% { background: red; left: 0px; top: 0px; }        /* 5초 처음 자리 빨강 → 반복 */
+    }
+&lt;/style&gt;
+&lt;div&gt;&lt;/div&gt;</code></pre>
+<ul><li>크롬 확인 — 1.25초 (200, 0) 주황 · 2.5초 (200, 200) 노랑 · 3.75초 (0, 200) 초록 · 5초에 처음으로 (실행 화면 4 = 0초 빨강)</li><li><code>position: relative</code> 를 빼면 left 값은 200px 로 바뀌어도 상자는 제자리 (확인)</li><li>⚠️ 0.625초(12.5%)에 left 100 이 아니라 <b>160px</b> — 기본 속도 곡선 <code>ease</code> 때문 (확인)</li></ul>
+</section>
+<section class="card" id="s8">
+<h2>7. 핵심 요약</h2>
+<ul><li>CSS3 동적 변화 3가지 = <b>animation</b>(@keyframes · 스스로 · 반복) · <b>transition</b>(값이 바뀔 때 서서히) · <b>transform</b>(회전 · 기울임 · 이동 · 확대)</li><li><code>@keyframes 이름 { 0% {…} 30% {…} 100% {…} }</code> · 0% = <code>from</code> · 100% = <code>to</code> · <code>animation-name</code> 으로 붙여야 움직임</li><li><code>animation-duration</code> = 한 번 시간 · <code>animation-iteration-count: infinite</code> = 무한 · 줄여 쓰기 <code>animation: 이름 5s infinite;</code></li><li><code>transition: font-size 5s;</code> + <code>:hover { font-size: 500%; }</code> = 올리면 서서히 커지고 내리면 서서히 돌아옴</li><li>transform 함수 = <code>translate</code> · <code>scale</code> · <code>rotate</code>(deg · 시계 방향) · <code>skew</code> (+ X · Y) — 모양만 바뀌고 자리는 그대로</li><li>과제 — <code>width %</code> = 부모 폭 기준 · <code>fixed</code> 는 창 기준 · <code>z-index: -1</code> 로 그림자 · left · top 애니메이션은 position 이 있어야</li></ul>
+</section>
+
+    <nav class="wk-pager"><a class="prev" href="웹프로그래밍기초-10주차.html">‹ 이전 · <b>10주차</b><br><small>5장 CSS3 고급 활용 (1) — display · position · float · z-index · visibility · overflow · 리스트 · 표 · 폼 꾸미기 · 과제 3개</small></a><span></span></nav>
+
+    <p class="wk-src">「웹프로그래밍기초 · 11주차」 강의자료 · 실습 파일을 정리한 내용입니다.</p>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../ink.js?v=202612211204"></script>
+</body>
+</html>
