@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612220358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLD · SQL 종류 · 실행 순서</title>
+    <meta name="description" content="SQLD 주제별 문제 · SQL 종류 · 실행 순서">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612220358">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+
+.mcq-q{font-weight:600!important}.mcq-q p{margin:0 0 9px;line-height:1.65}.mcq-q .qt{display:inline-block;margin-left:7px;font-size:12px;font-weight:800;color:var(--ink-2);vertical-align:2px}
+.mcq-q .mcq-no{margin-bottom:8px}.mcq-q .qu,.mcq-exp .qu{margin:0 0 10px;padding-left:20px;line-height:1.7;font-weight:500}
+pre.qc{margin:0 0 11px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6;border-radius:10px;font-weight:400}
+.mcq .opt{display:flex!important;align-items:flex-start;gap:9px;text-align:left;width:100%}.mcq .opt .on{flex:none;font-size:17px;line-height:1.4}.mcq .opt .ot{flex:1;min-width:0;line-height:1.6}
+.mcq .opt pre.qc{margin:2px 0;padding:8px 11px;font-size:13px}.mcq .opt p{margin:0 0 4px}
+.mcq .opt.pick{outline:2.5px solid var(--main);outline-offset:-2px}
+.mcq-exp p{margin:6px 0 0}.mcq-exp .why{list-style:none;margin:8px 0 0;padding:0}.mcq-exp .why li{margin:5px 0 0;line-height:1.6}.mcq-exp .why .y b{color:#1f8a4c}.mcq-exp .why .n b{color:#c0392b}
+.sq-one{display:inline-block;max-width:100%;vertical-align:top;margin:0 0 11px}.sq-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:flex-start}.sq-cap{font-size:13px;font-weight:700;margin:0 0 4px;color:var(--ink-2)}.sq-scroll{overflow-x:auto;max-width:100%}
+.sbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 16px;padding:11px 15px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh-1);font-size:14px;font-weight:700}
+.sbar .t{font-variant-numeric:tabular-nums;font-size:17px;color:var(--main)}.sbar button{min-height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.sbar button.go{background:var(--main);border-color:var(--main);color:#fff}.sbar .sp{flex:1}
+.res{margin:0 0 16px;padding:18px 20px;border-radius:16px;border:2px solid var(--line);background:var(--card)}.res.ok{border-color:#1f8a4c}.res.no{border-color:#c0392b}.res h3{margin:0 0 6px;font-size:21px}.res p{margin:4px 0;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}.chips span{font-size:13px;font-weight:700;padding:5px 11px;border:1px solid var(--line);border-radius:999px}.chips i{font-style:normal;color:var(--main)}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 18px}.rgrid a,.rgrid span{display:block;padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);text-align:center}.rgrid b{display:block;font-size:18px;color:var(--main)}.rgrid small{font-size:12.5px;color:var(--ink-2)}.rgrid span{opacity:.55}.rgrid span b{color:var(--ink-2)}
+@media (max-width:640px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sbar{font-size:13px}}
+.sq-go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 2px}.sq-go a{display:block;padding:16px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);text-align:center;font-weight:800;font-size:16.5px}.sq-go a small{display:block;margin-top:4px;font-size:12.5px;font-weight:600;color:var(--ink-2)}.sq-go a.on{background:var(--main);border-color:var(--main);color:#fff}.sq-go a.on small{color:#fff;opacity:.88}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:8px 0 16px}.tgrid a{display:block;padding:12px 13px;border:1px solid var(--line);border-radius:13px;text-decoration:none;color:var(--ink)}.tgrid b{display:block;font-size:14.5px;line-height:1.4}.tgrid small{font-size:12.5px;color:var(--ink-2)}
+.pg{display:block;height:5px;margin-top:9px;border-radius:9px;background:var(--line);overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--main)}.pgt{font-style:normal}
+a.tq,.card p>a[href^="주제-"]:only-child{display:inline-block;margin:4px 0 2px;padding:10px 17px;border-radius:999px;background:var(--main);color:#fff!important;font-weight:800;font-size:14.5px;text-decoration:none}
+.mcq-q .qt a{color:inherit}
+@media (max-width:640px){.wk-bar{flex-direction:column;align-items:flex-start!important;gap:3px!important}.sq-go{grid-template-columns:1fr}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+table.trend td,table.trend th{text-align:center!important;padding:6px 7px!important;font-size:13px!important}table.trend td:first-child,table.trend th:first-child{text-align:left!important;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar"><a href="../SQLD.html#topics">← SQLD 정리</a><span class="wk-hint">시험까지 <b data-dday></b></span></div>
+    <header class="page-head"><h1>🎯 SQL 종류 · 실행 순서</h1><p>2과목 · 회차에서 모은 9문제 (새 회차부터)</p></header>
+    <nav class="wk-pager"><a class="prev" href="주제-모델과SQL.html">‹ 이전 · <b>관계와 조인 · 트랜잭션 · NULL</b></a><a class="next" href="주제-SELECT와WHERE.html">다음 · <b>SELECT · WHERE · 연산자</b> ›</a></nav>
+    <section class="card"><p style="margin:0"><a class="tq" href="2과목.html#s1">📘 정리 먼저 읽기</a></p></section>
+    <div class="sbar" id="sbar" data-round="t-SQL종류와실행순서"><span id="sb-mode">✍️ 누르면 바로 채점</span><span id="sb-score"></span><span class="sp"></span><button type="button" id="sb-left">안 푼 문제만</button></div>
+    <section class="card" id="part1"><div class="mcq" id="q62-11" data-correct="B" data-part="2"><div class="mcq-q"><span class="mcq-no">1</span><span class="qt"><a href="62회.html#q11">62회 11번</a></span><p>명령어와 종류를 순서대로 짝지은 것은? <code>TRUNCATE — GRANT — MERGE — SAVEPOINT</code></p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">DML — DCL — DDL — TCL</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">DDL — DCL — DML — TCL</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">DML — DCL — DML — DDL</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">DDL — TCL — DML — DCL</span></button><div class="mcq-exp"><b>정답 ②</b><p><b>DDL</b> CREATE · ALTER · DROP · TRUNCATE · RENAME / <b>DML</b> SELECT · INSERT · UPDATE · DELETE · MERGE / <b>DCL</b> GRANT · REVOKE / <b>TCL</b> COMMIT · ROLLBACK · SAVEPOINT.</p><ul class="why"><li class="n"><b>①</b> TRUNCATE 는 DDL, MERGE 는 DML 이에요</li><li class="y"><b>②</b> 구조 정의 · 권한 · 데이터 조작 · 트랜잭션</li><li class="n"><b>③</b> SAVEPOINT 는 TCL 이에요</li><li class="n"><b>④</b> GRANT 는 권한을 주는 DCL 이에요</li></ul></div></div><div class="mcq" id="q62-16" data-correct="B" data-part="2"><div class="mcq-q"><span class="mcq-no">2</span><span class="qt"><a href="62회.html#q16">62회 16번</a></span><p>SELECT 문이 처리되는 순서로 알맞은 것은?</p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">FROM → GROUP BY → WHERE → HAVING → SELECT → ORDER BY</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">FROM → WHERE → SELECT → GROUP BY → HAVING → ORDER BY</span></button><div class="mcq-exp"><b>정답 ②</b><p>이 순서 때문에 <b>WHERE 에는 집계함수와 SELECT 의 별칭을 못 쓰고</b>, ORDER BY 에는 별칭을 쓸 수 있어요.</p><ul class="why"><li class="n"><b>①</b> 적는 순서예요. 처리 순서와 달라요</li><li class="y"><b>②</b> 가져오고 → 거르고 → 묶고 → 묶음을 거르고 → 고르고 → 정렬</li><li class="n"><b>③</b> WHERE 는 묶기 전에 행을 걸러요</li><li class="n"><b>④</b> SELECT 는 HAVING 다음이에요</li></ul></div></div><div class="mcq" id="q58-12" data-correct="A" data-part="2"><div class="mcq-q"><span class="mcq-no">3</span><span class="qt"><a href="58회.html#q12">58회 12번</a></span><p>SQL 을 <b>비절차적 언어</b>라고 부르는 까닭으로 가장 알맞은 것은?</p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">무엇을 원하는지만 적고, 어떻게 찾을지는 DBMS 가 정하기 때문이다</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">반복문과 조건문을 써서 찾는 순서를 직접 적기 때문이다</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">명령을 한 번에 하나만 실행할 수 있기 때문이다</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">데이터를 고치는 명령이 없기 때문이다</span></button><div class="mcq-exp"><b>정답 ①</b><p><code>SELECT 이름 FROM 회원 WHERE 나이 &gt; 20</code> 에는 어디부터 어떻게 읽으라는 말이 없어요. PL/SQL(Oracle)과 T-SQL(SQL Server)은 반복 · 조건을 더해 절차적으로 쓸 수 있게 만든 것이에요.</p><ul class="why"><li class="y"><b>①</b> What 만 적고 How 는 맡겨요</li><li class="n"><b>②</b> 그런 것이 절차적 언어예요</li><li class="n"><b>③</b> 여러 명령을 이어서 실행할 수도 있어요</li><li class="n"><b>④</b> INSERT · UPDATE · DELETE 가 있어요</li></ul></div></div><div class="mcq" id="q58-15" data-correct="C" data-part="2"><div class="mcq-q"><span class="mcq-no">4</span><span class="qt"><a href="58회.html#q15">58회 15번</a></span><p>SELECT 절에서 붙인 별칭을 쓸 수 있는 절은? (Oracle 19c 기준)</p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">WHERE</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">HAVING</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">ORDER BY</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">GROUP BY</span></button><div class="mcq-exp"><b>정답 ③</b><p>처리 순서 = FROM → WHERE → GROUP BY → HAVING → <b>SELECT</b> → <b>ORDER BY</b>. SELECT 보다 뒤에 있는 것은 ORDER BY 뿐이에요.</p><ul class="why"><li class="n"><b>①</b> SELECT 보다 먼저 처리돼요</li><li class="n"><b>②</b> SELECT 보다 먼저 처리돼요</li><li class="y"><b>③</b> SELECT 다음에 처리되어 별칭을 알아요</li><li class="n"><b>④</b> SELECT 보다 먼저 처리돼요</li></ul></div></div><div class="mcq" id="q58-25" data-correct="A" data-part="2"><div class="mcq-q"><span class="mcq-no">5</span><span class="qt"><a href="58회.html#q25">58회 25번</a></span><p>다음 SQL 에서 <b>WHERE 를 지난 행의 수 — GROUP BY 로 생긴 묶음의 수 — 마지막 결과의 행 수</b>를 순서대로 적은 것은?</p><div class="sq-one"><div class="sq-cap">직원(이름, 부서, 급여)</div><div class="sq-scroll"><table class="sq" data-theme-skip><thead><tr><th>이름</th><th>부서</th><th>급여</th></tr></thead><tbody><tr><td>가온</td><td>개발</td><td>300</td></tr><tr><td>나래</td><td>개발</td><td>500</td></tr><tr><td>다온</td><td>영업</td><td>400</td></tr><tr><td>라온</td><td>영업</td><td>150</td></tr><tr><td>마온</td><td>인사</td><td>600</td></tr><tr><td>바온</td><td>인사</td><td>100</td></tr></tbody></table></div></div><pre class="qc"><code class="language-sql">SELECT 부서, COUNT(*) FROM 직원
+ WHERE 급여 &gt;= 200
+ GROUP BY 부서
+HAVING COUNT(*) &gt;= 2;</code></pre></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">4 — 3 — 1</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">4 — 3 — 3</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">6 — 3 — 3</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">4 — 4 — 1</span></button><div class="mcq-exp"><b>정답 ①</b><p><b>행을 거르고(WHERE) → 묶고(GROUP BY) → 묶음을 거르기(HAVING)</b>. 표에 줄을 그으며 순서대로 따라가면 틀리지 않아요.</p><ul class="why"><li class="y"><b>①</b> 급여가 200 이상 네 명 → 개발 · 영업 · 인사 → 개발만 두 명</li><li class="n"><b>②</b> HAVING 이 한 명뿐인 영업 · 인사를 걸러요</li><li class="n"><b>③</b> WHERE 가 라온과 바온을 먼저 걸러요</li><li class="n"><b>④</b> 부서가 같은 행은 한 묶음이 돼요</li></ul></div></div><div class="mcq" id="q58-32" data-correct="A" data-part="2"><div class="mcq-q"><span class="mcq-no">6</span><span class="qt"><a href="58회.html#q32">58회 32번</a></span><p><b>DDL 만</b> 모은 것은?</p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">ALTER · RENAME · TRUNCATE</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">CREATE · DROP · GRANT</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">CREATE · ALTER · INSERT</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">DROP · DELETE · TRUNCATE</span></button><div class="mcq-exp"><b>정답 ①</b><p>DDL = <b>CREATE · ALTER · DROP · RENAME · TRUNCATE</b>. TRUNCATE 는 데이터를 지우지만 테이블을 비워 다시 만드는 것과 같아서 DDL 이에요.</p><ul class="why"><li class="y"><b>①</b> 모두 테이블의 구조를 다루는 명령이에요</li><li class="n"><b>②</b> GRANT 는 DCL 이에요</li><li class="n"><b>③</b> INSERT 는 DML 이에요</li><li class="n"><b>④</b> DELETE 는 DML 이에요</li></ul></div></div><div class="mcq" id="q58-43" data-correct="A" data-part="2"><div class="mcq-q"><span class="mcq-no">7</span><span class="qt"><a href="58회.html#q43">58회 43번</a></span><p>절의 순서가 맞아서 <b>오류 없이</b> 실행되는 SQL 은?</p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot"><code>SELECT 부서, COUNT(*) FROM 직원 WHERE 급여 &gt; 200 GROUP BY 부서 ORDER BY 부서;</code></span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot"><code>SELECT 부서, COUNT(*) FROM 직원 GROUP BY 부서 WHERE 급여 &gt; 200;</code></span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot"><code>SELECT 부서, COUNT(*) WHERE 급여 &gt; 200 FROM 직원 GROUP BY 부서;</code></span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot"><code>SELECT 부서, COUNT(*) FROM 직원 ORDER BY 부서 GROUP BY 부서;</code></span></button><div class="mcq-exp"><b>정답 ①</b><p><b>쓰는 순서</b> = SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY. <b>처리되는 순서</b>와 다른 것은 SELECT 의 자리뿐이에요.</p><ul class="why"><li class="y"><b>①</b> FROM → WHERE → GROUP BY → ORDER BY</li><li class="n"><b>②</b> WHERE 는 GROUP BY 앞에 써요</li><li class="n"><b>③</b> WHERE 는 FROM 뒤에 써요</li><li class="n"><b>④</b> ORDER BY 는 언제나 맨 뒤예요</li></ul></div></div><div class="mcq" id="q58-47" data-correct="B" data-part="2"><div class="mcq-q"><span class="mcq-no">8</span><span class="qt"><a href="58회.html#q47">58회 47번</a></span><p>Oracle 에서 실행하는 순간 확정되어 <b>ROLLBACK 으로 되돌릴 수 없는</b> 것은?</p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot"><code>UPDATE 회원 SET 등급 = 'A';</code></span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot"><code>RENAME 회원 TO 고객;</code></span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot"><code>MERGE INTO 회원 …</code></span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot"><code>DELETE FROM 회원;</code></span></button><div class="mcq-exp"><b>정답 ②</b><p><b>구조를 바꾸는 명령(DDL)</b> 은 바로 확정돼요. 그 앞에 하던 DML 까지 함께 COMMIT 되는 것도 조심해야 해요.</p><ul class="why"><li class="n"><b>①</b> DML 이라서 되돌릴 수 있어요</li><li class="y"><b>②</b> DDL 이라서 자동으로 COMMIT 돼요</li><li class="n"><b>③</b> MERGE 도 DML 이에요</li><li class="n"><b>④</b> DML 이라서 COMMIT 전에는 되돌릴 수 있어요</li></ul></div></div><div class="mcq" id="q52-33" data-correct="A" data-part="2"><div class="mcq-q"><span class="mcq-no">9</span><span class="qt"><a href="52회.html#q33">52회 33번</a></span><p>관계 연산자와 그 일을 하는 SQL 을 <b>잘못</b> 짝지은 것은?</p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">프로젝트(PROJECT) — FROM 절</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">셀렉트(SELECT) — WHERE 절</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">조인(JOIN) — 여러 가지 JOIN</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">카티션 곱(PRODUCT) — CROSS JOIN</span></button><div class="mcq-exp"><b>정답 ①</b><p>이름 때문에 헷갈려요. 관계 연산의 SELECT 는 <b>행 고르기</b>라서 SQL 의 WHERE 와 짝이에요. 집합 쪽은 합집합 UNION · 교집합 INTERSECT · 차집합 MINUS(EXCEPT).</p><ul class="why"><li class="y"><b>①</b> 필요한 <b>칼럼</b>을 고르는 것이라 SELECT 절이에요</li><li class="n"><b>②</b> 조건에 맞는 <b>행</b>을 골라요</li><li class="n"><b>③</b> 두 테이블을 이어요</li><li class="n"><b>④</b> 모든 행을 짝지어요</li></ul></div></div></section>
+    <nav class="wk-pager"><a class="prev" href="주제-모델과SQL.html">‹ 이전 · <b>관계와 조인 · 트랜잭션 · NULL</b></a><a class="next" href="주제-SELECT와WHERE.html">다음 · <b>SELECT · WHERE · 연산자</b> ›</a></nav>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../quiz.js?v=202612220358"></script>
+<script src="../sqld.js?v=20c478a5"></script>
+<script src="../ink.js?v=202612220358"></script>
+</body>
+</html>

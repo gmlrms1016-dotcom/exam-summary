@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612220358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLD · TOP N · ROWNUM</title>
+    <meta name="description" content="SQLD 주제별 문제 · TOP N · ROWNUM">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612220358">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+
+.mcq-q{font-weight:600!important}.mcq-q p{margin:0 0 9px;line-height:1.65}.mcq-q .qt{display:inline-block;margin-left:7px;font-size:12px;font-weight:800;color:var(--ink-2);vertical-align:2px}
+.mcq-q .mcq-no{margin-bottom:8px}.mcq-q .qu,.mcq-exp .qu{margin:0 0 10px;padding-left:20px;line-height:1.7;font-weight:500}
+pre.qc{margin:0 0 11px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6;border-radius:10px;font-weight:400}
+.mcq .opt{display:flex!important;align-items:flex-start;gap:9px;text-align:left;width:100%}.mcq .opt .on{flex:none;font-size:17px;line-height:1.4}.mcq .opt .ot{flex:1;min-width:0;line-height:1.6}
+.mcq .opt pre.qc{margin:2px 0;padding:8px 11px;font-size:13px}.mcq .opt p{margin:0 0 4px}
+.mcq .opt.pick{outline:2.5px solid var(--main);outline-offset:-2px}
+.mcq-exp p{margin:6px 0 0}.mcq-exp .why{list-style:none;margin:8px 0 0;padding:0}.mcq-exp .why li{margin:5px 0 0;line-height:1.6}.mcq-exp .why .y b{color:#1f8a4c}.mcq-exp .why .n b{color:#c0392b}
+.sq-one{display:inline-block;max-width:100%;vertical-align:top;margin:0 0 11px}.sq-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:flex-start}.sq-cap{font-size:13px;font-weight:700;margin:0 0 4px;color:var(--ink-2)}.sq-scroll{overflow-x:auto;max-width:100%}
+.sbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 16px;padding:11px 15px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh-1);font-size:14px;font-weight:700}
+.sbar .t{font-variant-numeric:tabular-nums;font-size:17px;color:var(--main)}.sbar button{min-height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.sbar button.go{background:var(--main);border-color:var(--main);color:#fff}.sbar .sp{flex:1}
+.res{margin:0 0 16px;padding:18px 20px;border-radius:16px;border:2px solid var(--line);background:var(--card)}.res.ok{border-color:#1f8a4c}.res.no{border-color:#c0392b}.res h3{margin:0 0 6px;font-size:21px}.res p{margin:4px 0;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}.chips span{font-size:13px;font-weight:700;padding:5px 11px;border:1px solid var(--line);border-radius:999px}.chips i{font-style:normal;color:var(--main)}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 18px}.rgrid a,.rgrid span{display:block;padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);text-align:center}.rgrid b{display:block;font-size:18px;color:var(--main)}.rgrid small{font-size:12.5px;color:var(--ink-2)}.rgrid span{opacity:.55}.rgrid span b{color:var(--ink-2)}
+@media (max-width:640px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sbar{font-size:13px}}
+.sq-go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 2px}.sq-go a{display:block;padding:16px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);text-align:center;font-weight:800;font-size:16.5px}.sq-go a small{display:block;margin-top:4px;font-size:12.5px;font-weight:600;color:var(--ink-2)}.sq-go a.on{background:var(--main);border-color:var(--main);color:#fff}.sq-go a.on small{color:#fff;opacity:.88}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:8px 0 16px}.tgrid a{display:block;padding:12px 13px;border:1px solid var(--line);border-radius:13px;text-decoration:none;color:var(--ink)}.tgrid b{display:block;font-size:14.5px;line-height:1.4}.tgrid small{font-size:12.5px;color:var(--ink-2)}
+.pg{display:block;height:5px;margin-top:9px;border-radius:9px;background:var(--line);overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--main)}.pgt{font-style:normal}
+a.tq,.card p>a[href^="주제-"]:only-child{display:inline-block;margin:4px 0 2px;padding:10px 17px;border-radius:999px;background:var(--main);color:#fff!important;font-weight:800;font-size:14.5px;text-decoration:none}
+.mcq-q .qt a{color:inherit}
+@media (max-width:640px){.wk-bar{flex-direction:column;align-items:flex-start!important;gap:3px!important}.sq-go{grid-template-columns:1fr}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+table.trend td,table.trend th{text-align:center!important;padding:6px 7px!important;font-size:13px!important}table.trend td:first-child,table.trend th:first-child{text-align:left!important;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar"><a href="../SQLD.html#topics">← SQLD 정리</a><span class="wk-hint">시험까지 <b data-dday></b></span></div>
+    <header class="page-head"><h1>🎯 TOP N · ROWNUM</h1><p>2과목 · 회차에서 모은 11문제 (새 회차부터)</p></header>
+    <nav class="wk-pager"><a class="prev" href="주제-윈도우함수.html">‹ 이전 · <b>윈도우 함수</b></a><a class="next" href="주제-계층형질의.html">다음 · <b>계층형 질의</b> ›</a></nav>
+    <section class="card"><p style="margin:0"><a class="tq" href="2과목.html#s14">📘 정리 먼저 읽기</a></p></section>
+    <div class="sbar" id="sbar" data-round="t-TOPN"><span id="sb-mode">✍️ 누르면 바로 채점</span><span id="sb-score"></span><span class="sp"></span><button type="button" id="sb-left">안 푼 문제만</button></div>
+    <section class="card" id="part1"><div class="mcq" id="q63-27" data-correct="D" data-part="2"><div class="mcq-q"><span class="mcq-no">1</span><span class="qt"><a href="63회.html#q27">63회 27번</a></span><p>Oracle 에서 <code>성적(이름, 점수)</code> 테이블의 <b>점수가 높은 3명</b>을 뽑는 SQL 은? (점수가 같은 사람은 없다)</p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot"><pre class="qc"><code class="language-sql">SELECT 이름
+  FROM (SELECT 이름 FROM 성적 ORDER BY 점수 DESC)
+ WHERE ROWNUM = 3;</code></pre></span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot"><pre class="qc"><code class="language-sql">SELECT 이름 FROM 성적 WHERE ROWNUM &lt;= 3;</code></pre></span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot"><pre class="qc"><code class="language-sql">SELECT 이름 FROM 성적
+ WHERE ROWNUM &lt;= 3 ORDER BY 점수 DESC;</code></pre></span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot"><pre class="qc"><code class="language-sql">SELECT 이름
+  FROM (SELECT 이름 FROM 성적 ORDER BY 점수 DESC)
+ WHERE ROWNUM &lt;= 3;</code></pre></span></button><div class="mcq-exp"><b>정답 ④</b><p>ROWNUM 은 <b>WHERE 를 지날 때 붙고 ORDER BY 는 그 뒤</b>예요. 그래서 인라인 뷰에서 정렬을 끝낸 다음 ROWNUM 으로 잘라요.</p><ul class="why"><li class="n"><b>①</b> ROWNUM 은 1 부터 붙어서 <code>= 3</code> 만으로는 한 행도 안 나와요</li><li class="n"><b>②</b> 정렬이 없어서 점수와 상관이 없어요</li><li class="n"><b>③</b> 아무 3행이나 먼저 자른 다음 정렬해요</li><li class="y"><b>④</b> 안에서 먼저 정렬하고 밖에서 3행을 잘라요</li></ul></div></div><div class="mcq" id="q62-35" data-correct="C" data-part="2"><div class="mcq-q"><span class="mcq-no">2</span><span class="qt"><a href="62회.html#q35">62회 35번</a></span><p>점수가 100, 90, 90, 80 인 네 행에 다음 SQL 을 실행하면 몇 행이 나오는가?</p><pre class="qc"><code class="language-sql">SELECT 점수 FROM 성적 ORDER BY 점수 DESC
+ FETCH FIRST 2 ROWS WITH TIES;</code></pre></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">1행</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">2행</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">3행</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">4행</span></button><div class="mcq-exp"><b>정답 ③</b><p><code>FETCH FIRST n ROWS ONLY</code> = 딱 n행 · <b><code>WITH TIES</code> = 마지막 행과 값이 같은 것까지</b> 더 보여 줘요. ORDER BY 가 없으면 더 나오는 행이 없어요.</p><ul class="why"><li class="n"><b>①</b> 두 행부터 시작해요</li><li class="n"><b>②</b> <code>ONLY</code> 를 썼을 때의 결과예요</li><li class="y"><b>③</b> 2등과 점수가 같은 90 이 하나 더 나와요</li><li class="n"><b>④</b> 80 은 2등과 점수가 달라요</li></ul></div></div><div class="mcq" id="q61-19" data-correct="A" data-part="2"><div class="mcq-q"><span class="mcq-no">3</span><span class="qt"><a href="61회.html#q19">61회 19번</a></span><p>Oracle 에서 10행이 있는 테이블에 다음 SQL 을 실행하면 몇 행이 나오는가?</p><pre class="qc"><code class="language-sql">SELECT * FROM 게시글 WHERE ROWNUM &gt; 3;</code></pre></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">0행</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">3행</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">7행</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">10행</span></button><div class="mcq-exp"><b>정답 ①</b><p>ROWNUM 은 <b>조건을 통과한 행에만 1부터</b> 붙어요. 그래서 <code>&gt; 3</code> 이나 <code>= 3</code> 은 늘 0행이고, <code>= 1</code> 이나 <code>&lt;= n</code> 만 쓸 수 있어요.</p><ul class="why"><li class="y"><b>①</b> 첫 행의 ROWNUM 이 1 이라 조건에서 떨어지고, 다음 행도 다시 1 이 돼요</li><li class="n"><b>②</b> <code>ROWNUM &lt;= 3</code> 일 때의 수예요</li><li class="n"><b>③</b> 이렇게 하려면 인라인 뷰에서 ROWNUM 에 별칭을 붙여 써야 해요</li><li class="n"><b>④</b> 조건을 통과하는 행이 없어요</li></ul></div></div><div class="mcq" id="q61-36" data-correct="C" data-part="2"><div class="mcq-q"><span class="mcq-no">4</span><span class="qt"><a href="61회.html#q36">61회 36번</a></span><p>점수가 100, 90, 90, 80 이다. SQL Server 의 <code>SELECT TOP(2) WITH TIES 점수 FROM 성적 ORDER BY 점수 DESC;</code> 의 결과는?</p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">100, 90</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">100, 90, 90, 80</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">100, 90, 90</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">90, 90</span></button><div class="mcq-exp"><b>정답 ③</b><p>SQL Server 의 <code>TOP(n) WITH TIES</code> 는 Oracle 의 <code>FETCH FIRST n ROWS WITH TIES</code> 와 같아요. <b>ORDER BY 가 있어야</b> 쓸 수 있어요.</p><ul class="why"><li class="n"><b>①</b> WITH TIES 가 없을 때의 결과예요</li><li class="n"><b>②</b> 80 은 2등과 점수가 달라요</li><li class="y"><b>③</b> 2등과 같은 점수까지 나와요</li><li class="n"><b>④</b> 1등도 나와요</li></ul></div></div><div class="mcq" id="q60-21" data-correct="C" data-part="2"><div class="mcq-q"><span class="mcq-no">5</span><span class="qt"><a href="60회.html#q21">60회 21번</a></span><p>글 번호가 1 ~ 20 이다. 한 쪽에 5개씩 <b>최신 글(번호가 큰 글)부터</b> 보여 줄 때 <b>2쪽</b>을 뽑는 것은?</p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot"><code>ORDER BY 번호 DESC OFFSET 2 ROWS FETCH NEXT 5 ROWS ONLY</code></span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot"><code>ORDER BY 번호 OFFSET 5 ROWS FETCH NEXT 5 ROWS ONLY</code></span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot"><code>ORDER BY 번호 DESC OFFSET 5 ROWS FETCH NEXT 5 ROWS ONLY</code></span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot"><code>ORDER BY 번호 DESC OFFSET 10 ROWS FETCH NEXT 5 ROWS ONLY</code></span></button><div class="mcq-exp"><b>정답 ③</b><p><code>OFFSET n ROWS</code> = 앞의 n개를 건너뜀, <code>FETCH NEXT m ROWS ONLY</code> = 그다음 m개만. k쪽을 보려면 OFFSET 에 <b>(k - 1) × 한 쪽의 개수</b>를 써요.</p><ul class="why"><li class="n"><b>①</b> 앞의 2개만 건너뛰어서 18 ~ 14 가 나와요</li><li class="n"><b>②</b> 오래된 글부터라서 6 ~ 10 이에요</li><li class="y"><b>③</b> 1쪽 5개를 건너뛰고 15 ~ 11</li><li class="n"><b>④</b> 3쪽(10 ~ 6)이에요</li></ul></div></div><div class="mcq" id="q59-18" data-correct="C" data-part="2"><div class="mcq-q"><span class="mcq-no">6</span><span class="qt"><a href="59회.html#q18">59회 18번</a></span><p>다음 SQL 의 결과로 알맞은 것은? (표에 적힌 순서대로 읽는다고 하자)</p><div class="sq-one"><div class="sq-cap">성적(이름, 점수)</div><div class="sq-scroll"><table class="sq" data-theme-skip><thead><tr><th>이름</th><th>점수</th></tr></thead><tbody><tr><td>가온</td><td>70</td></tr><tr><td>나래</td><td>90</td></tr><tr><td>다온</td><td>100</td></tr><tr><td>라온</td><td>80</td></tr></tbody></table></div></div><pre class="qc"><code class="language-sql">SELECT 이름 FROM 성적 WHERE ROWNUM &lt;= 2 ORDER BY 점수 DESC;</code></pre></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">다온, 나래</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">가온, 나래</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">나래, 가온</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">다온, 라온</span></button><div class="mcq-exp"><b>정답 ③</b><p><b>WHERE 가 ORDER BY 보다 먼저</b>예요. 그래서 점수와 상관없이 앞의 두 행이 뽑혀요. 상위 2명을 원하면 <code>SELECT 이름 FROM (SELECT * FROM 성적 ORDER BY 점수 DESC) WHERE ROWNUM &lt;= 2</code> 라고 써요.</p><ul class="why"><li class="n"><b>①</b> 점수가 높은 두 명을 뽑으려면 먼저 정렬한 인라인 뷰가 필요해요</li><li class="n"><b>②</b> 자른 다음에 점수가 높은 순서로 정렬해요</li><li class="y"><b>③</b> 먼저 두 명을 자르고, 그 두 명을 정렬해요</li><li class="n"><b>④</b> 앞의 두 행이 아니에요</li></ul></div></div><div class="mcq" id="q57-33" data-correct="C" data-part="2"><div class="mcq-q"><span class="mcq-no">7</span><span class="qt"><a href="57회.html#q33">57회 33번</a></span><p>Oracle 에서 점수가 <b>세 번째로 높은 한 사람</b>의 이름을 뽑는 SQL 은? (점수는 모두 다르다)</p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot"><code>SELECT 이름 FROM 성적 WHERE ROWNUM &lt;= 3 ORDER BY 점수 DESC;</code></span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot"><code>SELECT 이름 FROM (SELECT 이름 FROM 성적 ORDER BY 점수 DESC) WHERE ROWNUM = 3;</code></span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot"><code>SELECT 이름 FROM (SELECT 이름, ROW_NUMBER() OVER (ORDER BY 점수 DESC) AS RN FROM 성적) WHERE RN = 3;</code></span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot"><code>SELECT 이름 FROM 성적 ORDER BY 점수 DESC FETCH FIRST 3 ROWS ONLY;</code></span></button><div class="mcq-exp"><b>정답 ③</b><p><code>OFFSET 2 ROWS FETCH NEXT 1 ROWS ONLY</code> 로도 할 수 있어요. ROWNUM 을 쓰려면 인라인 뷰에서 <b>별칭을 붙인 다음</b> 바깥에서 비교해요.</p><ul class="why"><li class="n"><b>①</b> 점수와 상관없이 앞의 세 행을 뽑아요</li><li class="n"><b>②</b> ROWNUM 은 1부터 차례로 붙어서 3 만 고르면 0행이에요</li><li class="y"><b>③</b> 번호를 먼저 다 매긴 다음 3번을 골라요</li><li class="n"><b>④</b> 1등부터 3등까지 세 명이 나와요</li></ul></div></div><div class="mcq" id="q55-38" data-correct="C" data-part="2"><div class="mcq-q"><span class="mcq-no">8</span><span class="qt"><a href="55회.html#q38">55회 38번</a></span><p>Oracle 에서 점수가 높은 순서로 <b>4등부터 6등까지</b> 뽑는 SQL 은? (점수는 모두 다르다)</p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot"><code>SELECT 이름 FROM 성적 WHERE ROWNUM &lt;= 6 ORDER BY 점수 DESC;</code></span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot"><code>SELECT 이름 FROM (SELECT 이름 FROM 성적 ORDER BY 점수 DESC) WHERE ROWNUM BETWEEN 4 AND 6;</code></span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot"><code>SELECT 이름 FROM (SELECT 이름, ROWNUM AS RN FROM (SELECT 이름 FROM 성적 ORDER BY 점수 DESC)) WHERE RN BETWEEN 4 AND 6;</code></span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot"><code>SELECT 이름 FROM 성적 ORDER BY 점수 DESC FETCH FIRST 6 ROWS ONLY;</code></span></button><div class="mcq-exp"><b>정답 ③</b><p><b>세 겹</b>이 핵심이에요. ① 정렬 ② ROWNUM 에 별칭(RN) ③ RN 으로 고르기. <code>OFFSET 3 ROWS FETCH NEXT 3 ROWS ONLY</code> 로도 할 수 있어요.</p><ul class="why"><li class="n"><b>①</b> 점수와 상관없이 앞의 6행을 뽑아요</li><li class="n"><b>②</b> ROWNUM 은 1 부터 붙어서 4 로 시작하면 0행이에요</li><li class="y"><b>③</b> 정렬 → 번호를 별칭으로 고정 → 고르기</li><li class="n"><b>④</b> 1등부터 6등까지 나와요</li></ul></div></div><div class="mcq" id="q54-36" data-correct="B" data-part="2"><div class="mcq-q"><span class="mcq-no">9</span><span class="qt"><a href="54회.html#q36">54회 36번</a></span><p>학생이 10명이고 점수는 모두 다르다. 다음 SQL 의 결과는 몇 명인가?</p><pre class="qc"><code class="language-sql">SELECT 이름 FROM 성적
+ ORDER BY 점수 DESC
+ FETCH FIRST 30 PERCENT ROWS ONLY;</code></pre></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">1명</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">3명</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">7명</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">30명</span></button><div class="mcq-exp"><b>정답 ②</b><p>Oracle 은 <code>FETCH FIRST n PERCENT ROWS ONLY</code>, SQL Server 는 <code>SELECT TOP (30) PERCENT …</code> 를 써요. 나누어떨어지지 않으면 올림해요.</p><ul class="why"><li class="n"><b>①</b> 10명의 30퍼센트는 세 명이에요</li><li class="y"><b>②</b> 10 × 0.3</li><li class="n"><b>③</b> 상위 30퍼센트를 뺀 나머지예요</li><li class="n"><b>④</b> 30 은 행의 수가 아니라 비율이에요</li></ul></div></div><div class="mcq" id="q53-12" data-correct="B" data-part="2"><div class="mcq-q"><span class="mcq-no">10</span><span class="qt"><a href="53회.html#q12">53회 12번</a></span><p>점수가 100, 90, 90, 80 인 네 명이 있다. 순위를 매긴 뒤 <code>WHERE R &lt;= 2</code> 로 뽑을 때 나오는 사람 수를 <code>ROW_NUMBER — RANK</code> 순서로 적은 것은?</p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">2 — 2</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">2 — 3</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">3 — 2</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">3 — 3</span></button><div class="mcq-exp"><b>정답 ②</b><p><b>꼭 두 명</b>만 뽑으려면 ROW_NUMBER, <b>공동 순위를 모두</b> 뽑으려면 RANK 를 써요. ROWNUM 은 ROW_NUMBER 처럼 겹치지 않는 번호예요.</p><ul class="why"><li class="n"><b>①</b> RANK 는 90점 두 명이 모두 2등이에요</li><li class="y"><b>②</b> 1, 2, 3, 4 · 1, 2, 2, 4</li><li class="n"><b>③</b> 서로 바뀌었어요</li><li class="n"><b>④</b> ROW_NUMBER 는 같은 점수에도 다른 번호를 줘요</li></ul></div></div><div class="mcq" id="q53-36" data-correct="B" data-part="2"><div class="mcq-q"><span class="mcq-no">11</span><span class="qt"><a href="53회.html#q36">53회 36번</a></span><p>학생이 10명이다. <code>SELECT 이름 FROM 성적 ORDER BY 점수 DESC OFFSET 3 ROWS;</code> 의 결과는 몇 명인가?</p></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">3명</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">7명</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">10명</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">FETCH 가 없어서 오류가 난다</span></button><div class="mcq-exp"><b>정답 ②</b><p>OFFSET 만 쓰면 <b>건너뛴 다음 끝까지</b>, FETCH 만 쓰면 <b>처음부터 몇 개</b>예요.</p><ul class="why"><li class="n"><b>①</b> 3 은 건너뛰는 수예요</li><li class="y"><b>②</b> 위의 3명을 건너뛰고 나머지 모두</li><li class="n"><b>③</b> 앞의 3명은 나오지 않아요</li><li class="n"><b>④</b> OFFSET 만 써도 돼요</li></ul></div></div></section>
+    <nav class="wk-pager"><a class="prev" href="주제-윈도우함수.html">‹ 이전 · <b>윈도우 함수</b></a><a class="next" href="주제-계층형질의.html">다음 · <b>계층형 질의</b> ›</a></nav>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../quiz.js?v=202612220358"></script>
+<script src="../sqld.js?v=20c478a5"></script>
+<script src="../ink.js?v=202612220358"></script>
+</body>
+</html>

@@ -208,6 +208,18 @@ def main():
                     bad += 1; print("❌ %d회 %d번(%s)\n   실제 %s\n   기대 %s" % (r, n, q["topic"], got, want))
             no += not q["check"]
         print("%d회 — %d문제 · 실행 확인 %d개 · 개념 문제(실행 X) %d개" % (r, len(qs), ck, no))
+    for x in B.NOTES if not sys.argv[1:] else []:                       # 핵심 정리의 예제 결과
+        f = os.path.join(B.SRC, x + ".md")
+        if os.path.exists(f):
+            bl = re.findall(r"^:::check\n(.*?)^:::$", open(f, encoding="utf-8").read(), flags=re.M | re.S)
+            for k, b in enumerate(bl, 1):
+                try:
+                    got, want = run(b.rstrip("\n").split("\n"))
+                except Exception as e:
+                    got, want = ["오류: %s" % e], ["(실행)"]
+                if got != want:
+                    bad += 1; print("❌ %s 정리 %d번째 확인\n   실제 %s\n   기대 %s" % (x, k, got, want))
+            print("%s 정리 — 예제 확인 %d개" % (x, len(bl)))
     print("모두 맞음 ✅" if not bad else "틀린 것 %d개" % bad)
 
 

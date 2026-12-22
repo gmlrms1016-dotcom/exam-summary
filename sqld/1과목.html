@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612220358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLD 1과목 · 데이터 모델링의 이해</title>
+    <meta name="description" content="SQLD 핵심 정리 · 1과목 · 데이터 모델링의 이해">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612220358">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+
+.mcq-q{font-weight:600!important}.mcq-q p{margin:0 0 9px;line-height:1.65}.mcq-q .qt{display:inline-block;margin-left:7px;font-size:12px;font-weight:800;color:var(--ink-2);vertical-align:2px}
+.mcq-q .mcq-no{margin-bottom:8px}.mcq-q .qu,.mcq-exp .qu{margin:0 0 10px;padding-left:20px;line-height:1.7;font-weight:500}
+pre.qc{margin:0 0 11px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6;border-radius:10px;font-weight:400}
+.mcq .opt{display:flex!important;align-items:flex-start;gap:9px;text-align:left;width:100%}.mcq .opt .on{flex:none;font-size:17px;line-height:1.4}.mcq .opt .ot{flex:1;min-width:0;line-height:1.6}
+.mcq .opt pre.qc{margin:2px 0;padding:8px 11px;font-size:13px}.mcq .opt p{margin:0 0 4px}
+.mcq .opt.pick{outline:2.5px solid var(--main);outline-offset:-2px}
+.mcq-exp p{margin:6px 0 0}.mcq-exp .why{list-style:none;margin:8px 0 0;padding:0}.mcq-exp .why li{margin:5px 0 0;line-height:1.6}.mcq-exp .why .y b{color:#1f8a4c}.mcq-exp .why .n b{color:#c0392b}
+.sq-one{display:inline-block;max-width:100%;vertical-align:top;margin:0 0 11px}.sq-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:flex-start}.sq-cap{font-size:13px;font-weight:700;margin:0 0 4px;color:var(--ink-2)}.sq-scroll{overflow-x:auto;max-width:100%}
+.sbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 16px;padding:11px 15px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh-1);font-size:14px;font-weight:700}
+.sbar .t{font-variant-numeric:tabular-nums;font-size:17px;color:var(--main)}.sbar button{min-height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.sbar button.go{background:var(--main);border-color:var(--main);color:#fff}.sbar .sp{flex:1}
+.res{margin:0 0 16px;padding:18px 20px;border-radius:16px;border:2px solid var(--line);background:var(--card)}.res.ok{border-color:#1f8a4c}.res.no{border-color:#c0392b}.res h3{margin:0 0 6px;font-size:21px}.res p{margin:4px 0;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}.chips span{font-size:13px;font-weight:700;padding:5px 11px;border:1px solid var(--line);border-radius:999px}.chips i{font-style:normal;color:var(--main)}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 18px}.rgrid a,.rgrid span{display:block;padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);text-align:center}.rgrid b{display:block;font-size:18px;color:var(--main)}.rgrid small{font-size:12.5px;color:var(--ink-2)}.rgrid span{opacity:.55}.rgrid span b{color:var(--ink-2)}
+@media (max-width:640px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sbar{font-size:13px}}
+.sq-go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 2px}.sq-go a{display:block;padding:16px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);text-align:center;font-weight:800;font-size:16.5px}.sq-go a small{display:block;margin-top:4px;font-size:12.5px;font-weight:600;color:var(--ink-2)}.sq-go a.on{background:var(--main);border-color:var(--main);color:#fff}.sq-go a.on small{color:#fff;opacity:.88}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:8px 0 16px}.tgrid a{display:block;padding:12px 13px;border:1px solid var(--line);border-radius:13px;text-decoration:none;color:var(--ink)}.tgrid b{display:block;font-size:14.5px;line-height:1.4}.tgrid small{font-size:12.5px;color:var(--ink-2)}
+.pg{display:block;height:5px;margin-top:9px;border-radius:9px;background:var(--line);overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--main)}.pgt{font-style:normal}
+a.tq,.card p>a[href^="주제-"]:only-child{display:inline-block;margin:4px 0 2px;padding:10px 17px;border-radius:999px;background:var(--main);color:#fff!important;font-weight:800;font-size:14.5px;text-decoration:none}
+.mcq-q .qt a{color:inherit}
+@media (max-width:640px){.wk-bar{flex-direction:column;align-items:flex-start!important;gap:3px!important}.sq-go{grid-template-columns:1fr}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+table.trend td,table.trend th{text-align:center!important;padding:6px 7px!important;font-size:13px!important}table.trend td:first-child,table.trend th:first-child{text-align:left!important;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar"><a href="../SQLD.html">← SQLD 정리</a><span class="wk-hint">시험까지 <b data-dday></b></span></div>
+    <header class="page-head"><h1>📘 1과목 · 데이터 모델링의 이해</h1><p>SQLD 핵심 정리 · 표의 예제 결과는 실제로 돌려서 확인했어요</p></header>
+    <nav class="wk-pager"><span></span><a class="next" href="2과목.html">다음 · <b>2과목 정리</b> ›</a></nav>
+    <div class="tip">10문제 · 20점. <b>4문제 이상</b>은 꼭 맞혀야 과락이 아니에요. 외울 것이 정해져 있어서 가장 빨리 점수가 오르는 곳이에요. 나온 횟수는 <b>식별자 &gt; 정규화 &gt; 엔터티 · 속성 &gt; 관계</b> 순서예요.</div>
+<nav class="wk-toc"><span class="wk-toc-t">바로 가기</span><a href="#s1">1. 데이터 모델링 — 세 개씩 외우기</a><a href="#s2">2. 3단계 스키마와 데이터 독립성</a><a href="#s3">3. ERD 읽기</a><a href="#s4">4. 엔터티</a><a href="#s5">5. 속성</a><a href="#s6">6. 관계</a><a href="#s7">7. 🔥 식별자 — 1과목에서 가장 많이 나와요</a><a href="#s8">8. 🔥 정규화</a><a href="#s9">9. 관계와 조인 · 계층형 · 상호배타적 관계</a><a href="#s10">10. 모델이 표현하는 트랜잭션 · NULL 속성</a><a href="#s11">11. 본질식별자와 인조식별자</a><a href="#s12">12. ⚠️ 1과목 함정 모음</a></nav>
+<section class="card" id="s1">
+<h2>1. 데이터 모델링 — 세 개씩 외우기</h2>
+<div class="tip">데이터 모델링 = 현실의 업무를 <b>약속한 기호로 옮겨 그리는 일</b>. 테이블을 만들기 전에 그리는 설계도예요.</div>
+<table class="ref">
+<tbody>
+<tr><th>무엇</th><th>세 가지</th><th>한 줄 뜻</th></tr>
+<tr><td>특징</td><td><b>추상화</b> · <b>단순화</b> · <b>명확화</b></td><td>간추려 나타냄 · 쉬운 기호로 나타냄 · 누구나 같은 뜻으로 읽음</td></tr>
+<tr><td>관점</td><td><b>데이터</b> · <b>프로세스</b> · <b>상관</b></td><td>무엇을(What) · 어떻게(How) · 일하는 방법이 데이터에 주는 영향</td></tr>
+<tr><td>중요한 까닭</td><td><b>파급 효과</b> · <b>간결한 표현</b> · <b>데이터 품질</b></td><td>나중에 바꾸면 다 고쳐야 함 · 요구를 한눈에 정리 · 오래 쌓여도 정확</td></tr>
+<tr><td>조심할 것</td><td><b>중복</b> · <b>비유연성</b> · <b>비일관성</b></td><td>같은 값을 여러 곳에 · 프로그램에 너무 묶임 · 연결된 값이 서로 안 맞음</td></tr>
+<tr><td>단계</td><td><b>개념적</b> → <b>논리적</b> → <b>물리적</b></td><td>큰 그림 → 식별자 · 속성 · 관계를 정확히 → 실제 데이터베이스에 맞게</td></tr>
+</tbody></table>
+<table class="ref">
+<tbody>
+<tr><th>단계</th><th>하는 일</th><th>외울 말</th></tr>
+<tr><td>개념적</td><td>핵심 엔터티와 관계만 크게 그림</td><td>추상화 수준이 <b>가장 높음</b> · 업무 중심 · 전사적(회사 전체)</td></tr>
+<tr><td>논리적</td><td>식별자 · 속성 · 관계를 모두 정하고 <b>정규화</b></td><td><b>재사용성이 높음</b> · 어떤 DBMS 를 쓸지는 아직 모름</td></tr>
+<tr><td>물리적</td><td>테이블 · 칼럼 타입 · 인덱스 · 성능까지</td><td>특정 DBMS 에 맞춤 · 구체적</td></tr>
+</tbody></table>
+<ul><li>⚠️ <b>비유연성을 줄이는 방법</b> = 데이터의 정의를 <b>프로그램(프로세스)과 떼어 놓기</b></li><li>⚠️ 정규화는 <b>논리적</b> 모델링, 반정규화 · 저장 공간은 <b>물리적</b> 모델링에서 해요</li></ul>
+<p><a href="주제-모델링과스키마.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s2">
+<h2>2. 3단계 스키마와 데이터 독립성</h2>
+<table class="ref">
+<tbody style="min-width:621px;">
+<tr><th>스키마</th><th>누구의 눈</th><th>몇 개</th><th>보기</th></tr>
+<tr><td><b>외부</b></td><td>사용자 · 프로그램마다 보는 모습</td><td>여러 개</td><td>뷰(VIEW)</td></tr>
+<tr><td><b>개념</b></td><td>조직 전체를 하나로 합친 모습</td><td>하나</td><td>테이블 · 관계 전체</td></tr>
+<tr><td><b>내부</b></td><td>실제로 저장되는 모습</td><td>하나</td><td>파일 · 인덱스 · 저장 방식</td></tr>
+</tbody></table>
+<ul><li><b>논리적 독립성</b> = 개념 스키마가 바뀌어도 <b>외부 스키마는 그대로</b> (테이블을 나눴지만 같은 이름의 뷰를 만들어 프로그램은 그대로)</li><li><b>물리적 독립성</b> = 내부 스키마가 바뀌어도 <b>개념 스키마는 그대로</b> (저장 장치를 바꿨지만 테이블은 그대로)</li><li>두 스키마를 이어 주는 규칙 = <b>사상(Mapping)</b> — 외부/개념 사상 · 개념/내부 사상</li><li>⚠️ <b>무엇이 바뀌었는지</b>를 먼저 찾아요. 전체 구조가 바뀜 → 논리적, 저장 방법이 바뀜 → 물리적</li></ul>
+</section>
+<section class="card" id="s3">
+<h2>3. ERD 읽기</h2>
+<p><b>그리는 순서</b> — ① 엔터티를 그린다 → ② 알맞게 놓는다(중요한 것은 <b>왼쪽 위</b>) → ③ 관계를 잇는다 → ④ 관계 이름 → ⑤ 참여도(1:1 · 1:M) → ⑥ 필수 · 선택</p>
+<table class="ref">
+<tbody>
+<tr><th>끝 모양 (IE 표기법)</th><th>읽는 법</th></tr>
+<tr><td>세로선 두 개</td><td><b>꼭 하나</b></td></tr>
+<tr><td>동그라미 + 세로선</td><td><b>없거나 하나</b></td></tr>
+<tr><td>세로선 + 까마귀발</td><td><b>하나 이상</b></td></tr>
+<tr><td>동그라미 + 까마귀발</td><td><b>없거나 여럿</b></td></tr>
+</tbody></table>
+<ul><li>안쪽 기호 = <b>최소</b>(동그라미 0 · 세로선 1), 바깥쪽 기호 = <b>최대</b>(세로선 1 · 까마귀발 여럿)</li><li><b>읽는 법</b> — “각각의 고객은 주문을 <b>0개 이상</b> 한다” / “각각의 주문은 <b>꼭 한 명</b>의 고객이 한다”. 기준이 되는 쪽을 <b>‘하나(각각)’</b> 로 놓고 <b>상대편 끝의 기호</b>를 읽어요</li></ul>
+<table class="ref">
+<tbody>
+<tr><th></th><th>IE 표기법</th><th>바커(Barker) 표기법</th></tr>
+<tr><td>식별자 관계</td><td>실선</td><td>관계선에 <b>세로 막대(바)</b></td></tr>
+<tr><td>비식별자 관계</td><td>점선</td><td>막대 없음</td></tr>
+<tr><td>필수 · 선택 참여</td><td>세로선 · 동그라미</td><td>실선 · 점선</td></tr>
+<tr><td>속성의 NULL</td><td><b>표시하지 않음</b></td><td><code>*</code> 필수 · <code>o</code> 선택(NULL 허용) · <code>#</code> 주식별자</td></tr>
+</tbody></table>
+<ul><li>⚠️ IE 표기법만 보고는 어떤 속성에 NULL 이 들어가는지 <b>알 수 없어요</b></li></ul>
+</section>
+<section class="card" id="s4">
+<h2>4. 엔터티</h2>
+<div class="tip">엔터티 = 업무에서 저장하고 관리해야 하는 것(명사). <b>엔터티 ⊃ 인스턴스(행) ⊃ 속성(열) → 속성값(칸)</b></div>
+<p><b>특징 여섯 가지</b> — 하나라도 아니면 엔터티가 아니에요</p>
+<ol><li>업무에서 <b>필요하고 관리하려는</b> 정보</li><li><b>유일한 식별자</b>로 하나하나 구분할 수 있음</li><li>인스턴스가 <b>둘 이상</b> 모인 것</li><li>업무 프로세스가 실제로 <b>이용</b>함</li><li><b>속성</b>이 있음 (둘 이상)</li><li>다른 엔터티와 <b>관계</b>가 하나 이상 (통계용 · 코드용은 관계를 생략할 수 있음)</li></ol>
+<table class="ref">
+<tbody>
+<tr><th>나누는 기준</th><th>종류</th><th>보기</th></tr>
+<tr><td>형태 (유무형)</td><td><b>유형</b> — 눈에 보임 · 오래 쓰임</td><td>사원 · 물품 · 강사</td></tr>
+<tr><td></td><td><b>개념</b> — 형태는 없지만 관리할 정보</td><td>조직 · 보험상품</td></tr>
+<tr><td></td><td><b>사건</b> — 업무를 할 때 생김</td><td>주문 · 청구 · 미납</td></tr>
+<tr><td>생긴 시점</td><td><b>기본</b> — 스스로 생김 · 자기만의 주식별자</td><td>사원 · 고객 · 상품 · 부서</td></tr>
+<tr><td></td><td><b>중심</b> — 기본에서 생겨 업무의 가운데</td><td>계약 · 주문 · 접수</td></tr>
+<tr><td></td><td><b>행위</b> — 부모가 <b>둘 이상</b> · 양이 빨리 늘어남</td><td>주문상세 · 접속기록</td></tr>
+</tbody></table>
+<ul><li><b>이름 짓기</b> = 현업에서 쓰는 말 · 줄임말 X · <b>단수 명사</b> · 서로 다른 이름 · 생긴 뜻대로</li><li><b>개수 관계</b> = 엔터티 하나에 인스턴스 둘 이상 · 속성 둘 이상 / <b>한 인스턴스의 속성 하나에는 속성값 하나</b></li><li>공통 속성을 모은 것 = <b>슈퍼타입</b>, 서로 다른 속성만 가진 것 = <b>서브타입</b></li></ul>
+<p><a href="주제-엔터티.html">🎯 엔터티 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s5">
+<h2>5. 속성</h2>
+<div class="tip">속성 = 더 나눌 수 없는 <b>가장 작은 정보의 단위</b>. 그 엔터티의 <b>주식별자에 종속</b>되어야 해요.</div>
+<table class="ref">
+<tbody>
+<tr><th>나누는 기준</th><th>종류</th><th>보기</th></tr>
+<tr><td>어떻게 생겼나</td><td><b>기본</b> — 업무에서 그대로 (가장 많음)</td><td>이름 · 주문일</td></tr>
+<tr><td></td><td><b>설계</b> — 관리하려고 새로 만듦</td><td>상품코드 · 일련번호</td></tr>
+<tr><td></td><td><b>파생</b> — 다른 값으로 <b>계산</b> (되도록 적게)</td><td>총액 · 이자 · 나이</td></tr>
+<tr><td>어떤 역할인가</td><td><b>PK 속성</b> · <b>FK 속성</b> · <b>일반 속성</b></td><td>주문번호 · 고객번호 · 수량</td></tr>
+<tr><td>나눌 수 있나</td><td>단순 · <b>복합</b></td><td>나이 · 주소(시 · 구 · 동)</td></tr>
+<tr><td>값이 몇 개인가</td><td>단일값 · <b>다중값</b></td><td>생일 · 취미 → 따로 떼어 냄(제1정규화)</td></tr>
+</tbody></table>
+<ul><li><b>도메인</b> = 속성이 가질 수 있는 <b>값의 범위</b> (학점은 0.0 ~ 4.5) → 데이터 타입 · CHECK 로 지킴</li><li><b>이름 짓기</b> = 업무에서 쓰는 이름 · <b>문장처럼 풀어 쓰지 않기</b> · 줄임말 X · 전체 모델에서 겹치지 않게</li><li>⚠️ 파생 속성을 저장하면 원래 값이 바뀔 때 <b>함께 안 고치면 서로 안 맞아요</b></li></ul>
+<p><a href="주제-속성.html">🎯 속성 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s6">
+<h2>6. 관계</h2>
+<table class="ref">
+<tbody>
+<tr><th>표기에 꼭 있는 세 가지</th><th>뜻</th></tr>
+<tr><td>관계명</td><td>관계의 이름 (소속된다 · 주문한다)</td></tr>
+<tr><td><b>관계차수</b>(카디널리티)</td><td>1:1 · 1:M · M:N</td></tr>
+<tr><td><b>관계선택사양</b></td><td>필수 참여 · 선택 참여</td></tr>
+</tbody></table>
+<ul><li><b>존재</b>에 의한 관계(사원 — 부서: 속해 있음) / <b>행위</b>에 의한 관계(고객 — 주문: 행동해서 생김)</li><li><b>관계를 찾는 질문</b> — 관심 있는 연관 규칙이 있나? · 정보의 조합이 생기나? · 업무 설명에 규칙이 있나? · 두 엔터티를 잇는 <b>동사</b>가 있나?</li><li><b>M:N 은 그대로 테이블로 못 만들어요</b> → 가운데에 교차 엔터티를 두어 1:M 두 개로. 둘이 만나서 생긴 정보(수량 · 점수 · 가입일)는 교차 엔터티의 속성</li><li><b>외래키를 두는 곳</b> = 1:M 이면 <b>M 쪽</b>, 1:1 이면 반드시 상대가 있는 쪽. <b>필수면 NOT NULL</b>, 선택이면 NULL 허용</li></ul>
+<p><a href="주제-관계.html">🎯 관계 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s7">
+<h2>7. 🔥 식별자 — 1과목에서 가장 많이 나와요</h2>
+<p><b>주식별자의 네 가지 특징</b></p>
+<table class="ref">
+<tbody>
+<tr><th>특징</th><th>뜻</th><th>어긴 보기</th></tr>
+<tr><td><b>유일성</b></td><td>하나하나를 구분할 수 있어야 함</td><td>이름 (같은 이름이 있음)</td></tr>
+<tr><td><b>최소성</b></td><td>꼭 필요한 속성만</td><td>사번 + 이름 (사번이면 충분)</td></tr>
+<tr><td><b>불변성</b></td><td>한번 정하면 바뀌지 않음</td><td>부서코드가 든 사번 (부서를 옮김)</td></tr>
+<tr><td><b>존재성</b></td><td>언제나 값이 있음 (NULL X)</td><td>휴대전화 번호 (없는 사람이 있음)</td></tr>
+</tbody></table>
+<p><b>식별자를 나누는 네 가지 기준</b></p>
+<table class="ref">
+<tbody>
+<tr><th>기준</th><th>종류</th><th>구분하는 법</th></tr>
+<tr><td>대표성</td><td><b>주식별자</b> · 보조식별자</td><td>다른 엔터티가 참조하는 대표인가 (주식별자는 하나 · 보조는 여럿 가능)</td></tr>
+<tr><td>스스로 생겼나</td><td><b>내부</b> · 외부식별자</td><td>관계를 따라 넘어왔으면 외부</td></tr>
+<tr><td>속성의 수</td><td><b>단일</b> · 복합식별자</td><td>하나인가 둘 이상인가</td></tr>
+<tr><td>새로 만들었나</td><td><b>본질</b> · 인조식별자</td><td>업무에 원래 있던 것인가</td></tr>
+</tbody></table>
+<p><b>식별자 관계와 비식별자 관계</b></p>
+<table class="ref">
+<tbody>
+<tr><th></th><th>식별자 관계</th><th>비식별자 관계</th></tr>
+<tr><td>부모의 주식별자가</td><td>자식의 <b>주식별자</b> 안으로</td><td>자식의 <b>일반 속성</b>으로</td></tr>
+<tr><td>연결의 세기 · 선</td><td>강함 · <b>실선</b></td><td>약함 · <b>점선</b></td></tr>
+<tr><td>부모 없이 자식이</td><td>생길 수 없음</td><td>생길 수 있음 (선택일 때)</td></tr>
+<tr><td>너무 많이 쓰면</td><td>주식별자가 길어져 조인 조건이 늘어남</td><td>부모까지 가려면 조인이 늘어남</td></tr>
+</tbody></table>
+<ul><li>비식별자 관계로 하는 때 = 부모가 <b>없을 수도</b> 있음 · 자식이 <b>혼자 남을 수</b> 있음 · 자식을 자기 번호만으로 구분할 수 있음 · 주식별자가 너무 길어짐</li><li>고를 때 = 업무에서 <b>자주 쓰는</b> 것 · 이름 · 명칭은 피하기 · 복합이면 속성 수를 적게</li><li>⚠️ 자식의 주식별자가 부모 것 <b>그대로</b> = 1:1 · 부모 것 + <b>자기 것</b> = 1:M</li></ul>
+<p><a href="주제-식별자.html">🎯 식별자 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s8">
+<h2>8. 🔥 정규화</h2>
+<div class="tip">정규화 = 중복을 없애려고 테이블을 <b>나누는 일</b>. <code>A → B</code> = A 를 알면 B 가 하나로 정해짐 (A 결정자 · B 종속자)</div>
+<p><b>① 아직 정규화하지 않은 테이블</b> — 한 칸에 값이 여러 개</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">수강(<u>학번</u>, 이름, 수강과목)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>학번</th><th>이름</th><th>수강과목</th></tr>
+<tr><td>1</td><td>가온</td><td>DB, OS</td></tr>
+<tr><td>2</td><td>나래</td><td>DB</td></tr>
+</table></div></div></div>
+<p><b>② 제1정규형</b> — 한 칸에 값 <b>하나</b>. 주식별자는 학번 + 과목 (점수와 교수도 함께 적는다고 해 봐요)</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">수강(<u>학번</u>, <u>과목</u>, 이름, 점수, 교수, 교수실)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>학번</th><th>과목</th><th>이름</th><th>점수</th><th>교수</th><th>교수실</th></tr>
+<tr><td>1</td><td>DB</td><td>가온</td><td>90</td><td>김교수</td><td>301</td></tr>
+<tr><td>1</td><td>OS</td><td>가온</td><td>80</td><td>이교수</td><td>302</td></tr>
+<tr><td>2</td><td>DB</td><td>나래</td><td>70</td><td>김교수</td><td>301</td></tr>
+</table></div></div></div>
+<p><b>③ 제2정규형</b> — 주식별자의 <b>일부에만</b> 종속된 것(이름 ← 학번, 교수 ← 과목)을 떼어 냄</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">학생(<u>학번</u>, 이름)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>학번</th><th>이름</th></tr>
+<tr><td>1</td><td>가온</td></tr>
+<tr><td>2</td><td>나래</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">수강(<u>학번</u>, <u>과목</u>, 점수)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>학번</th><th>과목</th><th>점수</th></tr>
+<tr><td>1</td><td>DB</td><td>90</td></tr>
+<tr><td>1</td><td>OS</td><td>80</td></tr>
+<tr><td>2</td><td>DB</td><td>70</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">과목(<u>과목</u>, 교수, 교수실)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>과목</th><th>교수</th><th>교수실</th></tr>
+<tr><td>DB</td><td>김교수</td><td>301</td></tr>
+<tr><td>OS</td><td>이교수</td><td>302</td></tr>
+</table></div></div></div>
+<p><b>④ 제3정규형</b> — 주식별자가 <b>아닌 것끼리의 종속</b>(과목 → 교수 → 교수실)을 떼어 냄</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">과목(<u>과목</u>, 교수)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>과목</th><th>교수</th></tr>
+<tr><td>DB</td><td>김교수</td></tr>
+<tr><td>OS</td><td>이교수</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">교수(<u>교수</u>, 교수실)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>교수</th><th>교수실</th></tr>
+<tr><td>김교수</td><td>301</td></tr>
+<tr><td>이교수</td><td>302</td></tr>
+</table></div></div></div>
+<table class="ref">
+<tbody>
+<tr><th>단계</th><th>없애는 것</th><th>외우기</th></tr>
+<tr><td>제1정규형</td><td>한 칸에 여러 값 · 되풀이되는 칼럼(전화1 · 전화2)</td><td><b>원</b>자값</td></tr>
+<tr><td>제2정규형</td><td>주식별자의 <b>일부</b>에 종속 (주식별자가 하나면 자동으로 만족)</td><td><b>부</b>분 종속</td></tr>
+<tr><td>제3정규형</td><td>일반 속성끼리의 종속</td><td><b>이</b>행 종속</td></tr>
+<tr><td>보이스-코드</td><td>후보키가 아닌 <b>결정자</b></td><td><b>결</b>정자 = 후보키</td></tr>
+<tr><td>제4정규형</td><td>서로 상관없는 여러 값(다치 종속)</td><td><b>다</b>치 종속</td></tr>
+<tr><td>제5정규형</td><td>조인 종속</td><td><b>조</b>인 종속</td></tr>
+</tbody></table>
+<p><b>정규화를 안 하면 생기는 이상 현상</b> — 위 ② 표로 보면</p>
+<ul><li><b>삽입 이상</b> : 듣는 학생이 없는 새 과목은 넣을 수 없음</li><li><b>갱신 이상</b> : 김교수의 방이 바뀌면 여러 행을 다 고쳐야 함</li><li><b>삭제 이상</b> : 1번이 OS 를 취소하면 OS 과목의 교수 정보도 사라짐</li></ul>
+<ul><li>정규화의 효과 = 넣기 · 고치기 · 지우기는 대체로 좋아지고 <b>조회는 경우에 따라</b> 달라요 (조인이 늘 수도 있음)</li><li><b>반정규화</b> = 조회를 빠르게 하려고 <b>일부러 중복</b>을 두는 것. 정규화를 <b>다 한 다음</b>, 다른 방법이 없을 때만</li></ul>
+<p><a href="주제-정규화.html">🎯 정규화 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s9">
+<h2>9. 관계와 조인 · 계층형 · 상호배타적 관계</h2>
+<ul><li>정규화로 나눈 테이블은 <b>부모의 주식별자 = 자식의 외래키</b> 로 다시 이어요. 이것이 조인이에요</li><li>테이블이 <b>n개면 조인 조건은 적어도 n - 1개</b> · 복합 주식별자면 그 속성의 수만큼 <code>=</code> 이 필요</li><li>1:M 을 조인하면 결과는 <b>M 쪽의 행 수</b> · 선택 참여면 짝이 없는 쪽을 보려고 <b>OUTER JOIN</b></li></ul>
+<p><b>계층형 데이터 모델</b> — 자기 자신과 관계 (사원과 상급자 · 댓글과 대댓글)</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">사원(<u>번호</u>, 이름, 상급자번호)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>번호</th><th>이름</th><th>상급자번호</th></tr>
+<tr><td>1</td><td>가온</td><td class="sq-null">NULL</td></tr>
+<tr><td>2</td><td>나래</td><td>1</td></tr>
+<tr><td>3</td><td>다온</td><td>1</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">SELECT E.이름 AS 사원, M.이름 AS 상급자      -- ③ 두 이름을 나란히
+  FROM 사원 E                               -- ① 같은 테이블을 사원 역할(E)로
+       LEFT OUTER JOIN 사원 M               --    상급자 역할(M)로 한 번 더
+         ON E.상급자번호 = M.번호           -- ② 내 상급자번호 = 상급자의 번호
+ ORDER BY E.번호;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>사원</th><th>상급자</th></tr>
+<tr><td>가온</td><td class="sq-null">NULL</td></tr>
+<tr><td>나래</td><td>가온</td></tr>
+<tr><td>다온</td><td>가온</td></tr>
+</table></div></div></div></div>
+<ul><li><b>상호배타적 관계</b> = 주문은 개인회원 <b>아니면</b> 법인회원 한쪽하고만. 어느 쪽인지 알려 주는 <b>구분 칼럼</b>을 두고, 이름을 보려면 두 테이블을 모두 LEFT OUTER JOIN 해요</li></ul>
+<p><a href="주제-모델과SQL.html">🎯 관계와 조인 · 트랜잭션 · NULL 문제 풀기</a></p>
+</section>
+<section class="card" id="s10">
+<h2>10. 모델이 표현하는 트랜잭션 · NULL 속성</h2>
+<p><b>트랜잭션</b> = 업무로 보면 하나인 작업 묶음. ERD 의 <b>필수 · 선택</b>이 묶을 범위를 알려 줘요</p>
+<ul><li>주문은 주문상세를 <b>꼭</b> 가져야 함(필수) → 두 INSERT 를 하고 <b>COMMIT 은 마지막에 한 번</b></li><li>결제는 나중에 해도 됨(선택) → 따로 COMMIT 해도 돼요</li><li>넣을 때는 <b>부모 → 자식</b>, 지울 때는 <b>자식 → 부모</b></li></ul>
+<p><b>NULL 을 허용한 속성</b> = 계산할 때 조심</p>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">주문(<u>번호</u>, 주문금액, 취소금액)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>번호</th><th>주문금액</th><th>취소금액</th></tr>
+<tr><td>1</td><td>500</td><td class="sq-null">NULL</td></tr>
+<tr><td>2</td><td>300</td><td>100</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">SELECT SUM(주문금액 - 취소금액)              AS A,  -- 행마다 빼기: 500-NULL=NULL, 300-100=200 → 200
+       SUM(주문금액) - SUM(취소금액)          AS B,  -- 칼럼마다 더한 뒤 빼기: 800 - 100 → 700
+       SUM(주문금액 - NVL(취소금액, 0))       AS C   -- NULL 을 0 으로 바꾸고 빼기: 500 + 200 → 700
+  FROM 주문;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>A</th><th>B</th><th>C</th></tr>
+<tr><td>200</td><td>700</td><td>700</td></tr>
+</table></div></div></div></div>
+<ul><li>⚠️ <b>가로(한 행 안)로 계산하면 NULL 이 되고, 세로(집계함수)로 계산하면 NULL 을 빼요</b></li></ul>
+</section>
+<section class="card" id="s11">
+<h2>11. 본질식별자와 인조식별자</h2>
+<table class="ref">
+<tbody>
+<tr><th></th><th>본질식별자</th><th>인조식별자</th></tr>
+<tr><td>뜻</td><td>업무에서 원래 한 건을 구분하는 것</td><td>대신 쓰려고 새로 만든 번호</td></tr>
+<tr><td>보기</td><td>주문번호 + 상품번호</td><td>주문상세번호 (1, 2, 3 …)</td></tr>
+<tr><td>좋은 점</td><td><b>중복을 막아 줌</b> · 뜻이 있음</td><td>짧아서 조인이 간단 · 자식으로 넘기기 쉬움</td></tr>
+<tr><td>조심할 점</td><td>길어지면 조인 조건이 많아짐</td><td><b>같은 데이터가 두 번 들어가도 모름</b> · 쓸모없는 인덱스가 생길 수 있음</td></tr>
+</tbody></table>
+<ul><li>⚠️ 인조식별자를 쓰면 원래의 본질식별자에 <b>UNIQUE</b> 를 걸어 중복을 막아야 해요</li><li>⚠️ “인조식별자를 쓰면 <b>무조건</b> 좋다” → ✗. 꼭 필요한 곳에만</li></ul>
+</section>
+<section class="card" id="s12">
+<h2>12. ⚠️ 1과목 함정 모음</h2>
+<table class="ref">
+<tbody>
+<tr><th>이렇게 나오면</th><th>사실은</th></tr>
+<tr><td>정규화를 하면 <b>언제나</b> 조회가 빨라진다</td><td>✗ 조인이 늘어 느려질 수도 있음</td></tr>
+<tr><td>관계는 업무 설명의 <b>명사</b>에서 찾는다</td><td>✗ <b>동사</b>에서 (엔터티가 명사)</td></tr>
+<tr><td>엔터티의 이름은 복수형으로 짓는다</td><td>✗ <b>단수</b> 명사</td></tr>
+<tr><td>한 인스턴스의 속성에는 값이 여러 개 들어갈 수 있다</td><td>✗ <b>하나</b>만</td></tr>
+<tr><td>외래키는 겹치면 안 된다 · NULL 이면 안 된다</td><td>✗ 겹쳐도 되고, NOT NULL 을 안 걸었으면 NULL 도 됨</td></tr>
+<tr><td>주식별자가 하나짜리인데 제2정규형 위반</td><td>✗ 부분 종속은 <b>복합</b> 주식별자에서만</td></tr>
+<tr><td>비식별자 관계는 실선으로 그린다</td><td>✗ <b>점선</b></td></tr>
+<tr><td>개념적 모델링에서 정규화를 한다</td><td>✗ <b>논리적</b> 모델링에서</td></tr>
+<tr><td>속성 이름은 ‘고객이 태어난 날’처럼 자세히 풀어 쓴다</td><td>✗ 문장처럼 쓰지 않음 → <b>생년월일</b></td></tr>
+<tr><td>하나의 트랜잭션에는 SQL 이 하나다</td><td>✗ 여러 개를 묶을 수 있음</td></tr>
+</tbody></table>
+</section>
+    <nav class="wk-pager"><span></span><a class="next" href="2과목.html">다음 · <b>2과목 정리</b> ›</a></nav>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../quiz.js?v=202612220358"></script>
+<script src="../sqld.js?v=20c478a5"></script>
+<script src="../ink.js?v=202612220358"></script>
+</body>
+</html>

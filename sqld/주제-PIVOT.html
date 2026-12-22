@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612220358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLD · PIVOT · UNPIVOT</title>
+    <meta name="description" content="SQLD 주제별 문제 · PIVOT · UNPIVOT">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612220358">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+
+.mcq-q{font-weight:600!important}.mcq-q p{margin:0 0 9px;line-height:1.65}.mcq-q .qt{display:inline-block;margin-left:7px;font-size:12px;font-weight:800;color:var(--ink-2);vertical-align:2px}
+.mcq-q .mcq-no{margin-bottom:8px}.mcq-q .qu,.mcq-exp .qu{margin:0 0 10px;padding-left:20px;line-height:1.7;font-weight:500}
+pre.qc{margin:0 0 11px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6;border-radius:10px;font-weight:400}
+.mcq .opt{display:flex!important;align-items:flex-start;gap:9px;text-align:left;width:100%}.mcq .opt .on{flex:none;font-size:17px;line-height:1.4}.mcq .opt .ot{flex:1;min-width:0;line-height:1.6}
+.mcq .opt pre.qc{margin:2px 0;padding:8px 11px;font-size:13px}.mcq .opt p{margin:0 0 4px}
+.mcq .opt.pick{outline:2.5px solid var(--main);outline-offset:-2px}
+.mcq-exp p{margin:6px 0 0}.mcq-exp .why{list-style:none;margin:8px 0 0;padding:0}.mcq-exp .why li{margin:5px 0 0;line-height:1.6}.mcq-exp .why .y b{color:#1f8a4c}.mcq-exp .why .n b{color:#c0392b}
+.sq-one{display:inline-block;max-width:100%;vertical-align:top;margin:0 0 11px}.sq-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:flex-start}.sq-cap{font-size:13px;font-weight:700;margin:0 0 4px;color:var(--ink-2)}.sq-scroll{overflow-x:auto;max-width:100%}
+.sbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 16px;padding:11px 15px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh-1);font-size:14px;font-weight:700}
+.sbar .t{font-variant-numeric:tabular-nums;font-size:17px;color:var(--main)}.sbar button{min-height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.sbar button.go{background:var(--main);border-color:var(--main);color:#fff}.sbar .sp{flex:1}
+.res{margin:0 0 16px;padding:18px 20px;border-radius:16px;border:2px solid var(--line);background:var(--card)}.res.ok{border-color:#1f8a4c}.res.no{border-color:#c0392b}.res h3{margin:0 0 6px;font-size:21px}.res p{margin:4px 0;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}.chips span{font-size:13px;font-weight:700;padding:5px 11px;border:1px solid var(--line);border-radius:999px}.chips i{font-style:normal;color:var(--main)}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 18px}.rgrid a,.rgrid span{display:block;padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);text-align:center}.rgrid b{display:block;font-size:18px;color:var(--main)}.rgrid small{font-size:12.5px;color:var(--ink-2)}.rgrid span{opacity:.55}.rgrid span b{color:var(--ink-2)}
+@media (max-width:640px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sbar{font-size:13px}}
+.sq-go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 2px}.sq-go a{display:block;padding:16px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);text-align:center;font-weight:800;font-size:16.5px}.sq-go a small{display:block;margin-top:4px;font-size:12.5px;font-weight:600;color:var(--ink-2)}.sq-go a.on{background:var(--main);border-color:var(--main);color:#fff}.sq-go a.on small{color:#fff;opacity:.88}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:8px 0 16px}.tgrid a{display:block;padding:12px 13px;border:1px solid var(--line);border-radius:13px;text-decoration:none;color:var(--ink)}.tgrid b{display:block;font-size:14.5px;line-height:1.4}.tgrid small{font-size:12.5px;color:var(--ink-2)}
+.pg{display:block;height:5px;margin-top:9px;border-radius:9px;background:var(--line);overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--main)}.pgt{font-style:normal}
+a.tq,.card p>a[href^="주제-"]:only-child{display:inline-block;margin:4px 0 2px;padding:10px 17px;border-radius:999px;background:var(--main);color:#fff!important;font-weight:800;font-size:14.5px;text-decoration:none}
+.mcq-q .qt a{color:inherit}
+@media (max-width:640px){.wk-bar{flex-direction:column;align-items:flex-start!important;gap:3px!important}.sq-go{grid-template-columns:1fr}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+table.trend td,table.trend th{text-align:center!important;padding:6px 7px!important;font-size:13px!important}table.trend td:first-child,table.trend th:first-child{text-align:left!important;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar"><a href="../SQLD.html#topics">← SQLD 정리</a><span class="wk-hint">시험까지 <b data-dday></b></span></div>
+    <header class="page-head"><h1>🎯 PIVOT · UNPIVOT</h1><p>2과목 · 회차에서 모은 7문제 (새 회차부터)</p></header>
+    <nav class="wk-pager"><a class="prev" href="주제-계층형질의.html">‹ 이전 · <b>계층형 질의</b></a><a class="next" href="주제-정규표현식.html">다음 · <b>정규표현식</b> ›</a></nav>
+    <section class="card"><p style="margin:0"><a class="tq" href="2과목.html#s16">📘 정리 먼저 읽기</a></p></section>
+    <div class="sbar" id="sbar" data-round="t-PIVOT"><span id="sb-mode">✍️ 누르면 바로 채점</span><span id="sb-score"></span><span class="sp"></span><button type="button" id="sb-left">안 푼 문제만</button></div>
+    <section class="card" id="part1"><div class="mcq" id="q63-22" data-correct="D" data-part="2"><div class="mcq-q"><span class="mcq-no">1</span><span class="qt"><a href="63회.html#q22">63회 22번</a></span><p>다음 SQL 의 결과로 알맞은 것은?</p><div class="sq-one"><div class="sq-cap">판매(요일, 메뉴, 수량)</div><div class="sq-scroll"><table class="sq" data-theme-skip><thead><tr><th>요일</th><th>메뉴</th><th>수량</th></tr></thead><tbody><tr><td>월</td><td>라떼</td><td>3</td></tr><tr><td>월</td><td>쿠키</td><td>2</td></tr><tr><td>월</td><td>라떼</td><td>4</td></tr><tr><td>화</td><td>쿠키</td><td>5</td></tr></tbody></table></div></div><pre class="qc"><code class="language-sql">SELECT * FROM 판매
+ PIVOT (SUM(수량) FOR 메뉴 IN ('라떼' AS 라떼, '쿠키' AS 쿠키))
+ ORDER BY 요일;</code></pre></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot"><div class="sq-one"><div class="sq-scroll"><table class="sq" data-theme-skip><thead><tr><th>요일</th><th>라떼</th><th>쿠키</th></tr></thead><tbody><tr><td>월</td><td>3</td><td>2</td></tr><tr><td>월</td><td>4</td><td class="sq-null">NULL</td></tr><tr><td>화</td><td class="sq-null">NULL</td><td>5</td></tr></tbody></table></div></div></span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot"><div class="sq-one"><div class="sq-scroll"><table class="sq" data-theme-skip><thead><tr><th>메뉴</th><th>월</th><th>화</th></tr></thead><tbody><tr><td>라떼</td><td>7</td><td class="sq-null">NULL</td></tr><tr><td>쿠키</td><td>2</td><td>5</td></tr></tbody></table></div></div></span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot"><div class="sq-one"><div class="sq-scroll"><table class="sq" data-theme-skip><thead><tr><th>요일</th><th>라떼</th><th>쿠키</th></tr></thead><tbody><tr><td>월</td><td>7</td><td>2</td></tr><tr><td>화</td><td>0</td><td>5</td></tr></tbody></table></div></div></span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot"><div class="sq-one"><div class="sq-scroll"><table class="sq" data-theme-skip><thead><tr><th>요일</th><th>라떼</th><th>쿠키</th></tr></thead><tbody><tr><td>월</td><td>7</td><td>2</td></tr><tr><td>화</td><td class="sq-null">NULL</td><td>5</td></tr></tbody></table></div></div></span></button><div class="mcq-exp"><b>정답 ④</b><p>PIVOT 은 <b>행을 열로</b> 바꿔요. FOR 뒤 칼럼의 값이 열 이름이 되고, PIVOT 에 안 쓴 칼럼(요일)으로 묶어 집계해요.</p><ul class="why"><li class="n"><b>①</b> 요일별로 묶어서 한 줄이 돼요</li><li class="n"><b>②</b> 칼럼이 되는 것은 FOR 뒤의 메뉴예요</li><li class="n"><b>③</b> 없는 조합의 SUM 은 0 이 아니라 NULL 이에요</li><li class="y"><b>④</b> 월요일 라떼 3 + 4 = 7 · 화요일 라떼는 없어서 NULL</li></ul></div></div><div class="mcq" id="q62-45" data-correct="B" data-part="2"><div class="mcq-q"><span class="mcq-no">2</span><span class="qt"><a href="62회.html#q45">62회 45번</a></span><p>다음 SQL 의 결과는 몇 행인가?</p><div class="sq-one"><div class="sq-cap">성적표(이름, 국어, 영어)</div><div class="sq-scroll"><table class="sq" data-theme-skip><thead><tr><th>이름</th><th>국어</th><th>영어</th></tr></thead><tbody><tr><td>가온</td><td>90</td><td>80</td></tr><tr><td>나래</td><td>70</td><td class="sq-null">NULL</td></tr></tbody></table></div></div><pre class="qc"><code class="language-sql">SELECT * FROM 성적표
+ UNPIVOT (점수 FOR 과목 IN (국어, 영어));</code></pre></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">2행</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">3행</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">4행</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">6행</span></button><div class="mcq-exp"><b>정답 ②</b><p>UNPIVOT 은 <b>열을 행으로</b> 바꿔요. 기본이 <code>EXCLUDE NULLS</code> 라서 <b>값이 NULL 인 칸은 빠져요</b>. 남기려면 <code>UNPIVOT INCLUDE NULLS</code> 로 써요.</p><ul class="why"><li class="n"><b>①</b> 사람 수가 아니라 사람 × 과목으로 펼쳐져요</li><li class="y"><b>②</b> 가온-국어 · 가온-영어 · 나래-국어</li><li class="n"><b>③</b> 값이 NULL 인 나래-영어는 빠져요</li><li class="n"><b>④</b> 과목은 두 개뿐이에요</li></ul></div></div><div class="mcq" id="q61-24" data-correct="B" data-part="2"><div class="mcq-q"><span class="mcq-no">3</span><span class="qt"><a href="61회.html#q24">61회 24번</a></span><p>다음 두 SQL 의 결과가 같아지도록 (가)에 들어갈 말은?</p><pre class="qc"><code class="language-sql">SELECT * FROM (SELECT 반, 과목, 점수 FROM 성적)
+ PIVOT (AVG(점수) FOR 과목 IN ('국어' AS 국어, '영어' AS 영어));
+
+SELECT 반,
+       AVG(CASE WHEN 과목 = '국어' THEN 점수 END) AS 국어,
+       AVG(CASE WHEN 과목 = '영어' THEN 점수 END) AS 영어
+  FROM 성적
+ (가);</code></pre></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot"><code>ORDER BY 반</code></span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot"><code>GROUP BY 반</code></span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot"><code>GROUP BY 반, 과목</code></span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot"><code>GROUP BY 과목</code></span></button><div class="mcq-exp"><b>정답 ②</b><p>PIVOT 은 <b>CASE + 집계함수 + GROUP BY</b> 를 짧게 쓴 것이에요. 집계할 칼럼과 FOR 의 칼럼을 뺀 <b>나머지 칼럼 전부</b>로 묶여요. 그래서 인라인 뷰로 필요한 칼럼만 골라 두는 게 안전해요.</p><ul class="why"><li class="n"><b>①</b> 묶지 않으면 집계함수와 반을 함께 쓸 수 없어요</li><li class="y"><b>②</b> PIVOT 에 안 쓴 칼럼(반)으로 묶여요</li><li class="n"><b>③</b> 반마다 두 줄로 나뉘어요</li><li class="n"><b>④</b> 과목은 열이 되는 칼럼이에요</li></ul></div></div><div class="mcq" id="q60-13" data-correct="D" data-part="2"><div class="mcq-q"><span class="mcq-no">4</span><span class="qt"><a href="60회.html#q13">60회 13번</a></span><p>Oracle 에서 다음 SQL 결과의 칼럼 이름으로 알맞은 것은?</p><pre class="qc"><code class="language-sql">SELECT *
+  FROM (SELECT 지역, 분기, 금액 FROM 매출)
+ PIVOT (SUM(금액) AS 합 FOR 분기 IN (1 AS Q1, 2 AS Q2));</code></pre></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">지역, 합_Q1, 합_Q2</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">지역, 분기, 합</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">지역, Q1, Q2</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">지역, Q1_합, Q2_합</span></button><div class="mcq-exp"><b>정답 ④</b><p>집계함수에 별칭이 없으면 <code>Q1</code>, <code>Q2</code> 처럼 IN 의 별칭만 이름이 돼요. 집계함수를 여러 개 쓸 때는 이름이 겹치지 않게 별칭을 붙여요.</p><ul class="why"><li class="n"><b>①</b> 순서가 반대예요</li><li class="n"><b>②</b> 분기는 열로 펼쳐져서 칼럼으로 남지 않아요</li><li class="n"><b>③</b> 집계함수에도 별칭이 있어서 뒤에 붙어요</li><li class="y"><b>④</b> IN 의 별칭 + <code>_</code> + 집계함수의 별칭</li></ul></div></div><div class="mcq" id="q60-24" data-correct="B" data-part="2"><div class="mcq-q"><span class="mcq-no">5</span><span class="qt"><a href="60회.html#q24">60회 24번</a></span><p><code>매출(지역, 분기, 금액)</code>에 부산의 2분기 자료가 <b>하나도 없다</b>. (ㄱ), (ㄴ)의 결과에서 <b>부산의 Q2 칸</b>을 순서대로 적은 것은?</p><ul class="qu"><li>(ㄱ) <code>PIVOT (SUM(금액) FOR 분기 IN (1 AS Q1, 2 AS Q2))</code></li><li>(ㄴ) <code>PIVOT (COUNT(금액) FOR 분기 IN (1 AS Q1, 2 AS Q2))</code></li></ul></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">0, 0</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">NULL, 0</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">NULL, NULL</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">0, NULL</span></button><div class="mcq-exp"><b>정답 ②</b><p>자료가 없는 칸은 집계함수가 <b>행 0개를 만났을 때</b>와 같아요. SUM · AVG · MAX 는 NULL, COUNT 만 0 이에요.</p><ul class="why"><li class="n"><b>①</b> 더할 값이 없으면 SUM 은 0 이 아니라 NULL 이에요</li><li class="y"><b>②</b> SUM 은 NULL · COUNT 는 0</li><li class="n"><b>③</b> COUNT 는 언제나 숫자가 나와요</li><li class="n"><b>④</b> 서로 바뀌었어요</li></ul></div></div><div class="mcq" id="q57-45" data-correct="C" data-part="2"><div class="mcq-q"><span class="mcq-no">6</span><span class="qt"><a href="57회.html#q45">57회 45번</a></span><p>다음 SQL 결과의 칼럼을 순서대로 적은 것은?</p><div class="sq-one"><div class="sq-cap">성적표(이름, 국어, 영어)</div><div class="sq-scroll"><table class="sq" data-theme-skip><thead><tr><th>이름</th><th>국어</th><th>영어</th></tr></thead><tbody><tr><td>가온</td><td>90</td><td>80</td></tr><tr><td>나래</td><td>70</td><td>60</td></tr></tbody></table></div></div><pre class="qc"><code class="language-sql">SELECT * FROM 성적표
+UNPIVOT (점수 FOR 과목 IN (국어, 영어));</code></pre></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">과목, 가온, 나래</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">이름, 국어, 영어</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">이름, 과목, 점수</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">이름, 점수</span></button><div class="mcq-exp"><b>정답 ③</b><p><code>UNPIVOT (값이 들어갈 칼럼 FOR 이름이 들어갈 칼럼 IN (펼칠 칼럼들))</code>. 결과는 가온-국어-90, 가온-영어-80 … 처럼 <b>네 행</b>이에요.</p><ul class="why"><li class="n"><b>①</b> 이름은 그대로 남아요</li><li class="n"><b>②</b> UNPIVOT 은 열을 행으로 바꿔서 국어 · 영어 칼럼이 없어져요</li><li class="y"><b>③</b> FOR 뒤의 과목에는 칼럼 이름이, 점수에는 그 값이 들어가요</li><li class="n"><b>④</b> 어느 과목인지 알려 주는 칼럼도 생겨요</li></ul></div></div><div class="mcq" id="q53-37" data-correct="C" data-part="2"><div class="mcq-q"><span class="mcq-no">7</span><span class="qt"><a href="53회.html#q37">53회 37번</a></span><p>다온은 수학 점수만 있다. 다음 SQL 의 결과에서 <b>다온의 행</b>은?</p><div class="sq-one"><div class="sq-cap">성적(이름, 과목, 점수)</div><div class="sq-scroll"><table class="sq" data-theme-skip><thead><tr><th>이름</th><th>과목</th><th>점수</th></tr></thead><tbody><tr><td>가온</td><td>국어</td><td>90</td></tr><tr><td>가온</td><td>영어</td><td>80</td></tr><tr><td>다온</td><td>수학</td><td>70</td></tr></tbody></table></div></div><pre class="qc"><code class="language-sql">SELECT * FROM 성적
+ PIVOT (MAX(점수) FOR 과목 IN ('국어' AS 국어, '영어' AS 영어));</code></pre></div><button class="opt" type="button" data-opt="A"><b class="on">①</b><span class="ot">다온의 행은 나오지 않는다</span></button><button class="opt" type="button" data-opt="B"><b class="on">②</b><span class="ot">다온, 70, NULL</span></button><button class="opt" type="button" data-opt="C"><b class="on">③</b><span class="ot">다온, NULL, NULL</span></button><button class="opt" type="button" data-opt="D"><b class="on">④</b><span class="ot">다온, 0, 0</span></button><div class="mcq-exp"><b>정답 ③</b><p>PIVOT 은 <b>IN 에 적은 값만</b> 칸으로 만들어요. 새 과목이 생기면 SQL 도 고쳐야 해요.</p><ul class="why"><li class="n"><b>①</b> 이름으로 묶기 때문에 행은 생겨요</li><li class="n"><b>②</b> 수학 점수가 국어 칸에 들어가지 않아요</li><li class="y"><b>③</b> IN 에 적지 않은 수학은 보여 줄 칸이 없어요</li><li class="n"><b>④</b> 값이 없으면 0 이 아니라 NULL 이에요</li></ul></div></div></section>
+    <nav class="wk-pager"><a class="prev" href="주제-계층형질의.html">‹ 이전 · <b>계층형 질의</b></a><a class="next" href="주제-정규표현식.html">다음 · <b>정규표현식</b> ›</a></nav>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../quiz.js?v=202612220358"></script>
+<script src="../sqld.js?v=20c478a5"></script>
+<script src="../ink.js?v=202612220358"></script>
+</body>
+</html>

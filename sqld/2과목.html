@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script src="../theme.js?v=202612220358"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLD 2과목 · SQL 기본 및 활용</title>
+    <meta name="description" content="SQLD 핵심 정리 · 2과목 · SQL 기본 및 활용">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icon-180.png">
+    <link rel="stylesheet" href="../style.css?v=202612220358">
+    <style>
+.wk-hotwk{border:1px solid #e5484d;border-radius:14px;padding:8px 8px 0;margin:0 0 10px;}
+.wk-hotwk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:#c62828;font-size:15px;margin:2px 6px 8px;}
+.wk-hotwk-h a{font-size:12.5px;font-weight:700;color:#c62828;text-decoration:none;}
+.wk-hotwk>section.card{margin-bottom:8px;}
+.wk-hot{border:3px solid #e5484d;border-radius:18px;padding:10px 10px 0;margin:16px 0 18px;}
+.wk-hot-h{font-weight:800;color:#c62828;font-size:15.5px;margin:2px 6px 10px;}
+.wk-hot>section.card.wk-hot-sec{border:1px solid #e5484d !important;margin-bottom:10px;}
+.wk-pick{border:3px solid #e5484d;border-radius:14px;padding:10px;display:grid;gap:8px;margin:2px 0 4px;}
+.wk-pick-wk{border:1px solid #e5484d;border-radius:10px;padding:7px 12px 8px;}
+.wk-pick-h{font-weight:800;color:#c62828;font-size:14px;margin:0 0 3px;}
+.wk-pick-wk ul{margin:0;padding-left:18px;}
+.wk-pick-wk li{margin:2px 0;line-height:1.6;}
+.wk-pick-solo{margin:14px 0 10px;}
+.wk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 14px;padding-right:58px;}
+.wk-bar a{color:var(--main);font-weight:800;text-decoration:none;font-size:14px;}
+.wk-hint{font-size:12.5px;color:#5f6b62;}
+.wk-tag{display:inline-block;font-size:12px;font-weight:800;line-height:1.55;padding:0 8px;border-radius:999px;margin-right:2px;vertical-align:1px;white-space:nowrap;}
+.wk-tag.star{background:#fff1d6;color:#8a5a00;}
+.wk-tag.note{background:#e4efff;color:#1f5aa6;}
+.wk-tag.fix{background:#fde8e0;color:#b34727;}
+.wk-tag.memo{background:#efe7fb;color:#5b3a99;}
+.card ul,.card ol{margin:8px 0;padding-left:22px;}
+.card li{margin:6px 0;line-height:1.75;}
+.card li>ul,.card li>ol{margin:4px 0;}
+.card h3{margin:18px 0 8px;color:var(--main);}
+.card h4{margin:16px 0 6px;font-size:15.5px;}
+.card p{line-height:1.75;}
+.wk-lockbtn{text-align:right;margin:4px 0 10px;}
+.wk-lockbtn a{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:#5f6b62;text-decoration:none;}
+.wk-exambtn{margin:4px 0 18px;--eb-glow:45,106,79;}
+.wk-exambtn a{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,var(--main,#2d6a4f),var(--main-d,#1b4d39));color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(var(--eb-glow),.32);animation:wkEbPulse 2.4s ease-out infinite;transition:transform .15s,box-shadow .15s;}
+.wk-exambtn a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(var(--eb-glow),.42);}
+.wk-exambtn a:active{transform:scale(.98);}
+.wk-exambtn .eb-ic{flex:none;font-size:36px;line-height:1;}
+.wk-exambtn .eb-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.wk-exambtn .eb-t{font-size:23px;font-weight:900;letter-spacing:-.02em;line-height:1.25;}
+.wk-exambtn .eb-s{font-size:13.5px;font-weight:600;line-height:1.45;opacity:.92;}
+.wk-exambtn .eb-go{flex:none;font-size:16px;font-weight:900;padding:10px 18px;border-radius:999px;background:#fff;color:var(--main);white-space:nowrap;}
+@keyframes wkEbPulse{0%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),.5);}70%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 14px rgba(var(--eb-glow),0);}100%{box-shadow:0 8px 24px rgba(var(--eb-glow),.32),0 0 0 0 rgba(var(--eb-glow),0);}}
+@media (prefers-reduced-motion:reduce){.wk-exambtn a{animation:none;}}
+@media (max-width:520px){.wk-exambtn a{flex-wrap:wrap;gap:10px 12px;padding:16px;}.wk-exambtn .eb-ic{font-size:30px;}.wk-exambtn .eb-t{font-size:20px;}.wk-exambtn .eb-go{flex:1 1 100%;text-align:center;}}
+.wk-exam{margin:6px 0 18px;padding:16px 18px 14px;border:2px solid var(--main);border-radius:18px;background:var(--card);box-shadow:0 6px 20px rgba(45,106,79,.10);}
+.wk-exam-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);}
+.wk-exam-badge{flex:0 0 100%;font-size:13px;font-weight:900;color:var(--main);letter-spacing:.02em;}
+.wk-exam-when{font-size:22px;font-weight:900;line-height:1.3;}
+.wk-exam-where{font-size:15px;font-weight:700;color:#5e6b62;}
+.wk-exam-grid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;margin:0;}
+.wk-exam-grid dt{font-weight:900;font-size:14.5px;white-space:nowrap;padding-top:4px;}
+.wk-exam-grid dd{margin:0;line-height:1.7;min-width:0;}
+.wk-exam-grid dd.wk-exam-more{grid-column:1 / -1;margin:-2px 0 4px;}
+.wk-exam-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;cursor:pointer;list-style:none;-webkit-user-select:none;user-select:none;}
+.wk-exam-more summary::-webkit-details-marker{display:none;}
+.wk-exam-more .wm-open,.wk-exam-more .wm-close{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--main);color:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 10px rgba(45,106,79,.22);}
+.wk-exam-more .wm-close{display:none;background:#5f6b62;}
+.wk-exam-more details[open] .wm-open{display:none;}
+.wk-exam-more details[open] .wm-close{display:inline-block;}
+.wk-exam-more .wm-sub{font-size:12.5px;color:#5f6b62;font-weight:700;}
+.wk-exam-more .wm-body{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);}
+.wk-exam-more .wm-body h4{margin:14px 0 6px;font-size:15px;}
+.wk-exam-more .wm-body h4:first-child{margin-top:2px;}
+.wk-exam-more .wm-body ul{margin:4px 0 8px;padding-left:20px;}
+.wk-exam-grid dd.wk-exam-note{grid-column:1 / -1;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;line-height:1.65;color:#5f6b62;}
+.wk-chip{display:inline-block;margin:2px 6px 2px 0;padding:3px 11px;border-radius:999px;background:rgba(45,106,79,.09);font-size:14.5px;line-height:1.55;}
+.wk-chip.bad{background:rgba(220,60,60,.10);color:#b33a3a;font-weight:700;}
+.wk-exam-list{margin:4px 0 0;padding-left:22px;}
+.wk-exam-list li{margin:5px 0;line-height:1.65;}
+.wk-exam-wk{display:inline-block;margin-right:6px;padding:0 7px;border-radius:6px;background:#fff1d6;color:#8a5a00;font-size:12px;font-weight:800;vertical-align:1px;}
+@media (max-width:560px){.wk-exam{padding:14px;}.wk-exam-when{font-size:19px;}.wk-exam-grid{grid-template-columns:minmax(0,1fr);gap:4px 0;}.wk-exam-grid dt{padding-top:10px;}}
+.card td.wk-blank{height:64px;min-width:96px;background:repeating-linear-gradient(transparent 0 31px,rgba(127,127,127,.16) 31px 32px);}
+.wk-toc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 6px;margin:0 0 18px;}
+.wk-toc-t{font-size:12.5px;font-weight:800;color:#5f6b62;margin-right:2px;}
+.wk-toc a{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--main);font-size:13px;font-weight:700;text-decoration:none;line-height:1.4;}
+.wk-toc a:hover{border-color:var(--main);}
+.card[id^="s"]{scroll-margin-top:16px;}
+.wk-details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0;background:var(--bg);}
+.wk-details>summary{cursor:pointer;font-weight:800;color:var(--main);}
+.wk-pager{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;}
+.wk-pager>a,.wk-pager>span{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.5;}
+.wk-pager a b{color:var(--main);}
+.wk-pager .next{text-align:right;}
+.wk-pager small{font-size:12.5px;}
+.wk-pager>span{visibility:hidden;}
+.wk-src{font-size:12.5px;color:#5f6b62;text-align:center;margin:20px 0 0;}
+pre.io{background:#0f1b14;}
+pre.io::before{content:"▶ 출력 결과";color:#7fd49a;}
+pre.io code{color:#dff5e6;}
+pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
+
+.mcq-q{font-weight:600!important}.mcq-q p{margin:0 0 9px;line-height:1.65}.mcq-q .qt{display:inline-block;margin-left:7px;font-size:12px;font-weight:800;color:var(--ink-2);vertical-align:2px}
+.mcq-q .mcq-no{margin-bottom:8px}.mcq-q .qu,.mcq-exp .qu{margin:0 0 10px;padding-left:20px;line-height:1.7;font-weight:500}
+pre.qc{margin:0 0 11px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6;border-radius:10px;font-weight:400}
+.mcq .opt{display:flex!important;align-items:flex-start;gap:9px;text-align:left;width:100%}.mcq .opt .on{flex:none;font-size:17px;line-height:1.4}.mcq .opt .ot{flex:1;min-width:0;line-height:1.6}
+.mcq .opt pre.qc{margin:2px 0;padding:8px 11px;font-size:13px}.mcq .opt p{margin:0 0 4px}
+.mcq .opt.pick{outline:2.5px solid var(--main);outline-offset:-2px}
+.mcq-exp p{margin:6px 0 0}.mcq-exp .why{list-style:none;margin:8px 0 0;padding:0}.mcq-exp .why li{margin:5px 0 0;line-height:1.6}.mcq-exp .why .y b{color:#1f8a4c}.mcq-exp .why .n b{color:#c0392b}
+.sq-one{display:inline-block;max-width:100%;vertical-align:top;margin:0 0 11px}.sq-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:flex-start}.sq-cap{font-size:13px;font-weight:700;margin:0 0 4px;color:var(--ink-2)}.sq-scroll{overflow-x:auto;max-width:100%}
+.sbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 16px;padding:11px 15px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh-1);font-size:14px;font-weight:700}
+.sbar .t{font-variant-numeric:tabular-nums;font-size:17px;color:var(--main)}.sbar button{min-height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.sbar button.go{background:var(--main);border-color:var(--main);color:#fff}.sbar .sp{flex:1}
+.res{margin:0 0 16px;padding:18px 20px;border-radius:16px;border:2px solid var(--line);background:var(--card)}.res.ok{border-color:#1f8a4c}.res.no{border-color:#c0392b}.res h3{margin:0 0 6px;font-size:21px}.res p{margin:4px 0;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}.chips span{font-size:13px;font-weight:700;padding:5px 11px;border:1px solid var(--line);border-radius:999px}.chips i{font-style:normal;color:var(--main)}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 18px}.rgrid a,.rgrid span{display:block;padding:14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);text-align:center}.rgrid b{display:block;font-size:18px;color:var(--main)}.rgrid small{font-size:12.5px;color:var(--ink-2)}.rgrid span{opacity:.55}.rgrid span b{color:var(--ink-2)}
+@media (max-width:640px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sbar{font-size:13px}}
+.sq-go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 2px}.sq-go a{display:block;padding:16px 14px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);text-align:center;font-weight:800;font-size:16.5px}.sq-go a small{display:block;margin-top:4px;font-size:12.5px;font-weight:600;color:var(--ink-2)}.sq-go a.on{background:var(--main);border-color:var(--main);color:#fff}.sq-go a.on small{color:#fff;opacity:.88}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:8px 0 16px}.tgrid a{display:block;padding:12px 13px;border:1px solid var(--line);border-radius:13px;text-decoration:none;color:var(--ink)}.tgrid b{display:block;font-size:14.5px;line-height:1.4}.tgrid small{font-size:12.5px;color:var(--ink-2)}
+.pg{display:block;height:5px;margin-top:9px;border-radius:9px;background:var(--line);overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--main)}.pgt{font-style:normal}
+a.tq,.card p>a[href^="주제-"]:only-child{display:inline-block;margin:4px 0 2px;padding:10px 17px;border-radius:999px;background:var(--main);color:#fff!important;font-weight:800;font-size:14.5px;text-decoration:none}
+.mcq-q .qt a{color:inherit}
+@media (max-width:640px){.wk-bar{flex-direction:column;align-items:flex-start!important;gap:3px!important}.sq-go{grid-template-columns:1fr}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+table.trend td,table.trend th{text-align:center!important;padding:6px 7px!important;font-size:13px!important}table.trend td:first-child,table.trend th:first-child{text-align:left!important;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="wk-bar"><a href="../SQLD.html">← SQLD 정리</a><span class="wk-hint">시험까지 <b data-dday></b></span></div>
+    <header class="page-head"><h1>📘 2과목 · SQL 기본 및 활용</h1><p>SQLD 핵심 정리 · 표의 예제 결과는 실제로 돌려서 확인했어요</p></header>
+    <nav class="wk-pager"><a class="prev" href="1과목.html">‹ 이전 · <b>1과목 정리</b></a><span></span></nav>
+    <div class="tip">40문제 · 80점. <b>16문제 이상</b>은 꼭 맞혀야 해요. 절반 가까이가 “이 SQL 의 <b>결과</b>는?”이라서, 눈으로 읽지 말고 표에 <b>행을 적어 가며</b> 따라가는 연습이 가장 좋아요. 기준은 <b>Oracle</b> 이에요.</div>
+<nav class="wk-toc"><span class="wk-toc-t">바로 가기</span><a href="#s1">1. SQL 의 종류와 실행 순서</a><a href="#s2">2. SELECT · WHERE · 연산자</a><a href="#s3">3. 🔥 NULL 총정리</a><a href="#s4">4. 단일행 함수</a><a href="#s5">5. CASE 와 DECODE</a><a href="#s6">6. GROUP BY · HAVING · 집계함수</a><a href="#s7">7. ORDER BY</a><a href="#s8">8. 🔥 조인</a><a href="#s9">9. 서브쿼리</a><a href="#s10">10. 뷰</a><a href="#s11">11. 집합 연산자</a><a href="#s12">12. 🔥 ROLLUP · CUBE · GROUPING SETS</a><a href="#s13">13. 🔥 윈도우 함수</a><a href="#s14">14. TOP N 쿼리</a><a href="#s15">15. 계층형 질의</a><a href="#s16">16. PIVOT · UNPIVOT</a><a href="#s17">17. 정규표현식</a><a href="#s18">18. DML 과 MERGE</a><a href="#s19">19. 트랜잭션과 TCL</a><a href="#s20">20. DDL 과 제약조건</a><a href="#s21">21. DCL · 권한 · ROLE</a><a href="#s22">22. Oracle 과 SQL Server 의 차이</a><a href="#s23">23. ⚠️ 2과목 함정 모음</a></nav>
+<section class="card" id="s1">
+<h2>1. SQL 의 종류와 실행 순서</h2>
+<table class="ref">
+<tbody>
+<tr><th>종류</th><th>명령</th><th>하는 일</th></tr>
+<tr><td><b>DML</b></td><td>SELECT · INSERT · UPDATE · DELETE · MERGE</td><td>데이터를 보고 · 넣고 · 고치고 · 지움</td></tr>
+<tr><td><b>DDL</b></td><td>CREATE · ALTER · DROP · RENAME · <b>TRUNCATE</b></td><td>테이블의 구조를 만들고 바꿈</td></tr>
+<tr><td><b>DCL</b></td><td>GRANT · REVOKE</td><td>권한을 주고 거둠</td></tr>
+<tr><td><b>TCL</b></td><td>COMMIT · ROLLBACK · SAVEPOINT</td><td>한 일을 확정하고 되돌림</td></tr>
+</tbody></table>
+<ul><li>SELECT 만 따로 <b>DQL</b> 이라고 부르기도 해요</li><li>SQL 은 <b>비절차적</b> — 무엇을 원하는지만 적고, 어떻게 찾을지는 DBMS 가 정해요</li></ul>
+<p><b>처리되는 순서</b> — 쓰는 순서와 다른 것은 SELECT 뿐</p>
+<pre><code class="language-sql">SELECT 부서, COUNT(*) AS 인원        -- ⑤ 보여 줄 칸을 고름 (별칭이 여기서 생김)
+  FROM 직원                          -- ① 테이블을 읽음 (조인도 여기서)
+ WHERE 급여 &gt;= 200                   -- ② 행을 거름 (집계함수 X · 별칭 X)
+ GROUP BY 부서                       -- ③ 묶음
+HAVING COUNT(*) &gt;= 2                 -- ④ 묶음을 거름 (집계함수 O)
+ ORDER BY 인원 DESC;                 -- ⑥ 정렬 (별칭 O · 순서 번호 O)</code></pre>
+<ul><li>⚠️ 별칭은 <b>ORDER BY 에서만</b> 쓸 수 있어요. 집계함수는 <b>WHERE 에 못 써요</b></li></ul>
+<p><a href="주제-SQL종류와실행순서.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s2">
+<h2>2. SELECT · WHERE · 연산자</h2>
+<table class="ref">
+<tbody>
+<tr><th>쓰는 것</th><th>뜻</th><th>조심할 점</th></tr>
+<tr><td><code>BETWEEN a AND b</code></td><td>a 이상 b 이하 (<b>양 끝 포함</b>)</td><td>작은 값을 앞에 · 뒤집으면 0행</td></tr>
+<tr><td><code>IN (a, b)</code></td><td>a 이거나 b</td><td>NULL 이 있어도 괜찮음</td></tr>
+<tr><td><code>NOT IN (a, b)</code></td><td>a 도 b 도 아님</td><td>목록에 <b>NULL 이 있으면 0행</b></td></tr>
+<tr><td><code>LIKE '김%'</code></td><td>김으로 시작</td><td><code>%</code> 0글자 이상 · <code>_</code> 꼭 한 글자</td></tr>
+<tr><td><code>LIKE 'A!_%' ESCAPE '!'</code></td><td>A 다음이 진짜 밑줄</td><td><code>!</code> 뒤의 <code>_</code> · <code>%</code> 를 글자로 봄</td></tr>
+<tr><td><code>IS NULL</code> · <code>IS NOT NULL</code></td><td>비었음 · 값이 있음</td><td><code>= NULL</code> 은 언제나 0행</td></tr>
+<tr><td><code>&lt;&gt;</code> · <code>!=</code> · <code>^=</code></td><td>같지 않음</td><td>NULL 인 행은 빠짐</td></tr>
+</tbody></table>
+<ul><li><b>순서</b> : 괄호 → NOT → 비교 → <b>AND → OR</b>. <code>A OR B AND C</code> = <code>A OR (B AND C)</code></li><li><code>NOT (A AND B)</code> = <code>NOT A OR NOT B</code> · <code>NOT (급여 &gt;= 300)</code> = <code>급여 &lt; 300</code></li><li><b>DISTINCT</b> 는 SELECT 바로 뒤에 한 번만 — 적은 칼럼 <b>전체의 짝</b>이 겹치는 것을 줄여요</li><li>글자는 <b>작은따옴표</b>, 이름(별칭)은 <b>큰따옴표</b>. 글자 안의 작은따옴표는 두 번(<code>'It''s'</code>)</li><li>테이블에 별칭을 붙이면 원래 이름은 못 써요. Oracle 은 테이블 별칭에 <b>AS 를 쓰면 오류</b></li><li>Oracle 은 <code>7 / 2 = 3.5</code>, SQL Server 는 정수끼리면 <code>3</code></li></ul>
+<p><a href="주제-SELECT와WHERE.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s3">
+<h2>3. 🔥 NULL 총정리</h2>
+<div class="tip">NULL = <b>아직 모르는 값</b>. 0 도 아니고 빈칸도 아니에요.</div>
+<table class="ref">
+<tbody>
+<tr><th>어디서</th><th>NULL 은 이렇게 돼요</th></tr>
+<tr><td>계산 <code>+ - * /</code></td><td>결과가 <b>NULL</b> (<code>0 * NULL</code> 도 NULL)</td></tr>
+<tr><td>이어 붙이기 <code>||</code></td><td>Oracle 은 빈 글자처럼 — <code>'A' || NULL</code> = <code>A</code></td></tr>
+<tr><td>비교 <code>= &lt;&gt; &gt; &lt;</code> · LIKE</td><td><b>알 수 없음</b> → 그 행은 안 나옴</td></tr>
+<tr><td>집계함수</td><td><b>빼고</b> 계산. <code>COUNT(*)</code> 만 셈. 모두 NULL 이면 SUM · AVG 는 NULL, COUNT 는 0</td></tr>
+<tr><td>GROUP BY · DISTINCT · UNION</td><td>NULL 끼리 <b>하나로</b> 묶음</td></tr>
+<tr><td>조인 조건</td><td>NULL 끼리 <b>짝이 안 됨</b></td></tr>
+<tr><td>ORDER BY</td><td>Oracle 은 <b>가장 큰 값</b>(오름차순이면 맨 뒤)</td></tr>
+<tr><td>PRIMARY KEY · UNIQUE · CHECK</td><td>안 됨 · 됨 · 통과</td></tr>
+<tr><td>빈 문자열 <code>''</code></td><td>Oracle 은 <b>NULL 로</b> 저장</td></tr>
+</tbody></table>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap"><b>알 수 없음(?)이 끼면</b></div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>앞</th><th>뒤</th><th>AND</th><th>OR</th></tr>
+<tr><td>참</td><td>?</td><td>?</td><td><b>참</b></td></tr>
+<tr><td>거짓</td><td>?</td><td><b>거짓</b></td><td>?</td></tr>
+<tr><td>?</td><td>?</td><td>?</td><td>?</td></tr>
+</table></div></div></div>
+<table class="ref">
+<tbody>
+<tr><th>함수</th><th>뜻</th><th>보기 → 결과</th></tr>
+<tr><td><code>NVL(a, b)</code></td><td>a 가 NULL 이면 b</td><td><code>NVL(NULL, 0)</code> → 0</td></tr>
+<tr><td><code>NVL2(a, b, c)</code></td><td>a 가 <b>있으면 b</b>, 없으면 c</td><td><code>NVL2('x', 1, 2)</code> → 1</td></tr>
+<tr><td><code>NULLIF(a, b)</code></td><td>둘이 <b>같으면 NULL</b>, 다르면 a</td><td><code>NULLIF(0, 0)</code> → NULL</td></tr>
+<tr><td><code>COALESCE(a, b, c)</code></td><td>처음으로 NULL 이 아닌 값</td><td><code>COALESCE(NULL, NULL, 3)</code> → 3</td></tr>
+</tbody></table>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">직원(이름, 급여, 수당)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>이름</th><th>급여</th><th>수당</th></tr>
+<tr><td>가온</td><td>100</td><td>50</td></tr>
+<tr><td>나래</td><td>200</td><td class="sq-null">NULL</td></tr>
+<tr><td>다온</td><td>300</td><td>10</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">SELECT COUNT(*)               AS A,   -- 행의 수 → 3
+       COUNT(수당)             AS B,   -- 수당이 있는 행 → 2
+       AVG(수당)               AS C,   -- (50 + 10) ÷ 2 → 30
+       AVG(NVL(수당, 0))       AS D,   -- (50 + 0 + 10) ÷ 3 → 20
+       SUM(급여 + 수당)        AS E    -- 150 + NULL + 310 → 460 (나래는 빠짐)
+  FROM 직원;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+<tr><td>3</td><td>2</td><td>30</td><td>20</td><td>460</td></tr>
+</table></div></div></div></div>
+<ul><li>⚠️ <code>NVL(SUM(금액), 0)</code> 은 행이 없어도 0, <code>SUM(NVL(금액, 0))</code> 은 행이 없으면 NULL</li><li>⚠️ 어떤 조건과 그 반대 조건을 더해도 전체가 안 되면 나머지가 <b>NULL</b> 이에요</li></ul>
+<p><a href="주제-NULL과CASE.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s4">
+<h2>4. 단일행 함수</h2>
+<table class="ref">
+<tbody>
+<tr><th>글자 함수</th><th>보기</th><th>결과</th></tr>
+<tr><td><code>SUBSTR(글자, 시작, 길이)</code></td><td><code>SUBSTR('SQLD', 2, 2)</code> · <code>SUBSTR('SQLD', -2)</code></td><td>QL · LD</td></tr>
+<tr><td><code>INSTR(글자, 찾을 것, 시작, 몇 번째)</code></td><td><code>INSTR('A-B-C', '-', 1, 2)</code></td><td>4 (없으면 0)</td></tr>
+<tr><td><code>LPAD</code> · <code>RPAD</code></td><td><code>LPAD('7', 3, '0')</code> · <code>RPAD('A', 3, '*')</code></td><td>007 · A**</td></tr>
+<tr><td><code>LTRIM</code> · <code>RTRIM</code> · <code>TRIM</code></td><td><code>RTRIM('SQLDD', 'D')</code></td><td>SQL (가운데는 안 지움)</td></tr>
+<tr><td><code>REPLACE(글자, 찾을 것, 바꿀 것)</code></td><td><code>REPLACE('A-B', '-')</code></td><td>AB (바꿀 것을 안 쓰면 지움)</td></tr>
+<tr><td><code>UPPER</code> · <code>LOWER</code> · <code>INITCAP</code></td><td><code>INITCAP('sql dev')</code></td><td>Sql Dev</td></tr>
+<tr><td><code>LENGTH</code> · <code>CONCAT</code></td><td><code>LENGTH('SQLD')</code> · <code>CONCAT('A', 'B')</code></td><td>4 · AB</td></tr>
+</tbody></table>
+<table class="ref">
+<tbody>
+<tr><th>숫자 함수</th><th>보기</th><th>결과</th></tr>
+<tr><td><code>ROUND(수, 자리)</code></td><td><code>ROUND(1254.567, 1)</code> · <code>ROUND(1254.567, -2)</code></td><td>1254.6 · 1300</td></tr>
+<tr><td><code>TRUNC(수, 자리)</code></td><td><code>TRUNC(1254.567, 1)</code></td><td>1254.5 (그냥 버림)</td></tr>
+<tr><td><code>CEIL</code> · <code>FLOOR</code></td><td><code>CEIL(-3.2)</code> · <code>FLOOR(-3.2)</code></td><td>-3 · -4</td></tr>
+<tr><td><code>MOD(a, b)</code></td><td><code>MOD(17, 5)</code></td><td>2 (나머지)</td></tr>
+<tr><td><code>ABS</code> · <code>SIGN</code> · <code>POWER</code></td><td><code>SIGN(-7)</code> · <code>POWER(2, 3)</code></td><td>-1 · 8</td></tr>
+</tbody></table>
+<table class="ref">
+<tbody>
+<tr><th>날짜</th><th>보기</th><th>결과</th></tr>
+<tr><td>날짜 + 숫자</td><td><code>DATE '2026-12-30' + 5</code></td><td>5<b>일</b> 뒤 → 2027-01-04</td></tr>
+<tr><td>날짜 - 날짜</td><td><code>DATE '2027-03-13' - DATE '2026-12-23'</code></td><td>80 (날수)</td></tr>
+<tr><td><code>ADD_MONTHS(날짜, n)</code></td><td><code>ADD_MONTHS(DATE '2026-01-31', 1)</code></td><td>2026-02-28 (없는 날이면 마지막 날)</td></tr>
+<tr><td><code>LAST_DAY</code> · <code>MONTHS_BETWEEN</code></td><td><code>LAST_DAY(DATE '2026-04-05')</code></td><td>2026-04-30</td></tr>
+<tr><td>하루의 일부</td><td><code>1/24</code> 한 시간 · <code>1/24/60</code> 1분</td><td><code>+ 1.5/24</code> = 1시간 30분 뒤</td></tr>
+</tbody></table>
+<ul><li><b>변환</b> — <code>TO_CHAR(날짜, 'YYYY-MM-DD')</code> 글자로 · <code>TO_DATE(글자, 형식)</code> 날짜로 · <code>TO_NUMBER(글자)</code> 숫자로. <code>MM</code> 월 · <code>MI</code> 분 · <code>HH24</code> 시 · <code>Q</code> 분기 · <code>D</code> 요일 번호(일 1)</li><li>⚠️ <b>저절로 바뀌는 것</b> : <code>'10' + 5</code> = 15 (글자 → 숫자), <code>'10' || 5</code> = 105 (숫자 → 글자). <code>코드 = 10</code> 처럼 글자 칼럼을 숫자와 비교하면 숫자로 못 바꾸는 값에서 <b>오류</b></li></ul>
+<p><a href="주제-함수.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s5">
+<h2>5. CASE 와 DECODE</h2>
+<pre><code class="language-sql">CASE WHEN 점수 &gt;= 90 THEN 'A'        -- 위에서부터 보고 처음 맞는 곳에서 끝
+     WHEN 점수 &gt;= 80 THEN 'B'        -- 85 는 여기
+     ELSE 'C' END                    -- ELSE 를 안 쓰면 NULL
+
+CASE 지역 WHEN '서울' THEN 1 ELSE 0 END      -- 단순 CASE: 같은지(=)만 비교
+DECODE(지역, '서울', 1, 0)                   -- 같은 뜻 (Oracle)</code></pre>
+<ul><li>⚠️ <code>CASE 등급 WHEN NULL THEN …</code> 은 NULL 을 <b>못 찾아요</b> (<code>=</code> 로 비교하니까). <code>DECODE(등급, NULL, …)</code> 은 <b>찾아요</b></li><li>조건에 맞는 것만 세기 = <code>COUNT(CASE WHEN … THEN 1 END)</code> 또는 <code>SUM(CASE WHEN … THEN 1 ELSE 0 END)</code></li><li>⚠️ <code>COUNT(CASE WHEN … THEN 1 ELSE 0 END)</code> 는 <b>0 도 세어서</b> 전체 행의 수가 돼요</li></ul>
+</section>
+<section class="card" id="s6">
+<h2>6. GROUP BY · HAVING · 집계함수</h2>
+<ul><li>SELECT 에 쓸 수 있는 것 = <b>GROUP BY 에 쓴 칼럼 · 집계함수 · 상수</b>. 다른 칼럼은 오류</li><li><b>WHERE</b> = 묶기 전에 행을 거름 / <b>HAVING</b> = 묶은 다음 묶음을 거름</li><li><code>COUNT(*)</code> 모든 행 · <code>COUNT(칼럼)</code> NULL 빼고 · <code>COUNT(DISTINCT 칼럼)</code> 서로 다른 값의 수</li><li>MAX · MIN 은 <b>글자와 날짜에도</b> 쓸 수 있어요</li><li>“모두 ~인 묶음” = <code>HAVING MIN(급여) &gt;= 300</code> · “중복 찾기” = <code>HAVING COUNT(*) &gt; 1</code></li></ul>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">직원(이름, 부서, 급여)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>이름</th><th>부서</th><th>급여</th></tr>
+<tr><td>가온</td><td>개발</td><td>300</td></tr>
+<tr><td>나래</td><td>개발</td><td>500</td></tr>
+<tr><td>다온</td><td>영업</td><td>400</td></tr>
+<tr><td>라온</td><td>영업</td><td>100</td></tr>
+<tr><td>마온</td><td>인사</td><td>600</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">SELECT 부서, COUNT(*) AS 인원, SUM(급여) AS 합   -- ⑤ 개발 2 800 · 인사 1 600
+  FROM 직원                                     -- ① 5행
+ WHERE 급여 &gt;= 200                              -- ② 라온(100)이 빠져 4행
+ GROUP BY 부서                                  -- ③ 개발 2행 · 영업 1행 · 인사 1행
+HAVING SUM(급여) &gt;= 500                         -- ④ 영업(400)이 빠짐
+ ORDER BY 합 DESC;                              -- ⑥ 800 → 600</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>부서</th><th>인원</th><th>합</th></tr>
+<tr><td>개발</td><td>2</td><td>800</td></tr>
+<tr><td>인사</td><td>1</td><td>600</td></tr>
+</table></div></div></div></div>
+<ul><li>⚠️ 맞는 행이 하나도 없을 때 — GROUP BY <b>없으면 1행</b>(COUNT 0 · SUM NULL), <b>있으면 0행</b></li><li>Oracle 은 <code>MAX(COUNT(*))</code> 처럼 집계함수를 <b>두 겹까지</b> 쓸 수 있어요 (GROUP BY 가 있어야 함)</li></ul>
+<p><a href="주제-GROUPBY.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s7">
+<h2>7. ORDER BY</h2>
+<ul><li>기본은 <b>오름차순(ASC)</b>. <code>DESC</code> 는 <b>바로 앞의 칼럼 하나</b>에만 걸려요</li><li>쓸 수 있는 것 = 칼럼 이름 · 별칭 · 순서 번호 · 식(CASE · 함수) · SELECT 에 없는 칼럼</li><li>⚠️ <code>SELECT DISTINCT</code> 나 <code>GROUP BY</code> 를 쓰면 <b>SELECT 에 있는 것 · 묶은 칼럼 · 집계함수</b>로만</li><li>NULL 의 자리 = Oracle 오름차순 <b>맨 뒤</b> · SQL Server <b>맨 앞</b>. <code>NULLS FIRST</code> · <code>NULLS LAST</code> 로 정할 수 있어요(Oracle)</li><li>글자로 저장한 숫자는 <b>사전 순서</b> — 1, 10, 2, 9</li></ul>
+<p><a href="주제-ORDERBY.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s8">
+<h2>8. 🔥 조인</h2>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">부서(코드, 부서명)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>코드</th><th>부서명</th></tr>
+<tr><td>10</td><td>개발</td></tr>
+<tr><td>20</td><td>영업</td></tr>
+<tr><td>30</td><td>인사</td></tr>
+</table></div></div><div class="sq-t">
+<div class="sq-cap">직원(이름, 부서코드)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>이름</th><th>부서코드</th></tr>
+<tr><td>가온</td><td>10</td></tr>
+<tr><td>나래</td><td>10</td></tr>
+<tr><td>다온</td><td>20</td></tr>
+<tr><td>라온</td><td class="sq-null">NULL</td></tr>
+</table></div></div></div>
+<table class="ref">
+<tbody>
+<tr><th>조인</th><th>나오는 행</th><th>위 표에서 몇 행</th></tr>
+<tr><td><code>INNER JOIN</code></td><td>짝이 맞는 것만</td><td><b>3</b></td></tr>
+<tr><td><code>직원 LEFT OUTER JOIN 부서</code></td><td>직원 모두 (라온은 부서 NULL)</td><td><b>4</b></td></tr>
+<tr><td><code>직원 RIGHT OUTER JOIN 부서</code></td><td>부서 모두 (인사는 직원 NULL)</td><td><b>4</b></td></tr>
+<tr><td><code>FULL OUTER JOIN</code></td><td>양쪽 모두</td><td><b>5</b></td></tr>
+<tr><td><code>CROSS JOIN</code></td><td>모든 짝 (4 × 3)</td><td><b>12</b></td></tr>
+</tbody></table>
+<p><b>ON 과 WHERE 의 차이</b> — OUTER JOIN 에서만 달라요</p>
+<div class="sq-pair"><pre><code class="language-sql">SELECT D.부서명, E.이름
+  FROM 부서 D LEFT OUTER JOIN 직원 E
+    ON D.코드 = E.부서코드 AND E.이름 = '가온'   -- 짝을 찾을 때만 봄 → 부서 3개가 모두 남음
+ ORDER BY D.코드;</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>부서명</th><th>이름</th></tr>
+<tr><td>개발</td><td>가온</td></tr>
+<tr><td>영업</td><td class="sq-null">NULL</td></tr>
+<tr><td>인사</td><td class="sq-null">NULL</td></tr>
+</table></div></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">SELECT D.부서명, E.이름
+  FROM 부서 D LEFT OUTER JOIN 직원 E
+    ON D.코드 = E.부서코드
+ WHERE E.이름 = '가온';                          -- 조인이 끝난 다음 거름 → NULL 인 행이 다 빠짐</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>부서명</th><th>이름</th></tr>
+<tr><td>개발</td><td>가온</td></tr>
+</table></div></div></div></div>
+<table class="ref">
+<tbody style="min-width:751px;">
+<tr><th></th><th>NATURAL JOIN</th><th>USING (칼럼)</th><th>ON 조건</th></tr>
+<tr><td>잇는 칼럼</td><td>이름이 같은 <b>모든</b> 칼럼</td><td>적은 칼럼</td><td>마음대로 (이름이 달라도)</td></tr>
+<tr><td>공통 칼럼 앞에 별칭</td><td><b>못 붙임</b></td><td><b>못 붙임</b></td><td>붙여야 함</td></tr>
+<tr><td><code>SELECT *</code> 의 공통 칼럼</td><td>한 번 · 맨 앞</td><td>한 번 · 맨 앞</td><td>두 번</td></tr>
+</tbody></table>
+<ul><li><b>Oracle 의 (+)</b> = 모자라서 NULL 로 채워질 쪽에 붙임. <code>D.코드 = E.부서코드(+)</code> = 부서 LEFT OUTER JOIN 직원. 양쪽에 다 쓰면 오류</li><li><b>한쪽에만 있는 것 찾기</b> = LEFT OUTER JOIN + <code>WHERE 오른쪽 IS NULL</code></li><li>⚠️ 부서별 인원을 셀 때 <code>COUNT(*)</code> 는 빈 부서도 1, <b><code>COUNT(E.이름)</code></b> 은 0</li><li>⚠️ OUTER JOIN 뒤에 그쪽 칼럼으로 INNER JOIN 하면 살려 둔 행이 다시 사라져요</li><li><b>비동등 조인</b> = <code>급여 BETWEEN 최저 AND 최고</code> · <b>셀프 조인</b> = 같은 테이블을 별칭 두 개로</li></ul>
+<p><a href="주제-조인.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s9">
+<h2>9. 서브쿼리</h2>
+<table class="ref">
+<tbody>
+<tr><th>쓰는 자리</th><th>이름</th><th>돌려주는 것</th></tr>
+<tr><td>SELECT 절</td><td><b>스칼라</b> 서브쿼리</td><td>값 하나 (없으면 NULL · 둘 이상이면 오류)</td></tr>
+<tr><td>FROM 절</td><td><b>인라인 뷰</b></td><td>테이블처럼 (ORDER BY 를 쓸 수 있음)</td></tr>
+<tr><td>WHERE · HAVING 절</td><td><b>중첩</b> 서브쿼리</td><td>조건에 쓸 값 (ORDER BY 를 쓸 수 없음)</td></tr>
+</tbody></table>
+<table class="ref">
+<tbody>
+<tr><th>연산자</th><th>뜻</th></tr>
+<tr><td><code>=</code> · <code>&gt;</code> …</td><td>서브쿼리가 <b>한 행</b>일 때만. 0행이면 NULL · 두 행이면 오류</td></tr>
+<tr><td><code>IN</code> = <code>= ANY</code></td><td>하나라도 같으면</td></tr>
+<tr><td><code>&gt; ANY</code></td><td>하나보다라도 크면 = 최솟값보다 큼</td></tr>
+<tr><td><code>&gt; ALL</code></td><td>모두보다 크면 = 최댓값보다 큼</td></tr>
+<tr><td><code>&lt;&gt; ALL</code> = <code>NOT IN</code></td><td>모두와 다르면 (NULL 이 있으면 0행)</td></tr>
+<tr><td><code>EXISTS</code></td><td>행이 <b>하나라도 있으면</b> 참. SELECT 에 무엇을 써도 같음</td></tr>
+</tbody></table>
+<ul><li><b>연관 서브쿼리</b> = 안쪽에서 바깥의 칼럼을 씀 → 바깥 행마다 한 번씩 계산</li><li>⚠️ EXISTS 안에 <b>바깥과 잇는 조건</b>이 없으면 모두 나오거나 하나도 안 나와요</li><li>⚠️ <code>NOT IN</code> 대신 <b><code>NOT EXISTS</code></b> 를 쓰면 NULL 함정이 없어요</li><li>안쪽 테이블의 칼럼은 바깥 SELECT 에 쓸 수 없어요 (인라인 뷰는 예외)</li><li><code>WITH 이름 AS (…)</code> = 서브쿼리에 이름을 붙여 여러 번 쓰기</li></ul>
+<p><a href="주제-서브쿼리.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s10">
+<h2>10. 뷰</h2>
+<ul><li>뷰 = <b>SQL 문장만 저장</b>한 가상의 테이블. 데이터는 없고, 볼 때마다 원본을 다시 읽어요</li><li>장점 = <b>독립성</b>(테이블이 바뀌어도 프로그램은 그대로) · <b>편리성</b>(복잡한 SQL 을 짧게) · <b>보안성</b>(숨길 칼럼을 뺌)</li><li><code>WITH CHECK OPTION</code> = 뷰의 조건에 맞는 값만 넣고 고칠 수 있음 · <code>WITH READ ONLY</code> = 보기만</li><li>GROUP BY · 집계함수 · DISTINCT 가 들어간 뷰로는 원본을 <b>고칠 수 없어요</b></li><li>⚠️ 원본을 지우면 뷰의 정의는 남지만 조회하면 오류</li></ul>
+<p><a href="주제-뷰.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s11">
+<h2>11. 집합 연산자</h2>
+<table class="ref">
+<tbody>
+<tr><th>연산자</th><th>뜻</th><th>중복</th></tr>
+<tr><td><code>UNION</code></td><td>합집합</td><td>없앰</td></tr>
+<tr><td><code>UNION ALL</code></td><td>그냥 이어 붙임</td><td><b>그대로</b> (그래서 빠름)</td></tr>
+<tr><td><code>INTERSECT</code></td><td>교집합</td><td>없앰</td></tr>
+<tr><td><code>MINUS</code> (SQL Server 는 <code>EXCEPT</code>)</td><td>앞에서 뒤를 뺌</td><td>없앰</td></tr>
+</tbody></table>
+<ul><li>칼럼의 <b>수</b>가 같고 같은 자리의 <b>타입</b>이 맞아야 해요. 이름은 달라도 되고 결과의 이름은 <b>첫 번째 SELECT</b> 를 따라요</li><li>ORDER BY 는 <b>맨 끝에 한 번만</b>. 첫 번째 SELECT 의 이름 · 별칭 · 순서 번호로</li><li>위에서부터 차례로 계산 — 마지막이 UNION 이면 전체에서 중복이 사라져요</li><li>NULL 끼리는 <b>같은 값</b>으로 봐요 (조인과 다름)</li><li><code>UNION</code> = OR + DISTINCT · <code>INTERSECT</code> = EXISTS + DISTINCT · <code>MINUS</code> = NOT EXISTS + DISTINCT</li></ul>
+<p>A 의 값이 1, 1, 2, 3 이고 B 의 값이 2, 3, 3, 4 일 때</p>
+<table class="ref">
+<tbody style="min-width:595px;">
+<tr><th>UNION</th><th>UNION ALL</th><th>INTERSECT</th><th>A MINUS B</th></tr>
+<tr><td>4행 (1 2 3 4)</td><td>8행</td><td>2행 (2 3)</td><td>1행 (1)</td></tr>
+</tbody></table>
+<p><a href="주제-집합연산자.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s12">
+<h2>12. 🔥 ROLLUP · CUBE · GROUPING SETS</h2>
+<div class="tip">소계와 총계를 <b>한 번에</b> 내는 방법. 어떤 묶음이 생기는지만 알면 행의 수를 바로 구해요.</div>
+<table class="ref">
+<tbody>
+<tr><th>쓰는 법</th><th>생기는 묶음</th><th>지역 2 × 분기 2 일 때</th></tr>
+<tr><td><code>GROUP BY 지역, 분기</code></td><td>(지역, 분기)</td><td>4</td></tr>
+<tr><td><code>ROLLUP (지역, 분기)</code></td><td>(지역, 분기) · (지역) · ()</td><td>4 + 2 + 1 = <b>7</b></td></tr>
+<tr><td><code>CUBE (지역, 분기)</code></td><td>(지역, 분기) · (지역) · (분기) · ()</td><td>4 + 2 + 2 + 1 = <b>9</b></td></tr>
+<tr><td><code>GROUPING SETS (지역, 분기)</code></td><td>(지역) · (분기)</td><td>2 + 2 = <b>4</b></td></tr>
+<tr><td><code>ROLLUP ((지역, 분기))</code></td><td>(지역, 분기) · ()</td><td>4 + 1 = <b>5</b></td></tr>
+<tr><td><code>지역, ROLLUP (분기)</code></td><td>(지역, 분기) · (지역)</td><td>4 + 2 = <b>6</b></td></tr>
+</tbody></table>
+<ul><li><b>ROLLUP 은 순서가 중요</b> — 오른쪽부터 하나씩 빼요. 묶음의 종류는 n + 1 가지</li><li><b>CUBE 는 모든 조합</b> — 2ⁿ 가지</li><li><code>GROUPING(칼럼)</code> = 소계를 내느라 <b>비워 둔 칼럼이면 1</b>, 아니면 0. 원래 NULL 인 값과 구분할 때 써요</li><li><code>DECODE(GROUPING(지역), 1, '전체', 지역)</code> = 총계 행에 이름 붙이기</li><li>결과표를 보고 고르기 = <b>오른쪽 칼럼만</b> 비면 ROLLUP, <b>왼쪽만 빈 행</b>도 있으면 CUBE</li></ul>
+<p><a href="주제-그룹함수.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s13">
+<h2>13. 🔥 윈도우 함수</h2>
+<div class="tip">GROUP BY 는 행을 <b>줄이고</b>, 윈도우 함수는 행을 <b>그대로 둔 채 옆에</b> 값을 붙여요. <code>함수() OVER (PARTITION BY 나누기 ORDER BY 줄 세우기 ROWS 범위)</code></div>
+<p>급여가 500, 400, 400, 300 인 네 명 (<code>ORDER BY 급여 DESC</code>)</p>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>급여</th><th>RANK</th><th>DENSE_RANK</th><th>ROW_NUMBER</th><th>누적(RANGE)</th><th>누적(ROWS)</th><th>LAG</th><th>LEAD</th></tr>
+<tr><td>500</td><td>1</td><td>1</td><td>1</td><td>500</td><td>500</td><td>NULL</td><td>400</td></tr>
+<tr><td>400</td><td>2</td><td>2</td><td>2</td><td><b>1300</b></td><td>900</td><td>500</td><td>400</td></tr>
+<tr><td>400</td><td>2</td><td>2</td><td>3</td><td><b>1300</b></td><td>1300</td><td>400</td><td>300</td></tr>
+<tr><td>300</td><td><b>4</b></td><td><b>3</b></td><td><b>4</b></td><td>1600</td><td>1600</td><td>400</td><td>NULL</td></tr>
+</tbody></table>
+<table class="ref">
+<tbody>
+<tr><th>함수</th><th>하는 일</th></tr>
+<tr><td><code>RANK</code> · <code>DENSE_RANK</code> · <code>ROW_NUMBER</code></td><td>같은 값 = 같은 순위(건너뜀) · 같은 순위(안 건너뜀) · 서로 다른 번호</td></tr>
+<tr><td><code>LAG(칼럼, n, 없을 때)</code> · <code>LEAD</code></td><td>n 행 <b>앞</b> · <b>뒤</b>의 값 (n 을 안 쓰면 1)</td></tr>
+<tr><td><code>FIRST_VALUE</code> · <code>LAST_VALUE</code></td><td>범위의 맨 앞 · 맨 뒤 값</td></tr>
+<tr><td><code>NTILE(n)</code></td><td>n 묶음으로 나눔 (남으면 <b>앞 묶음부터</b> 하나씩)</td></tr>
+<tr><td><code>RATIO_TO_REPORT</code></td><td>내 값 ÷ 전체 합</td></tr>
+<tr><td><code>PERCENT_RANK</code></td><td>(순위 - 1) ÷ (행 수 - 1) → 0 부터 1</td></tr>
+<tr><td><code>CUME_DIST</code></td><td>나보다 작거나 같은 행 수 ÷ 전체 행 수</td></tr>
+</tbody></table>
+<ul><li>⚠️ ORDER BY 만 쓰면 범위가 <b>처음부터 지금까지(RANGE)</b> — 값이 같은 행은 함께 더해요</li><li>⚠️ 그래서 <code>LAST_VALUE</code> 는 자기 자신이 나와요. 끝까지 보려면 <code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code></li><li><code>ROWS</code> = 앞뒤 몇 <b>행</b> · <code>RANGE</code> = 값의 <b>차이</b>가 얼마 안쪽</li><li>WHERE 에 바로 못 써요 → <b>인라인 뷰로 감싼 다음</b> 바깥에서 조건을 걸어요</li><li>“○○마다 하나씩” = <code>ROW_NUMBER() OVER (PARTITION BY ○○ ORDER BY …)</code> 를 붙이고 <code>= 1</code></li></ul>
+<p><a href="주제-윈도우함수.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s14">
+<h2>14. TOP N 쿼리</h2>
+<table class="ref">
+<tbody>
+<tr><th>방법</th><th>쓰는 법</th><th>조심할 점</th></tr>
+<tr><td>ROWNUM (Oracle)</td><td><code>SELECT * FROM (SELECT … ORDER BY 점수 DESC) WHERE ROWNUM &lt;= 3</code></td><td><b>먼저 정렬</b>한 인라인 뷰가 필요</td></tr>
+<tr><td>FETCH (Oracle 12c ~)</td><td><code>ORDER BY 점수 DESC FETCH FIRST 3 ROWS ONLY</code></td><td><code>WITH TIES</code> = 마지막과 <b>같은 값까지</b></td></tr>
+<tr><td>OFFSET</td><td><code>OFFSET 5 ROWS FETCH NEXT 5 ROWS ONLY</code></td><td>5개를 건너뛰고 다음 5개</td></tr>
+<tr><td>TOP (SQL Server)</td><td><code>SELECT TOP (3) WITH TIES …</code></td><td>WITH TIES 는 ORDER BY 와 함께</td></tr>
+<tr><td>순위 함수</td><td><code>RANK() … WHERE R &lt;= 3</code></td><td>공동 순위까지 모두</td></tr>
+</tbody></table>
+<ul><li>⚠️ <code>ROWNUM &gt; 1</code> · <code>ROWNUM = 3</code> 은 <b>언제나 0행</b>. 첫 행이 1번을 받고 떨어지면 다음 행이 또 1번이에요</li><li>⚠️ <code>WHERE ROWNUM &lt;= 3 ORDER BY 점수</code> 는 아무 3행을 먼저 자른 다음 정렬한 것 (WHERE 가 먼저)</li></ul>
+<p><a href="주제-TOPN.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s15">
+<h2>15. 계층형 질의</h2>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">조직(번호, 이름, 상위번호)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>번호</th><th>이름</th><th>상위번호</th></tr>
+<tr><td>1</td><td>대표</td><td class="sq-null">NULL</td></tr>
+<tr><td>2</td><td>개발팀</td><td>1</td></tr>
+<tr><td>3</td><td>영업팀</td><td>1</td></tr>
+<tr><td>4</td><td>웹파트</td><td>2</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">SELECT LEVEL, 이름, SYS_CONNECT_BY_PATH(이름, '/') AS 경로
+  FROM 조직
+ START WITH 상위번호 IS NULL              -- ① 어디서 시작할지 (LEVEL 1)
+ CONNECT BY PRIOR 번호 = 상위번호         -- ② 앞 행의 번호를 상위번호로 가진 행 = 아래로 내려감
+ ORDER SIBLINGS BY 이름;                  -- ③ 같은 부모를 둔 형제끼리만 정렬</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>LEVEL</th><th>이름</th><th>경로</th></tr>
+<tr><td>1</td><td>대표</td><td>/대표</td></tr>
+<tr><td>2</td><td>개발팀</td><td>/대표/개발팀</td></tr>
+<tr><td>3</td><td>웹파트</td><td>/대표/개발팀/웹파트</td></tr>
+<tr><td>2</td><td>영업팀</td><td>/대표/영업팀</td></tr>
+</table></div></div></div></div>
+<ul><li><b>PRIOR 가 붙은 쪽 = 앞 행의 값</b>. <code>PRIOR 번호 = 상위번호</code> 위 → 아래(순방향), <code>PRIOR 상위번호 = 번호</code> 아래 → 위(역방향)</li><li><code>CONNECT_BY_ISLEAF</code> 자식이 없는 맨 끝이면 1 · <code>CONNECT_BY_ROOT 이름</code> 시작한 행의 이름 · <code>NOCYCLE</code> 돌고 도는 자료에서 멈춤</li><li>⚠️ <b>WHERE</b> 는 다 만든 뒤 그 행만 뺌(자식은 남음), <b>CONNECT BY 의 조건</b>은 그 아래까지 통째로 끊음</li><li>⚠️ START WITH 를 빼면 <b>모든 행</b>이 한 번씩 시작점이 돼요</li><li><code>CONNECT BY LEVEL &lt;= 10</code> = 1부터 10까지 만들기</li></ul>
+<p><a href="주제-계층형질의.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s16">
+<h2>16. PIVOT · UNPIVOT</h2>
+<div class="sq-row"><div class="sq-t">
+<div class="sq-cap">성적(이름, 과목, 점수)</div>
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>이름</th><th>과목</th><th>점수</th></tr>
+<tr><td>가온</td><td>국어</td><td>90</td></tr>
+<tr><td>가온</td><td>영어</td><td>80</td></tr>
+<tr><td>나래</td><td>국어</td><td>70</td></tr>
+</table></div></div></div>
+<div class="sq-pair"><pre><code class="language-sql">SELECT * FROM 성적
+ PIVOT (MAX(점수) FOR 과목 IN ('국어' AS 국어, '영어' AS 영어));   -- 행 → 열로 펼치기</code></pre><div class="sq-out"><div class="sq-lbl">▶ 실행결과</div><div class="sq-t">
+<div class="sq-scroll"><table class="sq" data-theme-skip>
+<tr><th>이름</th><th>국어</th><th>영어</th></tr>
+<tr><td>가온</td><td>90</td><td>80</td></tr>
+<tr><td>나래</td><td>70</td><td class="sq-null">NULL</td></tr>
+</table></div></div></div></div>
+<ul><li>PIVOT = <code>집계함수 FOR 펼칠 칼럼 IN (값들)</code>. <b>안 적은 나머지 칼럼</b>(이름)으로 묶여요 = CASE + 집계함수 + GROUP BY</li><li>칼럼 이름 = IN 의 별칭 · 집계함수에도 별칭이 있으면 <code>국어_최고</code> 처럼 이어져요</li><li>UNPIVOT = <code>값 칼럼 FOR 이름 칼럼 IN (칼럼들)</code> 열 → 행으로. <b>NULL 인 칸은 빠져요</b> (<code>INCLUDE NULLS</code> 를 쓰면 남음)</li></ul>
+<p><a href="주제-PIVOT.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s17">
+<h2>17. 정규표현식</h2>
+<table class="ref">
+<tbody style="min-width:760px;">
+<tr><th>기호</th><th>뜻</th><th>기호</th><th>뜻</th></tr>
+<tr><td><code>.</code></td><td>아무 글자 하나</td><td><code>^</code> · <code>$</code></td><td>글자의 시작 · 끝</td></tr>
+<tr><td><code>*</code></td><td>0번 이상</td><td><code>[abc]</code></td><td>a · b · c 가운데 하나</td></tr>
+<tr><td><code>+</code></td><td>1번 이상</td><td><code>[^abc]</code></td><td>a · b · c 가 <b>아닌</b> 하나</td></tr>
+<tr><td><code>?</code></td><td>0번이나 1번</td><td><code>(a|b)</code></td><td>a 또는 b</td></tr>
+<tr><td><code>{2}</code> · <code>{2,}</code></td><td>꼭 2번 · 2번 이상</td><td><code>\d</code> · <code>\w</code> · <code>\s</code></td><td>숫자 · 글자/숫자/밑줄 · 빈칸</td></tr>
+<tr><td><code>\.</code></td><td>진짜 점</td><td><code>[[:digit:]]</code> · <code>[[:alpha:]]</code></td><td>숫자 · 글자</td></tr>
+</tbody></table>
+<table class="ref">
+<tbody>
+<tr><th>함수</th><th>하는 일</th><th>보기 → 결과</th></tr>
+<tr><td><code>REGEXP_LIKE(글자, 패턴)</code></td><td>맞는 행 찾기 (WHERE)</td><td><code>'^[A-Z]{2}[0-9]+$'</code> → AB12</td></tr>
+<tr><td><code>REGEXP_SUBSTR(글자, 패턴, 시작, 몇 번째)</code></td><td>맞는 글자 꺼내기</td><td><code>('서울 강남 역삼', '[^ ]+', 1, 2)</code> → 강남</td></tr>
+<tr><td><code>REGEXP_REPLACE(글자, 패턴, 바꿀 글자)</code></td><td>바꾸기 (모두)</td><td><code>('010-1234', '[^0-9]', '')</code> → 0101234</td></tr>
+<tr><td><code>REGEXP_INSTR</code></td><td>몇 번째 글자부터인지</td><td><code>('AB-12', '[0-9]')</code> → 4</td></tr>
+<tr><td><code>REGEXP_COUNT</code></td><td>몇 개인지</td><td><code>('A1B22', '[0-9]+')</code> → 2</td></tr>
+</tbody></table>
+<ul><li>⚠️ <code>[ ]</code> <b>안의</b> <code>^</code> = 아닌 것, <b>밖의</b> <code>^</code> = 글자의 시작</li></ul>
+<p><a href="주제-정규표현식.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s18">
+<h2>18. DML 과 MERGE</h2>
+<pre><code class="language-sql">INSERT INTO 회원 (번호, 이름) VALUES (1, '가온');      -- 안 적은 칼럼은 NULL(기본값이 있으면 그 값)
+INSERT INTO 우수회원 SELECT 번호, 이름 FROM 회원;      -- 여러 행을 한꺼번에 (VALUES X)
+UPDATE 회원 SET 이름 = '나래', 지역 = '서울' WHERE 번호 = 1;   -- 쉼표로 이음 (AND X)
+DELETE FROM 회원 WHERE 번호 = 1;                       -- DELETE * 는 오류
+
+MERGE INTO 재고 T USING 입고 S ON (T.상품 = S.상품)    -- 같은 상품이
+ WHEN MATCHED THEN UPDATE SET T.수량 = T.수량 + S.수량        -- 있으면 더하고
+ WHEN NOT MATCHED THEN INSERT (상품, 수량) VALUES (S.상품, S.수량);   -- 없으면 넣기</code></pre>
+<ul><li>⚠️ WHERE 를 빼면 <b>모든 행</b>이 바뀌거나 지워져요</li><li>⚠️ <code>SET 부서명 = (서브쿼리)</code> 에서 짝이 없으면 <b>NULL 로</b> 바뀌어요</li><li>UPDATE 의 오른쪽은 모두 <b>바뀌기 전의 값</b> — <code>SET A = B, B = A</code> 는 서로 맞바꿈</li><li>MERGE 의 두 WHEN 은 <b>하나만</b> 써도 돼요</li></ul>
+<p><a href="주제-DML과MERGE.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s19">
+<h2>19. 트랜잭션과 TCL</h2>
+<table class="ref">
+<tbody>
+<tr><th>특성 (ACID)</th><th>뜻</th><th>떠올릴 장면</th></tr>
+<tr><td><b>원자성</b></td><td>전부 되거나 하나도 안 되거나</td><td>출금만 되고 입금이 안 되는 일은 없음</td></tr>
+<tr><td><b>일관성</b></td><td>전에 옳던 데이터는 후에도 옳음</td><td>두 계좌의 합이 그대로</td></tr>
+<tr><td><b>고립성</b></td><td>하는 동안 남이 끼어들 수 없음</td><td>중간 금액을 남이 못 봄</td></tr>
+<tr><td><b>지속성</b></td><td>확정한 것은 사라지지 않음</td><td>정전이 나도 남아 있음</td></tr>
+</tbody></table>
+<pre><code class="language-sql">INSERT INTO T VALUES (1);
+SAVEPOINT A;                 -- 되돌아올 자리
+INSERT INTO T VALUES (2);
+ROLLBACK TO A;               -- A 뒤에 한 일(2)만 취소
+INSERT INTO T VALUES (3);
+COMMIT;                      -- 1 과 3 이 저장됨</code></pre>
+<ul><li><code>ROLLBACK</code> = 마지막 COMMIT 까지 <b>모두</b> 취소 · <code>ROLLBACK TO A</code> = A 뒤만. A 로 돌아가면 A 보다 <b>나중에 만든 저장점은 사라져요</b></li><li><b>COMMIT 전</b> — 나에게만 보임 · 되돌릴 수 있음 · 그 행은 잠김 / <b>COMMIT 후</b> — 모두에게 보임 · 못 되돌림 · 잠금이 풀림</li><li><b>트랜잭션이 끝나는 때</b> = COMMIT · ROLLBACK · <b>DDL 실행</b>(앞의 DML 까지 자동 COMMIT) · 정상 종료(COMMIT) · 갑자기 끊김(ROLLBACK)</li><li>SQL Server 는 기본이 <b>자동 커밋</b> · <code>BEGIN TRANSACTION</code> 으로 묶으면 DDL 도 되돌릴 수 있어요</li></ul>
+<table class="ref">
+<tbody>
+<tr><th>격리가 낮으면 생기는 일</th><th>뜻</th></tr>
+<tr><td>Dirty Read</td><td><b>확정 안 된</b> 값을 읽음</td></tr>
+<tr><td>Non-Repeatable Read</td><td>같은 행을 다시 읽으니 <b>값이 바뀜</b></td></tr>
+<tr><td>Phantom Read</td><td>다시 읽으니 <b>없던 행</b>이 생김</td></tr>
+</tbody></table>
+<p><a href="주제-TCL.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s20">
+<h2>20. DDL 과 제약조건</h2>
+<table class="ref">
+<tbody style="min-width:582px;">
+<tr><th></th><th>DELETE</th><th>TRUNCATE</th><th>DROP</th></tr>
+<tr><td>종류</td><td>DML</td><td>DDL</td><td>DDL</td></tr>
+<tr><td>지우는 것</td><td>행 (WHERE 로 골라서)</td><td><b>모든 행</b></td><td>테이블 <b>통째로</b></td></tr>
+<tr><td>구조</td><td>남음</td><td>남음</td><td>사라짐</td></tr>
+<tr><td>ROLLBACK</td><td><b>됨</b></td><td>안 됨</td><td>안 됨</td></tr>
+</tbody></table>
+<table class="ref">
+<tbody>
+<tr><th>제약조건</th><th>뜻</th><th>NULL</th></tr>
+<tr><td>PRIMARY KEY</td><td>겹치지 않고 비지 않음 · 테이블에 <b>하나</b></td><td>X</td></tr>
+<tr><td>UNIQUE</td><td>겹치지 않음 · 여러 개 가능</td><td><b>O</b></td></tr>
+<tr><td>NOT NULL</td><td>비지 않음 · 칼럼 옆에만 쓸 수 있음</td><td>X</td></tr>
+<tr><td>CHECK</td><td>정한 조건에 맞는 값만 (<b>거짓일 때만</b> 막음)</td><td>O</td></tr>
+<tr><td>FOREIGN KEY</td><td>부모의 PK · UNIQUE 에 있는 값만</td><td>O</td></tr>
+</tbody></table>
+<ul><li><b>부모를 지울 때</b> — 옵션 없음(쓰는 자식이 있으면 오류) · <code>ON DELETE CASCADE</code>(자식도 지움) · <code>ON DELETE SET NULL</code>(NULL 로)</li><li><code>ALTER TABLE</code> — Oracle <code>ADD (…)</code> · <code>MODIFY (…)</code> · <code>DROP COLUMN</code> · <code>RENAME COLUMN a TO b</code> / SQL Server 는 MODIFY 대신 <code>ALTER COLUMN</code></li><li>⚠️ NULL 이 있는 칼럼에 NOT NULL, 겹치는 값이 있는 칼럼에 기본키를 걸면 <b>오류</b>. 길이도 더 긴 값이 있으면 못 줄여요</li><li><b>CTAS</b> (<code>CREATE TABLE 새표 AS SELECT …</code>) = 데이터 + <b>NOT NULL 만</b> 복사. <code>WHERE 1 = 2</code> 면 빈 틀만</li><li><b>이름</b> = 글자로 시작 · 글자 숫자 <code>_ $ #</code> 만 · 예약어 X</li><li><code>NUMBER(5, 2)</code> = 전체 5자리 가운데 소수 2자리 → 정수는 3자리까지 · <code>CHAR(5)</code> 는 빈칸으로 채움, <code>VARCHAR2(5)</code> 는 넣은 만큼</li></ul>
+<p><a href="주제-DDL과제약조건.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s21">
+<h2>21. DCL · 권한 · ROLE</h2>
+<ul><li><code>GRANT SELECT, UPDATE ON 직원 TO B;</code> 주기 · <code>REVOKE UPDATE ON 직원 FROM B;</code> 거두기 (<b>TO ↔ FROM</b>)</li><li><b>WITH GRANT OPTION</b> (테이블 같은 객체 권한) = 거두면 그 사람이 나눠 준 것까지 <b>함께</b> 거둠</li><li><b>WITH ADMIN OPTION</b> (시스템 권한 · ROLE) = 거두면 <b>그 사람만</b></li><li><b>ROLE</b> = 권한을 묶어 이름을 붙인 것. <code>CREATE ROLE R; GRANT … TO R; GRANT R TO B;</code> 한 ROLE 을 여러 사람에게 줄 수 있어요</li></ul>
+<p><a href="주제-DCL.html">🎯 이 주제 문제만 모아 풀기</a></p>
+</section>
+<section class="card" id="s22">
+<h2>22. Oracle 과 SQL Server 의 차이</h2>
+<table class="ref">
+<tbody>
+<tr><th></th><th>Oracle</th><th>SQL Server</th></tr>
+<tr><td>빈 문자열 <code>''</code></td><td>NULL</td><td>빈 글자</td></tr>
+<tr><td>글자 잇기</td><td><code>||</code> (NULL 은 무시)</td><td><code>+</code> (NULL 이면 NULL)</td></tr>
+<tr><td>NULL 바꾸기</td><td><code>NVL</code></td><td><code>ISNULL</code></td></tr>
+<tr><td>NULL 정렬</td><td>가장 <b>큼</b></td><td>가장 <b>작음</b></td></tr>
+<tr><td>지금 날짜</td><td><code>SYSDATE</code></td><td><code>GETDATE()</code></td></tr>
+<tr><td>글자 자르기 · 길이</td><td><code>SUBSTR</code> · <code>LENGTH</code></td><td><code>SUBSTRING</code> · <code>LEN</code></td></tr>
+<tr><td>차집합</td><td><code>MINUS</code></td><td><code>EXCEPT</code></td></tr>
+<tr><td>몇 개만</td><td><code>ROWNUM</code> · <code>FETCH</code></td><td><code>TOP</code></td></tr>
+<tr><td>정수 ÷ 정수</td><td>소수까지</td><td>정수</td></tr>
+<tr><td>테이블 별칭 <code>AS</code></td><td>쓰면 오류</td><td>써도 됨</td></tr>
+<tr><td>인라인 뷰의 별칭</td><td>생략 가능</td><td><b>꼭</b> 필요</td></tr>
+<tr><td>커밋</td><td>DML 은 직접 · DDL 은 자동</td><td>모두 자동(기본)</td></tr>
+<tr><td>저장점</td><td><code>SAVEPOINT</code> · <code>ROLLBACK TO</code></td><td><code>SAVE TRANSACTION</code> · <code>ROLLBACK TRANSACTION</code></td></tr>
+</tbody></table>
+</section>
+<section class="card" id="s23">
+<h2>23. ⚠️ 2과목 함정 모음</h2>
+<table class="ref">
+<tbody>
+<tr><th>이렇게 나오면</th><th>사실은</th></tr>
+<tr><td><code>WHERE 이름 = NULL</code></td><td>언제나 <b>0행</b> → <code>IS NULL</code></td></tr>
+<tr><td><code>NOT IN (1, 2, NULL)</code></td><td>언제나 <b>0행</b></td></tr>
+<tr><td><code>WHERE ROWNUM = 2</code> · <code>&gt; 1</code></td><td>언제나 <b>0행</b></td></tr>
+<tr><td><code>AVG(수당)</code></td><td>NULL 인 사람은 <b>나누는 수에서도</b> 빠짐</td></tr>
+<tr><td><code>COUNT(CASE WHEN … THEN 1 ELSE 0 END)</code></td><td>0 도 세어서 <b>전체 행의 수</b></td></tr>
+<tr><td>LEFT OUTER JOIN 뒤 <code>WHERE 오른쪽.칼럼 = 값</code></td><td>INNER JOIN 과 같아짐</td></tr>
+<tr><td>부서별 인원에 <code>COUNT(*)</code></td><td>빈 부서도 <b>1</b> → <code>COUNT(직원 칼럼)</code></td></tr>
+<tr><td><code>LAST_VALUE(…) OVER (ORDER BY …)</code></td><td>자기 자신 → 범위를 끝까지 적기</td></tr>
+<tr><td><code>SUM(…) OVER (ORDER BY …)</code> 에 같은 값</td><td>함께 더해짐(RANGE) → 하나씩은 <code>ROWS</code></td></tr>
+<tr><td>UNION ALL 뒤에 UNION · MINUS</td><td>앞의 중복까지 <b>모두 사라짐</b></td></tr>
+<tr><td><code>GROUP BY ROLLUP (A, B)</code> 와 <code>ROLLUP (B, A)</code></td><td>소계가 <b>달라짐</b></td></tr>
+<tr><td>INSERT 하고 CREATE TABLE 한 다음 ROLLBACK</td><td>이미 확정 — 못 되돌림</td></tr>
+<tr><td><code>BETWEEN 300 AND 200</code></td><td>언제나 <b>0행</b> (작은 값이 앞)</td></tr>
+<tr><td>별칭을 WHERE · GROUP BY 에</td><td>오류 (Oracle 19c 기준)</td></tr>
+<tr><td>TRUNCATE 는 DML 이다</td><td>✗ <b>DDL</b></td></tr>
+</tbody></table>
+</section>
+    <nav class="wk-pager"><a class="prev" href="1과목.html">‹ 이전 · <b>1과목 정리</b></a><span></span></nav>
+
+    <footer class="page-head" style="margin-top:30px;">
+        <p>COPYRIGHT © 2026 HEEGEUN YOON. ALL RIGHTS RESERVED.</p>
+    </footer>
+</div>
+<script src="../quiz.js?v=202612220358"></script>
+<script src="../sqld.js?v=20c478a5"></script>
+<script src="../ink.js?v=202612220358"></script>
+</body>
+</html>
