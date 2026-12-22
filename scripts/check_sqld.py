@@ -4,6 +4,7 @@
 사용: python3 scripts/check_sqld.py [회차 …]
 - 준비 SQL 에서 `TRY 문장;` = 실패해도 계속 · 성공한 개수가 _ok(n) 표에 쌓임 (제약조건 문제)
 - ROLLUP · PIVOT · CONNECT BY · FULL JOIN 처럼 SQLite 에 없는 것은 같은 결과가 나오는 SQL(UNION ALL · CASE · WITH RECURSIVE)로 적기
+- 날짜는 '2026-01-31' 글자로: ADD_MONTHS · LAST_DAY · MONTHS_BETWEEN · TO_DCHAR(날짜, 형식) (= Oracle TO_CHAR)
 - Oracle 과 다른 점: 'a' || NULL → NVL 로 감싸기 · NULL 정렬 → NULLS LAST/FIRST 를 직접 · 나눗셈 → 5.0/2 · '' = NULL → NULL 로 적기
 """
 import datetime
@@ -91,6 +92,38 @@ def rins(s, p, st=1, n=1):
     return M[int(n) - 1] if len(M) >= int(n) else 0
 
 
+def day(x):
+    return datetime.date(*map(int, str(x)[:10].split("-")))
+
+
+def last(d):
+    return (d.replace(day=28) + datetime.timedelta(4)).replace(day=1) - datetime.timedelta(1)
+
+
+def add_months(x, n):
+    """Oracle 규칙: 그 달의 마지막 날이거나 결과 달에 그 날이 없으면 → 결과 달의 마지막 날"""
+    if x is None or n is None:
+        return None
+    d = day(x); m = d.year * 12 + d.month - 1 + int(n); e = last(datetime.date(m // 12, m % 12 + 1, 1))
+    return str(e if d == last(d) or d.day > e.day else e.replace(day=d.day))
+
+
+def months_between(a, b):
+    if a is None or b is None:
+        return None
+    a, b = day(a), day(b); m = (a.year - b.year) * 12 + a.month - b.month
+    return m if a.day == b.day or (a == last(a) and b == last(b)) else m + (a.day - b.day) / 31
+
+
+def to_char(x, f):
+    """날짜('YYYY-MM-DD[ HH:MM:SS]') → 글자 (YYYY · YY · MM · DD · HH24 · MI · SS · Q · D · DY · DAY)"""
+    if x is None:
+        return None
+    d = day(x); t = (str(x)[11:] or "00:00:00").split(":") + ["00"] * 2; w = "월화수목금토일"[d.weekday()]
+    V = [("YYYY", "%04d" % d.year), ("YY", "%02d" % (d.year % 100)), ("HH24", t[0]), ("MM", "%02d" % d.month), ("MI", t[1]), ("SS", t[2]), ("DAY", w + "요일"), ("DY", w), ("DD", "%02d" % d.day), ("Q", str((d.month + 2) // 3)), ("D", str(d.isoweekday() % 7 + 1))]
+    return re.sub("|".join(k for k, _ in V), lambda m: dict(V)[m.group(0)], f)
+
+
 def connect():
     c = sqlite3.connect(":memory:", isolation_level=None)
     f = c.create_function
@@ -107,6 +140,7 @@ def connect():
     for n in (2, 3, 4):
         f("REGEXP_INSTR", n, rins)
     f("REPLACE", 2, lambda s, a: None if s is None else s.replace(a, "")); f("CONCAT", 2, lambda a, b: (str(a) if a is not None else "") + (str(b) if b is not None else ""))
+    f("ADD_MONTHS", 2, add_months); f("LAST_DAY", 1, lambda x: None if x is None else str(last(day(x)))); f("MONTHS_BETWEEN", 2, months_between); f("TO_DCHAR", 2, to_char)
     return c
 
 
