@@ -38,7 +38,8 @@ ROOT = bw.ROOT
 SRC = os.path.join(ROOT, "sqld", "src")
 V = re.search(r"theme\.js\?v=(\d+)", bw.PAGE).group(1)
 EXAM = "2027-03-13T10:00:00"
-ROUNDS = [(52, "2024.03.09"), (53, "2024.05.25"), (54, "2024.08.24"), (55, "2024.11.17"),
+ROUNDS = [(48, "2023.03.19"), (49, "2023.06.10"), (50, "2023.09.09"), (51, "2023.11.18"),
+          (52, "2024.03.09"), (53, "2024.05.25"), (54, "2024.08.24"), (55, "2024.11.17"),
           (56, "2025.03.08"), (57, "2025.05.31"), (58, "2025.08.23"), (59, "2025.11.16"),
           (60, "2026.03.07"), (61, "2026.05.31"), (62, "2026.08.22"), (63, "2026.11.14")]
 NUM = "①②③④"
@@ -198,6 +199,8 @@ FOOT = """
 </body>
 </html>
 """
+OLD = "인덱스 등 (지금은 범위 밖)"
+OLDNOTE = "<br>🗂 이 회차는 시험 범위가 바뀌기 전(2023년)이에요. 지금은 안 나오는 주제 자리에는 지금 범위의 문제를 넣었어요."
 NOTE = ("SQLD 시험 문제와 답은 공식으로 공개되지 않아요. 그래서 이 문제들은 실제 문제나 복원 문제를 옮긴 것이 아니라, "
         "<b>그 회차에 나온 주제의 순서와 개수를 따라 새로 만든 문제</b>예요. 결과를 묻는 문제의 정답은 SQL 을 실제로 돌려서 확인했어요 (Oracle 에만 있는 문법은 같은 뜻의 SQL 로).")
 
@@ -225,7 +228,7 @@ def build_round(rnd, date, done):
     <section class="card" id="part1"><h2>{p1t} <small>({n1}문제)</small></h2>{p1}</section>
     <section class="card" id="part2"><h2>{p2t} <small>({n2}문제)</small></h2>{p2}</section>
     {pager}
-""".format(r=rnd, d=date, n=len(qs), pager=pager, chips=chips([q["topic"] for q in qs]), note=NOTE, p1t=PART[1], p2t=PART[2], n1=min(10, len(qs)), n2=max(0, len(qs) - 10), p1=p1, p2=p2)
+""".format(r=rnd, d=date, n=len(qs), pager=pager, chips=chips([q["topic"] for q in qs]), note=NOTE + (OLDNOTE if date < "2024" else ""), p1t=PART[1], p2t=PART[2], n1=min(10, len(qs)), n2=max(0, len(qs) - 10), p1=p1, p2=p2)
     js = '<script src="../quiz.js?v=%s"></script>\n<script src="../sqld.js?v=%s"></script>\n' % (V, V)
     out = HEAD.format(a="../", v=V, title="SQLD %d회 · %s" % (rnd, date), desc="SQLD %d회에 나온 주제로 새로 만든 문제" % rnd, css=bw.PAGE_CSS + CSS) + body + FOOT.format(a="../", v=V, js=js)
     open(os.path.join(ROOT, "sqld", "%d회.html" % rnd), "w", encoding="utf-8").write(out)
@@ -233,7 +236,7 @@ def build_round(rnd, date, done):
 
 
 def trend(T):
-    """3년 출제표 — 주제 × 회차"""
+    """출제표 — 주제 × 회차 (2023년의 OLD = 2024년에 범위에서 빠진 주제)"""
     rs = [str(r) for r, _ in ROUNDS]; names = {}
     for r in rs:
         for t in T[r]:
@@ -252,11 +255,12 @@ def build_hub(done, counts):
     if os.path.exists(p):
         bw.SQL_PAGE = True; _, core = bw.render_md(open(p, encoding="utf-8").read()); bw.SQL_PAGE = False
     grid = ""
-    for y in ("2026", "2025", "2024"):
+    for y in sorted({d[:4] for _, d in ROUNDS}, reverse=True):
         c = ""
         for r, d in sorted((x for x in ROUNDS if x[1][:4] == y), reverse=True):
             c += ('<a href="sqld/%d회.html"><b>%d회</b><small>%s · %d문제</small></a>' % (r, r, d[5:], counts[r]) if r in done else '<span><b>%d회</b><small>%s · 준비 중</small></span>' % (r, d[5:]))
         grid += "<h3>%s년</h3><div class=\"rgrid\">%s</div>" % (y, c)
+    ys = sorted({d[:4] for _, d in ROUNDS}); span = dict(ny=len(ys), y0=ys[0], y1=ys[-1], r0=ROUNDS[0][0], r1=ROUNDS[-1][0], nr=len(ROUNDS), nq=50 * len(ROUNDS))
     hero = """
     <a class="back-link" href="index.html#cert" style="display:inline-block;margin-bottom:14px;color:var(--main);font-weight:800;text-decoration:none;font-size:14px;">← 자격증으로 돌아가기</a>
     <div class="hero" id="sqld-hero" data-exam="{e}" data-from="2026-12-23T00:00:00">
@@ -266,8 +270,8 @@ def build_hub(done, counts):
         <div class="hero-bar"><i id="sq-bar"></i></div>
         <div class="hero-pct" id="sq-pct"></div>
     </div>
-    <header class="page-head"><h1>📜 SQLD · 3년 정리</h1><p>2024 ~ 2026년 · 52회 ~ 63회 (12번)</p></header>
-""".format(e=EXAM)
+    <header class="page-head"><h1>📜 SQLD · {ny}년 정리</h1><p>{y0} ~ {y1}년 · {r0}회 ~ {r1}회 ({nr}번)</p></header>
+""".format(e=EXAM, **span)
     exam = bw.render_md("""# x
 :::exam
 일시 :: 2027년 3월 13일(토) 10:00 · 90분
@@ -279,8 +283,8 @@ def build_hub(done, counts):
 :::
 """)[1].replace("교수님 시험 안내", "시험 안내").replace("교수님 <", "<")
     body = hero + exam + '<section class="card" id="rounds"><h2>🗓️ 회차별 문제</h2><p>%s</p>%s</section>' % (NOTE, grid)
-    body += '<section class="card" id="trend"><h2>📊 3년 동안 뭐가 나왔나</h2><p>52회 ~ 63회 600문제를 주제별로 세어 본 표예요. 진할수록 많이 나왔어요. 공개된 복원 자료를 낱말로 분류한 <b>대략값</b>이라 한두 문제는 다를 수 있어요.</p>%s</section>' % trend(T)
-    out = HEAD.format(a="", v=V, title="SQLD · 3년 정리", desc="SQLD 시험 카운트다운 · 2024 ~ 2026년 출제 주제 정리와 새로 만든 문제", css=bw.PAGE_CSS + CSS + HERO) + body + core + FOOT.format(a="", v=V, js='<script src="quiz.js?v=%s"></script>\n<script src="sqld.js?v=%s"></script>\n' % (V, V))
+    body += '<section class="card" id="trend"><h2>📊 {ny}년 동안 뭐가 나왔나</h2><p>{r0}회 ~ {r1}회 {nq}문제를 주제별로 세어 본 표예요. 진할수록 많이 나왔어요. 공개된 복원 자료를 낱말로 분류한 <b>대략값</b>이라 한두 문제는 다를 수 있어요. 시험 범위는 <b>2024년(52회)부터</b> 지금처럼 바뀌었어요 — 인덱스 · 실행계획 · 조인 수행 원리 · 절차형 SQL 이 빠지고 PIVOT · 정규표현식 · Top N 이 들어왔어요.</p>%s</section>'.format(**span) % trend(T)
+    out = HEAD.format(a="", v=V, title="SQLD · {ny}년 정리".format(**span), desc="SQLD 시험 카운트다운 · {y0} ~ {y1}년 출제 주제 정리와 새로 만든 문제".format(**span), css=bw.PAGE_CSS + CSS + HERO) + body + core + FOOT.format(a="", v=V, js='<script src="quiz.js?v=%s"></script>\n<script src="sqld.js?v=%s"></script>\n' % (V, V))
     open(os.path.join(ROOT, "SQLD.html"), "w", encoding="utf-8").write(out)
 
 
