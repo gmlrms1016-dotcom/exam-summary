@@ -148,6 +148,8 @@ table.trend td,table.trend th{text-align:center!important;padding:6px 7px!import
 HAVING COUNT(*) &gt;= 2                 -- ④ 묶음을 거름 (집계함수 O)
  ORDER BY 인원 DESC;                 -- ⑥ 정렬 (별칭 O · 순서 번호 O)</code></pre>
 <ul><li>⚠️ 별칭은 <b>ORDER BY 에서만</b> 쓸 수 있어요. 집계함수는 <b>WHERE 에 못 써요</b></li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#order" title="실행 순서 한 단계씩" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#order" target="_blank" rel="noopener">🎬 실행 순서 한 단계씩 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
 <p><a href="주제-SQL종류와실행순서.html">🎯 이 주제 문제만 모아 풀기</a></p>
 </section>
 <section class="card" id="s2">
@@ -217,6 +219,7 @@ HAVING COUNT(*) &gt;= 2                 -- ④ 묶음을 거름 (집계함수 O)
 <tr><td>3</td><td>2</td><td>30</td><td>20</td><td>460</td></tr>
 </table></div></div></div></div>
 <ul><li>⚠️ <code>NVL(SUM(금액), 0)</code> 은 행이 없어도 0, <code>SUM(NVL(금액, 0))</code> 은 행이 없으면 NULL</li><li>⚠️ 어떤 조건과 그 반대 조건을 더해도 전체가 안 되면 나머지가 <b>NULL</b> 이에요</li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#null" title="NULL 과 비교 · NOT IN" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#null" target="_blank" rel="noopener">🎬 NULL 과 비교 · NOT IN — 새 창으로 크게 보기</a></p></div>
 <p><a href="주제-NULL과CASE.html">🎯 이 주제 문제만 모아 풀기</a></p>
 </section>
 <section class="card" id="s4">
@@ -348,7 +351,9 @@ HAVING SUM(급여) &gt;= 500                         -- ④ 영업(400)이 빠�
 <tr><td>공통 칼럼 앞에 별칭</td><td><b>못 붙임</b></td><td><b>못 붙임</b></td><td>붙여야 함</td></tr>
 <tr><td><code>SELECT *</code> 의 공통 칼럼</td><td>한 번 · 맨 앞</td><td>한 번 · 맨 앞</td><td>두 번</td></tr>
 </tbody></table>
-<ul><li><b>Oracle 의 (+)</b> = 모자라서 NULL 로 채워질 쪽에 붙임. <code>D.코드 = E.부서코드(+)</code> = 부서 LEFT OUTER JOIN 직원. 양쪽에 다 쓰면 오류</li><li><b>한쪽에만 있는 것 찾기</b> = LEFT OUTER JOIN + <code>WHERE 오른쪽 IS NULL</code></li><li>⚠️ 부서별 인원을 셀 때 <code>COUNT(*)</code> 는 빈 부서도 1, <b><code>COUNT(E.이름)</code></b> 은 0</li><li>⚠️ OUTER JOIN 뒤에 그쪽 칼럼으로 INNER JOIN 하면 살려 둔 행이 다시 사라져요</li><li><b>비동등 조인</b> = <code>급여 BETWEEN 최저 AND 최고</code> · <b>셀프 조인</b> = 같은 테이블을 별칭 두 개로</li></ul>
+<ul><li><b>Oracle 의 (+)</b> = 모자라서 NULL 로 채워질 쪽에 붙임. <code>D.코드 = E.부서코드(+)</code> = 부서 LEFT OUTER JOIN 직원. 양쪽에 다 쓰면 오류</li><li><b>한쪽에만 있는 것 찾기</b> = LEFT OUTER JOIN + <code>WHERE 오른쪽 IS NULL</code></li><li>⚠️ 부서별 인원을 셀 때 <code>COUNT(*)</code> 는 빈 부서도 1, <b><code>COUNT(E.이름)</code></b> 은 0</li><li>⚠️ OUTER JOIN 뒤에 그쪽 칼럼으로 INNER JOIN 하면 살려 둔 행이 다시 사라져요</li><li>🧪 눌러 보기 → <a href="../weeks/anim/데이터베이스관리-조인하위질의.html">조인 · UNION · 서브쿼리 실험실</a> (데이터베이스관리 수업 때 만든 것 · MySQL)</li><li><b>비동등 조인</b> = <code>급여 BETWEEN 최저 AND 최고</code> · <b>셀프 조인</b> = 같은 테이블을 별칭 두 개로</li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#join" title="조인 다섯 가지" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#join" target="_blank" rel="noopener">🎬 조인 다섯 가지 — 새 창으로 크게 보기</a></p></div>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#onwh" title="ON 과 WHERE 의 차이" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#onwh" target="_blank" rel="noopener">🎬 ON 과 WHERE 의 차이 — 새 창으로 크게 보기</a></p></div>
 <p><a href="주제-조인.html">🎯 이 주제 문제만 모아 풀기</a></p>
 </section>
 <section class="card" id="s9">
@@ -395,6 +400,7 @@ HAVING SUM(급여) &gt;= 500                         -- ④ 영업(400)이 빠�
 <tr><th>UNION</th><th>UNION ALL</th><th>INTERSECT</th><th>A MINUS B</th></tr>
 <tr><td>4행 (1 2 3 4)</td><td>8행</td><td>2행 (2 3)</td><td>1행 (1)</td></tr>
 </tbody></table>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#setop" title="집합 연산자" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#setop" target="_blank" rel="noopener">🎬 집합 연산자 — 새 창으로 크게 보기</a></p></div>
 <p><a href="주제-집합연산자.html">🎯 이 주제 문제만 모아 풀기</a></p>
 </section>
 <section class="card" id="s12">
@@ -411,6 +417,7 @@ HAVING SUM(급여) &gt;= 500                         -- ④ 영업(400)이 빠�
 <tr><td><code>지역, ROLLUP (분기)</code></td><td>(지역, 분기) · (지역)</td><td>4 + 2 = <b>6</b></td></tr>
 </tbody></table>
 <ul><li><b>ROLLUP 은 순서가 중요</b> — 오른쪽부터 하나씩 빼요. 묶음의 종류는 n + 1 가지</li><li><b>CUBE 는 모든 조합</b> — 2ⁿ 가지</li><li><code>GROUPING(칼럼)</code> = 소계를 내느라 <b>비워 둔 칼럼이면 1</b>, 아니면 0. 원래 NULL 인 값과 구분할 때 써요</li><li><code>DECODE(GROUPING(지역), 1, '전체', 지역)</code> = 총계 행에 이름 붙이기</li><li>결과표를 보고 고르기 = <b>오른쪽 칼럼만</b> 비면 ROLLUP, <b>왼쪽만 빈 행</b>도 있으면 CUBE</li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#roll" title="ROLLUP · CUBE 의 묶음" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#roll" target="_blank" rel="noopener">🎬 ROLLUP · CUBE 의 묶음 — 새 창으로 크게 보기</a></p></div>
 <p><a href="주제-그룹함수.html">🎯 이 주제 문제만 모아 풀기</a></p>
 </section>
 <section class="card" id="s13">
@@ -437,6 +444,8 @@ HAVING SUM(급여) &gt;= 500                         -- ④ 영업(400)이 빠�
 <tr><td><code>CUME_DIST</code></td><td>나보다 작거나 같은 행 수 ÷ 전체 행 수</td></tr>
 </tbody></table>
 <ul><li>⚠️ ORDER BY 만 쓰면 범위가 <b>처음부터 지금까지(RANGE)</b> — 값이 같은 행은 함께 더해요</li><li>⚠️ 그래서 <code>LAST_VALUE</code> 는 자기 자신이 나와요. 끝까지 보려면 <code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code></li><li><code>ROWS</code> = 앞뒤 몇 <b>행</b> · <code>RANGE</code> = 값의 <b>차이</b>가 얼마 안쪽</li><li>WHERE 에 바로 못 써요 → <b>인라인 뷰로 감싼 다음</b> 바깥에서 조건을 걸어요</li><li>“○○마다 하나씩” = <code>ROW_NUMBER() OVER (PARTITION BY ○○ ORDER BY …)</code> 를 붙이고 <code>= 1</code></li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#rank" title="순위 함수 세 가지" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#rank" target="_blank" rel="noopener">🎬 순위 함수 세 가지 — 새 창으로 크게 보기</a></p></div>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#frame" title="ROWS 와 RANGE" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#frame" target="_blank" rel="noopener">🎬 ROWS 와 RANGE — 새 창으로 크게 보기</a></p></div>
 <p><a href="주제-윈도우함수.html">🎯 이 주제 문제만 모아 풀기</a></p>
 </section>
 <section class="card" id="s14">
@@ -451,6 +460,7 @@ HAVING SUM(급여) &gt;= 500                         -- ④ 영업(400)이 빠�
 <tr><td>순위 함수</td><td><code>RANK() … WHERE R &lt;= 3</code></td><td>공동 순위까지 모두</td></tr>
 </tbody></table>
 <ul><li>⚠️ <code>ROWNUM &gt; 1</code> · <code>ROWNUM = 3</code> 은 <b>언제나 0행</b>. 첫 행이 1번을 받고 떨어지면 다음 행이 또 1번이에요</li><li>⚠️ <code>WHERE ROWNUM &lt;= 3 ORDER BY 점수</code> 는 아무 3행을 먼저 자른 다음 정렬한 것 (WHERE 가 먼저)</li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#rownum" title="ROWNUM 함정" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#rownum" target="_blank" rel="noopener">🎬 ROWNUM 함정 — 새 창으로 크게 보기</a></p></div>
 <p><a href="주제-TOPN.html">🎯 이 주제 문제만 모아 풀기</a></p>
 </section>
 <section class="card" id="s15">
@@ -477,6 +487,7 @@ HAVING SUM(급여) &gt;= 500                         -- ④ 영업(400)이 빠�
 <tr><td>2</td><td>영업팀</td><td>/대표/영업팀</td></tr>
 </table></div></div></div></div>
 <ul><li><b>PRIOR 가 붙은 쪽 = 앞 행의 값</b>. <code>PRIOR 번호 = 상위번호</code> 위 → 아래(순방향), <code>PRIOR 상위번호 = 번호</code> 아래 → 위(역방향)</li><li><code>CONNECT_BY_ISLEAF</code> 자식이 없는 맨 끝이면 1 · <code>CONNECT_BY_ROOT 이름</code> 시작한 행의 이름 · <code>NOCYCLE</code> 돌고 도는 자료에서 멈춤</li><li>⚠️ <b>WHERE</b> 는 다 만든 뒤 그 행만 뺌(자식은 남음), <b>CONNECT BY 의 조건</b>은 그 아래까지 통째로 끊음</li><li>⚠️ START WITH 를 빼면 <b>모든 행</b>이 한 번씩 시작점이 돼요</li><li><code>CONNECT BY LEVEL &lt;= 10</code> = 1부터 10까지 만들기</li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#tree" title="계층형 질의가 도는 순서" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#tree" target="_blank" rel="noopener">🎬 계층형 질의가 도는 순서 — 새 창으로 크게 보기</a></p></div>
 <p><a href="주제-계층형질의.html">🎯 이 주제 문제만 모아 풀기</a></p>
 </section>
 <section class="card" id="s16">
@@ -497,6 +508,7 @@ HAVING SUM(급여) &gt;= 500                         -- ④ 영업(400)이 빠�
 <tr><td>나래</td><td>70</td><td class="sq-null">NULL</td></tr>
 </table></div></div></div></div>
 <ul><li>PIVOT = <code>집계함수 FOR 펼칠 칼럼 IN (값들)</code>. <b>안 적은 나머지 칼럼</b>(이름)으로 묶여요 = CASE + 집계함수 + GROUP BY</li><li>칼럼 이름 = IN 의 별칭 · 집계함수에도 별칭이 있으면 <code>국어_최고</code> 처럼 이어져요</li><li>UNPIVOT = <code>값 칼럼 FOR 이름 칼럼 IN (칼럼들)</code> 열 → 행으로. <b>NULL 인 칸은 빠져요</b> (<code>INCLUDE NULLS</code> 를 쓰면 남음)</li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#pivot" title="PIVOT 이 하는 일" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#pivot" target="_blank" rel="noopener">🎬 PIVOT 이 하는 일 — 새 창으로 크게 보기</a></p></div>
 <p><a href="주제-PIVOT.html">🎯 이 주제 문제만 모아 풀기</a></p>
 </section>
 <section class="card" id="s17">
@@ -560,6 +572,7 @@ COMMIT;                      -- 1 과 3 이 저장됨</code></pre>
 <tr><td>Non-Repeatable Read</td><td>같은 행을 다시 읽으니 <b>값이 바뀜</b></td></tr>
 <tr><td>Phantom Read</td><td>다시 읽으니 <b>없던 행</b>이 생김</td></tr>
 </tbody></table>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#tcl" title="COMMIT · SAVEPOINT · ROLLBACK" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#tcl" target="_blank" rel="noopener">🎬 COMMIT · SAVEPOINT · ROLLBACK — 새 창으로 크게 보기</a></p></div>
 <p><a href="주제-TCL.html">🎯 이 주제 문제만 모아 풀기</a></p>
 </section>
 <section class="card" id="s20">

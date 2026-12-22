@@ -161,6 +161,8 @@ table.trend td,table.trend th{text-align:center!important;padding:6px 7px!import
 <tr><td><b>내부</b></td><td>실제로 저장되는 모습</td><td>하나</td><td>파일 · 인덱스 · 저장 방식</td></tr>
 </tbody></table>
 <ul><li><b>논리적 독립성</b> = 개념 스키마가 바뀌어도 <b>외부 스키마는 그대로</b> (테이블을 나눴지만 같은 이름의 뷰를 만들어 프로그램은 그대로)</li><li><b>물리적 독립성</b> = 내부 스키마가 바뀌어도 <b>개념 스키마는 그대로</b> (저장 장치를 바꿨지만 테이블은 그대로)</li><li>두 스키마를 이어 주는 규칙 = <b>사상(Mapping)</b> — 외부/개념 사상 · 개념/내부 사상</li><li>⚠️ <b>무엇이 바뀌었는지</b>를 먼저 찾아요. 전체 구조가 바뀜 → 논리적, 저장 방법이 바뀜 → 물리적</li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#schema" title="3단계 스키마" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#schema" target="_blank" rel="noopener">🎬 3단계 스키마 — 새 창으로 크게 보기</a></p></div>
+<script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
 </section>
 <section class="card" id="s3">
 <h2>3. ERD 읽기</h2>
@@ -183,6 +185,7 @@ table.trend td,table.trend th{text-align:center!important;padding:6px 7px!import
 <tr><td>속성의 NULL</td><td><b>표시하지 않음</b></td><td><code>*</code> 필수 · <code>o</code> 선택(NULL 허용) · <code>#</code> 주식별자</td></tr>
 </tbody></table>
 <ul><li>⚠️ IE 표기법만 보고는 어떤 속성에 NULL 이 들어가는지 <b>알 수 없어요</b></li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#crow" title="까마귀발 읽기" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#crow" target="_blank" rel="noopener">🎬 까마귀발 읽기 — 새 창으로 크게 보기</a></p></div>
 </section>
 <section class="card" id="s4">
 <h2>4. 엔터티</h2>
@@ -200,6 +203,7 @@ table.trend td,table.trend th{text-align:center!important;padding:6px 7px!import
 <tr><td></td><td><b>행위</b> — 부모가 <b>둘 이상</b> · 양이 빨리 늘어남</td><td>주문상세 · 접속기록</td></tr>
 </tbody></table>
 <ul><li><b>이름 짓기</b> = 현업에서 쓰는 말 · 줄임말 X · <b>단수 명사</b> · 서로 다른 이름 · 생긴 뜻대로</li><li><b>개수 관계</b> = 엔터티 하나에 인스턴스 둘 이상 · 속성 둘 이상 / <b>한 인스턴스의 속성 하나에는 속성값 하나</b></li><li>공통 속성을 모은 것 = <b>슈퍼타입</b>, 서로 다른 속성만 가진 것 = <b>서브타입</b></li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#ent" title="엔터티 · 인스턴스 · 속성" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#ent" target="_blank" rel="noopener">🎬 엔터티 · 인스턴스 · 속성 — 새 창으로 크게 보기</a></p></div>
 <p><a href="주제-엔터티.html">🎯 엔터티 문제만 모아 풀기</a></p>
 </section>
 <section class="card" id="s5">
@@ -260,6 +264,7 @@ table.trend td,table.trend th{text-align:center!important;padding:6px 7px!import
 <tr><td>너무 많이 쓰면</td><td>주식별자가 길어져 조인 조건이 늘어남</td><td>부모까지 가려면 조인이 늘어남</td></tr>
 </tbody></table>
 <ul><li>비식별자 관계로 하는 때 = 부모가 <b>없을 수도</b> 있음 · 자식이 <b>혼자 남을 수</b> 있음 · 자식을 자기 번호만으로 구분할 수 있음 · 주식별자가 너무 길어짐</li><li>고를 때 = 업무에서 <b>자주 쓰는</b> 것 · 이름 · 명칭은 피하기 · 복합이면 속성 수를 적게</li><li>⚠️ 자식의 주식별자가 부모 것 <b>그대로</b> = 1:1 · 부모 것 + <b>자기 것</b> = 1:M</li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#iden" title="식별자 관계와 비식별자 관계" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#iden" target="_blank" rel="noopener">🎬 식별자 관계와 비식별자 관계 — 새 창으로 크게 보기</a></p></div>
 <p><a href="주제-식별자.html">🎯 식별자 문제만 모아 풀기</a></p>
 </section>
 <section class="card" id="s8">
@@ -330,6 +335,7 @@ table.trend td,table.trend th{text-align:center!important;padding:6px 7px!import
 <p><b>정규화를 안 하면 생기는 이상 현상</b> — 위 ② 표로 보면</p>
 <ul><li><b>삽입 이상</b> : 듣는 학생이 없는 새 과목은 넣을 수 없음</li><li><b>갱신 이상</b> : 김교수의 방이 바뀌면 여러 행을 다 고쳐야 함</li><li><b>삭제 이상</b> : 1번이 OS 를 취소하면 OS 과목의 교수 정보도 사라짐</li></ul>
 <ul><li>정규화의 효과 = 넣기 · 고치기 · 지우기는 대체로 좋아지고 <b>조회는 경우에 따라</b> 달라요 (조인이 늘 수도 있음)</li><li><b>반정규화</b> = 조회를 빠르게 하려고 <b>일부러 중복</b>을 두는 것. 정규화를 <b>다 한 다음</b>, 다른 방법이 없을 때만</li></ul>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="../weeks/anim/SQLD-그림정리.html?one=1#nf" title="정규화 1 → 2 → 3" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="../weeks/anim/SQLD-그림정리.html?one=1#nf" target="_blank" rel="noopener">🎬 정규화 1 → 2 → 3 — 새 창으로 크게 보기</a></p></div>
 <p><a href="주제-정규화.html">🎯 정규화 문제만 모아 풀기</a></p>
 </section>
 <section class="card" id="s9">
