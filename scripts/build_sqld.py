@@ -89,6 +89,11 @@ def parse(path):
     return qs
 
 
+def inl(x):
+    """글 안의 `__속성__` = 주식별자 밑줄 (코드 칸 안은 그대로)"""
+    return "".join(p if p.startswith("<code") else re.sub(r"__([^_<>]+?)__", r"<u>\1</u>", p) for p in re.split(r"(<code.*?</code>)", bw.inline(x)))
+
+
 def blocks(text):
     """문제 · 보기 · 해설 글 → HTML (코드 · 표 · 목록 · 문단)"""
     out, L, i = [], text.strip("\n").split("\n"), 0
@@ -113,13 +118,13 @@ def blocks(text):
         if re.match(r"^- ", ln):
             it = []
             while i < len(L) and re.match(r"^- ", L[i]):
-                it.append("<li>%s</li>" % bw.inline(L[i][2:])); i += 1
+                it.append("<li>%s</li>" % inl(L[i][2:])); i += 1
             out.append('<ul class="qu">%s</ul>' % "".join(it)); continue
         if ln.strip():
             p = [ln.strip()]; i += 1
             while i < len(L) and L[i].strip() and not re.match(r"^(\||```|- )", L[i].lstrip()) and not (i + 1 < len(L) and L[i + 1].lstrip().startswith("|")):
                 p.append(L[i].strip()); i += 1
-            out.append("<p>%s</p>" % "<br>".join(bw.inline(x) for x in p)); continue
+            out.append("<p>%s</p>" % "<br>".join(inl(x) for x in p)); continue
         i += 1
     # 잇따른 표는 옆으로 나란히
     r, k = [], 0
