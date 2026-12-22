@@ -540,6 +540,24 @@ window.EXAM_SCHEDULE = {
 
 ---
 
+## 📜 자격증 — SQLD (`SQLD.html` · `sqld/` · 2026-12-23)
+첫 화면 학기 버튼 두 개의 가운데 바로 아래 **자격증** 버튼(`.cert-row` · `#cert` 화면) → SQLD 카드 → `SQLD.html` (시험일 2027-03-13(토) 10:00 까지 카운트다운)
+
+| 파일 | 하는 일 |
+|---|---|
+| `sqld/src/48.md` ~ `63.md` | 회차마다 50문제 원고 (형식은 `scripts/build_sqld.py` 맨 위) → `sqld/NN회.html` |
+| `sqld/src/1과목.md` · `2과목.md` | 핵심 정리 원고 (주차 원고와 같은 형식) → `sqld/1과목.html` · `2과목.html` |
+| `sqld/src/topics.json` | 회차마다 나온 주제의 순서 (출제표) |
+| `scripts/build_sqld.py` | 위 원고 → 회차 · 정리 · **주제별 모아 풀기 27쪽**(`TOPICS`) · `SQLD.html` |
+| `scripts/check_sqld.py` | 결과를 묻는 문제와 정리 예제의 `:::check` 를 실제로 실행해 정답 확인 (SQLite + Oracle 함수 흉내) |
+| `scripts/build_sqld_fig.py` | 그림 17장 → `weeks/anim/SQLD-그림정리.html` (`?one=1#이름` = 탭 없이 그 그림만) |
+| `sqld.js` | 카운트다운 · 90분 실전 모드 · 오늘의 10문제(`?from=21`) · 푼 기록 `localStorage["sqld:done"]` |
+
+- ⚠️ **기출 · 복원 문제를 옮기지 않는다** — 공식 문제는 비공개(dataq). 그 회차의 **주제 순서와 개수만** 따라 새로 만든 문제이고, 페이지에도 그렇게 적어 둔다
+- 고친 뒤 순서: 원고 → `python3 scripts/check_sqld.py` (모두 맞음 ✅) → `python3 scripts/build_sqld.py` → 커밋
+- 시험 범위는 2024년(52회)부터 바뀜 — 인덱스 · 실행계획 · 조인 수행 원리 · 절차형 SQL 이 빠지고 PIVOT · 정규표현식 · Top N 이 들어옴. 2023년 회차의 옛 범위 자리는 새 범위 문제로 바꿔 넣음
+- 새 회차: `ROUNDS` 와 `topics.json` 에 더하고 `sqld/src/<회차>.md` 를 만들면 하루 10문제 계획 · 출제표 · 주제별 쪽이 알아서 늘어남
+
 ## 📚 교양 사이트 — `liberal-arts-courses/`
 
 ➡️ **주소:** https://gmlrms1016-dotcom.github.io/exam-summary/liberal-arts-courses/ (혼자 공부용 · 즐겨찾기로 들어감)
