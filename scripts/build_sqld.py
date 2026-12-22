@@ -368,12 +368,10 @@ def build_hub(done, counts, tmap):
     ys = sorted({d[:4] for _, d in ROUNDS}); span = dict(ny=len(ys), y0=ys[0], y1=ys[-1], r0=ROUNDS[0][0], r1=ROUNDS[-1][0], nr=len(ROUNDS), nq=50 * len(ROUNDS))
     hero = """
     <a class="back-link" href="index.html#cert" style="display:inline-block;margin-bottom:14px;color:var(--main);font-weight:800;text-decoration:none;font-size:14px;">← 자격증으로 돌아가기</a>
-    <div class="hero" id="sqld-hero" data-exam="{e}" data-from="2026-12-23T00:00:00">
+    <div class="hero" id="sqld-hero" data-exam="{e}">
         <div class="hero-eyebrow">SQLD 시험까지</div>
         <div class="hero-clock" id="sq-clock"></div>
         <div class="hero-date">2027년 3월 13일 (토) 10:00</div>
-        <div class="hero-bar"><i id="sq-bar"></i></div>
-        <div class="hero-pct" id="sq-pct"></div>
     </div>
     <header class="page-head"><h1>📜 SQLD · {ny}년 정리</h1><p>{y0} ~ {y1}년 · {r0}회 ~ {r1}회 ({nr}번)</p></header>
 """.format(e=EXAM, **span)

@@ -18,9 +18,7 @@
         var d = EXAM - now(), p = parts(d), h = $("sq-clock");
         [].forEach.call(document.querySelectorAll("[data-dday]"), function (e) { e.textContent = d > 0 ? (p[0] ? "D-" + p[0] : pad(p[1]) + ":" + pad(p[2]) + ":" + pad(p[3])) : "시험이 끝났어요"; });
         if (h) {
-            var from = new Date($("sqld-hero").dataset.from).getTime(), r = Math.max(0, Math.min(100, (now() - from) / (EXAM - from) * 100));
             h.innerHTML = d > 0 ? seg(p[0], "일") + seg(pad(p[1]), "시간") + seg(pad(p[2]), "분") + seg(pad(p[3]), "초") : '<div class="hero-done" style="font-size:24px;font-weight:800;padding:10px 0 4px">' + (d > -LIMIT ? "지금 시험 중! 파이팅" : "수고했어요!") + "</div>";
-            $("sq-bar").style.width = r.toFixed(2) + "%"; $("sq-pct").innerHTML = "준비 기간 <b>" + r.toFixed(3) + "%</b> 지남";
         }
         if (T) clock();
     }
