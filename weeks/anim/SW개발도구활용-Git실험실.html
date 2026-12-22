@@ -650,7 +650,7 @@ var GitSim = (function () {
                 if (R.cur && st(S).a.length) { x = R.cur; m = S.commits[x].m; H = at(S); c = mk(S, [H], m, S.index); move(S, c, "rebase (continue): " + m); r.say([headLine(S, c)].concat(sum(stat(tree(S, H), S.index)))); }
                 R.cur = null; return replay(S, r);
             }
-            if (R) return r.bad(["fatal: It seems that there is already a rebase-merge directory, and", "I wonder if you are in the middle of another rebase.  If that is the", "case, please try", "\tgit rebase (--continue | --abort | --skip)", "If that is not the case, please", '\trm -fr ".git/rebase-merge"', "and run me again.  I am stopping in case you still have something", "valuable there."], "이미 rebase 하는 중 → --continue 나 --abort");
+            if (R) return r.bad(["fatal: It seems that there is already a rebase-merge directory, and", "I wonder if you are in the middle of another rebase.  If that is the", "case, please try", "\tgit rebase (--continue | --abort | --skip)", "If that is not the case, please", '\trm -fr ".git/rebase-merge"', "and run me again.  I am stopping in case you still have something", "valuable there.", ""], "이미 rebase 하는 중 → --continue 나 --abort");
             if (!n) return r.bad(["There is no tracking information for the current branch."], "어디 뒤에 붙일지 적어 주세요 → " + b("git rebase main"));
             if (n === "-" && S.prev) n = S.prev;
             c = rev(S, n);
@@ -661,8 +661,8 @@ var GitSim = (function () {
             if (isAnc(S, c, H) && !reach(S, [H]).some(function (k) { return S.commits[k].p.length > 1 && !isAnc(S, k, c); })) return r.say(["Current branch " + S.head.b + " is up to date."], "이미 " + b(n) + " 뒤에 이어져 있어서 할 일이 없어요");
             m = anc(S, c);
             todo = topo(S, reach(S, [H])).filter(function (k) { return !m[k] && S.commits[k].p.length < 2; }).reverse();
-            x = {}; d = anc(S, H); Object.keys(m).forEach(function (k) { if (!d[k] && S.commits[k].p.length === 1) x[patchId(S, k)] = 1; });
-            todo = todo.filter(function (k) { if (S.commits[k].p.length && x[patchId(S, k)]) { r.say(["warning: skipped previously applied commit " + k, "hint: use --reapply-cherry-picks to include skipped commits", 'hint: Disable this message with "git config set advice.skippedCherryPicks false"']); return false; } return true; });
+            x = {}; d = anc(S, H); Object.keys(m).forEach(function (k) { if (!d[k] && S.commits[k].p.length < 2) x[patchId(S, k)] = 1; });
+            todo = todo.filter(function (k) { if (x[patchId(S, k)]) { r.say(["warning: skipped previously applied commit " + k, "hint: use --reapply-cherry-picks to include skipped commits", 'hint: Disable this message with "git config set advice.skippedCherryPicks false"']); return false; } return true; });
             S.rebase = { name: S.head.b, orig: H, onto: c, to: n, todo: todo, done: 0, total: todo.length, cur: null, first: true };
             S.head = { c: c }; land(S, tree(S, H), tree(S, c)); note(S, c, "rebase (start): checkout " + n);
             return replay(S, r);
@@ -738,7 +738,7 @@ var GitSim = (function () {
             var o = opts(a, []), rm = o._[0], n = o._[1], h = S.head.b, l, c, g;
             if (!S.remote) return rm ? noRepo(r, rm) : r.bad(["There is no tracking information for the current branch."], "연결된 원격 저장소가 없어요");
             if (names(S.un).length || S.merging) return r.bad(["error: Pulling is not possible because you have unmerged files."].concat(UNM), "합치는 중 → 먼저 끝내기");
-            if (!n && (!S.up[h] || rm)) return r.bad(!h ? ["You are not currently on a branch.", "Please specify which branch you want to merge with.", "See git-pull(1) for details.", "", "    git pull <remote> <branch>", ""] : ["There is no tracking information for the current branch.", "Please specify which branch you want to merge with.", "See git-pull(1) for details.", "", "    git pull <remote> <branch>", "", "If you wish to set tracking information for this branch you can do so with:", "", "    git branch --set-upstream-to=origin/<branch> " + h, ""], "어느 브랜치를 받을지 몰라요 → " + b("git pull origin main"));
+            if (!n && (!S.up[h] || rm)) return r.say(getNew(S)).bad(!h ? ["You are not currently on a branch.", "Please specify which branch you want to merge with.", "See git-pull(1) for details.", "", "    git pull <remote> <branch>", ""] : ["There is no tracking information for the current branch.", "Please specify which branch you want to merge with.", "See git-pull(1) for details.", "", "    git pull <remote> <branch>", "", "If you wish to set tracking information for this branch you can do so with:", "", "    git branch --set-upstream-to=origin/<branch> " + h, ""], "어느 브랜치를 받을지 몰라요 → " + b("git pull origin main"));
             n = n || S.up[h];
             if (!own(S.gh, n)) return r.bad(["fatal: couldn't find remote ref " + n], "GitHub 에 그런 브랜치가 없어요");
             l = getNew(S); if (o._[1]) l = ["From " + WEB, " * branch            " + padR(n, 10) + " -> FETCH_HEAD"].concat(l.slice(1));
@@ -853,7 +853,7 @@ var GitSim = (function () {
         S.head = { c: c }; S.det = { c: c, n: /^origin\//.test(t) ? t : c };
         r.say(chg(S).concat(k ? ["Note: switching to '" + t + "'.", "", "You are in 'detached HEAD' state. You can look around, make experimental", "changes and commit them, and you can discard any commits you make in this", "state without impacting any branches by switching back to a branch.", "", "If you want to create a new branch to retain commits you create, you may", "do so (now or later) by using -c with the switch command. Example:", "", "  git switch -c <new-branch-name>", "", "Or undo this operation with:", "", "  git switch -", "", "Turn off this advice by setting config variable advice.detachedHead to false", ""] : out, "HEAD is now at " + c + " " + S.commits[c].m), "그 커밋 때의 파일을 <b>구경하는 중</b> (detached HEAD · 오류 아님) → 돌아오기 " + b("git checkout -"));
     }
-    function chg(S) { var o = st(S), m = {}; o.a.concat(o.b).forEach(function (x) { m[x[1]] = x[0]; }); return names(m).map(function (f) { return m[f] + "\t" + f; }); }
+    function chg(S) { var o = st(S), m = {}; o.a.forEach(function (x) { m[x[1]] = x[0]; }); o.b.forEach(function (x) { if (m[x[1]] !== "A") m[x[1]] = x[0]; else if (x[0] === "D") delete m[x[1]]; }); return names(m).map(function (f) { return m[f] + "\t" + f; }); }
 
     var SH = {
         echo: function (S, t, r) {
@@ -867,7 +867,7 @@ var GitSim = (function () {
         cat: function (S, t, r) { t.forEach(function (x) { if (own(S.files, x.v)) r.say(L(S.files[x.v]), "파일 내용 보기"); else r.bad(["cat: " + x.v + ": No such file or directory"], "그런 파일이 없어요"); }); },
         ls: function (S, t, r) { r.say(names(S.files).filter(function (f) { return f[0] !== "." || t.some(function (x) { return /^-.*a/.test(x.v); }); }), "이 폴더의 파일 목록"); },
         touch: function (S, t, r) { t.forEach(function (x) { if (!own(S.files, x.v)) S.files[x.v] = ""; }); r.say([], "빈 파일 만들기"); },
-        rm: function (S, t, r) { t.forEach(function (x) { if (x.v[0] === "-") return; if (own(S.files, x.v)) { delete S.files[x.v]; r.why = "작업 폴더에서만 지움 → <b>git add .</b> 해야 ‘지움’ 도 스테이징에 들어가요"; } else r.bad(["rm: cannot remove '" + x.v + "': No such file or directory"], "그런 파일이 없어요"); }); },
+        rm: function (S, t, r) { var q = t.some(function (x) { return /^-\w*f/.test(x.v); }); t.forEach(function (x) { if (x.v[0] === "-") return; if (own(S.files, x.v)) { delete S.files[x.v]; r.why = "작업 폴더에서만 지움 → <b>git add .</b> 해야 ‘지움’ 도 스테이징에 들어가요"; } else if (!q) r.bad(["rm: cannot remove '" + x.v + "': No such file or directory"], "그런 파일이 없어요"); }); },
         pwd: function (S, t, r) { r.say(["/c/lab"]); }, clear: function (S, t, r) { r.clear = true; }, cd: function (S, t, r) { r.say([], "이 실험실은 폴더 하나(lab)만 있어요"); }
     };
     function split(line) {
