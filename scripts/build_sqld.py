@@ -276,7 +276,7 @@ def build_round(rnd, date, done):
     <section class="card" id="part1"><h2>{p1t} <small>({n1}문제)</small></h2>{p1}</section>
     <section class="card" id="part2"><h2>{p2t} <small>({n2}문제)</small></h2>{p2}</section>
     {pager}
-""".format(r=rnd, d=date, n=len(qs), pager=pager, chips=chips([q["topic"] for q in qs]), note=NOTE + (OLDNOTE if date < "2024" else ""), p1t=PART[1], p2t=PART[2], n1=min(10, len(qs)), n2=max(0, len(qs) - 10), p1=p1, p2=p2)
+""".format(r=rnd, d=date, n=len(qs), pager=pager, chips=chips([q["topic"] for q in qs]), note=NOTE + (OLDNOTE if date < "2024" else "") + ("<br>🌱 가장 먼저 푸는 회차라서 <b>기본이 되는 문제</b>로 만들었어요. 여기서 막히는 주제가 있으면 핵심 정리부터 읽어요." if rnd == ROUNDS[0][0] else ""), p1t=PART[1], p2t=PART[2], n1=min(10, len(qs)), n2=max(0, len(qs) - 10), p1=p1, p2=p2)
     js = '<script src="../quiz.js?v=%s"></script>\n<script src="../sqld.js?v=%s"></script>\n' % (V, SV)
     out = HEAD.format(a="../", v=V, title="SQLD %d회 · %s" % (rnd, date), desc="SQLD %d회에 나온 주제로 새로 만든 문제" % rnd, css=bw.PAGE_CSS + CSS) + body + FOOT.format(a="../", v=V, js=js)
     open(os.path.join(ROOT, "sqld", "%d회.html" % rnd), "w", encoding="utf-8").write(out)
