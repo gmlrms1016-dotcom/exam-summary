@@ -182,10 +182,18 @@ def sqtable(head, body, cap):
             % (c, "".join("<th>%s</th>" % bw.inline(h) for h in head), "".join("<tr>%s</tr>" % "".join(td(x) for x in r) for r in body)))
 
 
+def in_order(o):
+    """보기가 1개 · 2개 · 3개 … 처럼 커지는 숫자이거나 (가)(나)(다)(라) 순서인지"""
+    if [x["t"][:3] for x in o] == ["(가)", "(나)", "(다)", "(라)"]:
+        return True
+    v = [re.match(r"^[^\d,·—-]{0,3}(-?\d+(?:\.\d+)?)\D{0,6}$", x["t"]) for x in o]; v = [float(m.group(1)) for m in v if m]
+    return len(v) >= 3 and all(a < b for a, b in zip(v, v[1:])) and re.match(r"^[^\d,·—-]{0,3}-?\d", o[0]["t"]) is not None
+
+
 def question(rnd, n, q, no=None):
     """no 를 주면 주제별 페이지용 — 번호 no · id q<회차>-<번호> · 회차로 가는 링크"""
     o = list(q["opts"])
-    if not q["keep"]:
+    if not q["keep"] or not in_order(o):          # @keep 이어도 숫자 · (가)(나) 순서가 아니면 섞음 (정답이 ② 로 몰리지 않게)
         random.Random(rnd * 1000 + n).shuffle(o)
     ok = next(i for i, x in enumerate(o) if x["ok"])
     opts = "".join('<button class="opt" type="button" data-opt="%s"><b class="on">%s</b><span class="ot">%s</span></button>'
