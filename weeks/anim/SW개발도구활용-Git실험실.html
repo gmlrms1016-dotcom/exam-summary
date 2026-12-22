@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git 실험실</title>
+<script>
+    // 사이트와 같은 테마 (theme.js 의 저장값 "exam-summary-theme" — 없으면 다크)
+    (function () {
+        function pick() { try { return localStorage.getItem("exam-summary-theme") === "light" ? "light" : "dark"; } catch (e) { return "dark"; } }
+        var forced = /[?&]theme=(light|dark)\b/.exec(location.search);
+        document.documentElement.setAttribute("data-theme", forced ? forced[1] : pick());
+        try { if (window.parent !== window) document.documentElement.classList.add("embed"); } catch (e) { }   // 주차 페이지 안(iframe)에서는 맨 아래 요약 표를 숨김
+        window.addEventListener("storage", function (e) { if (e.key === "exam-summary-theme") document.documentElement.setAttribute("data-theme", pick()); });
+    })();
+</script>
+<style>
+    :root{--bg:#f4f6f4;--card:#fff;--line:#d7ddd7;--ink:#1d241e;--ink2:#5d6a60;--main:#2d6a4f;--box:#f7f9f7;--in:#16a34a;--out:#e5484d;--pick:#d97706;--blue:#2563eb;--pink:#c2418f;--code:#0f1b14;--codet:#dff5e6;--in-t:#166534;--out-t:#b42318;--pick-t:#92400e}
+    html[data-theme=dark]{--bg:#0c1014;--card:#13171b;--line:#262a2f;--ink:#f5f5f5;--ink2:#a8a8a8;--main:#4cb5f9;--box:#0f1317;--in:#4cc38a;--out:#ff6369;--pick:#ffb547;--blue:#6b9cff;--pink:#f08cc8;--code:#0b120e;--codet:#dff5e6;--in-t:var(--in);--out-t:var(--out);--pick-t:var(--pick)}
+    *{box-sizing:border-box} [hidden]{display:none!important}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","맑은 고딕",sans-serif;}
+    .wrap{max-width:980px;margin:0 auto;padding:14px 14px 18px;}
+    h1{font-size:20px;margin:2px 0 4px;} h3{font-size:13.5px;margin:0 0 7px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;} h3 small{font-weight:600;font-size:12px;color:var(--ink2);font-family:Consolas,Menlo,monospace;}
+    .sub{margin:0 0 12px;color:var(--ink2);font-size:13.5px;line-height:1.55;}
+    code,pre{font-family:Consolas,"D2Coding",Menlo,monospace;}
+    .stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;}
+    .codeline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 9px;padding-bottom:9px;border-bottom:1px dashed var(--line);}
+    .code{font-family:Consolas,Menlo,monospace;font-size:16px;font-weight:800;overflow-wrap:anywhere;margin-right:4px;}
+    .tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:800;margin-right:4px;}
+    .tag.chg{background:color-mix(in srgb,var(--in) 20%,var(--card));color:var(--in-t);} .tag.keep{background:color-mix(in srgb,var(--ink2) 18%,var(--card));color:var(--ink2);} .tag.err{background:color-mix(in srgb,var(--out) 20%,var(--card));color:var(--out-t);}
+    .zones{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;margin-bottom:8px;}
+    .zone{min-width:0;border:1px solid var(--line);background:var(--box);border-radius:11px;padding:9px 10px;transition:border-color .3s,box-shadow .3s;}
+    .zone.on{border-color:var(--in);box-shadow:inset 0 0 0 1px var(--in);}
+    .files{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;}
+    .fc{min-width:0;max-width:100%;border:1.5px solid var(--line);border-radius:8px;background:var(--card);padding:5px 8px;font-size:12.5px;}
+    .fc .fn{display:flex;flex-wrap:wrap;gap:1px 7px;align-items:baseline;font-family:Consolas,Menlo,monospace;font-weight:800;overflow-wrap:anywhere;} .fc .fn i{font-style:normal;font-weight:700;font-size:12px;font-family:-apple-system,"Apple SD Gothic Neo","맑은 고딕",sans-serif;}
+    .fc pre{margin:3px 0 0;font-size:12px;line-height:1.45;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere;} .fc pre .nl{color:var(--in-t);font-weight:700;} .fc pre .mk{color:var(--out-t);font-weight:800;}
+    .fc.q,.fc.m{border-color:var(--pick);} .fc.q i,.fc.m i{color:var(--pick-t);} .fc.s{border-color:var(--in);} .fc.s i{color:var(--in-t);} .fc.u{border-color:var(--out);} .fc.u i{color:var(--out-t);} .fc.k i{color:var(--ink2);}
+    .empty{color:var(--ink2);font-size:12.5px;line-height:1.5;}
+    #gr{overflow-x:auto;font-family:Consolas,Menlo,monospace;font-size:13px;padding-bottom:2px;}
+    .gw{display:flex;align-items:center;gap:8px;width:max-content;min-width:100%;white-space:nowrap;} .gw svg{flex:none;display:block;} .gw.new .gt{animation:pop .45s ease-out;}
+    .gt{display:inline-flex;align-items:center;gap:6px;} .hs{color:var(--pick-t);background:none;border:0;padding:0;font:inherit;cursor:pointer;}
+    .rf{border-radius:999px;border:1.5px solid var(--blue);color:var(--blue);padding:0 8px;font-size:12px;font-weight:800;line-height:1.55;} .rf.h{background:var(--in);border-color:var(--in);color:#fff;} html[data-theme=dark] .rf.h{color:#06180f;} .rf.o{border-color:var(--pink);color:var(--pink);}
+    @keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+    #why{font-size:13.5px;color:var(--ink2);line-height:1.6;min-height:1.6em;margin-top:8px;} #why b{color:var(--ink);}
+    pre.log{margin:0;background:var(--code);color:var(--codet);border-radius:10px 10px 0 0;padding:10px 12px;font-size:12.5px;line-height:1.5;height:190px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;}
+    pre.log .p{color:#7fd49a;} pre.log .c{color:#fff;font-weight:700;} pre.log .x{color:#ff8a80;} pre.log .h{color:#e8c477;} pre.log .n{color:#e8c477;} pre.log .r{color:#8ab4ff;} pre.log .g{color:#9aa79f;}
+    .cli{display:flex;align-items:center;gap:8px;background:var(--code);color:var(--codet);border-top:1px solid rgba(255,255,255,.14);border-radius:0 0 10px 10px;padding:7px 8px 7px 12px;margin-bottom:10px;}
+    .cli label{font-family:Consolas,Menlo,monospace;font-size:13px;color:#7fd49a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42%;}
+    .cli input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-family:Consolas,Menlo,monospace;font-size:16px;padding:5px 0;} .cli input::placeholder{color:#7d8a82;}
+    .cli:focus-within{box-shadow:0 0 0 2px var(--main);} .cli button{flex:none;border:0;border-radius:8px;background:var(--main);color:#fff;font-weight:800;font-size:13px;padding:8px 12px;cursor:pointer;} html[data-theme=dark] .cli button{color:#06121c;}
+    .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;}
+    .tools button,.m button.sm{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 12px;font-size:13.5px;font-weight:700;cursor:pointer;}
+    .tools label{font-size:13px;color:var(--ink2);display:flex;gap:6px;align-items:center;min-width:0;} .tools select{min-width:0;max-width:100%;}
+    .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px;}
+    .tab{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 4px;font-size:14px;font-weight:800;cursor:pointer;line-height:1.3;}
+    .tab small{display:block;font-weight:600;font-size:12px;color:var(--ink2);}
+    .tab[aria-selected=true]{border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main);background:color-mix(in srgb,var(--main) 16%,var(--card));}
+    .pane{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 12px;margin-bottom:12px;} .pane.on{display:block;} .pane.edit{display:block;}
+    .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);} .m:first-child{border-top:0;}
+    .m button.run{font-family:Consolas,Menlo,monospace;font-size:13.5px;font-weight:800;border:1px solid var(--main);background:var(--main);color:#fff;border-radius:9px;padding:7px 10px;cursor:pointer;max-width:100%;text-align:left;overflow-wrap:anywhere;} html[data-theme=dark] .m button.run{color:#06121c;}
+    .m button.see{background:transparent;color:var(--main);} html[data-theme=dark] .m button.see{color:var(--main);}
+    .m input,.m select,.tools select{font-family:Consolas,Menlo,monospace;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:7px;max-width:100%;} .m input{width:150px;} .m input.s{width:96px;} .m select{max-width:220px;}
+    @media (pointer:coarse){.m input,.m select,.tools select{font-size:16px;}}
+    .m .d{flex-basis:100%;font-size:12.5px;color:var(--ink2);line-height:1.5;} .m .d b{color:var(--ink);}
+    .m b.t{font-size:13px;}
+    .goal{border:1.5px dashed var(--pick);border-radius:11px;padding:9px 11px;margin:8px 0;background:var(--box);} .goal pre{margin:5px 0 0;font-size:13px;line-height:1.5;overflow-x:auto;} .goal .ok{color:var(--in-t);font-weight:800;} .goal .no{color:var(--pick-t);font-weight:700;} .goal .st{font-size:13px;line-height:1.6;margin-top:6px;}
+    table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);} th,td{border:1px solid var(--line);padding:6px 8px;text-align:center;vertical-align:middle;} th{background:color-mix(in srgb,var(--main) 14%,var(--card));}
+    html.embed table{display:none;}
+    @media (max-width:640px){.zones{grid-template-columns:1fr 1fr;} #zW{grid-column:1/-1;} .tabs{grid-template-columns:repeat(6,1fr);} .tab{grid-column:span 2;} .tab:nth-child(n+4){grid-column:span 3;} .m select{max-width:100%;}}
+</style>
+</head>
+<body>
+<div class="wrap" id="box">
+    <h1>🧪 Git 실험실</h1>
+    <p class="sub">버튼을 누르거나 명령을 <b>직접 치면</b> 파일이 <b>작업 폴더 → 스테이징 → 로컬 저장소 → GitHub</b> 로 가는 모습과 <b>로그 모양</b>이 바로 바뀌어요 — 9 ~ 13주차에 배운 명령 · 연습용이라 진짜 저장소는 안 바뀌어요</p>
+
+    <section class="stage">
+        <div class="codeline"><span class="code" id="code"></span><span id="tag"></span></div>
+        <div class="zones">
+            <div class="zone" id="zW"><h3>📁 작업 폴더</h3><div class="files" id="fW"></div></div>
+            <div class="zone" id="zI"><h3>📥 스테이징</h3><div class="files" id="fI"></div></div>
+            <div class="zone" id="zO"><h3>☁️ GitHub</h3><div id="fO"></div></div>
+        </div>
+        <div class="zone" id="zR"><h3>📚 로컬 저장소 <small>git log --oneline --all --graph</small></h3><div id="gr"></div></div>
+        <div id="why" aria-live="polite"></div>
+        <div class="m" id="fix" hidden></div>
+    </section>
+
+    <pre class="log" id="log" tabindex="0" aria-label="명령 결과"></pre>
+    <form class="cli" id="cli"><label for="cmd" id="ps"></label><input id="cmd" placeholder="git …  (Enter = 실행 · ↑ = 전 명령)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="submit">실행</button></form>
+
+    <div class="tools">
+        <button type="button" id="undo">↶ 되돌리기</button>
+        <button type="button" id="reset">↺ 처음으로</button>
+        <label>시작 상황 <select id="start"></select></label>
+    </div>
+
+    <div class="pane edit"><div class="m"><b class="t">✏️ 파일 고치기</b> <select id="ef" aria-label="파일"></select> <input id="en" class="s" value="new.txt" aria-label="새 파일 이름"> <input id="et" class="s" value="한 줄" aria-label="쓸 글"> <button type="button" class="sm" data-e="add">맨 아래에 추가</button> <button type="button" class="sm" data-e="set">이 한 줄로 바꾸기</button> <button type="button" class="sm" data-e="del">파일 지우기</button></div></div>
+
+    <div class="tabs" role="tablist">
+        <button type="button" class="tab" role="tab" data-tab="basic">🧱 기본<small>9 · 10주차</small></button>
+        <button type="button" class="tab" role="tab" data-tab="branch">🌿 브랜치<small>11 · 12주차</small></button>
+        <button type="button" class="tab" role="tab" data-tab="undo">⏪ 되돌리기<small>9 · 10주차</small></button>
+        <button type="button" class="tab" role="tab" data-tab="remote">☁️ 원격<small>9 · 10 · 13주차</small></button>
+        <button type="button" class="tab" role="tab" data-tab="goal">🎯 로그 만들기<small>13주차 실습 2 ~ 4</small></button>
+    </div>
+
+    <div class="pane" data-pane="basic">
+        <div class="m"><button type="button" class="run" data-t="git init"></button><div class="d">이 폴더를 <b>저장소</b>로 (처음 한 번만) · 학교 PC 처럼 <code>(master)</code> 로 시작해요</div></div>
+        <div class="m"><button type="button" class="run" data-t="git add ."></button> <button type="button" class="run" data-t="git add {af}"></button> <select id="af" data-l="files" aria-label="넣을 파일"></select><div class="d">작업 폴더 → <b>스테이징</b> · 점(<code>.</code>) = 이 폴더 전부</div></div>
+        <div class="m"><button type="button" class="run" data-t='git commit -m "{m1}"'></button> <button type="button" class="run" data-t='git commit -am "{m1}"'></button> <input id="m1" value="first commit" aria-label="커밋 메시지"><div class="d">스테이징 → <b>로컬 저장소</b> · <code>-a</code> = 고친 파일 add 까지 한 번에 (새 파일은 안 됨)</div></div>
+        <div class="m"><button type="button" class="run see" data-t="git status"></button> <button type="button" class="run see" data-t="git status -s"></button> <button type="button" class="run see" data-t="git diff"></button> <button type="button" class="run see" data-t="git diff --staged"></button> <button type="button" class="run see" data-t="git log --oneline"></button> <button type="button" class="run see" data-t="git log --oneline --all --graph"></button><div class="d">보기만 하는 명령 — status = 어떤 <b>파일</b> · diff = 어떤 <b>줄</b> · log = 어떤 <b>커밋</b></div></div>
+    </div>
+    <div class="pane" data-pane="branch">
+        <div class="m"><button type="button" class="run" data-t="git branch {bn}"></button> <button type="button" class="run" data-t="git switch -c {bn}"></button> <input id="bn" class="s" value="test" aria-label="새 브랜치 이름"> <button type="button" class="run see" data-t="git branch"></button><div class="d"><code>branch</code> = <b>만들기만</b> (이동 X) · <code>switch -c</code> = 만들고 바로 이동</div></div>
+        <div class="m"><button type="button" class="run" data-t="git switch {bs}"></button> <select id="bs" data-l="branches" aria-label="옮겨 갈 브랜치"></select><div class="d">HEAD 가 옮겨 가고 <b>작업 폴더의 파일 내용도 바뀌어요</b></div></div>
+        <div class="m"><button type="button" class="run" data-t="git merge {bm}"></button> <button type="button" class="run" data-t="git merge --squash {bm}"></button> <select id="bm" data-l="others" aria-label="합칠 브랜치"></select><div class="d"><b>받을 쪽(main)에 서서</b> · 안 갈라졌으면 Fast-forward · 갈라졌으면 Three-way · squash 는 뒤에 <b>commit 을 따로</b></div></div>
+        <div class="m"><button type="button" class="run" data-t="git rebase {br}"></button> <select id="br" data-l="others" aria-label="붙을 브랜치"></select><div class="d"><b>옮길 브랜치에 서서</b> (merge 와 반대) → 내 커밋을 그 브랜치 맨 뒤로 다시 붙여요</div></div>
+        <div class="m"><button type="button" class="run" data-t="git branch -d {bd}"></button> <button type="button" class="run" data-t="git branch -D {bd}"></button> <select id="bd" data-l="others" aria-label="지울 브랜치"></select><div class="d"><code>-d</code> = 합친 것만 (안전) · <code>-D</code> = 안 합쳤어도 (squash 뒤에는 이걸로)</div></div>
+    </div>
+    <div class="pane" data-pane="undo">
+        <div class="m"><button type="button" class="run" data-t='git commit --amend -m "{m2}"'></button> <input id="m2" value="메시지 고침" aria-label="새 메시지"><div class="d">방금 커밋을 새 커밋으로 바꿔치기 → <b>번호가 바뀌어요</b> · push 하기 전에만</div></div>
+        <div class="m"><button type="button" class="run" data-t="git reset"></button><div class="d"><code>add</code> 만 취소 (고친 내용은 그대로)</div></div>
+        <div class="m"><button type="button" class="run" data-t="git reset --soft HEAD^"></button> <button type="button" class="run" data-t="git reset --mixed HEAD^"></button> <button type="button" class="run" data-t="git reset --hard HEAD^"></button><div class="d">최근 커밋 1개 취소 — soft = <b>스테이징에</b> 남김 · mixed = <b>작업 폴더에</b> 남김 · hard = <b>파일까지</b> 지움</div></div>
+        <div class="m"><button type="button" class="run see" data-t="git reflog"></button> <button type="button" class="run" data-t="git reset --hard HEAD@{1}"></button><div class="d">지나온 자리 보기 → 방금 전 자리로 <b>되살리기</b></div></div>
+        <div class="m"><button type="button" class="run" data-t="git checkout {ck}"></button> <select id="ck" data-l="commits" aria-label="구경할 커밋"></select> <button type="button" class="run" data-t="git checkout -"></button><div class="d">옛 커밋 때의 파일 <b>구경하기</b> (detached HEAD · 오류 아님) → <code>-</code> 로 돌아오기</div></div>
+    </div>
+    <div class="pane" data-pane="remote">
+        <div class="m"><button type="button" class="run" data-t="git remote add origin 주소"></button> <button type="button" class="run see" data-t="git remote -v"></button><div class="d">원격 저장소 주소에 <b>origin</b> 이라는 별명 붙이기 (GitHub 에는 빈 저장소가 있다고 봐요)</div></div>
+        <div class="m"><button type="button" class="run" data-t="git branch -M main"></button><div class="d">브랜치 이름을 <b>main</b> 으로 — <code>(master)</code> 인 채로 <code>push origin main</code> 하면 오류</div></div>
+        <div class="m"><button type="button" class="run" data-t="git push -u origin main"></button> <button type="button" class="run" data-t="git push origin main"></button> <button type="button" class="run" data-t="git push"></button><div class="d">로컬 저장소 → <b>GitHub</b> · <code>-u</code> = 짝을 정해서 다음부터 <code>git push</code> 만</div></div>
+        <div class="m"><button type="button" class="sm" id="mate">👩‍💻 팀원이 GitHub 에 커밋</button> <button type="button" class="run" data-t="git fetch"></button> <button type="button" class="run" data-t="git pull"></button> <button type="button" class="run" data-t="git pull --no-rebase"></button><div class="d">남이 먼저 올리면 내 push 가 <b>rejected</b> → pull 부터 · 서로 다른 커밋이 있으면 <code>--no-rebase</code> (merge 로 합치기)</div></div>
+    </div>
+    <div class="pane" data-pane="goal">
+        <div class="m"><b class="t">🎯 문제</b> <select id="mi" aria-label="문제 고르기"></select> <button type="button" class="sm" id="mgo">시작 상황으로</button></div>
+        <div id="gslot"><div class="goal" id="goal"><b>이 로그가 나오게 명령을 쳐 보세요</b><pre id="gt"></pre><div class="st" id="gm"></div></div></div>
+        <div class="m"><button type="button" class="sm" id="hint">💡 다음 한 걸음 힌트</button> <button type="button" class="sm" id="step">▶ 답 한 줄씩 해 보기</button> <button type="button" class="sm" id="ans">👀 답 전체</button><div class="d">시험처럼 <b>로그(위가 최신)를 보고 명령을 직접 쓰는</b> 연습 — 커밋 메시지는 로그에 있는 글 그대로</div></div>
+        <pre class="log" id="ansbox" hidden style="border-radius:10px;height:auto;margin-bottom:10px;"></pre>
+    </div>
+
+    <table>
+        <tr><th>명령</th><th>바뀌는 곳</th><th>기억할 것</th></tr>
+        <tr><td><code>git add .</code></td><td>스테이징</td><td>다음 커밋에 넣을 것 고르기</td></tr>
+        <tr><td><code>git commit -m "…"</code></td><td>로컬 저장소</td><td>지금 브랜치만 한 칸 앞으로</td></tr>
+        <tr><td><code>git switch 이름</code></td><td>HEAD · 작업 폴더</td><td>커밋 안 한 수정이 있으면 막힐 수 있음</td></tr>
+        <tr><td><code>git merge 이름</code></td><td>지금 브랜치</td><td>받을 쪽(main)에 서서</td></tr>
+        <tr><td><code>git merge --squash 이름</code></td><td>스테이징까지만</td><td>commit 을 따로 · 지울 때 <code>-D</code></td></tr>
+        <tr><td><code>git rebase 이름</code></td><td>지금 브랜치 (번호 바뀜)</td><td>옮길 브랜치에 서서</td></tr>
+        <tr><td><code>git push origin main</code></td><td>GitHub · origin/main</td><td>처음은 <code>-u</code> · 막히면 pull 부터</td></tr>
+    </table>
+</div>
+<script>
+// ===== Git 흉내 — 배운 명령만 · 나오는 글자는 진짜 git 과 견줘 봄 =====
+var GitSim = (function () {
+    "use strict";
+    var URL = "https://github.com/아이디/lab.git", WEB = URL.replace(/\.git$/, "");
+    function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+    function copy(o) { return JSON.parse(JSON.stringify(o)); }
+    function names() { var s = {}; [].forEach.call(arguments, function (o) { Object.keys(o || {}).forEach(function (k) { s[k] = 1; }); }); return Object.keys(s).sort(); }
+    function same(p, q) { return names(p, q).every(function (f) { return p[f] === q[f]; }); }
+    function L(t) { var a = (t || "").split("\n"); if (a[a.length - 1] === "") a.pop(); return a; }
+    function T(a) { return a.length ? a.join("\n") + "\n" : ""; }
+    function rep(c, n) { return new Array(Math.max(n, 0) + 1).join(c); }
+    function padR(t, n) { return t + rep(" ", n - t.length); }
+    function cnt(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+    function esc(t) { return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+    function b(t) { return "<b>" + esc(t) + "</b>"; }
+
+    function fresh() {
+        return { init: false, files: {}, index: {}, un: {}, commits: {}, br: {}, head: { b: "master" }, prev: null, seq: 0,
+                 remote: false, gh: {}, away: {}, track: {}, up: {}, ohead: false, merging: null, rebase: null, ref: [] };
+    }
+    function sha(t) {
+        var h = 2166136261, g = 5381, i;
+        for (i = 0; i < t.length; i++) { h = Math.imul(h ^ t.charCodeAt(i), 16777619); g = Math.imul(g, 33) ^ t.charCodeAt(i); }
+        return ("0000000" + (h >>> 0).toString(16)).slice(-4) + ("0000000" + (g >>> 0).toString(16)).slice(-3);
+    }
+    function mk(S, p, m, t) {
+        var id, n = 0; S.seq++;
+        do { id = sha([p, m, JSON.stringify(t), S.seq, n++].join("|")); } while (own(S.commits, id));
+        S.commits[id] = { p: p, m: m, t: copy(t), n: S.seq };
+        return id;
+    }
+
+    // ----- 커밋 찾기 -----
+    function at(S) { return S.head.b ? (own(S.br, S.head.b) ? S.br[S.head.b] : null) : S.head.c; }
+    function tree(S, id) { return id ? S.commits[id].t : {}; }
+    function note(S, id, m) { S.ref.unshift({ c: id, m: m }); }
+    function move(S, id, m) { if (S.head.b) S.br[S.head.b] = id; else S.head.c = id; note(S, id, m); }
+    function anc(S, id) { var seen = {}, q = [id], c; while (q.length) { c = q.pop(); if (!c || seen[c]) continue; seen[c] = 1; q = q.concat(S.commits[c].p); } return seen; }
+    function isAnc(S, a, z) { return !!anc(S, z)[a]; }
+    function base(S, x, y) {
+        var A = anc(S, x), B = anc(S, y), c = Object.keys(A).filter(function (k) { return B[k]; });
+        c = c.filter(function (k) { return !c.some(function (m) { return m !== k && isAnc(S, k, m); }); });
+        return c.sort(function (p, q) { return S.commits[q].n - S.commits[p].n; })[0] || null;
+    }
+    function rev(S, t) {
+        var m = /^(.*?)((?:\^+|~\d*|@\{\d+\})*)$/.exec(t || ""), id = m[1], c = null, k, re = /(\^+)|~(\d*)|@\{(\d+)\}/g;
+        if (!t) return null;
+        if (id === "HEAD" || id === "@") c = at(S);
+        else if (own(S.br, id)) c = S.br[id];
+        else if (/^origin\//.test(id) && own(S.track, id.slice(7))) c = S.track[id.slice(7)];
+        else if (/^[0-9a-f]{4,40}$/.test(id)) c = Object.keys(S.commits).filter(function (x) { return !S.away[x] && x.indexOf(id.slice(0, 7)) === 0; })[0] || null;
+        while (c && (k = re.exec(m[2]))) {
+            if (k[3] !== undefined) c = S.ref[+k[3]] ? S.ref[+k[3]].c : null;
+            else for (var n = k[1] ? k[1].length : k[2] === "" ? 1 : +k[2]; c && n > 0; n--) c = S.commits[c].p[0] || null;
+        }
+        return c;
+    }
+
+    // ----- 줄 비교 · 합치기 (git 의 규칙 그대로 — 붙은 줄도 충돌) -----
+    function hunks(x, y) {
+        var n = x.length, m = y.length, d = [], i, j, out = [], h;
+        for (i = n; i >= 0; i--) { d[i] = []; for (j = m; j >= 0; j--) d[i][j] = i === n || j === m ? 0 : x[i] === y[j] ? d[i + 1][j + 1] + 1 : Math.max(d[i + 1][j], d[i][j + 1]); }
+        i = j = 0;
+        while (i < n || j < m) {
+            if (i < n && j < m && x[i] === y[j]) { i++; j++; continue; }
+            h = { a: i, b: j };
+            while ((i < n || j < m) && !(i < n && j < m && x[i] === y[j])) { if (j >= m || (i < n && d[i + 1][j] >= d[i][j + 1])) i++; else j++; }
+            h.al = i - h.a; h.bl = j - h.b; out.push(h);
+        }
+        return out;
+    }
+    function merge3(o0, o1, o2, l1, l2) {
+        var B = L(o0), O = L(o1), E = L(o2), x = hunks(B, O), y = hunks(B, E), c = [], r = [], i = 0, j = 0, k, out = [], pos = 0, bad = false;
+        function add(mode, i1, n1, i2, n2) {
+            var m = c[c.length - 1];
+            if (m && (i1 <= m.i1 + m.n1 || i2 <= m.i2 + m.n2)) { if (mode !== m.mode) m.mode = 0; m.n1 = i1 + n1 - m.i1; m.n2 = i2 + n2 - m.i2; }
+            else c.push({ mode: mode, i1: i1, n1: n1, i2: i2, n2: n2 });
+        }
+        while (i < x.length && j < y.length) {
+            var p = x[i], q = y[j];
+            if (p.a + p.al < q.a) { add(1, p.b, p.bl, q.b - q.a + p.a, p.al); i++; continue; }
+            if (q.a + q.al < p.a) { add(2, p.b - p.a + q.a, q.al, q.b, q.bl); j++; continue; }
+            if (p.a !== q.a || p.al !== q.al || p.bl !== q.bl || T(O.slice(p.b, p.b + p.bl)) !== T(E.slice(q.b, q.b + q.bl))) {
+                var off = p.a - q.a, ffo = off + p.al - q.al, i1 = p.b, i2 = q.b, n1, n2;
+                if (off > 0) i1 -= off; else i2 += off;
+                n1 = p.b + p.bl - i1; n2 = q.b + q.bl - i2;
+                if (ffo < 0) n1 -= ffo; else n2 += ffo;
+                add(0, i1, n1, i2, n2);
+            }
+            var e1 = p.a + p.al, e2 = q.a + q.al;
+            if (e1 >= e2) j++;
+            if (e2 >= e1) i++;
+        }
+        for (; i < x.length; i++) add(1, x[i].b, x[i].bl, x[i].a + E.length - B.length, x[i].al);
+        for (; j < y.length; j++) add(2, y[j].a + O.length - B.length, y[j].al, y[j].b, y[j].bl);
+        c.forEach(function (m) {   // 충돌 안에서 똑같은 줄은 밖으로
+            if (m.mode || !m.n1 || !m.n2) { r.push(m); return; }
+            hunks(O.slice(m.i1, m.i1 + m.n1), E.slice(m.i2, m.i2 + m.n2)).forEach(function (h) { r.push({ mode: 0, i1: m.i1 + h.a, n1: h.al, i2: m.i2 + h.b, n2: h.bl }); });
+        });
+        for (k = 0; k + 1 < r.length;) {
+            var m = r[k], n = r[k + 1];
+            if (m.mode || n.mode || n.i1 - (m.i1 + m.n1) > 3) { k++; continue; }
+            m.n1 = n.i1 + n.n1 - m.i1; m.n2 = n.i2 + n.n2 - m.i2; r.splice(k + 1, 1);
+        }
+        r.forEach(function (m) {
+            out = out.concat(O.slice(pos, m.i1));
+            if (m.mode === 0) { bad = true; out = out.concat("<<<<<<< " + l1, O.slice(m.i1, m.i1 + m.n1), "=======", E.slice(m.i2, m.i2 + m.n2), ">>>>>>> " + l2); }
+            else out = out.concat(m.mode === 1 ? O.slice(m.i1, m.i1 + m.n1) : E.slice(m.i2, m.i2 + m.n2));
+            pos = m.i1 + m.n1;
+        });
+        return { t: T(out.concat(O.slice(pos))), bad: bad };
+    }
+    function mergeTree(z, o, t, l1, l2) {
+        var R = {}, W = {}, un = {}, msg = [];
+        names(z, o, t).forEach(function (f) {
+            var x = z[f], y = o[f], w = t[f], v, m, gone;
+            if (y === w || x === w) v = y; else if (x === y) v = w;
+            else if (y !== undefined && w !== undefined) {
+                m = merge3(x || "", y, w, l1, l2); msg.push("Auto-merging " + f);
+                if (m.bad) { msg.push("CONFLICT (" + (x === undefined ? "add/add" : "content") + "): Merge conflict in " + f); un[f] = x === undefined ? "AA" : "UU"; W[f] = m.t; return; }
+                v = m.t;
+            } else {
+                gone = y === undefined;
+                msg.push("CONFLICT (modify/delete): " + f + " deleted in " + (gone ? l1 : l2) + " and modified in " + (gone ? l2 : l1) + ".  Version " + (gone ? l2 : l1) + " of " + f + " left in tree.");
+                un[f] = gone ? "DU" : "UD"; W[f] = gone ? w : y; return;
+            }
+            if (v !== undefined) R[f] = W[f] = v;
+        });
+        return { index: R, files: W, un: un, msg: msg, bad: names(un).length > 0 };
+    }
+
+    // ----- 상태 -----
+    function ignored(S, f) {
+        return L(S.files[".gitignore"]).some(function (p) {
+            p = p.trim(); if (!p || p[0] === "#") return false;
+            return new RegExp("^" + p.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$").test(f);
+        });
+    }
+    function st(S) {
+        var H = tree(S, at(S)), o = { a: [], b: [], u: [], q: [] };
+        names(H, S.index).forEach(function (f) { if (S.un[f]) return; if (!own(H, f)) o.a.push(["A", f]); else if (!own(S.index, f)) o.a.push(["D", f]); else if (H[f] !== S.index[f]) o.a.push(["M", f]); });
+        names(S.index).forEach(function (f) { if (!own(S.files, f)) o.b.push(["D", f]); else if (S.files[f] !== S.index[f]) o.b.push(["M", f]); });
+        names(S.un).forEach(function (f) { o.u.push([S.un[f], f]); });
+        names(S.files).forEach(function (f) { if (!own(S.index, f) && !S.un[f] && !ignored(S, f)) o.q.push(f); });
+        return o;
+    }
+    function shortSt(S) {
+        var o = st(S), m = {};
+        o.a.forEach(function (x) { m[x[1]] = x[0] + " "; });
+        o.b.forEach(function (x) { m[x[1]] = (m[x[1]] || "  ")[0] + x[0]; });
+        o.u.forEach(function (x) { m[x[1]] = x[0]; });
+        return names(m).map(function (f) { return m[f] + " " + f; }).concat(o.q.map(function (f) { return "?? " + f; }));
+    }
+    function gap(S, x, y) { var A = anc(S, x), B = anc(S, y); return { a: Object.keys(A).filter(function (k) { return !B[k]; }).length, z: Object.keys(B).filter(function (k) { return !A[k]; }).length }; }
+    function trackMsg(S, short) {
+        var h = S.head.b, u = h && S.up[h], g, o;
+        if (!u || !own(S.track, u) || !at(S)) return [];
+        g = gap(S, at(S), S.track[u]); o = "'origin/" + u + "'";
+        if (!g.a && !g.z) return ["Your branch is up to date with " + o + "."];
+        if (!g.z) return ["Your branch is ahead of " + o + " by " + cnt(g.a, "commit") + ".", '  (use "git push" to publish your local commits)'];
+        if (!g.a) return ["Your branch is behind " + o + " by " + cnt(g.z, "commit") + ", and can be fast-forwarded.", '  (use "git pull" to update your local branch)'];
+        return ["Your branch and " + o + " have diverged,", "and have " + g.a + " and " + g.z + " different commits each, respectively."].concat(short ? [] : '  (use "git pull" if you want to integrate the remote branch with yours)');
+    }
+    function detached(S) { var d = S.det || { c: S.head.c, n: S.head.c }; return "HEAD detached " + (S.head.c === d.c ? "at " : "from ") + d.n; }
+    var WORD = { A: "new file:   ", M: "modified:   ", D: "deleted:    ", UU: "both modified:   ", AA: "both added:      ", UD: "deleted by them: ", DU: "deleted by us:   " };
+    function longSt(S, tail) {
+        var o = st(S), l = [], t = trackMsg(S, tail), born = !!at(S), rb = S.rebase, del = o.b.some(function (x) { return x[0] === "D"; });
+        function sec(h, list) { l = l.concat(h, list, ""); }
+        function row(x) { return "\t" + WORD[x[0]] + x[1]; }
+        if (rb) l.push("interactive rebase in progress; onto " + rb.onto);
+        else if (S.head.b) l.push("On branch " + S.head.b); else l.push(detached(S));
+        if (t.length && !rb) l = l.concat(t, "");
+        if (rb) l = l.concat("You are currently rebasing branch '" + rb.name + "' on '" + rb.onto + "'.", o.u.length ? ['  (fix conflicts and then run "git rebase --continue")', '  (use "git rebase --skip" to skip this patch)', '  (use "git rebase --abort" to check out the original branch)'] : ['  (all conflicts fixed: run "git rebase --continue")'], "");
+        else if (S.merging) l = l.concat(o.u.length ? ["You have unmerged paths.", '  (fix conflicts and run "git commit")', '  (use "git merge --abort" to abort the merge)'] : ["All conflicts fixed but you are still merging.", '  (use "git commit" to conclude merge)'], "");
+        if (!born && !rb) l = l.concat("", tail ? "Initial commit" : "No commits yet", "");
+        if (o.a.length) sec(["Changes to be committed:"].concat(S.merging ? [] : [born ? '  (use "git restore --staged <file>..." to unstage)' : '  (use "git rm --cached <file>..." to unstage)']), o.a.map(row));
+        if (o.u.length) sec(["Unmerged paths:"].concat(S.merging ? [] : ['  (use "git restore --staged <file>..." to unstage)'], o.u.every(function (x) { return x[0] === "UU" || x[0] === "AA"; }) ? '  (use "git add <file>..." to mark resolution)' : '  (use "git add/rm <file>..." as appropriate to mark resolution)'), o.u.map(row));
+        if (o.b.length) sec(["Changes not staged for commit:", del ? '  (use "git add/rm <file>..." to update what will be committed)' : '  (use "git add <file>..." to update what will be committed)', '  (use "git restore <file>..." to discard changes in working directory)'], o.b.map(row));
+        if (o.q.length) sec(["Untracked files:", '  (use "git add <file>..." to include in what will be committed)'], o.q.map(function (f) { return "\t" + f; }));
+        if (!o.a.length || tail) {
+            if (o.b.length || o.u.length) l.push('no changes added to commit (use "git add" and/or "git commit -a")');
+            else if (o.q.length) l.push('nothing added to commit but untracked files present (use "git add" to track)');
+            else if (!born) l.push('nothing to commit (create/copy files and use "git add" to track)');
+            else if (!S.merging) l.push("nothing to commit, working tree clean");
+        }
+        return l;
+    }
+
+    // ----- 바뀐 줄 수 -----
+    function stat(A, Z) {
+        return names(A, Z).filter(function (f) { return A[f] !== Z[f]; }).map(function (f) {
+            var p = 0, d = 0; hunks(L(A[f]), L(Z[f])).forEach(function (k) { p += k.bl; d += k.al; });
+            return { f: f, p: p, d: d, k: A[f] === undefined ? "create" : Z[f] === undefined ? "delete" : "" };
+        });
+    }
+    function sum(x) {
+        var p = 0, d = 0; if (!x.length) return [];
+        x.forEach(function (y) { p += y.p; d += y.d; });
+        return [" " + cnt(x.length, "file") + " changed" + (p || !d ? ", " + cnt(p, "insertion") + "(+)" : "") + (d || !p ? ", " + cnt(d, "deletion") + "(-)" : "")]
+            .concat(x.filter(function (y) { return y.k; }).map(function (y) { return " " + y.k + " mode 100644 " + y.f; }));
+    }
+    function bars(x) {
+        var w = Math.max.apply(null, x.map(function (y) { return y.f.length; })), n = Math.max.apply(null, x.map(function (y) { return String(y.p + y.d).length; }));
+        return x.map(function (y) { var k = String(y.p + y.d); return " " + padR(y.f, w) + " | " + rep(" ", n - k.length) + k + (y.p + y.d ? " " : "") + rep("+", y.p) + rep("-", y.d); });
+    }
+    function both(A, Z) { var x = stat(A, Z); return x.length ? bars(x).concat(sum(x)) : []; }
+    function diffText(A, Z) {
+        var out = [];
+        stat(A, Z).forEach(function (y) {
+            var p = L(A[y.f]), q = L(Z[y.f]), h = hunks(p, q), i, grp = [], g;
+            out.push("diff --git a/" + y.f + " b/" + y.f);
+            if (y.k) out.push((y.k === "create" ? "new" : "deleted") + " file mode 100644");
+            if (!h.length) return;
+            out.push("--- " + (y.k === "create" ? "/dev/null" : "a/" + y.f), "+++ " + (y.k === "delete" ? "/dev/null" : "b/" + y.f));
+            h.forEach(function (k) { g = grp[grp.length - 1]; if (g && k.a - (g[g.length - 1].a + g[g.length - 1].al) <= 6) g.push(k); else grp.push([k]); });
+            grp.forEach(function (g) {
+                var f = g[0], z = g[g.length - 1], s = Math.max(0, f.a - 3), e = Math.min(p.length, z.a + z.al + 3), s2 = f.b - (f.a - s), e2 = z.b + z.bl + (e - z.a - z.al), body = [], c = s;
+                function no(a, n) { return (n ? a + 1 : a) + (n === 1 ? "" : "," + n); }
+                g.forEach(function (k) {
+                    for (; c < k.a; c++) body.push(" " + p[c]);
+                    for (i = k.a; i < k.a + k.al; i++) body.push("-" + p[i]);
+                    for (i = k.b; i < k.b + k.bl; i++) body.push("+" + q[i]);
+                    c = k.a + k.al;
+                });
+                for (; c < e; c++) body.push(" " + p[c]);
+                out.push("@@ -" + no(s, e - s) + " +" + no(s2, e2 - s2) + " @@"); out = out.concat(body);
+            });
+        });
+        return out;
+    }
+
+    // ----- 로그 · 그래프 (git log --graph 의 그리는 순서 그대로) -----
+    function reach(S, tips) {
+        var seen = {}, q = tips.filter(Boolean), c;
+        while (q.length) { c = q.pop(); if (seen[c]) continue; seen[c] = 1; q = q.concat(S.commits[c].p); }
+        return Object.keys(seen).sort(function (x, y) { return S.commits[y].n - S.commits[x].n; });
+    }
+    function topo(S, list) {
+        var deg = {}, q, out = [], c;
+        list.forEach(function (x) { deg[x] = 1; });
+        list.forEach(function (x) { S.commits[x].p.forEach(function (p) { if (deg[p]) deg[p]++; }); });
+        q = list.filter(function (x) { return deg[x] === 1; }).reverse();
+        while (q.length) { c = q.pop(); S.commits[c].p.forEach(function (p) { if (deg[p] && --deg[p] === 1) q.push(p); }); deg[c] = 0; out.push(c); }
+        return out;
+    }
+    function graph(S, list) {
+        var cols, nc = [], map = [], old = [], width = 0, state = "PAD", was = "PAD", ci = 0, pci = 0, lay = 0, ed = 0, ped = 0, rows = [];
+        function set(x) { was = state; state = x; }
+        function ok() { return map.every(function (t, i) { return t < 0 || t === (i >> 1); }); }
+        list.forEach(function (c) {
+            var par = S.commits[c].p, np = par.length, i, seen = false, cc, o = "";
+            function ins(p, idx) {
+                var i = nc.indexOf(p), mi, dist;
+                if (i < 0) { i = nc.length; nc.push(p); }
+                if (np > 1 && idx > -1 && lay === -1) { dist = idx - i; lay = dist > 0 ? 0 : 1; ed = np + lay - 2; mi = width + (lay - 1) * (dist > 1 ? 2 * dist - 3 : 1); width += 2 * lay; }
+                else if (ed > 0 && i === map[width - 2]) { mi = width - 2; ed = -1; }
+                else { mi = width; width += 2; }
+                map[mi] = i;
+            }
+            function each(f) { var s = false, i, x; for (i = 0; i <= cols.length; i++) { if (i === cols.length) { if (s) break; x = c; } else x = cols[i]; if (x === c) s = true; f(x, i, s && x !== c); } }
+            pci = ci; cols = nc; nc = []; map = []; for (i = 0; i < 2 * (cols.length + np); i++) map.push(-1);
+            width = 0; ped = ed; ed = 0;
+            for (i = 0; i <= cols.length; i++) {
+                if (i === cols.length) { if (seen) break; cc = c; } else cc = cols[i];
+                if (cc === c) { seen = true; ci = i; lay = -1; par.forEach(function (p) { ins(p, i); }); if (!np) width += 2; } else ins(cc, -1);
+            }
+            while (map.length > 1 && map[map.length - 1] < 0) map.pop();
+            state = "COMMIT";
+            each(function (x, i, after) {
+                o += x === c ? "*" : after && ed > 1 ? "\\" : after && ed === 1 ? (was === "POST" && ped > 0 && pci < i ? "\\" : "|") : was === "COLL" && old[2 * i + 1] === i && map[2 * i] < i ? "/" : "|";
+                o += " ";
+            });
+            rows.push({ g: padR(o, width), c: c });
+            set(np > 1 ? "POST" : ok() ? "PAD" : "COLL");
+            while (state !== "PAD") {
+                o = "";
+                if (state === "POST") {
+                    var pc = false;
+                    each(function (x, i, after) {
+                        var idx = lay, j;
+                        if (x === c) { for (j = 0; j < np; j++) { o += "/|\\"[idx]; if (idx === 2) { if (ed > 0 || j < np - 1) o += " "; } else idx++; } if (ed === 0) o += " "; }
+                        else if (after) o += (ed > 0 ? "\\" : "|") + " ";
+                        else { o += "|"; if (lay !== 0 || i !== ci - 1) o += pc ? "_" : " "; }
+                        if (x === par[0]) pc = true;
+                    });
+                    rows.push({ g: padR(o, width) }); set(ok() ? "PAD" : "COLL");
+                } else {
+                    var n = map.length, he = -1, ht = -1, used = false, t, j;
+                    old = map; map = []; for (i = 0; i < n; i++) map.push(-1);
+                    for (i = 0; i < n; i++) {
+                        t = old[i]; if (t < 0) continue;
+                        if (t * 2 === i) map[i] = t;
+                        else if (map[i - 1] < 0) { map[i - 1] = t; if (he === -1) { he = i; ht = t; for (j = t * 2 + 3; j < i - 2; j += 2) map[j] = t; } }
+                        else if (map[i - 1] !== t) { map[i - 2] = t; if (he === -1) he = i; }
+                    }
+                    old = map.slice(); if (map[n - 1] < 0) map.pop();
+                    for (i = 0; i < map.length; i++) {
+                        t = map[i];
+                        if (t < 0) o += " "; else if (t * 2 === i) o += "|";
+                        else if (t === ht && i !== he - 1) { if (i !== t * 2 + 3) map[i] = -1; used = true; o += "_"; }
+                        else { if (used && i < he) map[i] = -1; o += "/"; }
+                    }
+                    rows.push({ g: padR(o, width) }); if (ok()) set("PAD");
+                }
+            }
+        });
+        return rows;
+    }
+    function deco(S, id) {
+        var a = [], h = S.head.b;
+        if (at(S) === id) a.push(h ? "HEAD -> " + h : "HEAD");
+        Object.keys(S.track).filter(function (x) { return S.track[x] === id; }).sort().reverse().forEach(function (x) { a.push("origin/" + x); if (x === "main" && S.ohead) a.push("origin/HEAD"); });
+        Object.keys(S.br).filter(function (x) { return S.br[x] === id && !(x === h); }).sort().reverse().forEach(function (x) { a.push(x); });
+        return a;
+    }
+    function tips(S) { return names(S.br).map(function (x) { return S.br[x]; }).concat(names(S.track).map(function (x) { return S.track[x]; }), at(S)); }
+    function rowsAll(S) { return graph(S, topo(S, reach(S, tips(S)))); }
+    function one1(S, x) { var d = deco(S, x); return x + (d.length ? " (" + d.join(", ") + ")" : "") + " " + S.commits[x].m; }
+    function logAll(S) { return rowsAll(S).map(function (r) { return r.c ? r.g + one1(S, r.c) : r.g.replace(/ +$/, ""); }); }
+
+    // ----- 폴더 · 스테이징을 다른 커밋으로 (내가 고친 것은 지킴) -----
+    function land(S, from, to) {
+        var bad = [], lost = [], todo = [];
+        names(from, to).forEach(function (f) {
+            var a = from[f], z = to[f], i = S.index[f], w = S.files[f];
+            if (a === z) return;
+            if (a === undefined && i === undefined && w !== undefined) { lost.push(f); return; }
+            if (i === z && i !== a) return;
+            if (i !== a || (w !== undefined && w !== i)) { bad.push(f); return; }
+            todo.push(f);
+        });
+        if (bad.length || lost.length) return { bad: bad, lost: lost };
+        todo.forEach(function (f) { if (to[f] === undefined) { delete S.index[f]; delete S.files[f]; } else S.index[f] = S.files[f] = to[f]; });
+        return null;
+    }
+    function hard(S, to) {   // reset --hard — 추적하던 파일만 되돌림
+        var H = tree(S, at(S));
+        names(H, S.index, S.un).forEach(function (f) { delete S.files[f]; });
+        S.index = copy(to); S.un = {}; names(to).forEach(function (f) { S.files[f] = to[f]; });
+    }
+    function blocked(e, verb) {
+        var w = verb === "merge" ? "merge" : "switch branches", l = [];
+        if (e.bad.length) l = l.concat("error: Your local changes to the following files would be overwritten by " + (verb === "merge" ? "merge" : "checkout") + ":", e.bad.map(function (f) { return "\t" + f; }), "Please commit your changes or stash them before you " + w + ".");
+        if (e.lost.length) l = l.concat("error: The following untracked working tree files would be overwritten by " + (verb === "merge" ? "merge" : "checkout") + ":", e.lost.map(function (f) { return "\t" + f; }), "Please move or remove them before you " + w + ".");
+        return l.concat("Aborting");
+    }
+
+    // ----- 명령 -----
+    function Res() { this.out = []; this.ok = true; this.why = ""; }
+    Res.prototype.say = function (a, why) { this.out = this.out.concat(a); if (why) this.why = why; return this; };
+    Res.prototype.bad = function (a, why) { this.ok = false; return this.say(a, why); };
+    var UNM = ["hint: Fix them up in the work tree, and then use 'git add/rm <file>'", "hint: as appropriate to mark resolution and make a commit.", "fatal: Exiting because of an unresolved conflict."];
+    function unmerged(S) { return names(S.un).map(function (f) { return "U\t" + f; }); }
+    function opts(a, vals) { var o = { _: [] }, i, m; for (i = 0; i < a.length; i++) { if (a[i][0] === "-" && a[i].length > 1) { m = /^(--[\w-]+)=(.*)$/.exec(a[i]); if (m) o[m[1]] = m[2]; else if (vals.indexOf(a[i]) >= 0) { o[a[i]] = a[i + 1] === undefined ? null : a[i + 1]; i++; } else o[a[i]] = true; } else o._.push(a[i]); } return o; }
+    function noRepo(r, n) { return r.bad(["fatal: '" + n + "' does not appear to be a git repository", "fatal: Could not read from remote repository.", "", "Please make sure you have the correct access rights", "and the repository exists."], "원격 저장소가 연결 안 됨 → " + b("git remote add origin 주소") + " 먼저"); }
+    function where(S) { return S.head.b ? b(S.head.b) : "지금 커밋"; }
+
+    function doCommit(S, m, parents, how) { var id = mk(S, parents, m, S.index); move(S, id, how + ": " + m); S.merging = null; return id; }
+    function headLine(S, id, root) { return "[" + (S.head.b || "detached HEAD") + (root ? " (root-commit)" : "") + " " + id + "] " + S.commits[id].m; }
+
+    var CMD = {
+        init: function (S, a, r) {
+            var o = opts(a, ["-b"]);
+            if (S.init) return r.say(["Reinitialized existing Git repository in C:/lab/.git/"], "이미 저장소예요 → 기록은 <b>그대로</b>");
+            S.init = true; S.head = { b: o["-b"] || o["--initial-branch"] || "master" };
+            r.say(["Initialized empty Git repository in C:/lab/.git/"], "숨김 폴더 <b>.git</b> 이 생겨서 이 폴더가 <b>저장소</b>가 됐어요 · 파일은 아직 관리 안 함 (추적 안 됨)");
+        },
+        config: function (S, a, r) { r.say(a.indexOf("--list") >= 0 ? ["user.name=나", "user.email=me@example.com"] : [], "커밋에 남을 이름 · 메일을 적어 둠 — 이 실험실에서는 안 해도 돼요"); },
+        clone: function (S, a, r) {
+            if (S.init) return r.bad(["fatal: destination path 'lab' already exists and is not an empty directory."], "이미 저장소가 있는 폴더예요 → ‘시작 상황’ 에서 <b>GitHub 에만 있음</b>을 골라 해 보세요");
+            S.init = true; S.remote = true; S.head = { b: "main" };
+            if (!S.gh.main) return r.say(["Cloning into 'lab'...", "warning: You appear to have cloned an empty repository."], "빈 저장소를 받았어요");
+            S.br.main = S.gh.main; S.up.main = "main"; S.ohead = true; names(S.gh).forEach(function (x) { S.track[x] = S.gh[x]; }); S.away = {};
+            S.index = copy(tree(S, S.br.main)); S.files = copy(S.index); note(S, S.br.main, "clone: from " + URL);
+            r.say(["Cloning into 'lab'..."], "GitHub 저장소를 <b>통째로</b> 받음 — 파일 · 커밋 기록 · origin 연결까지 한 번에 (init · remote add 필요 없음)");
+        },
+        add: function (S, a, r) {
+            var o = opts(a, []), all = o["-A"] || o["--all"] || o._.indexOf(".") >= 0, n0 = JSON.stringify([S.index, S.un]), miss, cut = [];
+            if (!all && !o._.length) return r.bad(["Nothing specified, nothing added.", "hint: Maybe you wanted to say 'git add .'?"], "무엇을 넣을지 안 적었어요 → " + b("git add .") + " (점 = 이 폴더 전부)");
+            if (!all) {
+                miss = o._.filter(function (f) { return !own(S.files, f) && !own(S.index, f) && !S.un[f]; })[0];
+                if (miss) return r.bad(["fatal: pathspec '" + miss + "' did not match any files"], "그런 파일이 없어요 → 이름 · 확장자를 확인 (" + b("ls") + ")");
+                cut = o._.filter(function (f) { return own(S.files, f) && !own(S.index, f) && !S.un[f] && ignored(S, f); });
+            }
+            (all ? names(S.files, S.index, S.un) : o._).forEach(function (f) {
+                if (!own(S.files, f)) { delete S.index[f]; delete S.un[f]; return; }
+                if (!own(S.index, f) && !S.un[f] && ignored(S, f)) return;
+                S.index[f] = S.files[f]; delete S.un[f];
+            });
+            if (cut.length) return r.bad(["The following paths are ignored by one of your .gitignore files:"].concat(cut, 'hint: Use -f if you really want to add them.', 'hint: Disable this message with "git config set advice.addIgnoredFile false"'), "<b>.gitignore</b> 에 적힌 파일이라 안 들어감");
+            r.why = JSON.stringify([S.index, S.un]) === n0 ? "새로 넣을 게 없어요 (바뀐 파일이 없음)" : S.merging || S.rebase ? "“충돌을 해결했음” 표시 → " + (S.rebase ? b("git rebase --continue") : b('git commit -m "메시지"')) : "작업 폴더 → <b>스테이징</b> · 아직 커밋은 아니에요 (다음 커밋에 넣을 것만 고름)";
+        },
+        status: function (S, a, r) { r.say(a.some(function (x) { return x === "-s" || x === "--short"; }) ? shortSt(S) : longSt(S), "보기만 해요 — <b>어떤 파일</b>이 어떤 상태인지 (" + (shortSt(S).length ? "??=추적 안 됨 · 왼쪽 칸=스테이징 · 오른쪽 칸=작업 폴더" : "바뀐 파일 없음 → -s 는 아무것도 안 나옴") + ")"); },
+        diff: function (S, a, r) {
+            var o = opts(a, []), H = tree(S, at(S)), A = S.index, Z = {}, x;
+            if (o["--staged"] || o["--cached"]) { A = H; Z = S.index; }
+            else if (o._.length === 2 && rev(S, o._[0]) && rev(S, o._[1])) { A = tree(S, rev(S, o._[0])); Z = tree(S, rev(S, o._[1])); }
+            else names(S.index).forEach(function (f) { if (own(S.files, f)) Z[f] = S.files[f]; });
+            x = names(S.un).map(function (f) { return "* Unmerged path " + f; }).concat(diffText(A, Z));
+            r.say(x, x.length ? "<b>-</b> = 지워진 줄 · <b>+</b> = 새로 생긴 줄 (" + (o["--staged"] || o["--cached"] ? "스테이징 ↔ 마지막 커밋" : o._.length === 2 ? "커밋 ↔ 커밋" : "작업 폴더 ↔ 스테이징") + ")" : "다른 줄이 없어서 <b>아무것도 안 나와요</b> — add 한 내용은 --staged 로 · 새 파일(??)은 diff 에 안 보임");
+        },
+        commit: function (S, a, r) {
+            var o = opts(a, ["-m", "-am", "--message"]), m = o["-m"] || o["-am"] || o["--message"], all = o["-a"] || own(o, "-am"), am = o["--amend"], H = at(S), id, x;
+            if (own(o, "-m") && !m || own(o, "-am") && !m) return r.bad(["error: switch `m' requires a value"], '메시지가 없어요 → <b>-m "메시지"</b>');
+            if (names(S.un).length && !all) return r.bad(unmerged(S).concat("error: Committing is not possible because you have unmerged files.", UNM), "충돌이 남아 있어요 → 표시 세 줄을 지우고 " + b("git add") + " 부터");
+            if (all) names(S.index, S.un).forEach(function (f) { if (own(S.files, f)) S.index[f] = S.files[f]; else delete S.index[f]; delete S.un[f]; });
+            if (am && !H) return r.bad(["fatal: You have nothing to amend."], "아직 커밋이 없어요");
+            if (am && S.merging) return r.bad(["fatal: You are in the middle of a merge -- cannot amend."], "합치는 중이라 못 고쳐요");
+            if (!am && !S.merging && !st(S).a.length) { x = st(S); return r.bad(longSt(S, true), x.b.length ? "고친 파일은 있는데 스테이징이 비었어요 → " + b("git add .") + " 먼저" : x.q.length ? "새 파일은 아직 추적 안 됨 → " + b("git add .") + " 먼저" : "바뀐 게 없어요 → 파일을 고치고 → add → commit"); }
+            if (!m) { if (am) m = S.commits[H].m; else if (S.merging) m = S.merging.m; else return r.bad(["(메시지를 쓰는 편집 화면이 열려요)"], '이 실험실에는 편집 화면이 없어요 → <b>git commit -m "메시지"</b> 로 쓰기'); }
+            if (am) {
+                x = S.commits[H].p[0]; if (same(tree(S, x), S.index) && !same(tree(S, x), tree(S, H))) return r.bad(["You asked to amend the most recent commit, but doing so would make", "it empty. You can repeat your command with --allow-empty, or you can", 'remove the commit entirely with "git reset HEAD^".'], "고치면 빈 커밋이 돼서 막음");
+                id = mk(S, S.commits[H].p, m, S.index); move(S, id, "commit (amend): " + m);
+                x = S.commits[id].p;
+                return r.say([headLine(S, id)].concat(x.length > 1 ? [] : sum(stat(tree(S, x[0]), S.index))), "방금 커밋을 새 커밋으로 <b>바꿔치기</b> → 번호가 " + esc(H) + " → <b>" + esc(id) + "</b> 로 달라짐 · push 하기 전에만");
+            }
+            var par = S.merging ? [H, S.merging.c] : H ? [H] : [], mg = !!S.merging;
+            id = doCommit(S, m, par, mg ? "commit (merge)" : H ? "commit" : "commit (initial)");
+            if (S.rebase) S.rebase.cur = null;
+            r.say([headLine(S, id, !H)].concat(mg ? [] : sum(stat(tree(S, H), S.index))), mg ? "두 갈래를 잇는 커밋 완성 → <b>부모가 둘</b> · 합치기 끝" : "스테이징에 있던 것이 <b>커밋 " + esc(id) + "</b> 로 → " + where(S) + " 만 한 칸 앞으로" + (S.up[S.head.b] ? " · origin 은 그 자리 (push 해야 따라옴)" : ""));
+        },
+        log: function (S, a, r) {
+            var o = opts(a, ["-n"]), all = o["--all"], n = Infinity, list, rows, k = 0, out = [], refs = o._;
+            a.forEach(function (x) { if (/^-\d+$/.test(x)) n = +x.slice(1); if (/^-n\d+$/.test(x)) n = +x.slice(2); }); if (o["-n"]) n = +o["-n"];
+            var bad = refs.filter(function (x) { return !rev(S, x); })[0];
+            if (bad) return r.bad(["fatal: ambiguous argument '" + bad + "': unknown revision or path not in the working tree.", "Use '--' to separate paths from revisions, like this:", "'git <command> [<revision>...] -- [<file>...]'"], "그런 이름 · 번호가 없어요");
+            if (!at(S) && !all && !refs.length) return r.bad(["fatal: your current branch '" + S.head.b + "' does not have any commits yet"], "아직 커밋이 없어요");
+            list = reach(S, all ? tips(S) : refs.length ? refs.map(function (x) { return rev(S, x); }) : [at(S)]);
+            rows = o["--graph"] ? graph(S, topo(S, list)) : list.map(function (c) { return { g: "", c: c }; });
+            rows.some(function (w) {
+                if (w.c && ++k > n) return true;
+                if (!w.c) { out.push(w.g.replace(/ +$/, "")); return false; }
+                if (o["--oneline"]) { out.push(w.g + one1(S, w.c)); return false; }
+                var d = deco(S, w.c), c = S.commits[w.c], g = w.g.replace(/\*/, "|");
+                out = out.concat([w.g + "commit " + w.c + (d.length ? " (" + d.join(", ") + ")" : "")], c.p.length > 1 ? [g + "Merge: " + c.p.join(" ")] : [], [g + "Author: " + (c.by || "나"), g, g + "    " + c.m, g]);
+                return false;
+            });
+            r.say(out, "보기만 해요 · <b>위가 최신</b>" + (o["--graph"] ? " · * = 커밋 · |/ = 여기서 갈라짐 · |\\ = 여기서 만남" : "") + (all ? "" : " · --all 을 붙이면 다른 브랜치까지"));
+        },
+        reflog: function (S, a, r) { r.say(S.ref.map(function (x, i) { var d = x.c ? deco(S, x.c) : []; return x.c && x.c + (d.length ? " (" + d.join(", ") + ")" : "") + " HEAD@{" + i + "}: " + x.m; }).filter(Boolean), "HEAD 가 지나온 자리 — 지운 커밋 번호를 여기서 찾아 <b>git reset --hard HEAD@{번호}</b> 로 되살려요"); },
+        branch: function (S, a, r) {
+            var o = opts(a, []), n = o._[0], c;
+            if (o["-d"] || o["-D"] || o["--delete"]) {
+                if (!n) return r.bad(["fatal: branch name required"], "지울 이름을 적어 주세요");
+                if (!own(S.br, n)) return r.bad(["error: branch '" + n + "' not found"], "그런 브랜치가 없어요 → " + b("git branch") + " 로 확인");
+                if (S.head.b === n) return r.bad(["error: cannot delete branch '" + n + "' used by worktree at 'C:/lab'"], "지금 서 있는 브랜치는 못 지워요 → " + b("git switch main") + " 먼저");
+                c = S.br[n];
+                if (!o["-D"] && !isAnc(S, c, S.up[n] && own(S.track, S.up[n]) ? S.track[S.up[n]] : at(S))) return r.bad((S.up[n] && isAnc(S, c, at(S)) ? ["warning: not deleting branch '" + n + "' that is not yet merged to", "         'refs/remotes/origin/" + S.up[n] + "', even though it is merged to HEAD"] : []).concat("error: the branch '" + n + "' is not fully merged", "hint: If you are sure you want to delete it, run 'git branch -D " + n + "'", 'hint: Disable this message with "git config set advice.forceDeleteBranch false"'), "아직 안 합친 커밋이 있어서 막음 (squash 뒤에도 이렇게 나와요) → 정말 지우려면 " + b("git branch -D " + n));
+                delete S.br[n]; delete S.up[n];
+                return r.say(["Deleted branch " + n + " (was " + c + ")."], "<b>이름표만</b> 지움 — 합쳐진 커밋은 그대로" + (o["-D"] ? " · 안 합친 커밋은 로그에서 사라짐" : ""));
+            }
+            if (o["-M"] || o["-m"]) {
+                var from = o._.length > 1 ? n : S.head.b, to = o._[o._.length - 1];
+                if (!to || !from) return r.bad(["fatal: branch name required"], "새 이름을 적어 주세요");
+                if (own(S.br, to) && to !== from && !o["-M"]) return r.bad(["fatal: a branch named '" + to + "' already exists"], "이미 있는 이름이에요");
+                if (own(S.br, from)) { c = S.br[from]; delete S.br[from]; S.br[to] = c; if (S.up[from]) { S.up[to] = S.up[from]; if (to !== from) delete S.up[from]; } }
+                if (S.head.b === from) { S.head.b = to; if (c && to !== from) { S.ref.unshift({ c: null, m: "" }); note(S, c, "Branch: renamed refs/heads/" + from + " to refs/heads/" + to); } }
+                return r.say([], "브랜치 이름 " + esc(from) + " → <b>" + esc(to) + "</b>");
+            }
+            if (!n) {
+                var l = names(S.br).map(function (x) { return (x === S.head.b ? "* " : "  ") + x; });
+                if (o["-r"]) l = [];
+                else if (!S.head.b) l.unshift(S.rebase ? "* (no branch, rebasing " + S.rebase.name + ")" : "* (" + detached(S) + ")");
+                if (o["-a"] || o["-r"]) l = l.concat(S.ohead ? ["  " + (o["-a"] ? "remotes/" : "") + "origin/HEAD -> origin/main"] : [], names(S.track).map(function (x) { return "  " + (o["-a"] ? "remotes/" : "") + "origin/" + x; }));
+                return r.say(l, "<b>*</b> 이 붙은 게 지금 브랜치");
+            }
+            if (own(S.br, n)) return r.bad(["fatal: a branch named '" + n + "' already exists"], "이미 있는 이름이에요 → 옮겨 가려면 " + b("git switch " + n));
+            c = o._[1] ? rev(S, o._[1]) : at(S);
+            if (!c) return r.bad(["fatal: not a valid object name: '" + (o._[1] || S.head.b) + "'"], o._[1] ? "시작점이 없는 이름이에요" : "커밋이 하나도 없으면 브랜치를 못 만들어요 → 첫 커밋부터");
+            S.br[n] = c; if (o._[1] && /^origin\//.test(o._[1])) S.up[n] = o._[1].slice(7);
+            r.say([], "<b>" + esc(n) + "</b> 이름표가 같은 커밋(" + esc(c) + ")에 붙음 · <b>이동은 안 함</b> (나는 아직 " + where(S) + ")");
+        },
+        "switch": function (S, a, r) { return sw(S, a, r, "switch"); },
+        checkout: function (S, a, r) { return sw(S, a, r, "checkout"); },
+        merge: function (S, a, r) {
+            var o = opts(a, ["-m"]), n = o._[0], H = at(S), c, e, m;
+            if (o["--abort"]) {
+                if (!S.merging) return r.bad(["fatal: There is no merge to abort (MERGE_HEAD missing)."], "합치는 중이 아니에요");
+                hard(S, tree(S, H)); S.merging = null; return r.say([], "합치기 전으로 돌아감");
+            }
+            if (o["--continue"]) { if (!S.merging) return r.bad(["fatal: There is no merge in progress (MERGE_HEAD missing)."]); return CMD.commit(S, [], r); }
+            if (names(S.un).length) return r.bad(["error: Merging is not possible because you have unmerged files."].concat(UNM), "앞에서 난 충돌부터 해결 → add → commit");
+            if (S.merging) return r.bad(["fatal: You have not concluded your merge (MERGE_HEAD exists).", "Please, commit your changes before you merge."], "해결까지 했으니 " + b('git commit -m "메시지"') + " 로 끝내기");
+            if (!n) return r.bad(S.up[S.head.b] ? [] : ["fatal: No remote for the current branch."], "가져올 브랜치 이름을 적어 주세요");
+            if (n === "-" && S.prev) n = S.prev;
+            c = rev(S, n);
+            if (!c) return r.bad(["merge: " + n + " - not something we can merge"], "그런 브랜치가 없어요 → " + b("git branch") + " 로 확인");
+            return doMerge(S, c, n, o, r, (/^origin\//.test(n) ? "Merge remote-tracking branch '" : own(S.br, n) ? "Merge branch '" : "Merge commit '") + n + "'" + (S.head.b && !/^(main|master)$/.test(S.head.b) ? " into " + S.head.b : S.head.b ? "" : " into HEAD"));
+        },
+        rebase: function (S, a, r) {
+            var o = opts(a, []), R = S.rebase, n = o._[0], H = at(S), c, m, d, todo, x;
+            if (o["--abort"] || o["--continue"] || o["--skip"]) {
+                if (!R) return r.bad(["fatal: no rebase in progress"], "rebase 하는 중이 아니에요");
+                if (o["--abort"]) { hard(S, tree(S, R.orig)); S.head = { b: R.name }; S.rebase = null; note(S, R.orig, "rebase (abort): returning to refs/heads/" + R.name); return r.say([], "그만두고 <b>rebase 전</b>으로"); }
+                if (o["--skip"]) { hard(S, tree(S, H)); R.cur = null; return replay(S, r); }
+                if (names(S.un).length) return r.bad(names(S.un).map(function (f) { return f + ": needs merge"; }).concat("You must edit all merge conflicts and then", "mark them as resolved using git add"), "표시 세 줄을 지우고 " + b("git add .") + " 먼저");
+                if (R.cur && st(S).a.length) { x = R.cur; m = S.commits[x].m; H = at(S); c = mk(S, [H], m, S.index); move(S, c, "rebase (continue): " + m); r.say([headLine(S, c)].concat(sum(stat(tree(S, H), S.index)))); }
+                R.cur = null; return replay(S, r);
+            }
+            if (R) return r.bad(["fatal: It seems that there is already a rebase-merge directory, and", "I wonder if you are in the middle of another rebase.  If that is the", "case, please try", "\tgit rebase (--continue | --abort | --skip)", "If that is not the case, please", '\trm -fr ".git/rebase-merge"', "and run me again.  I am stopping in case you still have something", "valuable there."], "이미 rebase 하는 중 → --continue 나 --abort");
+            if (!n) return r.bad(["There is no tracking information for the current branch."], "어디 뒤에 붙일지 적어 주세요 → " + b("git rebase main"));
+            if (n === "-" && S.prev) n = S.prev;
+            c = rev(S, n);
+            if (!c) return r.bad(["fatal: invalid upstream '" + n + "'"], "그런 브랜치가 없어요");
+            d = st(S);
+            if (d.b.length || d.a.length || d.u.length) return r.bad(d.b.length ? ["error: cannot rebase: You have unstaged changes."].concat(d.a.length ? ["error: additionally, your index contains uncommitted changes."] : [], "error: Please commit or stash them.") : ["error: cannot rebase: Your index contains uncommitted changes.", "error: Please commit or stash them."], "커밋 안 한 수정이 있으면 못 해요 → 먼저 커밋");
+            if (!S.head.b) return r.bad(["fatal: (실험실) 브랜치에 있을 때만 돼요"], "먼저 " + b("git switch 브랜치"));
+            if (isAnc(S, c, H) && !reach(S, [H]).some(function (k) { return S.commits[k].p.length > 1 && !isAnc(S, k, c); })) return r.say(["Current branch " + S.head.b + " is up to date."], "이미 " + b(n) + " 뒤에 이어져 있어서 할 일이 없어요");
+            m = anc(S, c);
+            todo = topo(S, reach(S, [H])).filter(function (k) { return !m[k] && S.commits[k].p.length < 2; }).reverse();
+            x = {}; d = anc(S, H); Object.keys(m).forEach(function (k) { if (!d[k] && S.commits[k].p.length === 1) x[patchId(S, k)] = 1; });
+            todo = todo.filter(function (k) { if (S.commits[k].p.length && x[patchId(S, k)]) { r.say(["warning: skipped previously applied commit " + k, "hint: use --reapply-cherry-picks to include skipped commits", 'hint: Disable this message with "git config set advice.skippedCherryPicks false"']); return false; } return true; });
+            S.rebase = { name: S.head.b, orig: H, onto: c, to: n, todo: todo, done: 0, total: todo.length, cur: null, first: true };
+            S.head = { c: c }; land(S, tree(S, H), tree(S, c)); note(S, c, "rebase (start): checkout " + n);
+            return replay(S, r);
+        },
+        reset: function (S, a, r) {
+            var o = opts(a, []), md = o["--hard"] ? "hard" : o["--soft"] ? "soft" : "mixed", t = o._[0], c, H = at(S), fs, old, l;
+            if (t && !rev(S, t) && (own(S.files, t) || own(S.index, t) || own(tree(S, H), t))) { fs = o._; t = null; } else if (t) fs = o._.slice(1);
+            if (fs && fs.length) {
+                var to = tree(S, t ? rev(S, t) : H);
+                fs.forEach(function (f) { if (own(to, f)) S.index[f] = to[f]; else delete S.index[f]; delete S.un[f]; });
+                l = st(S).b; return r.say(l.length ? ["Unstaged changes after reset:"].concat(l.map(function (x) { return x[0] + "\t" + x[1]; })) : [], "그 파일만 스테이징에서 뺌 · 고친 내용은 그대로");
+            }
+            c = t ? rev(S, t) : H;
+            if (t && !c) return r.bad(["fatal: ambiguous argument '" + t + "': unknown revision or path not in the working tree.", "Use '--' to separate paths from revisions, like this:", "'git <command> [<revision>...] -- [<file>...]'"], "그만큼 앞의 커밋이 없어요 (있는 커밋보다 많이 돌림)");
+            if (md === "soft" && names(S.un).length) return r.bad(["fatal: Cannot do a soft reset in the middle of a merge."]);
+            old = H; to = tree(S, c);
+            if (md === "hard") hard(S, to); else if (md === "mixed") { S.index = copy(to); S.un = {}; }
+            if (md !== "soft") S.merging = null;
+            if (c) { if (S.head.b) S.br[S.head.b] = c; else S.head.c = c; note(S, c, "reset: moving to " + (t || "HEAD")); }
+            var mv = old !== c ? "커밋 취소 → " + where(S) + " 가 " + b(c) + " 로 · " : "";
+            if (md === "hard") return r.say(["HEAD is now at " + c + " " + S.commits[c].m], mv + "스테이징 · <b>내 파일까지</b> 그 커밋 내용으로 (커밋 안 한 수정은 못 살림)");
+            if (md === "soft") return r.say([], mv + "고친 내용은 <b>스테이징에</b> 그대로 → 바로 다시 commit 할 수 있음");
+            l = st(S).b; r.say(l.length ? ["Unstaged changes after reset:"].concat(l.map(function (x) { return x[0] + "\t" + x[1]; })) : [], mv + "스테이징은 비움 · 고친 내용은 <b>작업 폴더에</b> 남음 → 다시 add 부터");
+        },
+        restore: function (S, a, r) {
+            var o = opts(a, []), H = tree(S, at(S)), sg = o["--staged"], bad = o._.filter(function (f) { return f !== "." && !own(S.index, f) && !(sg && own(H, f)); })[0];
+            if (!o._.length) return r.bad(["fatal: you must specify path(s) to restore"]);
+            if (bad) return r.bad(["error: pathspec '" + bad + "' did not match any file(s) known to git"], "Git 이 관리하는 파일이 아니에요");
+            (o._.indexOf(".") >= 0 ? names(S.index, sg ? H : {}) : o._).forEach(function (f) { if (sg) { if (own(H, f)) S.index[f] = H[f]; else delete S.index[f]; } else S.files[f] = S.index[f]; });
+            r.say([], sg ? "스테이징에서 뺌 · 고친 내용은 그대로" : "고친 내용을 버리고 스테이징에 있던 글로 되돌림");
+        },
+        rm: function (S, a, r) {
+            var o = opts(a, []), f = o._[0];
+            if (!own(S.index, f)) return r.bad(["fatal: pathspec '" + f + "' did not match any files"], "Git 이 관리하는 파일이 아니에요");
+            delete S.index[f]; if (!o["--cached"]) delete S.files[f];
+            r.say(["rm '" + f + "'"], o["--cached"] ? "관리 목록에서만 뺌 — <b>내 파일은 남음</b> → 커밋해야 반영" : "파일도 지우고 스테이징에도 ‘지움’ 을 넣음");
+        },
+        remote: function (S, a, r) {
+            if (a[0] === "add") {
+                if (a.length < 3) return r.bad(["error: usage: git remote add <name> <url>"], "별명 · 주소를 적어 주세요 → " + b("git remote add origin 주소"));
+                if (S.remote) return r.bad(["error: remote origin already exists."], "이미 연결돼 있어요 → " + b("git remote -v") + " 로 확인");
+                S.remote = true; return r.say([], "원격 저장소 주소에 <b>origin</b> 이라는 별명을 붙임 · 아직 아무것도 안 올라감");
+            }
+            if (a[0] === "remove" || a[0] === "rm") { if (!S.remote) return r.bad(["error: No such remote: 'origin'"]); S.remote = false; S.track = {}; S.up = {}; S.ohead = false; return r.say([], "연결을 끊음"); }
+            r.say(S.remote ? (a[0] === "-v" ? ["origin\t" + URL + " (fetch)", "origin\t" + URL + " (push)"] : ["origin"]) : [], S.remote ? "fetch = 받는 주소 · push = 올리는 주소" : "연결된 원격 저장소가 없음 → 아무것도 안 나와요");
+        },
+        push: function (S, a, r) {
+            var o = opts(a, []), rm = o._[0], n = o._[1] || S.head.b, u = o["-u"] || o["--set-upstream"], f = o["-f"] || o["--force"], c, g, l, h = S.head.b;
+            if (!S.remote && rm && !o["-d"] && !o["--delete"] && !own(S.br, n)) return r.bad(["error: src refspec " + n + " does not match any", "error: failed to push some refs to '" + rm + "'"], "내 PC 에 <b>" + esc(n) + "</b> 브랜치가 없어요 → " + (names(S.br).length ? b("git branch -M main") + " 으로 이름부터 (원격 연결도 아직)" : "add · commit 부터"));
+            if (!S.remote) return rm ? noRepo(r, rm) : r.bad(["fatal: No configured push destination.", "Either specify the URL from the command-line or configure a remote repository using", "", "    git remote add <name> <url>", "", "and then push using the remote name", "", "    git push <name>"], "원격 저장소가 연결 안 됨 → " + b("git remote add origin 주소") + " 먼저");
+            if (rm && rm !== "origin") return noRepo(r, rm);
+            if (o["-d"] || o["--delete"]) {
+                if (!own(S.gh, n)) return r.bad(["error: unable to delete '" + n + "': remote ref does not exist", "error: failed to push some refs to '" + URL + "'"], "GitHub 에 그런 브랜치가 없어요");
+                delete S.gh[n]; delete S.track[n]; return r.say(["To " + URL, " - [deleted]         " + n], "<b>GitHub 의</b> " + b(n) + " 브랜치를 지움 · 내 PC 것은 그대로");
+            }
+            if (!rm && !S.up[h]) return r.bad(h ? ["fatal: The current branch " + h + " has no upstream branch.", "To push the current branch and set the remote as upstream, use", "", "    git push --set-upstream origin " + h, "", "To have this happen automatically for branches without a tracking", "upstream, see 'push.autoSetupRemote' in 'git help config'.", ""] : ["fatal: You are not currently on a branch.", "To push the history leading to the current (detached HEAD)", "state now, use", "", "    git push origin HEAD:<name-of-remote-branch>", ""], "아직 짝(origin/" + esc(h || "") + ")이 없어요 → 처음 한 번은 " + b("git push -u origin " + (h || "main")));
+            if (!own(S.br, n)) return r.bad(["error: src refspec " + n + " does not match any", "error: failed to push some refs to '" + URL + "'"], !names(S.br).length ? "커밋이 하나도 없어서 올릴 게 없어요 → add · commit 부터" : "내 PC 에 <b>" + esc(n) + "</b> 브랜치가 없어요 (이름이 master 면 " + b("git branch -M main") + ")");
+            c = S.br[n]; g = S.gh[n];
+            if (g === c) { l = ["Everything up-to-date"]; if (u) { S.up[n] = n; l.unshift("branch '" + n + "' set up to track 'origin/" + n + "'."); } S.track[n] = c; return r.say(l, "GitHub 와 똑같아서 올릴 게 없어요"); }
+            if (g && !isAnc(S, g, c) && !f) {
+                l = S.away[g] ? ["hint: Updates were rejected because the remote contains work that you do not", "hint: have locally. This is usually caused by another repository pushing to", "hint: the same ref. If you want to integrate the remote changes, use", "hint: 'git pull' before pushing again."]
+                    : n === h ? ["hint: Updates were rejected because the tip of your current branch is behind", "hint: its remote counterpart. If you want to integrate the remote changes,", "hint: use 'git pull' before pushing again."] : ["hint: Updates were rejected because a pushed branch tip is behind its remote", "hint: counterpart. If you want to integrate the remote changes, use 'git pull'", "hint: before pushing again."];
+                return r.bad(["To " + URL, " ! [rejected]        " + n + " -> " + n + " (" + (S.away[g] ? "fetch first" : "non-fast-forward") + ")", "error: failed to push some refs to '" + URL + "'"].concat(l, "hint: See the 'Note about fast-forwards' in 'git push --help' for details."), S.away[g] ? "남이 먼저 올린 커밋이 있어요 → " + b("git pull") + " 부터" : "이미 올린 커밋을 바꿔서(amend · reset · rebase) GitHub 기록과 안 이어져요");
+            }
+            S.gh[n] = c; S.track[n] = c; if (u) S.up[n] = n;
+            r.say(["To " + URL, g ? (f && !isAnc(S, g, c) ? " + " + g + "..." + c + " " + n + " -> " + n + " (forced update)" : "   " + g + ".." + c + "  " + n + " -> " + n) : " * [new branch]      " + n + " -> " + n].concat(u ? ["branch '" + n + "' set up to track 'origin/" + n + "'."] : []), "로컬 저장소 → <b>GitHub</b> · <b>origin/" + esc(n) + "</b> 이름표도 같은 커밋으로" + (u ? " · 다음부터는 <b>git push</b> 만 쳐도 됨" : ""));
+        },
+        fetch: function (S, a, r) {
+            if (!S.remote) return a[0] ? noRepo(r, a[0]) : r.bad([], "연결된 원격 저장소가 없어요");
+            var l = getNew(S); r.say(l, l.length ? "새 커밋을 받아 <b>origin/main 만</b> 옮김 · 내 브랜치 · 내 파일은 <b>그대로</b>" : "새로 받을 게 없어요");
+        },
+        pull: function (S, a, r) {
+            var o = opts(a, []), rm = o._[0], n = o._[1], h = S.head.b, l, c, g;
+            if (!S.remote) return rm ? noRepo(r, rm) : r.bad(["There is no tracking information for the current branch."], "연결된 원격 저장소가 없어요");
+            if (names(S.un).length || S.merging) return r.bad(["error: Pulling is not possible because you have unmerged files."].concat(UNM), "합치는 중 → 먼저 끝내기");
+            if (!n && (!S.up[h] || rm)) return r.bad(!h ? ["You are not currently on a branch.", "Please specify which branch you want to merge with.", "See git-pull(1) for details.", "", "    git pull <remote> <branch>", ""] : ["There is no tracking information for the current branch.", "Please specify which branch you want to merge with.", "See git-pull(1) for details.", "", "    git pull <remote> <branch>", "", "If you wish to set tracking information for this branch you can do so with:", "", "    git branch --set-upstream-to=origin/<branch> " + h, ""], "어느 브랜치를 받을지 몰라요 → " + b("git pull origin main"));
+            n = n || S.up[h];
+            if (!own(S.gh, n)) return r.bad(["fatal: couldn't find remote ref " + n], "GitHub 에 그런 브랜치가 없어요");
+            l = getNew(S); if (o._[1]) l = ["From " + WEB, " * branch            " + padR(n, 10) + " -> FETCH_HEAD"].concat(l.slice(1));
+            r.say(l); c = S.gh[n];
+            if (!at(S)) { S.br[h] = c; S.index = copy(tree(S, c)); names(S.index).forEach(function (f) { S.files[f] = S.index[f]; }); note(S, c, "pull: initial"); return r.say([], "받아서 " + b(h) + " 를 만듦"); }
+            g = !isAnc(S, c, at(S)) && !isAnc(S, at(S), c);
+            if (g && !o["--no-rebase"] && !o["--rebase"]) return r.bad(o["--ff-only"] ? ["fatal: Not possible to fast-forward, aborting."] : ["hint: You have divergent branches and need to specify how to reconcile them.", "hint: You can do so by running one of the following commands sometime before", "hint: your next pull:", "hint:", "hint:   git config pull.rebase false  # merge", "hint:   git config pull.rebase true   # rebase", "hint:   git config pull.ff only       # fast-forward only", "hint:", 'hint: You can replace "git config" with "git config --global" to set a default', "hint: preference for all repositories. You can also pass --rebase, --no-rebase,", "hint: or --ff-only on the command line to override the configured default per", "hint: invocation.", "fatal: Need to specify how to reconcile divergent branches."], "서로 다른 커밋이 있어서 어떻게 합칠지 물어요 → " + b("git pull --no-rebase") + " (merge 로 합치기)");
+            if (g && o["--rebase"]) return CMD.rebase(S, ["origin/" + n], r);
+            doMerge(S, c, n, {}, r, "Merge branch '" + n + "' of " + WEB + (/^(main|master)$/.test(h) ? "" : " into " + h));
+            if (r.ok) r.why = "pull = <b>fetch + merge</b> → " + r.why;
+        }
+    };
+    function getNew(S) {
+        var l = [];
+        names(S.gh).forEach(function (n) {
+            var c = S.gh[n], t = S.track[n]; if (c === t) return;
+            l.push(t ? (isAnc(S, t, c) ? "   " + t + ".." + c + "  " : " + " + t + "..." + c + " ") + padR(n, 10) + " -> origin/" + n + (isAnc(S, t, c) ? "" : "  (forced update)") : " * [new branch]      " + padR(n, 10) + " -> origin/" + n);
+            S.track[n] = c;
+        });
+        S.away = {}; return l.length ? ["From " + WEB].concat(l) : l;
+    }
+    function doMerge(S, c, n, o, r, msg) {
+        var H = at(S), e, m, d, Z;
+        if (!H) { S.br[S.head.b] = c; land(S, {}, tree(S, c)); note(S, c, "merge"); return r.say([], "첫 커밋으로"); }
+        if (isAnc(S, c, H)) return r.say([o["--squash"] ? "Already up to date. (nothing to squash)" : "Already up to date."], b(n) + " 의 커밋이 <b>이미 다 들어 있어요</b> — 받을 쪽으로 옮겨 가서 merge 했는지 확인");
+        var ff = isAnc(S, H, c);
+        if (ff && !o["--no-ff"]) {
+            r.say(["Updating " + H + ".." + c]); d = tree(S, H); Z = tree(S, c);
+            e = land(S, d, Z); if (e) return r.bad(blocked(e, "merge"), "커밋 안 한 수정이 지워질 뻔해서 막음 → 먼저 커밋");
+            if (o["--squash"]) return r.say(["Fast-forward", "Squash commit -- not updating HEAD"].concat(both(d, Z)), "바뀐 내용을 <b>스테이징에</b> 모아 둠 · <b>아직 커밋 아님</b> → " + b('git commit -m "메시지"') + " 를 따로");
+            move(S, c, "merge " + n + ": Fast-forward");
+            return r.say(["Fast-forward"].concat(both(d, Z)), "안 갈라졌으니 <b>Fast-forward</b> — 새 커밋 없이 " + where(S) + " 이름표만 " + b(n) + " 자리로");
+        }
+        e = base(S, H, c);
+        if (!e) return r.bad(["fatal: refusing to merge unrelated histories"], "뿌리(첫 커밋)가 서로 달라서 못 합쳐요");
+        d = st(S).a; if (d.length) return r.bad(["error: Your local changes to the following files would be overwritten by merge:", "  " + d.map(function (x) { return x[1]; }).join(" "), "Merge with strategy ort failed."], "스테이징에 커밋 안 한 게 있어요 → 먼저 커밋");
+        m = mergeTree(tree(S, e), tree(S, H), tree(S, c), "HEAD", n);
+        d = tree(S, H); e = land(S, d, m.files);
+        if (e) return r.bad(blocked(e, "merge").concat("Merge with strategy ort failed."), "커밋 안 한 수정이 지워질 뻔해서 막음 → 먼저 커밋");
+        r.say(m.msg);
+        if (m.bad) {
+            names(m.un).forEach(function (f) { delete S.index[f]; }); S.un = m.un; if (!o["--squash"]) S.merging = { c: c, m: msg };
+            return r.bad((o["--squash"] ? ["Squash commit -- not updating HEAD"] : []).concat("Automatic merge failed; fix conflicts and then commit the result."), "<b>충돌</b> — 같은 곳을 서로 다르게 고침 → ① 표시 세 줄 지우고 남길 글만 ② " + b("git add .") + " ③ " + b('git commit -m "메시지"'));
+        }
+        if (o["--squash"]) return r.say(["Squash commit -- not updating HEAD", "Automatic merge went well; stopped before committing as requested"], "바뀐 내용을 <b>스테이징에</b> 모아 둠 · <b>아직 커밋 아님</b> → " + b('git commit -m "메시지"') + " 를 따로");
+        Z = mk(S, [H, c], msg, S.index); move(S, Z, "merge " + n + ": Merge made by the 'ort' strategy.");
+        r.say(["Merge made by the 'ort' strategy."].concat(both(d, S.index)), "갈라져 있어서 <b>Three-way</b> — 두 갈래를 잇는 <b>새 커밋</b>(부모 둘)이 생김");
+    }
+    function patchId(S, k) { return diffText(tree(S, S.commits[k].p[0]), S.commits[k].t).filter(function (x) { return !/^@@/.test(x); }).join("\n"); }
+    function replay(S, r) {   // rebase — 내 커밋을 하나씩 다시 붙이기
+        var R = S.rebase, x, H, m, c, l;
+        while (R.todo.length) {
+            x = R.todo.shift(); R.done++; H = at(S); c = S.commits[x];
+            m = mergeTree(tree(S, c.p[0]), tree(S, H), c.t, "HEAD", x + " (" + c.m + ")");
+            if (!m.bad && H === c.p[0]) { S.head.c = x; land(S, tree(S, H), c.t); note(S, x, "rebase: fast-forward"); continue; }
+            land(S, tree(S, H), m.files);
+            if (m.bad) {
+                names(m.un).forEach(function (f) { delete S.index[f]; }); S.un = m.un; R.cur = x;
+                return r.bad(m.msg.concat("error: could not apply " + x + "... " + c.m, "hint: Resolve all conflicts manually, mark them as resolved with", 'hint: "git add/rm <conflicted_files>", then run "git rebase --continue".', 'hint: You can instead skip this commit: run "git rebase --skip".', 'hint: To abort and get back to the state before "git rebase", run "git rebase --abort".', 'hint: Disable this message with "git config set advice.mergeConflict false"', "Could not apply " + x + "... # " + c.m), "옮겨 붙이다 <b>충돌</b> — 위쪽(HEAD) = 붙을 자리 · 아래쪽 = 옮기는 내 커밋 → 표시 지우고 " + b("git add .") + " → " + b("git rebase --continue") + " (commit 아님)");
+            }
+            r.say(m.msg);
+            if (!stat(tree(S, H), S.index).length && stat(tree(S, c.p[0]), c.t).length) { r.say(["dropping " + x + " " + c.m + " -- patch contents already upstream"]); continue; }
+            l = mk(S, [H], c.m, S.index); S.head.c = l; note(S, l, "rebase (pick): " + c.m);
+        }
+        S.br[R.name] = S.head.c; S.head = { b: R.name }; S.rebase = null; note(S, S.br[R.name], "rebase (finish): returning to refs/heads/" + R.name);
+        return r.say(["Successfully rebased and updated refs/heads/" + R.name + "."], b(R.name) + " 의 커밋을 " + b(R.to) + " <b>맨 뒤로 옮겨 붙임</b> → 커밋 번호가 새로 생김 · 이력은 한 줄 · " + b(R.to) + " 는 그 자리 (합친 게 아님)");
+    }
+    function sw(S, a, r, w) {
+        var ck = w === "checkout", o = opts(a, ["-c", "-b", "-C", "-B"]), n = o["-c"] || o["-b"], t = o._[0], H = at(S), c, e, l = [], out = [], k;
+        if (names(S.un).length) return r.bad(ck ? names(S.un).map(function (f) { return f + ": needs merge"; }).concat("error: you need to resolve your current index first") : [S.rebase ? "fatal: cannot switch branch while rebasing" : S.merging ? "fatal: cannot switch branch while merging" : "error: you need to resolve your current index first"].concat(S.rebase ? ['Consider "git rebase --quit" or "git worktree add".'] : S.merging ? ['Consider "git merge --quit" or "git worktree add".'] : []), "충돌부터 끝내야 옮겨 갈 수 있어요");
+        if ((S.merging || S.rebase) && !ck) return r.bad(["fatal: cannot switch branch while " + (S.rebase ? "rebasing" : "merging"), 'Consider "git ' + (S.rebase ? "rebase" : "merge") + ' --quit" or "git worktree add".'], "하던 합치기부터 끝내기");
+        if (n) {
+            if (own(S.br, n)) return r.bad(["fatal: a branch named '" + n + "' already exists"], "이미 있는 이름이에요 → " + b("git switch " + n));
+            c = t ? rev(S, t) : H;
+            if (t && !c) return r.bad(["fatal: invalid reference: " + t], "시작점이 없는 이름이에요");
+            if (!H && !t) { S.head = { b: n }; return r.say(["Switched to a new branch '" + n + "'"]); }
+            e = land(S, tree(S, H), tree(S, c)); if (e) return r.bad(blocked(e), "커밋 안 한 수정이 있어서 막음 → 먼저 커밋");
+            note(S, c, "checkout: moving from " + (S.head.b || S.head.c) + " to " + n);
+            S.prev = S.head.b || S.head.c; S.br[n] = c; S.head = { b: n };
+            if (t && /^origin\//.test(t)) { S.up[n] = t.slice(7); l = ["branch '" + n + "' set up to track '" + t + "'."]; }
+            return r.say(["Switched to a new branch '" + n + "'"].concat(l), b(n) + " 를 <b>만들고 바로 옮겨 감</b> (branch + switch 를 한 번에)");
+        }
+        if (own(o, "-c") || own(o, "-b")) return r.bad(["error: switch `" + (ck ? "b" : "c") + "' requires a value"], "새 이름을 적어 주세요");
+        if (!t) return ck ? r.say(trackMsg(S)) : r.bad(["fatal: missing branch or commit argument"], "옮겨 갈 브랜치 이름을 적어 주세요");
+        if (t === "-") { if (!S.prev) return r.bad(ck ? ["error: pathspec '-' did not match any file(s) known to git"] : ["fatal: invalid reference: @{-1}"], "바로 전에 있던 곳이 없어요"); t = S.prev; }
+        if (ck && !own(S.br, t) && !rev(S, t) && (own(S.index, t) || t === "." || t === "--")) { return CMD.restore(S, t === "--" ? o._.slice(1) : o._, r); }
+        if (S.head.b === t && at(S)) { S.prev = t; note(S, at(S), "checkout: moving from " + t + " to " + t); return r.say(chg(S).concat("Already on '" + t + "'", trackMsg(S)), "이미 여기 있어요"); }
+        c = own(S.br, t) ? S.br[t] : null;
+        if (!c && own(S.track, t)) {   // 원격에만 있는 브랜치 → 짝을 만들어 옮겨 감
+            e = land(S, tree(S, H), tree(S, S.track[t])); if (e) return r.bad(blocked(e), "커밋 안 한 수정이 있어서 막음 → 먼저 커밋");
+            S.prev = S.head.b || S.head.c; S.br[t] = S.track[t]; S.up[t] = t; S.head = { b: t }; note(S, S.br[t], "checkout: moving from " + S.prev + " to " + t);
+            return r.say(chg(S).concat("Switched to a new branch '" + t + "'", "branch '" + t + "' set up to track 'origin/" + t + "'."), "origin/" + esc(t) + " 를 보고 내 PC 에 " + b(t) + " 를 만들어 옮겨 감");
+        }
+        if (!c) {
+            c = rev(S, t);
+            if (!c) return r.bad(ck ? ["error: pathspec '" + t + "' did not match any file(s) known to git"] : ["fatal: invalid reference: " + t], "그런 브랜치가 없어요 → " + b("git branch") + " 로 이름 확인 · 새로 만들려면 " + b("git switch -c " + t));
+            if (!ck && !o["--detach"]) return r.bad(["fatal: a branch is expected, got " + (/^origin\//.test(t) ? "remote branch" : "commit") + " '" + t + "'", "hint: If you want to detach HEAD at the commit, try again with the --detach option."], "switch 는 <b>브랜치로만</b> 옮겨 가요 → 옛 커밋을 보려면 " + b("git checkout " + t));
+            n = null;
+        } else n = t;
+        e = land(S, tree(S, H), tree(S, c)); if (e) return r.bad(blocked(e), "커밋 안 한 수정이 지워질 뻔해서 막음 → 먼저 커밋");
+        if (!S.head.b && S.head.c !== c) {
+            k = anc(S, S.head.c); names(S.br).forEach(function (x) { Object.keys(anc(S, S.br[x])).forEach(function (y) { delete k[y]; }); }); names(S.track).forEach(function (x) { Object.keys(anc(S, S.track[x])).forEach(function (y) { delete k[y]; }); });
+            k = Object.keys(k).sort(function (x, y) { return S.commits[y].n - S.commits[x].n; });
+            out = k.length && n ? ["Warning: you are leaving " + cnt(k.length, "commit") + " behind, not connected to", "any of your branches:", ""].concat(k.map(function (x) { return "  " + x + " " + S.commits[x].m; }), "", "If you want to keep " + (k.length > 1 ? "them" : "it") + " by creating a new branch, this may be a good time", "to do so with:", "", " git branch <new-branch-name> " + S.head.c, "") : ["Previous HEAD position was " + S.head.c + " " + S.commits[S.head.c].m];
+        }
+        note(S, c, "checkout: moving from " + (S.head.b || S.head.c) + " to " + t);
+        k = S.head.b; S.prev = S.head.b || S.head.c;
+        if (n) {
+            S.head = { b: n };
+            return r.say(chg(S).concat(out, "Switched to branch '" + n + "'", trackMsg(S)), "HEAD 가 <b>" + esc(n) + "</b> 로 → 작업 폴더의 파일도 " + esc(n) + " 의 내용으로 바뀜");
+        }
+        S.head = { c: c }; S.det = { c: c, n: /^origin\//.test(t) ? t : c };
+        r.say(chg(S).concat(k ? ["Note: switching to '" + t + "'.", "", "You are in 'detached HEAD' state. You can look around, make experimental", "changes and commit them, and you can discard any commits you make in this", "state without impacting any branches by switching back to a branch.", "", "If you want to create a new branch to retain commits you create, you may", "do so (now or later) by using -c with the switch command. Example:", "", "  git switch -c <new-branch-name>", "", "Or undo this operation with:", "", "  git switch -", "", "Turn off this advice by setting config variable advice.detachedHead to false", ""] : out, "HEAD is now at " + c + " " + S.commits[c].m), "그 커밋 때의 파일을 <b>구경하는 중</b> (detached HEAD · 오류 아님) → 돌아오기 " + b("git checkout -"));
+    }
+    function chg(S) { var o = st(S), m = {}; o.a.concat(o.b).forEach(function (x) { m[x[1]] = x[0]; }); return names(m).map(function (f) { return m[f] + "\t" + f; }); }
+
+    var SH = {
+        echo: function (S, t, r) {
+            var i = -1, k, f, txt; t.some(function (x, n) { if (x.op) { i = n; return true; } return false; });
+            txt = (i < 0 ? t : t.slice(0, i)).map(function (x) { return x.v; }).join(" ");
+            if (i < 0) return r.say([txt], "화면에 글만 나와요 — 파일에 쓰려면 <b>&gt;&gt; 파일이름</b>");
+            f = t[i + 1] && t[i + 1].v; if (!f) return r.bad(["bash: syntax error near unexpected token `newline'"], "파일 이름을 적어 주세요");
+            k = own(S.files, f); S.files[f] = (t[i].op === ">>" && k ? S.files[f] : "") + txt + "\n";
+            r.say([], "<b>" + esc(f) + "</b> " + (t[i].op === ">>" ? (k ? "맨 아래에 한 줄 추가" : "파일을 새로 만들고 한 줄 씀") : "를 이 한 줄로 새로 씀 (&gt; 는 원래 내용을 지움)") + " · Git 은 아직 모름");
+        },
+        cat: function (S, t, r) { t.forEach(function (x) { if (own(S.files, x.v)) r.say(L(S.files[x.v]), "파일 내용 보기"); else r.bad(["cat: " + x.v + ": No such file or directory"], "그런 파일이 없어요"); }); },
+        ls: function (S, t, r) { r.say(names(S.files).filter(function (f) { return f[0] !== "." || t.some(function (x) { return /^-.*a/.test(x.v); }); }), "이 폴더의 파일 목록"); },
+        touch: function (S, t, r) { t.forEach(function (x) { if (!own(S.files, x.v)) S.files[x.v] = ""; }); r.say([], "빈 파일 만들기"); },
+        rm: function (S, t, r) { t.forEach(function (x) { if (x.v[0] === "-") return; if (own(S.files, x.v)) { delete S.files[x.v]; r.why = "작업 폴더에서만 지움 → <b>git add .</b> 해야 ‘지움’ 도 스테이징에 들어가요"; } else r.bad(["rm: cannot remove '" + x.v + "': No such file or directory"], "그런 파일이 없어요"); }); },
+        pwd: function (S, t, r) { r.say(["/c/lab"]); }, clear: function (S, t, r) { r.clear = true; }, cd: function (S, t, r) { r.say([], "이 실험실은 폴더 하나(lab)만 있어요"); }
+    };
+    function split(line) {
+        var out = [[]], cur = "", on = false, q = "", i, c;
+        function put(op) { if (on) { out[out.length - 1].push({ v: cur }); cur = ""; on = false; } if (op) out[out.length - 1].push({ op: op }); }
+        for (i = 0; i < line.length; i++) {
+            c = line[i];
+            if (q) { if (c === q) q = ""; else cur += c; }
+            else if (c === '"' || c === "'") { q = c; on = true; }
+            else if (/\s/.test(c)) put();
+            else if (c === "#" && !on) break;
+            else if (c === "&" && line[i + 1] === "&") { put(); out.push([]); i++; }
+            else if (c === ";") { put(); out.push([]); }
+            else if (c === ">") { if (line[i + 1] === ">") { i++; put(">>"); } else put(">"); }
+            else { cur += c; on = true; }
+        }
+        put(); return { p: out.filter(function (x) { return x.length; }), open: !!q };
+    }
+    function near(w) {   // 비슷한 명령 (오타)
+        function d(x, y) { var p = [], i, j, t, u; for (j = 0; j <= y.length; j++) p[j] = j; for (i = 1; i <= x.length; i++) { t = p[0]; p[0] = i; for (j = 1; j <= y.length; j++) { u = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, t + (x[i - 1] === y[j - 1] ? 0 : 1)); t = u; } } return p[y.length]; }
+        return Object.keys(CMD).map(function (k) { return [d(w, k), k]; }).filter(function (x) { return x[0] <= 2; }).sort(function (x, y) { return x[0] - y[0]; })[0];
+    }
+    function run(S, line) {
+        var r = new Res(), t = split(line);
+        if (t.open) return r.bad(["> "], "따옴표가 안 닫혔어요 — 진짜 Git Bash 에서는 <b>&gt;</b> 가 나오면서 기다려요 (Ctrl + C 로 나오기)");
+        t.p.every(function (tk) {
+            var w = tk[0].v, a, k, quiet;
+            if (w !== "git") { if (own(SH, w)) SH[w](S, tk.slice(1), r); else r.bad(["bash: " + w + ": command not found"], /^(add|commit|push|pull|merge|switch|branch|rebase|init|status|log)$/.test(w) ? "앞에 <b>git</b> 을 붙여요 → " + b("git " + line.trim()) : "이 실험실에 없는 명령이에요 (git · echo · cat · ls · rm · touch 만)"); return r.ok; }
+            a = tk.slice(1).map(function (x) { return x.op || x.v; });
+            if (!a.length) { r.bad(["usage: git [-v | --version] [-h | --help] <command> [<args>]"], "무엇을 할지 적어 주세요 → git add · git commit …"); return false; }
+            k = a.shift(); if (k === "--version" || k === "-v") { r.say(["git version 2.x"]); return true; }
+            if (!own(CMD, k)) { var g = near(k); r.bad(["git: '" + k + "' is not a git command. See 'git --help'."].concat(g ? ["", "The most similar command is", "\t" + g[1]] : []), g ? "오타 → <b>git " + g[1] + "</b>" : "이 실험실에는 없는 명령이에요 (수업에서 배운 것만 있어요)"); return false; }
+            if (!S.init && k !== "init" && k !== "clone" && k !== "config") { r.bad(["fatal: not a git repository (or any of the parent directories): .git"], "아직 저장소가 아니에요 → " + b("git init") + " 먼저 (또는 git clone)"); return false; }
+            quiet = a.indexOf("-q") >= 0 || a.indexOf("--quiet") >= 0; a = a.filter(function (x) { return x !== "-q" && x !== "--quiet"; });
+            CMD[k](S, a, r); if (quiet && r.ok) r.out = [];
+            return r.ok;
+        });
+        return r;
+    }
+    function mate(S) {   // 팀원이 GitHub 에 커밋 하나
+        var g = S.gh.main, t, id, n; if (!g) return null;
+        t = copy(tree(S, g)); n = L(t["team.txt"]).length + 1; t["team.txt"] = (t["team.txt"] || "") + "팀원 " + n + "\n";
+        id = mk(S, [g], "팀원 커밋 " + n, t); S.commits[id].by = "팀원"; S.gh.main = id; S.away[id] = 1; return id;
+    }
+    function prompt(S) { var R = S.rebase; return S.init ? "(" + (R ? R.name + "|REBASE " + R.done + "/" + R.total : S.head.b ? S.head.b + (S.merging ? "|MERGING" : "") : "(" + S.head.c + "...)") + ")" : ""; }
+    return { fresh: fresh, run: run, st: st, shortSt: shortSt, rows: rowsAll, log: logAll, deco: deco, at: at, mate: mate, prompt: prompt, copy: copy, names: names, lines: L, reach: reach, esc: esc, URL: URL };
+})();
+</script>
+<script>
+(function () {
+    "use strict";
+    var G = GitSim, esc = G.esc, $ = function (id) { return document.getElementById(id); }, ADDR = G.URL;
+    function cm(f, t, m) { return ['echo "' + t + '" >> ' + f, "git add .", 'git commit -m "' + m + '"']; }
+    // ----- 시작 상황 (수업 실습과 같은 모양) -----
+    var TWO = ['echo "code1" > code1.txt', 'echo "code2" > code2.txt'];
+    var UP = TWO.concat("git init -b main", "git add .", 'git commit -m "upload two files"', "git remote add origin " + ADDR, "git push -u origin main");
+    var FORK = UP.concat("git branch feat1", "git branch feat2", "git switch feat1", cm("code1.txt", "f1", "update by feat1"), "git switch feat2", cm("code2.txt", "f2", "update by feat2"));
+    var CONF = UP.concat("git branch test", 'echo "main 이 고침" > code1.txt', 'git commit -am "update code1 by main"', "git switch test", 'echo "test 가 고침" > code1.txt', 'git commit -am "update code1 by test"');
+    var REB = UP.concat("git switch -c test", cm("code2.txt", "test 1", "testing"), cm("code2.txt", "test 2", "testing again"), "git switch main", cm("code1.txt", "버그 고침", "bug fixed"));
+    var TRI = UP.concat("git branch function", "git branch bugfix", cm("main.txt", "main 작업", "main 개발중"), "git switch function", cm("function.txt", "function 작업", "function 개발중"), "git switch bugfix", cm("bugfix.txt", "버그 고침", "bug 수정"));
+    var T2 = TRI.concat("git switch main", "git rebase bugfix"), T3 = T2.concat("git branch -d bugfix", "git switch function", "git rebase main"), T4 = T3.concat("git switch main", "git merge function"), T5 = T4.concat("git branch -d function", "git push origin main");
+    var AP = T5.concat("git branch apple", "git switch apple"); [1, 2, 3, 4, 5].forEach(function () { AP = AP.concat(cm("apple.txt", "apple", "apple")); });
+    var A2 = AP.concat("git switch main", "git merge --squash apple", 'git commit -m "five apples"'), A3 = A2.concat("git branch -D apple", "git push origin main");
+    var OOPS = ['echo "처음" > a.txt', "git init -b main", "git add .", 'git commit -m "first"', "git branch apple"].concat(cm("apple.txt", "apple", "apple"));
+    var START = {
+        two: ["파일 두 개만 있는 폴더 (처음부터)", TWO],
+        up: ["커밋 하나 · GitHub 에 올린 뒤", UP, 1],
+        three: ["커밋 세 개", UP.concat(cm("code1.txt", "둘째", "commit 1"), cm("code1.txt", "셋째", "commit 2")), 1],
+        fork: ["두 갈래 — feat1 · feat2 (11주차 실습 7)", FORK, 1],
+        conflict: ["같은 줄을 고친 두 갈래 — 충돌 (12주차 실습 1)", CONF.concat("git switch main"), 1],
+        rebase: ["test 두 개 + main 버그 수정 (12주차 실습 4)", REB, 1],
+        tri: ["세 갈래 (13주차 실습 3)", TRI, 1],
+        apple: ["apple 다섯 개 (13주차 실습 4)", AP, 1],
+        clone: ["GitHub 에만 있음 — git clone 부터", UP, 2]
+    };
+    // ----- 🎯 로그 만들기 -----
+    var GOAL = {
+        "2": ["실습 2 — 내 폴더를 GitHub 에", TWO, TWO.concat("git init", "git add .", 'git commit -m "add code1.txt and code2.txt"', "git branch -M main", "git remote add origin 주소", "git push -u origin main"), 0],
+        "3-1": ["실습 3 (1) — 세 갈래로 갈라지게", UP, TRI, 1],
+        "3-2": ["실습 3 (2) — main 을 bugfix 위로", TRI, T2, 1],
+        "3-3": ["실습 3 (3) — function 을 main 위로 (한 줄)", T2, T3, 1],
+        "3-4": ["실습 3 (4) — main 이름표를 맨 위로", T3, T4, 1],
+        "3-5": ["실습 3 (5) — origin/main 도 맨 위로", T4, T5, 1],
+        "4-1": ["실습 4 (1) — apple 커밋 다섯 개", T5, AP, 1],
+        "4-2": ["실습 4 (2) — 다섯 개를 five apples 하나로", AP, A2, 1, function (S) { var a = S.commits[S.br.apple], z = S.commits[S.br.main]; return a && z && a.t["apple.txt"] === z.t["apple.txt"] ? "" : "로그 모양은 같은데 main 에 <b>apple.txt 가 없어요</b> → 그냥 commit 한 것 (합친 게 아님) → <b>git merge --squash apple</b> 로 다시"; }],
+        "4-3": ["실습 4 (3) — apple 지우고 GitHub 까지", A2, A3, 1],
+        all: ["실습 3 전체 — (1) ~ (5) 이어서", UP, T5, 1],
+        oops: ["main 에 잘못 커밋한 것 고치기 (15주차)", OOPS, OOPS.concat("git switch apple", "git merge main", "git switch main", "git reset --hard HEAD~1"), 0],
+        w11: ["11주차 실습 8 — 두 기능 차례로 합치기", FORK, FORK.concat("git switch main", "git merge feat1", "git merge feat2"), 1],
+        w12: ["12주차 실습 2 — 충돌 해결하고 합치기", CONF, CONF.concat("git switch main", "git merge test", 'echo "둘 다 반영" > code1.txt', "git add .", 'git commit -m "merge"'), 1]
+    };
+    var S, hist = [], cmds = [], ci = 0, cur = "two", mis = null, seen = {}, box = $("box");
+
+    function fix(l) { return l.replace(/\bgit remote add origin 주소(?=\s|$)/, "git remote add origin " + ADDR); }
+    function make(list, how) {
+        var s = G.fresh(); list.forEach(function (l) { G.run(s, fix(l)); });
+        if (how === 1) { s.ohead = true; }
+        if (how === 2) { var n = G.fresh(); n.commits = s.commits; n.seq = s.seq; n.gh = s.gh; Object.keys(s.commits).forEach(function (c) { n.away[c] = 1; }); return n; }
+        if (how) { s.ref = s.ref.filter(function (x) { return x.c; }); s.prev = null; }
+        return s;
+    }
+    function sig(s) { return G.rows(s).map(function (r) { if (!r.c) return r.g.replace(/ +$/, ""); var d = G.deco(s, r.c); return r.g + (d.length ? "(" + d.join(", ") + ") " : "") + s.commits[r.c].m; }).join("\n"); }
+    function full(s) { return JSON.stringify([sig(s), G.shortSt(s).map(function (x) { return x.slice(0, 2); }), s.head.b, Object.keys(s.br).sort(), s.init, s.remote, !!s.merging, !!s.rebase]); }
+
+    // ----- 그리기 -----
+    var COL = ["var(--main)", "var(--pick)", "var(--blue)", "var(--pink)"];
+    function svg(g, h, up, down) {
+        var w = 9, n = g.replace(/ +$/, "").length, o = "", i, c, x;
+        function ln(x1, y1, x2, y2, k) { o += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + COL[Math.max(0, k) % 4] + '" stroke-width="2.4" stroke-linecap="round"/>'; }
+        for (i = 0; i < n; i++) {
+            c = g[i]; x = i * w + 8;
+            if (c === "|") ln(x, 0, x, h, i >> 1);
+            else if (c === "/") ln(x + w, 0, x - w, h, (i + 1) >> 1);
+            else if (c === "\\") ln(x - w, 0, x + w, h, (i + 1) >> 1);
+            else if (c === "_") ln(x - w, h, x + w, h, (i + 1) >> 1);
+            else if (c === "*") { if (up) ln(x, 0, x, h / 2, i >> 1); if (down) ln(x, h / 2, x, h, i >> 1); o += '<circle cx="' + x + '" cy="' + h / 2 + '" r="6" fill="' + COL[(i >> 1) % 4] + '" stroke="var(--box)" stroke-width="2"/>'; }
+        }
+        return o;
+    }
+    function chips(s, c) { return G.deco(s, c).map(function (d) { var h = /^HEAD/.test(d); return '<span class="rf' + (h ? " h" : /^origin/.test(d) ? " o" : "") + '">' + esc(h ? d.replace("->", "→") : d) + "</span>"; }).join(""); }
+    function drawGraph() {
+        var rows = G.rows(S), kid = {}, W = Math.max.apply(null, [1].concat(rows.map(function (r) { return r.g.replace(/ +$/, "").length; }))) * 9 + 8, now = {};
+        rows.forEach(function (r) { if (r.c) S.commits[r.c].p.forEach(function (p) { kid[p] = 1; }); });
+        $("gr").innerHTML = rows.length ? rows.map(function (r) {
+            var h = r.c ? 30 : 15, c = r.c && S.commits[r.c]; if (r.c) now[r.c] = 1;
+            return '<div class="gw' + (r.c && !seen[r.c] ? " new" : "") + '"><svg width="' + W + '" height="' + h + '" aria-hidden="true">' + svg(r.g, h, kid[r.c], c && c.p.length) + "</svg>" +
+                (c ? '<span class="gt"><button type="button" class="hs" data-h="' + r.c + '" title="번호를 명령 칸에 넣기">' + r.c + "</button>" + chips(S, r.c) + "<span>" + esc(c.m) + "</span></span>" : "") + "</div>";
+        }).join("") : '<div class="empty">' + (S.init ? "아직 커밋이 없어요 → add 하고 commit" : "아직 저장소가 아니에요 → <b>git init</b>") + "</div>";
+        seen = now;
+    }
+    var KO = { "??": ["q", "추적 안 됨"], " M": ["m", "고침 (add 전)"], " D": ["m", "지움 (add 전)"], "A ": ["s", "새 파일 · 스테이징됨"], "M ": ["s", "고침 · 스테이징됨"], "D ": ["s", "지움 · 스테이징됨"], "AM": ["m", "add 한 뒤 또 고침"], "MM": ["m", "add 한 뒤 또 고침"] };
+    function drawFiles(old) {
+        var m = {}, l; if (S.init) G.shortSt(S).forEach(function (x) { m[x.slice(3)] = x.slice(0, 2); });
+        l = G.names(S.files, m);
+        $("fW").innerHTML = l.length ? l.map(function (f) {
+            var k = m[f], z = !S.init ? ["k", ""] : k ? KO[k] || ["u", S.un[f] ? "충돌 — 고쳐야 함" : "고침"] : ["k", "그대로"], t = G.lines(S.files[f]), was = old && old.files[f] !== undefined ? G.lines(old.files[f]) : null, un = S.un[f];
+            return '<div class="fc ' + z[0] + '"><div class="fn">' + esc(f) + "<i>" + (k ? "<code>" + esc(k.replace(/ /g, "·")) + "</code> " : "") + z[1] + "</i></div>" +
+                (S.files[f] === undefined ? "" : "<pre>" + (t.length ? t.slice(-7).map(function (x) { return '<span class="' + (un && /^(<<<<<<<|=======|>>>>>>>)/.test(x) ? "mk" : was && was.indexOf(x) < 0 ? "nl" : "") + '">' + esc(x) + "</span>"; }).join("\n") : "(빈 파일)") + "</pre>") + "</div>";
+        }).join("") : '<div class="empty">' + (S.gh.main && !S.init ? "빈 폴더 → <b>git clone 주소</b>" : "빈 폴더") + "</div>";
+        var a = S.init ? G.st(S).a : [];
+        $("fI").innerHTML = a.length ? a.map(function (x) { return '<div class="fc s"><div class="fn">' + esc(x[1]) + "<i>" + { A: "새 파일", M: "고침", D: "지움" }[x[0]] + "</i></div></div>"; }).join("") : '<div class="empty">비어 있음' + (S.init ? "<br>(다음 커밋에 넣을 것 없음)" : "") + "</div>";
+        var h = Object.keys(S.gh).sort(), away = h.some(function (n) { return S.away[S.gh[n]]; });
+        $("fO").innerHTML = (h.length ? h.map(function (n) {
+            var c = S.gh[n], k = G.reach(S, [c]);
+            return '<div style="margin-bottom:5px;font-size:12.5px;line-height:1.55;"><span class="rf o">' + esc(n) + "</span> 커밋 " + k.length + "개" + k.slice(0, 3).map(function (x) { return '<div style="overflow-wrap:anywhere;"><code>' + x + "</code> " + esc(S.commits[x].m) + "</div>"; }).join("") + (k.length > 3 ? "<div>…</div>" : "") + "</div>";
+        }).join("") : '<div class="empty">빈 저장소</div>') + (away && S.init ? '<div class="empty">⚠️ 내 PC 가 모르는 새 커밋</div>' : "") + (S.init && !S.remote ? '<div class="empty">연결 안 됨 → git remote add</div>' : "");
+    }
+    function lists() {
+        var L = { files: G.names(S.files), branches: Object.keys(S.br).sort(), others: Object.keys(S.br).sort().filter(function (x) { return x !== S.head.b; }), commits: G.reach(S, [G.at(S)]).slice(0, 12) };
+        if (S.track.main) L.others = L.others.concat("origin/main");
+        [].forEach.call(document.querySelectorAll("select[data-l]"), function (s) {
+            var k = s.getAttribute("data-l"), v = s.value, l = L[k];
+            if (s.id === "bd") l = l.filter(function (x) { return x !== "origin/main"; });
+            if (s.id === "bs") l = l.filter(function (x) { return x !== S.head.b; }).concat(S.head.b && L.branches.indexOf(S.head.b) >= 0 ? [S.head.b] : []);
+            if (!l.length) l = [{ files: "파일", branches: "브랜치", others: "브랜치", commits: "커밋번호" }[k]];
+            s.innerHTML = l.map(function (x) { return '<option value="' + esc(x) + '">' + esc(k === "commits" && S.commits[x] ? x + " " + S.commits[x].m : x) + "</option>"; }).join("");
+            if (l.indexOf(v) >= 0) s.value = v; else if (k === "commits" && l[1]) s.value = l[1];
+        });
+        var e = $("ef"), v = e.value; e.innerHTML = L.files.map(function (x) { return "<option>" + esc(x) + "</option>"; }).join("") + '<option value="">＋ 새 파일</option>'; if (v && L.files.indexOf(v) >= 0) e.value = v; $("en").hidden = !!e.value;
+        labels();
+    }
+    function labels() {
+        [].forEach.call(document.querySelectorAll("button[data-t]"), function (b) { b.textContent = b.getAttribute("data-t").replace(/\{([a-z]\w*)\}/g, function (_, k) { return $(k).value; }); });
+    }
+    function drawFix() {
+        var f = Object.keys(S.un).filter(function (x) { return S.files[x] !== undefined && /^<<<<<<< /m.test(S.files[x]); })[0], d = $("fix");
+        d.hidden = !f; if (!f) return;
+        d.innerHTML = '<b class="t">🧩 ' + esc(f) + ' 의 충돌 고치기</b> <button type="button" class="sm" data-k="a">위쪽(HEAD)만 남기기</button> <button type="button" class="sm" data-k="b">아래쪽만 남기기</button> <button type="button" class="sm" data-k="ab">둘 다 남기기</button><div class="d">메모장에서 <b>표시 세 줄을 지우고</b> 저장하는 것과 같아요 → 그다음 <b>git add .</b> → ' + (S.rebase ? "<b>git rebase --continue</b>" : '<b>git commit -m "메시지"</b>') + "</div>";
+        d.setAttribute("data-f", f);
+    }
+    function draw(old) { drawFiles(old); drawGraph(); lists(); drawFix(); $("ps").textContent = "lab " + G.prompt(S) + " $"; $("undo").disabled = !hist.length; }
+
+    // ----- 실행 -----
+    function put(h) { var l = $("log"); l.innerHTML += h + "\n"; l.scrollTop = l.scrollHeight; }
+    function paint(l) {
+        var e = esc(l);
+        if (/^(error|fatal|CONFLICT|bash|rm|cat|git: | ! |Automatic merge failed|warning|\tboth |U\t)/.test(l)) return '<span class="x">' + e + "</span>";
+        if (/^hint:/.test(l)) return '<span class="h">' + e + "</span>";
+        if (/^[-+][^-+]/.test(l) && /^[-+]/.test(l)) return '<span class="' + (l[0] === "+" ? "p" : "x") + '">' + e + "</span>";
+        return e.replace(/\b([0-9a-f]{7})\b/, '<span class="n">$1</span>').replace(/\((HEAD[^)]*|origin\/[^)]*)\)/, '<span class="r">($1)</span>');
+    }
+    function zones(o) {
+        var J = JSON.stringify, z = [];
+        if (J(o.files) !== J(S.files)) z.push(["W", "작업 폴더"]);
+        if (J([o.index, o.un]) !== J([S.index, S.un]) && J(G.st(o).a) !== J(G.st(S).a) || J(o.un) !== J(S.un)) z.push(["I", "스테이징"]);
+        if (J([o.init, o.br, o.head, o.track, o.merging, o.rebase, o.remote]) !== J([S.init, S.br, S.head, S.track, S.merging, S.rebase, S.remote])) z.push(["R", "로컬 저장소"]);
+        if (J(o.gh) !== J(S.gh)) z.push(["O", "GitHub"]);
+        return z;
+    }
+    function show(code, r, old) {
+        var z = zones(old);
+        $("code").textContent = code;
+        $("tag").innerHTML = (r.ok ? "" : '<span class="tag err">' + (Object.keys(S.un).length && z.length ? "충돌" : "오류") + "</span>") + z.map(function (x) { return '<span class="tag chg">' + x[1] + " 바뀜</span>"; }).join("") + (r.ok && !z.length ? '<span class="tag keep">바뀐 것 없음</span>' : "");
+        $("why").innerHTML = r.why || "";
+        ["W", "I", "R", "O"].forEach(function (k) { $("z" + k).classList.toggle("on", z.some(function (x) { return x[0] === k; })); });
+        draw(old);
+    }
+    function exec(line) {
+        line = line.replace(/[“”„]/g, '"').replace(/[‘’]/g, "'").replace(/(^|\s)[—–](?=[a-z])/g, "$1--").trim();   // 폰 자판이 바꾼 따옴표 · -- 되돌리기
+        if (!line) return;
+        var old = JSON.stringify(S), o = JSON.parse(old), ps = G.prompt(S), r = G.run(S, fix(line));
+        if (cmds[cmds.length - 1] !== line) cmds.push(line); ci = cmds.length;
+        if (JSON.stringify(S) !== old) hist.push(old); if (hist.length > 80) hist.shift();
+        if (r.clear) $("log").innerHTML = ""; else put('<span class="p">' + esc(ps) + '</span> <span class="c">$ ' + esc(line) + "</span>" + (r.out.length ? "\n" + r.out.map(paint).join("\n") : ""));
+        show(line, r, o); if (mis) judge();
+    }
+    function note(code, why, old) { show(code, { ok: true, why: why }, old); }
+    function load(k) {
+        cur = k; mis = null; $("gslot").appendChild($("goal")); S = make(START[k][1], START[k][2]); hist = []; seen = {}; G.rows(S).forEach(function (r) { if (r.c) seen[r.c] = 1; });
+        $("start").value = k; $("log").innerHTML = '<span class="g"># 시작 상황 — ' + esc(START[k][0]) + "</span>\n"; $("ansbox").hidden = true;
+        note("시작 상황", "아래 버튼을 누르거나 초록 <b>$</b> 옆에 직접 쳐 보세요 · 바뀐 곳은 초록 테두리로 보여요", S); $("tag").innerHTML = "";
+        if ($("mi").value) target($("mi").value);
+    }
+
+    // ----- 🎯 -----
+    var DO = [[/^echo/, "파일을 고치거나 새로 만들기 (✏️ 줄)"], [/^git init/, "이 폴더를 Git 저장소로 만들기"], [/^git add/, "고친 파일을 스테이징에 넣기"], [/^git commit/, "커밋하기 — 메시지는 로그에 있는 글 그대로"], [/^git branch -M/, "브랜치 이름을 main 으로 바꾸기"], [/^git remote add/, "원격 저장소 주소를 origin 으로 연결하기"], [/^git push -u/, "처음 올리기 (다음부터 git push 만 되게)"], [/^git push/, "GitHub 에 올리기 → origin/main 이 따라옴"], [/^git branch -d/, "다 쓴 이름표 지우기"], [/^git branch -D/, "이름표를 강제로 지우기 (squash 뒤라 -d 는 막힘)"], [/^git branch/, "브랜치 만들기 (이동은 안 함)"], [/^git switch/, "브랜치 옮겨 가기 — 어디에 서야 할까?"], [/^git rebase/, "지금 브랜치의 커밋을 다른 브랜치 뒤에 다시 붙이기"], [/^git merge --squash/, "여러 커밋을 하나로 모으기 (아직 커밋 아님)"], [/^git merge/, "다른 브랜치의 커밋을 지금 브랜치로 가져오기"], [/^git reset --hard/, "지금 브랜치만 커밋 하나 전으로"]];
+    function doing(c) { return (DO.filter(function (d) { return d[0].test(c); })[0] || ["", ""])[1]; }
+    function target(k) {
+        var g = GOAL[k], s = make(g[2], g[3]);
+        $("gt").innerHTML = sig(s).split("\n").map(function (l) { return esc(l).replace(/\((HEAD[^)]*|origin\/[^)]*|[a-z][\w, \/-]*)\) /, '<b style="color:var(--blue)">($1)</b> '); }).join("\n");
+        $("gm").innerHTML = "<b>시작 상황으로</b> 를 누르면 이 문제의 시작 상황이 위에 나와요";
+        return s;
+    }
+    function begin(k) {
+        var g = GOAL[k], s = target(k), t = make(g[1], g[3]), a = g[2].slice(g[1].length), st = [full(t)];
+        a.forEach(function (c) { G.run(t, fix(c)); st.push(full(t)); });
+        mis = { k: k, want: sig(s), ans: a, st: st, tip: "" };
+        $("zR").after($("goal")); $("start").selectedIndex = -1;   // 문제를 풀 때는 목표 로그를 지금 로그 바로 아래에
+        S = make(g[1], g[3]); hist = []; seen = {}; G.rows(S).forEach(function (r) { if (r.c) seen[r.c] = 1; });
+        $("log").innerHTML = '<span class="g"># 🎯 ' + esc(g[0]) + "</span>\n"; $("ansbox").hidden = true;
+        note("🎯 " + g[0], "지금 상황이 위 로그예요 → 목표 로그가 나오게 명령을 쳐 보세요", S); $("tag").innerHTML = ""; judge();
+    }
+    function at() { var f = full(S), i; for (i = mis.st.length - 1; i >= 0; i--) if (mis.st[i] === f) return i; return -1; }
+    function judge() {
+        var ok = sig(S) === mis.want && !S.merging && !S.rebase && !G.shortSt(S).filter(function (x) { return x.slice(0, 2) !== "??"; }).length, e = ok && GOAL[mis.k][4] ? GOAL[mis.k][4](S) : "";
+        $("gm").innerHTML = ok && !e ? '<span class="ok">✅ 똑같아요!</span> 답 = ' + mis.ans.filter(function (c, i, a) { return a.length < 9 || /^git (switch|merge|rebase|push|branch)/.test(c); }).map(function (c) { return "<code>" + esc(c.replace(/^git /, "")) + "</code>"; }).join(" → ") : e ? '<span class="no">🤔 ' + e + "</span>" : '<span class="no">아직 달라요</span> — 위 <b>📚 로컬 저장소</b>와 이 로그를 견줘 보세요' + mis.tip;
+    }
+    $("hint").onclick = function () {
+        if (!mis) begin($("mi").value);
+        var i = at(), c = mis.ans[i]; mis.tip = "";
+        if (i < 0) mis.tip = "<br>💡 답과 다른 길로 가고 있어요 — ↶ 되돌리기로 돌아가거나 이대로 로그만 같게 만들어도 돼요";
+        else if (c) { mis.tip = "<br>💡 " + (i + 1) + "번째: " + doing(c) + (mis.hi === i ? " → <code>" + esc(c) + "</code>" : " <small>(한 번 더 누르면 명령까지)</small>"); mis.hi = i; }
+        judge();
+    };
+    $("step").onclick = function () { if (!mis || at() < 0 || at() >= mis.ans.length) begin($("mi").value); mis.tip = ""; exec(mis.ans[at()]); };
+    $("ans").onclick = function () {
+        var g = GOAL[$("mi").value], b = $("ansbox"); b.hidden = !b.hidden;
+        b.innerHTML = g[2].slice(g[1].length).map(function (c) { return '<span class="c">' + esc(c) + '</span>  <span class="g"># ' + esc(doing(c)) + "</span>"; }).join("\n");
+    };
+    $("mgo").onclick = function () { begin($("mi").value); };
+    $("mi").onchange = function () { begin(this.value); };
+
+    // ----- 버튼 · 칸 -----
+    function setTab(t) {
+        [].forEach.call(document.querySelectorAll(".tab"), function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === t ? "true" : "false"); });
+        [].forEach.call(document.querySelectorAll(".pane[data-pane]"), function (p) { p.classList.toggle("on", p.getAttribute("data-pane") === t); });
+    }
+    document.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("button"); if (!b) return;
+        if (b.hasAttribute("data-tab")) setTab(b.getAttribute("data-tab"));
+        else if (b.hasAttribute("data-t")) exec(b.textContent);
+        else if (b.hasAttribute("data-h")) { $("cmd").value = ($("cmd").value.replace(/\s*$/, " ") + b.getAttribute("data-h")).replace(/^ /, ""); $("cmd").focus({ preventScroll: true }); }
+        else if (b.hasAttribute("data-e")) {
+            var f = $("ef").value || $("en").value.trim().replace(/\s+/g, "_"), k = b.getAttribute("data-e"); if (!f) return;
+            exec(k === "del" ? "rm " + f : 'echo "' + $("et").value.replace(/"/g, "") + '" ' + (k === "add" ? ">>" : ">") + " " + f); if (S.files[f] !== undefined) { $("ef").value = f; $("en").hidden = true; }
+        } else if (b.hasAttribute("data-k")) {
+            var n = $("fix").getAttribute("data-f"), w = b.getAttribute("data-k"), old = JSON.stringify(S), side = "";
+            S.files[n] = G.lines(S.files[n]).filter(function (x) { if (/^<<<<<<< /.test(x)) { side = "a"; return false; } if (side === "a" && x === "=======") { side = "b"; return false; } if (/^>>>>>>> /.test(x)) { side = ""; return false; } return !side || w.indexOf(side) >= 0; }).map(function (x) { return x + "\n"; }).join("");
+            hist.push(old); put('<span class="g"># ' + esc(n) + " 의 표시 세 줄을 지우고 저장</span>"); note("✏️ " + n + " 고치고 저장", "작업 폴더만 고쳤어요 → <b>git add .</b> 로 “해결했음” 을 알려 주세요", JSON.parse(old)); if (mis) judge();
+        }
+    });
+    document.addEventListener("input", function (e) { if (e.target.id === "ef") $("en").hidden = !!e.target.value; else if (e.target.closest(".pane[data-pane]")) labels(); });
+    $("cli").addEventListener("submit", function (e) { e.preventDefault(); var v = $("cmd").value; $("cmd").value = ""; v.split("\n").forEach(exec); });
+    $("cmd").addEventListener("paste", function (e) { var t = (e.clipboardData || window.clipboardData).getData("text"); if (/\n/.test(t.trim())) { e.preventDefault(); t.split(/\r?\n/).forEach(function (l) { exec(l.replace(/^\s*\$ /, "")); }); } });
+    $("cmd").addEventListener("keydown", function (e) {
+        if (e.key === "ArrowUp" && ci > 0) { e.preventDefault(); this.value = cmds[--ci]; } else if (e.key === "ArrowDown" && ci < cmds.length) { e.preventDefault(); this.value = cmds[++ci] || ""; }
+    });
+    $("undo").onclick = function () { if (!hist.length) return; var o = JSON.parse(JSON.stringify(S)); S = JSON.parse(hist.pop()); put('<span class="g"># ↶ 되돌림 (실험실에만 있는 버튼)</span>'); note("↶ 되돌리기", "방금 한 명령을 없던 일로 했어요", o); if (mis) { mis.tip = ""; judge(); } };
+    $("reset").onclick = function () { if (mis) begin(mis.k); else load(cur); };
+    $("mate").onclick = function () {
+        var o = JSON.parse(JSON.stringify(S)); hist.push(JSON.stringify(S)); var c = G.mate(S);
+        if (!c) { hist.pop(); return note("👩‍💻 팀원이 GitHub 에 커밋", "GitHub 가 아직 비어 있어요 → 먼저 <b>push</b>", o); }
+        put('<span class="g"># 👩‍💻 팀원이 GitHub 의 main 에 커밋 ' + c + " 을 올림</span>"); note("👩‍💻 팀원이 GitHub 에 커밋", "<b>GitHub 에만</b> 생겼어요 · 내 PC 는 아직 몰라요 (origin/main 도 그대로) → <b>git fetch</b> 나 <b>git pull</b>", o); if (mis) judge();
+    };
+    $("start").innerHTML = Object.keys(START).map(function (k) { return '<option value="' + k + '">' + esc(START[k][0]) + "</option>"; }).join("");
+    $("start").onchange = function () { load(this.value); };
+    $("mi").innerHTML = Object.keys(GOAL).map(function (k) { return '<option value="' + k + '">' + esc(GOAL[k][0]) + "</option>"; }).join("");
+    // ?tab=basic|branch|undo|remote|goal · ?start=two|up|three|fork|conflict|rebase|tri|apple|clone · ?q=3-1 (🎯 문제) — 주차 페이지에서 그 절에 맞게
+    var q = function (k) { var m = new RegExp("[?&]" + k + "=([\\w-]+)").exec(location.search); return m && m[1]; }, t0 = q("tab"), s0 = q("start"), g0 = q("q");
+    if (g0 && GOAL[g0]) $("mi").value = g0;
+    setTab(/^(basic|branch|undo|remote|goal)$/.test(t0 || "") ? t0 : g0 ? "goal" : "basic");
+    if (t0 === "goal" || g0) begin($("mi").value); else load(START[s0] ? s0 : "two");
+    function tell() { try { if (parent !== window) parent.postMessage({ wkAnimH: Math.ceil(box.getBoundingClientRect().height) + 4 }, "*"); } catch (e) { } }
+    if (window.ResizeObserver) new ResizeObserver(tell).observe(box); window.addEventListener("load", tell); window.addEventListener("resize", tell); tell();
+    window.GitLab = { state: function () { return S; }, exec: exec, begin: begin, load: load, goals: GOAL, starts: START, judged: function () { return $("gm").textContent; } };
+})();
+</script>
+<script src="../../tableband.js?v=202612220358"></script>
+</body>
+</html>

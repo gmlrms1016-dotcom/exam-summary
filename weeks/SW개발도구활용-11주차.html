@@ -125,6 +125,11 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 <script data-wk-anim-size>window.addEventListener("message",function(e){var h=e.data&&e.data.wkAnimH;if(!h)return;document.querySelectorAll(".wk-anim iframe").forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,6000)+"px";});});</script>
 </section>
 <section class="card" id="s2">
+<h2>🧪 Git 실험실 — 버튼으로 눌러 보기</h2>
+<div class="wk-anim" style="margin:12px 0 4px;"><iframe src="anim/SW개발도구활용-Git실험실.html?tab=branch&amp;start=fork" title="🧪 Git 실험실 — 두 갈래 만들고 합치기" loading="lazy" style="display:block;width:100%;height:min(660px,calc(50vw + 340px));border:1px solid var(--line);border-radius:14px;background:var(--card);"></iframe><p class="wk-lockbtn"><a href="anim/SW개발도구활용-Git실험실.html?tab=branch&amp;start=fork" target="_blank" rel="noopener">🎬 🧪 Git 실험실 — 두 갈래 만들고 합치기 — 새 창으로 크게 보기</a></p></div>
+<ul><li>실습 7 이 끝난 모양에서 시작 → <code>switch main</code> → <code>merge feat1</code>(Fast-forward) → <code>merge feat2</code>(Three-way) 로 <b>그래프가 바뀌는 모습</b> 보기</li></ul>
+</section>
+<section class="card" id="s3">
 <h2>1. 브랜치란 (10 · 11쪽)</h2>
 <ul><li><b>브랜치(branch)</b> = 기준 코드인 <code>main</code> 에서 <b>따로 떨어진 작업 공간</b>을 만드는 기능 — 나무에서 가지가 뻗는 모양</li><li><code>main</code> = 중심이 되는 큰 가지 (예전 이름 <code>master</code>) → <b>늘 잘 돌아가는 코드</b>만 두는 곳</li><li>흐름: 처음 코드를 다 같이 clone → 각자 브랜치에서 고침 → <b>통합</b> → 다시 다 같이 나눠 가짐</li></ul>
 <table class="ref">
@@ -136,7 +141,7 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 <tr><td><b>예전 코드 개선</b></td><td>로직을 바꿔 보고 괜찮으면 통합</td></tr>
 </tbody></table>
 </section>
-<section class="card" id="s3">
+<section class="card" id="s4">
 <h2>2. 브랜치의 정체 = 커밋을 가리키는 이름표 (12 ~ 17쪽)</h2>
 <ul><li>브랜치는 폴더를 복사한 게 아니라 <b>커밋 하나를 가리키는 포인터</b> — “그 이상 그 이하도 아님” (15쪽)</li><li><b>HEAD</b> = <b>지금 내가 있는 브랜치</b>를 가리키는 화살표 → <code>git switch</code> 하면 HEAD 가 옮겨 감</li><li>커밋하면 <b>HEAD 가 있는 브랜치만</b> 새 커밋으로 한 칸 이동 · 다른 브랜치는 그 자리</li></ul>
 <table class="ref">
@@ -150,7 +155,7 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 </tbody></table>
 <ul><li>마지막 줄 = main 과 featureA 가 서로 다른 커밋을 가짐 → <b>갈라짐(분기 · divergence)</b></li><li>⚠️ <code>git branch 이름</code> 은 <b>만들기만</b> 함 → 옮겨 가려면 <code>git switch</code> 를 따로 (한 번에 = <code>git switch -c 이름</code>)</li></ul>
 </section>
-<section class="card" id="s4">
+<section class="card" id="s5">
 <h2>3. 브랜치 명령 모음 (12 · 15 · 20쪽)</h2>
 <table class="ref">
 <tbody>
@@ -165,7 +170,7 @@ pre.io.bits::before{content:"🧮 2진수로 풀어 보기";}
 </tbody></table>
 <ul><li>지금 서 있는 브랜치는 못 지움 → 먼저 <code>git switch main</code> (<code>cannot delete branch …</code>)</li><li>이동할 때 <b>커밋 안 한 수정</b>이 있으면 (직접 확인)<ul><li>두 브랜치에서 내용이 같은 파일 → 수정한 게 <b>따라옴</b> (<code>M	code1.txt</code>)</li><li>내용이 다른 파일 → <code>Your local changes … would be overwritten</code> 으로 막힘 → 먼저 커밋하기</li></ul></li></ul>
 </section>
-<section class="card" id="s5">
+<section class="card" id="s6">
 <h2>4. 실습 1 — 새 파일 올리고, 지운 것도 올리기 (5쪽)</h2>
 <pre><code class="language-bash">git clone 저장소주소                 # 지난 시간 newproject 를 내 PC 로 받기
 cd newproject                       # 받은 폴더 안으로 들어가기
@@ -179,7 +184,7 @@ git commit -m "remove new txt"      # 기록 → delete mode … new.txt
 git push origin main                # GitHub 에서도 사라짐</code></pre>
 <ul><li>포인트: <b>지우는 것도 바뀐 것</b> → 만들 때와 똑같이 add → commit → push</li></ul>
 </section>
-<section class="card" id="s6">
+<section class="card" id="s7">
 <h2>5. 실습 3 — main 과 test 에서 따로 고치기 (18쪽)</h2>
 <pre><code class="language-bash">git branch test                              # 지금 커밋에서 test 브랜치 만들기
 echo "main 에서" &gt;&gt; important.txt            # main 에서 한 줄 추가
@@ -196,7 +201,7 @@ git log --oneline --all --graph -n 3         # 두 브랜치를 선으로 보기
 * edd1668 (origin/main, origin/HEAD) remove new txt</code></pre>
 <ul><li>읽는 법: 위가 최신 · <code>*</code> = 커밋 하나 · <code>|</code> = 이어지는 줄 · <b><code>|/</code> = 이 커밋에서 둘로 갈라짐</b></li><li>브랜치를 옮기면 <b>폴더 속 파일 내용이 바뀜</b> — test 에서는 <code>test 에서</code>, main 에서는 <code>main 에서</code> 만 보임 (직접 확인)</li><li><code>--all</code> 을 빼면 지금 브랜치 줄만 나옴</li></ul>
 </section>
-<section class="card" id="s7">
+<section class="card" id="s8">
 <h2>6. 실습 4 · 5 — 원격에 올리고 지우기 (19 · 21쪽)</h2>
 <pre><code class="language-bash">git push origin main          # 원격의 main 에 main 의 커밋 올리기
 git push origin test          # 원격에 test 가 새로 생김 → [new branch] test -&gt; test
@@ -206,7 +211,7 @@ git branch -D test            # 강제로 지우기 → Deleted branch test (was
 git push origin -d test       # 원격에서도 지우기 → - [deleted] test</code></pre>
 <ul><li><code>-d</code> 가 막히는 까닭 = test 의 커밋을 <b>main 에 아직 안 합쳤기 때문</b> → 버려도 되는 연습용이라 <code>-D</code></li><li>로컬과 원격은 <b>따로</b> 지워야 함 — 한쪽만 지우면 다른 쪽에 남음</li><li>GitHub 에서 보기: 저장소 첫 화면의 <code>main ▾</code> 버튼 → Branches 목록 · 새로 올리면 “test had recent pushes” 노란 줄이 뜸 (Pull request 는 12주차)</li></ul>
 </section>
-<section class="card" id="s8">
+<section class="card" id="s9">
 <h2>7. 통합 — merge (22 ~ 25 · 28쪽)</h2>
 <ul><li><b>merge</b> = 다른 브랜치에서 한 일을 <b>지금 브랜치로 가져와 합치기</b></li><li>순서는 늘 같음 → ① <b>받을 브랜치로 이동</b> ② <code>git merge 가져올브랜치</code> ③ 다 쓴 브랜치 지우기</li></ul>
 <pre><code class="language-bash">git switch main               # ① 받을 쪽(main)으로 이동
@@ -223,7 +228,7 @@ git branch -d featureA        # ③ 합쳤으니 -d 로 지워짐</code></pre>
 <tr><td>로그 모양</td><td>한 줄</td><td>갈라졌다 다시 모임</td></tr>
 </tbody></table>
 </section>
-<section class="card" id="s9">
+<section class="card" id="s10">
 <h2>8. Fast-forward + 실습 6 (26 · 27 · 29쪽)</h2>
 <pre><code class="language-bash">git switch -c test                           # test 만들고 바로 이동
 echo "b" &gt;&gt; important.txt                    # 개발하기
@@ -248,7 +253,7 @@ git log --oneline --all --graph -n 2         # ③ 화면</code></pre>
 * 673990e (origin/main) update important</code></pre>
 <ul><li><code>origin/main</code> 이 아래에 남은 까닭 = 아직 push 를 안 했음</li></ul>
 </section>
-<section class="card" id="s10">
+<section class="card" id="s11">
 <h2>9. Three-way (30 ~ 34쪽)</h2>
 <ul><li>여럿이 한 저장소에서 각자 브랜치로 일하면 <b>자연스럽게</b> 생기는 상황</li><li>비교하는 <b>세 지점</b></li></ul>
 <table class="ref">
@@ -260,7 +265,7 @@ git log --oneline --all --graph -n 2         # ③ 화면</code></pre>
 </tbody></table>
 <ul><li>Base → Source 에서 바뀐 것 + Base → Target 에서 바뀐 것을 견줘서 둘 다 담은 <b>새 커밋(Commit 4)</b> 을 만듦</li><li>31 ~ 34쪽 순서: featureB 먼저 합침(= Fast-forward → main 이 Commit 3 으로) → 그다음 featureA 를 합치면 이미 갈라졌으므로 <b>Three-way</b></li><li>같은 파일이라도 <b>다른 줄</b>이면 알아서 합쳐짐 · <b>같은 줄</b>이면 <code>CONFLICT</code> → 12주차 (둘 다 직접 확인)</li></ul>
 </section>
-<section class="card" id="s11">
+<section class="card" id="s12">
 <h2>10. 실습 7 · 8 — 두 기능을 만들고 차례로 합치기 (35 ~ 39쪽)</h2>
 <pre><code class="language-bash">git branch feat1                       # main 의 지금 커밋에서 feat1
 git branch feat2                       # 같은 커밋에서 feat2 (둘 다 main 에 있을 때 만들기)
@@ -294,11 +299,11 @@ git log --oneline --all --graph        # 전체 모양 보기</code></pre>
 * 2f3d247 update code1.txt</code></pre>
 <ul><li><code>|\</code> = 두 갈래가 <b>이 커밋에서 만남</b> → <code>Merge branch 'feat2'</code> 커밋은 <b>부모가 둘</b> (8b93448 · 51a8a7e)</li><li>1단계가 Fast-forward 인 까닭 = feat1 을 만든 뒤 main 에 새 커밋이 없었음 · 2단계는 main 이 이미 feat1 만큼 앞서서 갈라진 상태</li><li>2단계에서 <b>편집 화면</b>(<code>Merge branch 'feat2'</code> 글이 적힌 창)이 뜨면 → <code>:wq</code> + Enter 로 저장하고 나오기 (메시지를 그대로 쓰겠다는 뜻)</li><li>39쪽 정리: <code>HEAD -&gt; main</code> 의 main = <b>내 PC</b> 의 main · <code>origin/main</code> = <b>원격</b>의 main → push 해야 둘이 같은 줄에</li></ul>
 </section>
-<section class="card" id="s12">
+<section class="card" id="s13">
 <h2>11. 프로젝트 공유 · 실습 2 (7 ~ 9쪽)</h2>
 <ul><li>저장소 → Settings → Collaborators → Add people → 상대 메일 넣기 → 목록에 <b>Pending invite</b> 로 뜸 → 상대가 수락하면 끝 (10주차 13번)</li><li>실습 2 = 알려 준 메일 주소를 개발자로 추가하고 화면 캡처 (메일 주소는 안 옮김)</li></ul>
 </section>
-<section class="card" id="s13">
+<section class="card" id="s14">
 <h2>12. 막히면 — 오류 글자로 찾기</h2>
 <table class="ref">
 <tbody>
@@ -314,7 +319,7 @@ git log --oneline --all --graph        # 전체 모양 보기</code></pre>
 </tbody></table>
 <ul><li>😱 <code>git branch –d test</code> 처럼 긴 줄표를 복사하면 오류도 없이 <b><code>–d</code> 라는 이름의 브랜치가 생김</b> (직접 확인) → <code>git branch -d "–d"</code> 로 지우기</li><li>feat1 에 <b>선 채로</b> feat2 를 만들면 feat2 안에 feat1 의 커밋도 들어감 → 두 갈래가 안 되고 한 줄이 됨 (직접 확인) → 항상 <code>git switch main</code> 뒤에 만들기</li></ul>
 </section>
-<section class="card" id="s14">
+<section class="card" id="s15">
 <h2>13. 핵심 요약</h2>
 <ul><li>브랜치 = <b>커밋을 가리키는 포인터</b> · HEAD = <b>지금 브랜치</b>를 가리킴 · 커밋하면 HEAD 가 있는 브랜치만 이동</li><li>만들기 <code>git branch 이름</code> · 이동 <code>git switch 이름</code> · 한 번에 <code>git switch -c 이름</code></li><li>지우기 <code>-d</code>(합친 것만) · <code>-D</code>(강제) · 원격은 <code>git push origin -d 이름</code></li><li>merge = <b>받을 쪽으로 이동한 뒤</b> <code>git merge 가져올것</code></li><li><b>Fast-forward</b> = 안 갈라짐 · 이름표만 이동 · 새 커밋 없음</li><li><b>Three-way</b> = 갈라짐 · Base · Target · Source 비교 · <code>Merge branch</code> 커밋이 생김</li><li>로그 = <code>git log --oneline --all --graph -n 숫자</code></li></ul>
 </section>

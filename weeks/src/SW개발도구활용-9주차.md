@@ -5,6 +5,11 @@
 ## 🎨 9주차 그림으로 보기
 🎬 [9주차 그림](anim/SW개발도구활용-그림정리.html?week=9)
 
+## 🧪 Git 실험실 — 버튼으로 눌러 보기
+🎬 [🧪 Git 실험실 — init · add · commit 눌러 보기](anim/SW개발도구활용-Git실험실.html?tab=basic&start=two)
+
+- `init` → `add` → `commit` 을 누르면 파일이 **작업 폴더 → 스테이징 → 로컬 저장소**로 옮겨 가는 게 보임 · 검은 칸에 명령을 직접 쳐도 됨
+
 ## 1. Git 과 GitHub 의 차이 (3쪽)
 
 | | **Git** | **GitHub** |

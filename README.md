@@ -431,6 +431,7 @@ $ ls -il
 | 실험실 | 내용 |
 |---|---|
 | `weeks/anim/웹프로그래밍-배열메서드.html` (본보기) | 10 · 11주차 배열 메서드 13가지 + 수업 예제 · 탭 `?tab=edit` · `new` · `search` · `like` |
+| `weeks/anim/SW개발도구활용-Git실험실.html` (1학기) | 9 ~ 13주차 Git — 명령을 누르거나 **직접 치면** 작업 폴더 · 스테이징 · 커밋 그래프 · GitHub 가 바뀜 · 🎯 로그 만들기 = 목표 로그를 보고 명령 쓰기(자동 채점 13문제) · 나오는 글자는 같은 명령을 진짜 git 2.54 로 돌려 견줘 봄 · `?tab=basic` · `branch` · `undo` · `remote` · `goal` · `?start=two` · `fork` · `conflict` … · `?q=3-1` |
 | `weeks/anim/프로그래밍언어실습-포인터문자열.html` | 11 · 12 · 13주차 수업 코드 7개를 ▶ 다음 줄로 한 줄씩 실행 — 메모리 칸(값 · 주소 예시) · 실행 결과 · 줄마다 값 표 · `#p5` · `#p03`(🎲) · `#same` · `#dbl` · `#inc` · `#arr` · `#str` · 14주차 `#val` · `#ref` · `#farr`(함수가 끝나면 지역 변수가 사라지는 것까지) |
 | `weeks/anim/자바프로그래밍-ArrayList.html` | 13주차 ArrayList — 📄 수업 코드(Ex1 · Ex2) 한 줄씩 + add · remove · get · size · indexOf · contains · isEmpty · clear 버튼 · 예외 · 컴파일 오류 · 탭 `?tab=class` · `edit` · `read` · `loop` (자바 16 으로 확인) |
 | `weeks/anim/데이터베이스관리-조인하위질의.html` | 12 · 13주차 수업 테이블 — emp · project 조인 6가지 · R · S 카디널리티 · UNION · UNION ALL · 하위질의(IN · ALL · SOME · MAX · 상관) · 행 짝짓기 애니메이션 · 카디널리티 · 차수 · `#ep` · `#rs` · `#un` · `#sq` |

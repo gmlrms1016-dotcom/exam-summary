@@ -35,6 +35,7 @@
 @pick 7 7 봇합치기 | 그림 sw7bot
 @pick 7 9 저장소만들기 | 그림 sw7repo
 @pick 8 ~봇_코드_한_장 🤖봇코드한장 | 그림 sw8exam
+@pick 15 ~Git_실험실 🧪Git실험실
 @pick 9 2 네구역 | 그림 sw9area
 @pick 9 7 add·commit·log | 그림 sw9commit
 @pick 9 9 push | 그림 sw9push
