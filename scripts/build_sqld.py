@@ -388,7 +388,7 @@ def build_hub(done, counts, tmap):
 """)[1].replace("교수님 시험 안내", "시험 안내").replace("교수님 <", "<")
     today = """
     <section class="card" id="today"><h2>📅 오늘의 10문제</h2>
-        <p id="td-text" style="margin:0 0 4px">12월 23일부터 하루에 10문제씩 풀면 시험 <b>전날</b>에 딱 끝나요.</p>
+        <p id="td-text" style="margin:0 0 4px">처음 한 문제를 푼 날이 <b>1일째</b>예요.</p>
         <div class="sq-go" style="grid-template-columns:repeat(2,minmax(0,1fr))"><a class="on" id="td-go" href="#rounds">오늘의 10문제<small id="td-sub"></small></a><a id="td-next" href="#rounds">▶ 이어서 풀기<small id="td-nsub">아직 안 푼 첫 문제부터</small></a></div>
         <p style="margin:12px 0 0"><b>지금까지</b> <span id="td-all">0 / %d문제</span></p><span class="pg" data-prog="all"><i></i></span>
     </section>

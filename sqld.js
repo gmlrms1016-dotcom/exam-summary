@@ -2,7 +2,7 @@
    - 연습 모드 = quiz.js 가 누르는 즉시 채점 · 실전 모드 = 고르기만 하고 제출할 때 한꺼번에 채점(틀린 문제는 오답노트로)
    - 고른 답과 시작 시각은 이 기기에만 저장 → 새로 고쳐도 이어서
    - 푼 기록 "sqld:done" = { "63-29": 1 맞힘 | 0 틀림 } → 첫 화면의 막대 · 오늘의 10문제 · 이어서 풀기 (이 기기에만)
-   - 오늘의 10문제 = 12/23 부터 하루 10문제씩 옛 회차 → 새 회차 (16회 × 50 = 80일 · 시험 전날 끝) · 회차 페이지 ?from=21 이면 21 ~ 30번만 보임 */
+   - 오늘의 문제 = 처음 푼 날("sqld:start")이 1일째 · 옛 회차 → 새 회차 · 시험 전날에 끝나게 하루 몇 묶음(10문제)인지 자동 · 회차 페이지 ?from=21 이면 21 ~ 30번만 보임 */
 (function () {
     "use strict";
     var EXAM = new Date("2027-03-13T10:00:00").getTime(), LIMIT = 90 * 60000;
@@ -35,13 +35,24 @@
         var a = fill("all", stat(all)); $("td-all").textContent = a.d + " / " + a.n + "문제" + (a.d ? " · 맞힌 비율 " + Math.round(a.ok / a.d * 100) + "%" : "");
         rs.forEach(function (r) { fill("r" + r, stat(all.filter(function (k) { return k.indexOf(r + "-") === 0; }))); });
         Object.keys(M.topics).forEach(function (t) { var s = fill("t-" + t, stat(M.topics[t])); each('[data-pct="t-' + t + '"]', function (e) { e.textContent = s.d ? "· " + Math.round(s.ok / s.d * 100) + "%" : ""; }); });
-        var t = new Date(now()), day = Math.max(0, Math.round((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - new Date(2026, 11, 23)) / 864e5)), days = Math.ceil(all.length / 10);
-        var next = all.filter(function (k) { return !(k in D); })[0], late = all.slice(0, day * 10).filter(function (k) { return !(k in D); }).length, part = all.slice(day * 10, day * 10 + 10);
+        // 계획 = 처음 한 문제를 푼 날이 1일째 · 시험 전날까지 남은 날로 나눠 하루 몇 문제인지 (10문제 한 묶음)
+        function d0(t) { t = new Date(t); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+        function gap(a, b) { return Math.round((b - a) / 864e5); }
+        var SK = "sqld:start", st = localStorage.getItem(SK), today = d0(now()), eve = d0(EXAM - 864e5);
+        if (!st && a.d) { st = today.getFullYear() + "-" + pad(today.getMonth() + 1) + "-" + pad(today.getDate()); try { localStorage.setItem(SK, st); } catch (e) { } }
+        if (st && !a.d) { localStorage.removeItem(SK); st = null; }
+        var from = st ? d0(st + "T00:00:00") : today, day = Math.max(0, gap(from, today)), days = Math.max(1, gap(from, eve) + 1), SN = Math.ceil(all.length / 10), per = Math.max(1, Math.ceil(SN / days));
+        var sets = []; for (var z = 0; z < SN; z++) sets.push(all.slice(z * 10, z * 10 + 10));
         function no(k) { return k.split("-"); }
-        if (part.length) { var p = no(part[0]), s = stat(part); $("td-go").href = "sqld/" + p[0] + "회.html?from=" + p[1]; $("td-sub").textContent = p[0] + "회 " + p[1] + " ~ " + no(part[part.length - 1])[1] + "번 · " + (day + 1) + "일째 / " + days + "일" + (s.d ? s.d === s.n ? " · 끝! " + s.ok + "개 맞힘" : " · " + s.d + "개 풀었음" : ""); }
-        else { $("td-go").href = "오답노트.html"; $("td-sub").textContent = "계획한 문제를 다 지났어요 · 오답노트 복습"; }
+        var mine = sets.slice(day * per, day * per + per), left = mine.filter(function (p) { return stat(p).d < p.length; }), part = left[0] || mine[mine.length - 1];
+        var next = all.filter(function (k) { return !(k in D); })[0], late = all.slice(0, day * per * 10).filter(function (k) { return !(k in D); }).length;
+        if (part) {
+            var p = no(part[0]), s = stat(part); $("td-go").href = "sqld/" + p[0] + "회.html?from=" + p[1]; $("td-go").firstChild.nodeValue = "오늘의 " + per * 10 + "문제";
+            $("td-sub").textContent = p[0] + "회 " + p[1] + " ~ " + no(part[part.length - 1])[1] + "번 · " + (st ? (day + 1) + "일째 / " + days + "일" + (left.length ? (per > 1 ? " · 오늘 " + (mine.length - left.length) + " / " + mine.length + "묶음" : s.d ? " · " + s.d + "개 풀었음" : "") : " · 오늘 것 끝!") : "풀면 1일째");
+            $("td-text").innerHTML = st ? "하루 " + per * 10 + "문제씩이면 시험 <b>전날</b>에 끝나요." : "처음 한 문제를 푼 날이 <b>1일째</b>예요. 오늘 시작하면 하루 <b>" + per * 10 + "문제</b>씩 시험 전날에 끝나요.";
+        } else { $("td-go").href = "오답노트.html"; $("td-sub").textContent = "계획한 문제를 다 지났어요 · 오답노트 복습"; }
         if (next) { var q = no(next); $("td-next").href = "sqld/" + q[0] + "회.html#q" + q[1]; $("td-nsub").textContent = q[0] + "회 " + q[1] + "번부터"; } else { $("td-next").href = "오답노트.html"; $("td-nsub").textContent = "모두 풀었어요! 오답노트로"; }
-        if (late && a.d) $("td-text").innerHTML = "어제까지 풀 문제 가운데 <b>" + late + "개</b>가 남았어요. ‘이어서 풀기’로 채우면 돼요.";
+        if (late && st) $("td-text").innerHTML = "어제까지 풀 문제 가운데 <b>" + late + "개</b>가 남았어요. ‘이어서 풀기’로 채우면 돼요.";
     }
 
     /* ── 회차 · 주제 페이지 ── */
@@ -49,7 +60,7 @@
     if (!bar) { hub(); tick(); setInterval(tick, 1000); window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); }); return; }
     var Q = [].slice.call(document.querySelectorAll(".mcq")), KEY = "sqld:" + bar.dataset.round;
     function key(q) { var k = q.id.slice(1); return k.indexOf("-") > 0 ? k : bar.dataset.round + "-" + k; }
-    function keep(q) { if (!q.classList.contains("answered")) return; try { D = JSON.parse(localStorage.getItem(DK) || "{}") || {}; D[key(q)] = right(q) ? 1 : 0; localStorage.setItem(DK, JSON.stringify(D)); } catch (e) { } }
+    function keep(q) { if (!q.classList.contains("answered")) return; try { D = JSON.parse(localStorage.getItem(DK) || "{}") || {}; D[key(q)] = right(q) ? 1 : 0; localStorage.setItem(DK, JSON.stringify(D)); if (!localStorage.getItem("sqld:start")) { var n = new Date(now()); localStorage.setItem("sqld:start", n.getFullYear() + "-" + pad(n.getMonth() + 1) + "-" + pad(n.getDate())); } } catch (e) { } }
     function right(q) { return q.classList.contains("answered") && !q.querySelector(".opt.wrong") && !q.dataset.skip; }
     function count(p) { var a = Q.filter(function (q) { return !p || q.dataset.part === p; }); return { n: a.length, done: a.filter(function (q) { return q.classList.contains("answered"); }).length, ok: a.filter(right).length }; }
     function score() { if (T) { var k = Object.keys(T.pick).length; $("sb-score").textContent = "고른 문제 " + k + " / " + Q.length; } else { var c = count(); $("sb-score").textContent = c.done ? "맞힘 " + c.ok + " / 푼 문제 " + c.done : ""; } }
