@@ -41,15 +41,15 @@
         var SK = "sqld:start", st = localStorage.getItem(SK), today = d0(now()), eve = d0(EXAM - 864e5);
         if (!st && a.d) { st = today.getFullYear() + "-" + pad(today.getMonth() + 1) + "-" + pad(today.getDate()); try { localStorage.setItem(SK, st); } catch (e) { } }
         if (st && !a.d) { localStorage.removeItem(SK); st = null; }
-        var from = st ? d0(st + "T00:00:00") : today, day = Math.max(0, gap(from, today)), days = Math.max(1, gap(from, eve) + 1), SN = Math.ceil(all.length / 10), per = Math.max(1, Math.ceil(SN / days));
+        var from = st ? d0(st + "T00:00:00") : today, day = Math.max(0, gap(from, today)), days = Math.max(1, gap(from, eve) + 1), SN = Math.ceil(all.length / 10), lo = Math.floor(day * SN / days), hi = Math.floor((day + 1) * SN / days), avg = Math.round(all.length / days);
         var sets = []; for (var z = 0; z < SN; z++) sets.push(all.slice(z * 10, z * 10 + 10));
         function no(k) { return k.split("-"); }
-        var mine = sets.slice(day * per, day * per + per), left = mine.filter(function (p) { return stat(p).d < p.length; }), part = left[0] || mine[mine.length - 1];
-        var next = all.filter(function (k) { return !(k in D); })[0], late = all.slice(0, day * per * 10).filter(function (k) { return !(k in D); }).length;
+        var mine = day < days ? sets.slice(lo, Math.max(hi, lo + 1)) : [], left = mine.filter(function (p) { return stat(p).d < p.length; }), part = left[0] || mine[mine.length - 1];
+        var next = all.filter(function (k) { return !(k in D); })[0], late = all.slice(0, lo * 10).filter(function (k) { return !(k in D); }).length;
         if (part) {
-            var p = no(part[0]), s = stat(part); $("td-go").href = "sqld/" + p[0] + "회.html?from=" + p[1]; $("td-go").firstChild.nodeValue = "오늘의 " + per * 10 + "문제";
-            $("td-sub").textContent = p[0] + "회 " + p[1] + " ~ " + no(part[part.length - 1])[1] + "번 · " + (st ? (day + 1) + "일째 / " + days + "일" + (left.length ? (per > 1 ? " · 오늘 " + (mine.length - left.length) + " / " + mine.length + "묶음" : s.d ? " · " + s.d + "개 풀었음" : "") : " · 오늘 것 끝!") : "풀면 1일째");
-            $("td-text").innerHTML = st ? "하루 " + per * 10 + "문제씩이면 시험 <b>전날</b>에 끝나요." : "처음 한 문제를 푼 날이 <b>1일째</b>예요. 오늘 시작하면 하루 <b>" + per * 10 + "문제</b>씩 시험 전날에 끝나요.";
+            var p = no(part[0]), s = stat(part); $("td-go").href = "sqld/" + p[0] + "회.html?from=" + p[1]; $("td-go").firstChild.nodeValue = "오늘의 " + mine.length * 10 + "문제";
+            $("td-sub").textContent = p[0] + "회 " + p[1] + " ~ " + no(part[part.length - 1])[1] + "번 · " + (st ? (day + 1) + "일째 / " + days + "일" + (left.length ? (mine.length > 1 ? " · 오늘 " + (mine.length - left.length) + " / " + mine.length + "묶음" : s.d ? " · " + s.d + "개 풀었음" : "") : " · 오늘 것 끝!") : "풀면 1일째");
+            $("td-text").innerHTML = st ? "하루 " + avg + "문제쯤이면 시험 <b>전날</b>에 끝나요." : "처음 한 문제를 푼 날이 <b>1일째</b>예요. 오늘 시작하면 하루 <b>" + avg + "문제</b>쯤이면 시험 전날에 끝나요.";
         } else { $("td-go").href = "오답노트.html"; $("td-sub").textContent = "계획한 문제를 다 지났어요 · 오답노트 복습"; }
         if (next) { var q = no(next); $("td-next").href = "sqld/" + q[0] + "회.html#q" + q[1]; $("td-nsub").textContent = q[0] + "회 " + q[1] + "번부터"; } else { $("td-next").href = "오답노트.html"; $("td-nsub").textContent = "모두 풀었어요! 오답노트로"; }
         if (late && st) $("td-text").innerHTML = "어제까지 풀 문제 가운데 <b>" + late + "개</b>가 남았어요. ‘이어서 풀기’로 채우면 돼요.";
